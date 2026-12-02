@@ -1,0 +1,87 @@
+---
+import { homePath, languages, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+}
+
+const { lang, title, description } = Astro.props;
+const other: Lang = lang === 'en' ? 'ko' : 'en';
+const site = Astro.site;
+const abs = (path: string) => (site ? new URL(path, site).href : path);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={abs(homePath[lang])} />
+    <link rel="alternate" hreflang="en" href={abs(homePath.en)} />
+    <link rel="alternate" hreflang="ko" href={abs(homePath.ko)} />
+    <link rel="alternate" hreflang="x-default" href={abs(homePath.en)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'ko' ? 'ko_KR' : 'en_US'} />
+  </head>
+  <body>
+    <header>
+      <a class="switch" href={homePath[other]} hreflang={other} lang={other}>{languages[other]}</a>
+    </header>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #fbfbfa;
+    --text: #1d1d1b;
+    --muted: #5d5d58;
+    --line: #e2e1dc;
+    --accent: #1a4f9c;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413;
+      --text: #ecebe6;
+      --muted: #a3a29b;
+      --line: #2e2e2b;
+      --accent: #8fb4ec;
+    }
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  a {
+    color: var(--accent);
+  }
+  header {
+    display: flex;
+    justify-content: flex-end;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1.25rem 1rem 0;
+  }
+  .switch {
+    font-size: 0.9rem;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { links, strings, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const s = strings[lang];
+---
+
+<Base lang={lang} title={s.title} description={s.description}>
+  <main>
+    <h1>Leonid Tsoy</h1>
+    <p class="headline">{s.headline}</p>
+    <p class="location">{s.location}</p>
+    <p class="summary">{s.summary}</p>
+    <p class="status">{s.status}</p>
+    <ul class="links">
+      <li><a href={links.linkedin} rel="me">LinkedIn</a></li>
+    </ul>
+  </main>
+</Base>
+
+<style>
+  main {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 4rem 1rem 5rem;
+  }
+  h1 {
+    font-size: clamp(2.25rem, 6vw, 3.25rem);
+    line-height: 1.1;
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.02em;
+  }
+  .headline {
+    font-weight: 600;
+    margin: 0;
+  }
+  .location {
+    color: var(--muted);
+    margin: 0.25rem 0 2rem;
+  }
+  .summary {
+    font-size: 1.1rem;
+    margin: 0 0 1.5rem;
+  }
+  .status {
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 1rem;
+  }
+</style>
