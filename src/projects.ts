@@ -150,4 +150,5 @@ export const experiments = [
   { name: 'Fruit Box Multiplayer', url: 'https://github.com/Hanugun/fruit_box_multiplayer', type: '02 / Game', en: 'A multiplayer fruit-box game experiment.', ko: '멀티플레이어 과일 상자 게임 실험.' },
   { name: 'Pelikan Map', url: 'https://github.com/Hanugun/pelikan-map', type: '03 / Map', en: 'A mobile-friendly store locator for Tashkent, built with React and Leaflet.', ko: 'React와 Leaflet으로 만든 타슈켄트 매장 지도.' },
   { name: 'Word Rush Voice', url: 'https://github.com/Hanugun/translategame', type: '04 / Voice', en: 'A camera-first vocabulary game with spoken answers and shareable recordings.', ko: '음성으로 답하고 플레이 영상을 공유하는 카메라 기반 단어 게임.' },
+  { name: 'Chrono Sigil', url: 'https://github.com/Hanugun/turnbased-roguelite', type: '05 / Game', en: 'A turn-based roguelite deckbuilder with branching maps and local or online co-op.', ko: '분기형 맵과 로컬·온라인 협동 플레이를 갖춘 턴제 로그라이트 덱빌딩 게임.' },
 ];

@@ -76,6 +76,6 @@ test('resume is a real PDF and professional case studies do not expose private r
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
   assert.ok(pdf.length > 10000);
   for (const file of pages) {
-    assert.doesNotMatch(await readFile(file, 'utf8'), /href="https:\/\/github\.com\/Hanugun\/(bekbaraka|curizm|turnbased-roguelite)/i);
+    assert.doesNotMatch(await readFile(file, 'utf8'), /href="https:\/\/github\.com\/Hanugun\/(bekbaraka|curizm)/i);
   }
 });
