@@ -1,33 +1,56 @@
 export const languages = { en: 'English', ko: '한국어' } as const;
 export type Lang = keyof typeof languages;
-
-// Path of the home page in each language (English is the default, at /)
 export const homePath: Record<Lang, string> = { en: '/', ko: '/ko/' };
+export const links = {
+  email: 'mailto:hanugun@gmail.com', github: 'https://github.com/Hanugun',
+  linkedin: 'https://www.linkedin.com/in/leo-tsoy/', resume: '/Leonid_Tsoy_Resume.pdf',
+};
 
-// Text follows the resumes: build_resume.py (English) and build_resume_ko.py (Korean)
 export const strings = {
   en: {
-    title: 'Leonid Tsoy | Backend Engineer',
-    description:
-      'Backend engineer in South Korea working in TypeScript/Node.js, Java/Spring Boot, PostgreSQL and AWS.',
-    headline: 'Backend Engineer | TypeScript/Node.js, Java/Spring Boot, PostgreSQL, AWS',
-    location: 'South Korea | F-4 visa, no sponsorship required',
-    summary:
-      'Backend engineer with five years of experience building applications in TypeScript/Node.js and Java/Spring Boot, from requirements through deployment. Developed Orta, a sales and inventory system used daily by two wholesale clothing shops.',
-    status: 'Case studies of Orta, Curizm, Patron and Mindsight are on the way.',
+    title: 'Leonid Tsoy — Backend Engineer',
+    description: 'Leonid Tsoy is a backend engineer in South Korea. Offline-first retail systems, art platforms, and reliable software built with TypeScript, Java, PostgreSQL, and AWS.',
+    work: 'Selected work', about: 'About', contact: 'Contact', resume: 'Download resume', skip: 'Skip to content',
+    role: 'Backend engineer · South Korea', heroOne: 'Software for people.', heroTwo: 'Systems you can trust.',
+    intro: 'I’m Leonid, a backend engineer who takes products from an idea to everyday use. I build the APIs, data models, and infrastructure that keep them working.',
+    viewWork: 'Explore my work', sayHello: 'Say hello', focus: 'My focus', focusText: 'Thoughtful architecture. Practical delivery.',
+    focusBody: 'From a sale that must survive a network outage to a TV that responds to your phone — the details behind a simple experience are where I do my best work.',
+    workIntro: 'Different products. The same care for what happens under the hood.', caseStudy: 'Read project story', featured: '01 / Independent product',
+    experience: 'Where I’ve been', experienceIntro: 'Hands-on, from the database to deployment.',
+    toolkit: 'Tools I work with', backend: 'Backend', data: 'Data & infrastructure', product: 'Product & delivery',
+    aboutTitle: 'A builder, at heart.',
+    aboutBody: 'I’m a backend engineer based in South Korea with five years of experience building products in TypeScript and Java. I enjoy owning the full path: understanding the problem, designing the system, and shipping something people can use.',
+    aboutMore: 'Most recently, I built Orta, a sales and inventory app used daily by wholesale clothing shops in Tashkent. Before that, I worked on art, connected-TV, and wellness platforms in Seoul.',
+    education: 'B.S. Computer Engineering', university: 'Sejong University · 2015–2019', languageTitle: 'Languages', languageText: 'Russian · native / English · fluent / Korean · B1',
+    location: 'Based in South Korea', visa: 'F-4 visa · No sponsorship required',
+    contactEyebrow: 'Let’s build something useful', contactTitle: 'Good work starts\nwith a conversation.',
+    contactBody: 'Want to talk about a role, a product, or a difficult backend problem? I’d love to hear from you.',
+    back: 'All projects', context: 'The context', built: 'What I built', decisions: 'Under the hood', outcome: 'The result', stack: 'Technology', next: 'Next project',
+    projectNote: 'Based on my professional experience. Diagrams are explanatory sketches, not product screenshots.',
+    playground: 'Beyond the day job', playgroundIntro: 'Small experiments. Real curiosity.', source: 'View source',
+    footer: 'Built with intention. Powered by Astro.', top: 'Back to top',
   },
   ko: {
-    title: 'Leonid Tsoy | 백엔드 엔지니어',
-    description:
-      'TypeScript/Node.js, Java/Spring Boot, PostgreSQL, AWS 기반의 대한민국 거주 백엔드 엔지니어입니다.',
-    headline: '백엔드 엔지니어 | TypeScript/Node.js, Java/Spring Boot, PostgreSQL, AWS',
-    location: '대한민국 | F-4 비자, 별도 비자 스폰서십 불필요',
-    summary:
-      'TypeScript/Node.js와 Java/Spring Boot로 요구사항 정의부터 배포까지 애플리케이션을 개발해 온 5년 차 백엔드 엔지니어입니다. 의류 도매 매장 두 곳에서 매일 사용하는 판매·재고 관리 시스템 Orta를 개발했습니다.',
-    status: 'Orta, Curizm, Patron, Mindsight 프로젝트 사례를 준비하고 있습니다.',
+    title: 'Leonid Tsoy — 백엔드 엔지니어',
+    description: '대한민국에 거주하는 백엔드 엔지니어 Leonid Tsoy의 포트폴리오입니다. TypeScript, Java, PostgreSQL, AWS로 오프라인 우선 판매 시스템과 아트 플랫폼을 개발합니다.',
+    work: '주요 프로젝트', about: '소개', contact: '연락', resume: '이력서 다운로드', skip: '본문으로 바로가기',
+    role: '백엔드 엔지니어 · 대한민국', heroOne: '사람을 위한 소프트웨어.', heroTwo: '믿을 수 있는 시스템.',
+    intro: '안녕하세요, 백엔드 엔지니어 Leonid입니다. 아이디어를 매일 쓰이는 제품으로 만들고, 그 뒤에서 안정적으로 동작하는 API, 데이터 모델, 인프라를 설계합니다.',
+    viewWork: '프로젝트 살펴보기', sayHello: '연락하기', focus: '개발할 때 중요하게 생각하는 것', focusText: '신중한 설계. 실용적인 구현.',
+    focusBody: '네트워크가 끊겨도 기록되는 판매부터 휴대폰으로 제어하는 TV까지. 단순한 사용자 경험 뒤에 있는 기술적 문제를 푸는 일을 좋아합니다.',
+    workIntro: '서로 다른 제품, 보이지 않는 부분까지 세심하게.', caseStudy: '프로젝트 자세히 보기', featured: '01 / 독립 제품 개발',
+    experience: '경력', experienceIntro: '데이터베이스부터 배포까지 직접 만듭니다.',
+    toolkit: '주로 사용하는 기술', backend: '백엔드', data: '데이터 & 인프라', product: '제품 & 배포',
+    aboutTitle: '직접 만드는 엔지니어.',
+    aboutBody: '대한민국에서 TypeScript와 Java로 제품을 개발해 온 5년 차 백엔드 엔지니어입니다. 문제를 이해하고, 시스템을 설계하고, 실제로 사용할 수 있는 제품을 출시하는 전 과정을 좋아합니다.',
+    aboutMore: '최근에는 타슈켄트의 의류 도매 매장에서 매일 사용하는 판매·재고 관리 앱 Orta를 개발했습니다. 이전에는 서울에서 아트, 커넥티드 TV, 웰니스 플랫폼을 만들었습니다.',
+    education: '컴퓨터공학 학사', university: '세종대학교 · 2015–2019', languageTitle: '언어', languageText: '러시아어 · 모국어 / 영어 · 유창 / 한국어 · B1',
+    location: '대한민국 거주', visa: 'F-4 비자 · 별도 비자 스폰서십 불필요',
+    contactEyebrow: '함께 유용한 제품을 만들어요', contactTitle: '좋은 일의 시작은\n대화에서부터.',
+    contactBody: '채용, 제품 개발, 어려운 백엔드 문제에 관해 이야기하고 싶으신가요? 편하게 연락해 주세요.',
+    back: '모든 프로젝트', context: '프로젝트 배경', built: '담당한 일', decisions: '기술적 설계', outcome: '결과', stack: '사용 기술', next: '다음 프로젝트',
+    projectNote: '실제 업무 경험을 바탕으로 작성했습니다. 다이어그램은 개념도이며 실제 제품 화면이 아닙니다.',
+    playground: '개인 프로젝트', playgroundIntro: '작은 실험, 꾸준한 호기심.', source: '소스 코드 보기',
+    footer: '세심하게 설계하고 Astro로 만들었습니다.', top: '맨 위로',
   },
-} satisfies Record<Lang, Record<string, string>>;
-
-export const links = {
-  linkedin: 'https://www.linkedin.com/in/leo-tsoy/',
-};
+} as const;

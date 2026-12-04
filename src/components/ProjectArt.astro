@@ -1,0 +1,54 @@
+---
+import type { Lang } from '../i18n';
+interface Props { slug: string; lang: Lang; }
+const { slug, lang } = Astro.props;
+const ko = lang === 'ko';
+---
+<div class:list={['project-art', slug]} aria-hidden="true">
+  <span class="art-caption">{ko ? '시스템 개념도' : 'System sketch'} / {slug.toUpperCase()}</span>
+  {slug === 'orta' && <div class="sync-sketch">
+    <div class="sync-title">orta<span>↗</span></div>
+    <div class="sync-flow"><span>{ko ? '판매' : 'Sale'}<small>01</small></span><b>→</b><span>{ko ? '대기열' : 'Queue'}<small>02</small></span><b>→</b><span>{ko ? '동기화' : 'Sync'}<small>03</small></span></div>
+    <div class="sync-note"><span>●</span> {ko ? '연결 상태와 관계없이.' : 'Connection optional. Reliability isn’t.'}</div>
+  </div>}
+  {slug === 'curizm' && <div class="gallery"><div class="canvas canvas-one"><i></i></div><div class="canvas canvas-two"><i></i></div><div class="gallery-label">{ko ? '이미지 → 설명 → 음성' : 'Image → Story → Voice'}</div></div>}
+  {slug === 'patron' && <div class="tv-sketch"><div class="tv"><span class="tv-circle"></span><span class="tv-mountain"></span></div><div class="tv-base"></div><div class="remote">↔<span>▶</span></div><p>PHONE ↔ WEBSOCKET ↔ TV</p></div>}
+  {slug === 'mindsight' && <div class="mind-sketch"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit orbit-three"></span><span class="mind-word">mindsight</span><small>{ko ? '웰니스를 위한 연결' : 'A little space for wellbeing.'}</small></div>}
+</div>
+<style>
+  .project-art { min-height: 250px; position: relative; overflow: hidden; background: var(--soft); color: var(--accent); display: grid; place-items: center; padding: 50px 30px 30px; }
+  .art-caption { position: absolute; top: 20px; left: 24px; font: 9px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+  .sync-sketch { width: min(100%, 400px); }
+  .sync-title { font: 72px/1 var(--serif); letter-spacing: -.08em; display: flex; justify-content: space-between; margin-bottom: 24px; }
+  .sync-title > span { font: 40px var(--font); }
+  .sync-flow { display: flex; align-items: center; gap: 12px; }
+  .sync-flow > span { flex: 1; border: 1px solid currentColor; padding: 14px 12px; font-size: 13px; display: flex; justify-content: space-between; }
+  .sync-flow small { font: 9px var(--mono); opacity: .65; }
+  .sync-flow b { font-weight: normal; }
+  .sync-note { font: 10px var(--mono); margin-top: 17px; }
+  .sync-note > span { font-size: 8px; margin-right: 4px; }
+  .curizm { background: var(--sand); }
+  .gallery { position: relative; display: flex; gap: 18px; align-items: center; padding-bottom: 24px; }
+  .canvas { width: 100px; height: 133px; background: var(--surface); border: 5px solid var(--surface); display: grid; place-items: center; }
+  .canvas-one { transform: rotate(-8deg); background: var(--accent); }
+  .canvas-one i { display: block; height: 75px; width: 60px; border-radius: 55px 55px 0 0; background: var(--sand); }
+  .canvas-two { transform: rotate(9deg) translateY(10px); border-color: var(--surface); background: var(--rose); }
+  .canvas-two i { display: block; width: 64px; height: 64px; border: 16px solid var(--accent); border-radius: 50%; }
+  .gallery-label { position: absolute; bottom: -13px; width: 100%; text-align: center; font: 10px var(--mono); }
+  .patron { background: var(--blue); }
+  .tv-sketch { width: 230px; position: relative; padding-bottom: 10px; }
+  .tv { height: 125px; border: 5px solid var(--text); border-radius: 5px; position: relative; overflow: hidden; background: var(--soft); }
+  .tv-circle { position: absolute; width: 48px; height: 48px; border-radius: 50%; background: var(--accent); top: 18px; left: 80px; }
+  .tv-mountain { position: absolute; width: 200px; height: 90px; background: var(--text-muted); transform: rotate(-20deg); bottom: -50px; left: -10px; }
+  .tv-base { width: 45px; height: 12px; border-bottom: 3px solid var(--text); border-left: 3px solid var(--text); border-right: 3px solid var(--text); margin: auto; }
+  .remote { position: absolute; right: -15px; bottom: 22px; width: 42px; height: 75px; border: 3px solid var(--text); border-radius: 6px; background: var(--surface); text-align: center; }
+  .remote span { display: block; font-size: 10px; }
+  .tv-sketch p { font: 9px var(--mono); text-align: center; margin-top: 18px; }
+  .mindsight { background: var(--rose); }
+  .mind-sketch { width: 260px; height: 160px; position: relative; display: grid; place-items: center; }
+  .orbit { position: absolute; width: 120px; height: 120px; border: 1px solid var(--accent); border-radius: 50%; top: 0; }
+  .orbit-one { left: 22px; } .orbit-two { right: 22px; } .orbit-three { left: 70px; top: 25px; }
+  .mind-word { font: italic 30px var(--serif); position: relative; background: var(--rose); padding: 3px 8px; }
+  .mind-sketch small { position: absolute; bottom: -7px; font: 10px var(--mono); }
+  @media (max-width: 400px) { .sync-flow { gap: 6px; } .sync-flow > span { padding: 12px 8px; font-size: 11px; } }
+</style>
