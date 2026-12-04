@@ -1,5 +1,6 @@
 ---
 import { homePath, strings, type Lang } from '../i18n';
+import '@fontsource-variable/noto-sans-kr';
 interface Props { lang: Lang; title: string; description: string; }
 const { lang, title, description } = Astro.props;
 const s = strings[lang];
@@ -53,8 +54,8 @@ const abs = (pathname: string) => new URL(pathname, Astro.site).href;
     --border: #d6d9ce; --accent: #285642; --accent-fg: #fffefa;
     --primary-action: var(--accent); --primary-action-fg: var(--accent-fg);
     --soft: #e7ecdf; --sand: #ede8dd; --blue: #e4e9eb; --rose: #eee6df;
-    --radius: 3px; --font: 'Helvetica Neue', Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-    --serif: Georgia, 'Times New Roman', serif; --mono: 'SFMono-Regular', Consolas, monospace;
+    --radius: 3px; --font: 'Helvetica Neue', Arial, 'Noto Sans KR Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --serif: Georgia, 'Times New Roman', 'Noto Sans KR Variable', serif; --mono: 'SFMono-Regular', Consolas, 'Noto Sans KR Variable', monospace;
     color-scheme: light;
   }
   * { box-sizing: border-box; }
