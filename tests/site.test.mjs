@@ -79,3 +79,16 @@ test('resume is a real PDF and professional case studies do not expose private r
     assert.doesNotMatch(await readFile(file, 'utf8'), /href="https:\/\/github\.com\/Hanugun\/(bekbaraka|curizm)/i);
   }
 });
+
+test('Korean typography ships local font assets instead of depending on OS fonts', async () => {
+  const files = await walk(root);
+  const stylesheets = await Promise.all(files.filter(file => file.pathname.endsWith('.css')).map(file => readFile(file, 'utf8')));
+  const css = stylesheets.join('\n');
+  assert.match(css, /@font-face\s*\{[^}]*Noto Sans KR Variable/);
+  assert.match(css, /font-family:[^;}]*Noto Sans KR Variable/);
+  const fonts = files.filter(file => file.pathname.endsWith('.woff2'));
+  assert.ok(fonts.length > 0, 'Self-hosted fonts must be included in the production build');
+  for (const font of fonts) {
+    assert.equal((await readFile(font)).subarray(0, 4).toString(), 'wOF2');
+  }
+});
