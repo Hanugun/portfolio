@@ -1,87 +1,108 @@
 ---
-import { homePath, languages, type Lang } from '../i18n';
-
-interface Props {
-  lang: Lang;
-  title: string;
-  description: string;
-}
-
+import { homePath, strings, type Lang } from '../i18n';
+interface Props { lang: Lang; title: string; description: string; }
 const { lang, title, description } = Astro.props;
-const other: Lang = lang === 'en' ? 'ko' : 'en';
-const site = Astro.site;
-const abs = (path: string) => (site ? new URL(path, site).href : path);
+const s = strings[lang];
+const path = Astro.url.pathname;
+const englishPath = path.replace(/^\/ko(?=\/|$)/, '') || '/';
+const koreanPath = `/ko${englishPath}`;
+const abs = (pathname: string) => new URL(pathname, Astro.site).href;
 ---
-
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ee" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={abs(homePath[lang])} />
-    <link rel="alternate" hreflang="en" href={abs(homePath.en)} />
-    <link rel="alternate" hreflang="ko" href={abs(homePath.ko)} />
-    <link rel="alternate" hreflang="x-default" href={abs(homePath.en)} />
+    <link rel="canonical" href={abs(path)} />
+    <link rel="alternate" hreflang="en" href={abs(englishPath)} />
+    <link rel="alternate" hreflang="ko" href={abs(koreanPath)} />
+    <link rel="alternate" hreflang="x-default" href={abs(englishPath)} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(path)} />
     <meta property="og:locale" content={lang === 'ko' ? 'ko_KR' : 'en_US'} />
   </head>
-  <body>
-    <header>
-      <a class="switch" href={homePath[other]} hreflang={other} lang={other}>{languages[other]}</a>
+  <body id="top">
+    <a class="skip-link" href="#main">{s.skip}</a>
+    <header class="site-header wrap">
+      <a class="brand" href={homePath[lang]} aria-label="Leonid Tsoy — home"><span class="monogram" aria-hidden="true">lt.</span><span>Leonid Tsoy</span></a>
+      <nav aria-label={lang === 'ko' ? '주 메뉴' : 'Main navigation'}>
+        <a href={`${homePath[lang]}#work`}>{s.work}</a>
+        <a href={`${homePath[lang]}#about`}>{s.about}</a>
+        <a href={`${homePath[lang]}#contact`}>{s.contact}<span aria-hidden="true"> ↗</span></a>
+      </nav>
+      <div class="languages" aria-label={lang === 'ko' ? '언어' : 'Language'}>
+        <a href={englishPath} lang="en" hreflang="en" aria-current={lang === 'en' ? 'page' : undefined} aria-label="English">EN</a>
+        <span aria-hidden="true">/</span>
+        <a href={koreanPath} lang="ko" hreflang="ko" aria-current={lang === 'ko' ? 'page' : undefined} aria-label="한국어">KO</a>
+      </div>
     </header>
     <slot />
+    <footer class="site-footer wrap"><span>© {new Date().getFullYear()} Leonid Tsoy</span><span>{s.footer}</span><a href="#top">{s.top} ↑</a></footer>
   </body>
 </html>
 
 <style is:global>
   :root {
-    --bg: #fbfbfa;
-    --text: #1d1d1b;
-    --muted: #5d5d58;
-    --line: #e2e1dc;
-    --accent: #1a4f9c;
-    color-scheme: light dark;
+    --bg: #f5f4ee; --surface: #fffefa; --text: #222c26; --text-muted: #59625a;
+    --border: #d6d9ce; --accent: #285642; --accent-fg: #fffefa;
+    --primary-action: var(--accent); --primary-action-fg: var(--accent-fg);
+    --soft: #e7ecdf; --sand: #ede8dd; --blue: #e4e9eb; --rose: #eee6df;
+    --radius: 3px; --font: 'Helvetica Neue', Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --serif: Georgia, 'Times New Roman', serif; --mono: 'SFMono-Regular', Consolas, monospace;
+    color-scheme: light;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141413;
-      --text: #ecebe6;
-      --muted: #a3a29b;
-      --line: #2e2e2b;
-      --accent: #8fb4ec;
-    }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+  :lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+  a { color: inherit; text-underline-offset: .25em; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+  ::selection { background: var(--accent); color: var(--accent-fg); }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { line-height: 1.15; font-weight: 500; }
+  h2 { font-size: clamp(2rem, 4vw, 3.15rem); letter-spacing: -.045em; }
+  p { text-wrap: pretty; }
+  .wrap { max-width: 1200px; margin-inline: auto; padding-inline: 48px; }
+  .eyebrow { font: 11px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+  .muted { color: var(--text-muted); }
+  .site-header { min-height: 104px; display: flex; align-items: center; gap: 48px; }
+  .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: -.025em; }
+  .monogram { font: 36px/1 var(--serif); letter-spacing: -.1em; margin-right: 3px; }
+  .site-header nav { margin-left: auto; display: flex; gap: 30px; }
+  .site-header nav a { text-decoration: none; font-size: 13px; }
+  .site-header nav a:hover { text-decoration: underline; }
+  .languages { display: flex; gap: 8px; font: 11px var(--mono); color: var(--text-muted); }
+  .languages a { text-decoration: none; padding-block: 12px; }
+  .languages [aria-current] { color: var(--text); text-decoration: underline; text-underline-offset: 6px; }
+  .skip-link { position: absolute; top: -100px; left: 20px; padding: 10px 20px; z-index: 5; background: var(--accent); color: var(--accent-fg); }
+  .skip-link:focus { top: 10px; }
+  .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 30px; padding: 13px 20px; background: var(--primary-action); color: var(--primary-action-fg); text-decoration: none; border: 1px solid var(--primary-action); border-radius: var(--radius); font-size: 13px; }
+  .button:hover { background: var(--text); border-color: var(--text); color: var(--accent-fg); }
+  .text-link { font-size: 13px; text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
+  .text-link:hover { border-color: var(--accent); }
+  .section { padding-block: 90px; border-top: 1px solid var(--border); }
+  .section-heading { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 40px; margin-bottom: 40px; }
+  .section-heading h2 { font-size: 32px; letter-spacing: -.035em; }
+  .section-heading p { max-width: 380px; color: var(--text-muted); font-size: 18px; line-height: 1.5; }
+  .site-footer { display: flex; justify-content: space-between; gap: 20px; padding-block: 28px; font-size: 11px; color: var(--text-muted); }
+  .site-footer a { text-decoration: none; }
+  @media (max-width: 700px) {
+    .wrap { padding-inline: 24px; }
+    .site-header { min-height: 92px; gap: 20px; flex-wrap: wrap; padding-block: 20px; }
+    .brand { margin-right: auto; }
+    .site-header nav { order: 3; width: 100%; margin: 0; gap: 26px; }
+    .section { padding-block: 56px; }
+    .section-heading { grid-template-columns: 1fr; gap: 16px; margin-bottom: 28px; }
+    .section-heading p { font-size: 16px; }
+    .site-footer { flex-wrap: wrap; gap: 12px; }
+    .site-footer span:nth-child(2) { display: none; }
   }
-  * {
-    box-sizing: border-box;
-  }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-    line-height: 1.6;
-    word-break: keep-all;
-  }
-  a {
-    color: var(--accent);
-  }
-  header {
-    display: flex;
-    justify-content: flex-end;
-    max-width: 44rem;
-    margin: 0 auto;
-    padding: 1.25rem 1rem 0;
-  }
-  .switch {
-    font-size: 0.9rem;
-    text-decoration: none;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 0.25rem 0.75rem;
-  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 </style>
