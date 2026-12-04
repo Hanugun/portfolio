@@ -10,8 +10,11 @@
     "preview": "astro preview",
     "astro": "astro"
   },
-  "engines": { "node": ">=22.23.4" },
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "dependencies": {
+    "@fontsource-variable/noto-sans-kr": "5.2.9",
     "astro": "7.4.14"
   }
 }
