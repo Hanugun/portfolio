@@ -61,7 +61,14 @@ const abs = (pathname: string) => new URL(pathname, Astro.site).href;
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
-  :lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+  :lang(ko) {
+    /* Put the bundled font first: some Linux Arial substitutes claim Hangul
+       coverage but render missing-glyph boxes instead of using fallbacks. */
+    --font: 'Noto Sans KR Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --serif: 'Noto Sans KR Variable', Georgia, serif;
+    --mono: 'Noto Sans KR Variable', monospace;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
   a { color: inherit; text-underline-offset: .25em; }
   a:hover { color: var(--accent); }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
