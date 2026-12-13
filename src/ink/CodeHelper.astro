@@ -1,0 +1,196 @@
+---
+// The CodeHelper case study. English only for now.
+// Facts follow D:\CodeHelper (README.md, SPEC.md, docs/briefs/, backend/app/ai/prompts.py, git log 13–17 Nov 2026),
+// checked 13 Dec 2026. The screenshot is of the app run locally on 13 Dec 2026 (headless Edge); Leonid's practice
+// history was backed up first and restored after. His own scores and practice time are not shown.
+import { Image } from 'astro:assets';
+import Layout from './Layout.astro';
+import { copy } from './content';
+import problemShot from './assets/codehelper/problem.jpg';
+
+interface Props {
+  home?: string;
+  other?: string;
+}
+const { home = '/', other = '/ko/' } = Astro.props;
+const t = copy.en;
+
+const facts = [
+  ['Role', 'Product design, the spec and the API contract. Codex built the backend and Claude the frontend, from my briefs.'],
+  ['Period', 'November 2026'],
+  ['Runs on', 'My PC only. No account, nothing online.'],
+  ['Built with', 'Python 3.12, FastAPI, SQLite, React, TypeScript, Monaco, Ollama with gpt-oss:20b'],
+];
+
+const figures = [
+  ['75', 'built-in problems, written in our own words'],
+  ['16', 'topics'],
+  ['8', 'written briefs for Codex'],
+  ['0', 'accounts or cloud services'],
+];
+
+// What help costs, as the app charges it (SPEC.md, "Scoring")
+const prices = [
+  ['Clarify the problem', 'free'],
+  ['Syntax help question', '−5'],
+  ['Wrong submission', '−5'],
+  ['Approach help question', '−20'],
+  ['Show solution', '→ 0'],
+];
+
+const honest = [
+  [
+    'AI problems are checked by running code',
+    'The local model writes a new problem with a solution, and separately a brute-force solution. Both run on every test. The problem is shown only if they agree, and the expected answers come from running the code, not from the model’s arithmetic.',
+  ],
+  [
+    'Traces come from real runs',
+    '“Trace a small example” shows the solution’s variables step by step. The values in that table come from running the solution.',
+  ],
+  [
+    'Hints in small steps',
+    'Approach help starts with a leading question, then the pattern’s name, then steps. It sees the reference solution, so its hints are right, but it never pastes code.',
+  ],
+  [
+    'A review after every solve',
+    'After an accepted submit, the AI compares your time and space complexity with what interviewers expect. If yours is worse, it asks a leading question, the way an interviewer would.',
+  ],
+  [
+    'By-hand versions',
+    'A solution that leans on heapq, bisect or Counter also comes in plain Python with the same complexity, because interviewers sometimes ask for exactly that. Each version passes every test.',
+  ],
+  [
+    'Short answers first',
+    'Every reply opens with one to three sentences. The rest sits in a collapsed “More details” section.',
+  ],
+];
+
+// One wrong fact, from the 15 Nov 2026 commit
+const story = [
+  ['Found', 'In tests with the real model, Syntax help sometimes said Python dicts are unordered. Since Python 3.7 they keep insertion order.'],
+  ['Tried', 'Raising the model’s thinking level didn’t make it more accurate, and each answer took about a second longer.'],
+  ['Fixed', 'A short block of Python 3.12 facts at the end of the prompt fixed it in 4 of 4 runs. The same block in the middle of the prompt did not.'],
+];
+---
+<Layout t={t} home={home} other={other} title="CodeHelper case study | Leonid Tsoy">
+  <article>
+    <header class="case-hero ch-hero">
+      <div class="wrap fit">
+        <p class="crumb"><a href={`${home}#work`}>Work</a> / CodeHelper</p>
+        <h1 class="case-title ch-title">CodeHelper</h1>
+        <div class="case-top">
+          <p class="lead">Coding-interview practice that runs only on my PC, with a local AI that plays the interviewer and charges points for help.</p>
+          <dl class="case-facts">
+            {facts.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <dl class="case-figures">
+          {figures.map(([n, l]) => (
+            <div>
+              <dt>{n}</dt>
+              <dd>{l}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <section class="block two" aria-label="Why I built it and my part">
+        <div>
+          <h2 class="h-sub">Why</h2>
+          <p>
+            I wanted practice that works like an interview: help has a price, you can ask the interviewer to clarify, and
+            someone reviews your solution after you solve it. I also wanted it to run on my own GPU, with nothing sent
+            anywhere.
+          </p>
+        </div>
+        <div>
+          <h2 class="h-sub">My part</h2>
+          <p>
+            I wrote the spec and the contract between backend and frontend, then split the work between two AI agents.
+            Every feature went the same way: spec, contract, a written brief for Codex, the backend, the frontend, then
+            tests.
+          </p>
+        </div>
+      </section>
+
+      <figure class="block pt-shot">
+        <Image src={problemShot} alt="A CodeHelper problem page: Top K Frequent Elements on the left, a Python editor and test cases on the right, and buttons for Clarify (free), Syntax help (−5), Approach help (−20) and Show solution." widths={[800, 1600]} sizes="(min-width: 1180px) 1100px, 100vw" loading="lazy" />
+        <figcaption>A problem page. Every kind of help shows its price on the button.</figcaption>
+      </figure>
+
+      <section class="block" aria-labelledby="price-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="price-h">Help has a price</h2>
+          <p>Each problem starts at 100 points. The score never drops below zero and is locked once you solve it. After that, help is free.</p>
+        </div>
+        <dl class="ch-prices">
+          {prices.map(([what, cost]) => (
+            <div>
+              <dt>{what}</dt>
+              <dd>{cost}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="block" aria-labelledby="honest-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="honest-h">Keeping a local model honest</h2>
+          <p>A 20B model on a home GPU makes mistakes, so anything that can be checked by running code is.</p>
+        </div>
+        <ul class="decisions">
+          {honest.map(([title, text]) => (
+            <li>
+              <h3 class="h-small">{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="block" aria-labelledby="story-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="story-h">One wrong fact about Python</h2>
+          <p>Where an instruction sits in a prompt changed whether the model followed it.</p>
+        </div>
+        <ol class="bug">
+          {story.map(([when, text]) => (
+            <li>
+              <p class="bug-when">{when}</p>
+              <div>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="block two" aria-label="How it runs and what is not public">
+        <div>
+          <h2 class="h-sub">How it runs</h2>
+          <p>
+            One double-click starts it: the script sets up Python, builds the frontend if needed, starts Ollama and opens
+            the app. Your code runs in a separate Python process with a 10-second limit. Without the local AI, everything
+            except the AI features still works.
+          </p>
+        </div>
+        <div>
+          <h2 class="h-sub">What you can see</h2>
+          <p>CodeHelper runs only on my PC and its code is private, so this page shows how it works.</p>
+        </div>
+      </section>
+
+      <nav class="block next" aria-label="More">
+        <a class="btn" href={`${home}#work`}>Back to all work</a>
+        <a class="btn btn-line" href={`${home}#contact`}>Contact</a>
+      </nav>
+    </div>
+  </article>
+</Layout>

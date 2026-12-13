@@ -2141,6 +2141,57 @@ a:hover {
   padding-bottom: clamp(28px, 4vw, 48px);
 }
 
+/* ---------- CodeHelper: plain paper, a key rule under the header ---------- */
+.ch-hero {
+  border-bottom: 10px solid var(--key);
+  box-shadow: 0 6px 0 var(--gold);
+  margin-bottom: 6px;
+}
+.ch-title {
+  font-size: 9.8cqi;
+  line-height: 0.86;
+}
+.ch-title::first-letter {
+  color: var(--blue);
+}
+/* Help has a price: a price list with dotted leaders */
+.ch-prices {
+  display: grid;
+  gap: 0;
+  max-width: 720px;
+  border-top: 2px solid var(--key);
+}
+.ch-prices div {
+  display: grid;
+  grid-template-columns: auto minmax(24px, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--key) 30%, transparent);
+}
+.ch-prices div::after {
+  content: '';
+  grid-column: 2;
+  grid-row: 1;
+  border-bottom: 2px dotted var(--key-2);
+  translate: 0 -4px;
+}
+.ch-prices dt {
+  font-weight: 700;
+  grid-column: 1;
+  grid-row: 1;
+}
+.ch-prices dd {
+  grid-column: 3;
+  grid-row: 1;
+  font: 800 clamp(1.375rem, 2.6vw, 1.875rem) / 1 var(--font-display);
+  font-stretch: 125%;
+  color: var(--red);
+}
+.ch-prices div:first-child dd {
+  color: var(--blue);
+}
+
 /* One bug: a dated column, a red rule down the middle */
 .bug {
   max-width: 920px;

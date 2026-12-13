@@ -199,6 +199,8 @@ const en = {
       {
         name: 'CodeHelper',
         text: 'Interview practice that runs only on my PC: FastAPI, React, a Monaco editor and a local model through Ollama. A problem the AI writes is kept only when two separate solutions agree on every test.',
+        href: '/work/codehelper/',
+        cta: 'How it works',
       },
     ] as SideItem[],
   },
@@ -376,6 +378,8 @@ const ko: typeof en = {
       {
         name: 'CodeHelper',
         text: '제 PC에서만 실행되는 코딩 인터뷰 연습 앱입니다. FastAPI, React, Monaco 에디터, Ollama 로컬 모델 기반. AI가 만든 문제는 서로 다른 두 풀이가 모든 테스트에서 일치할 때만 저장합니다.',
+        href: '/work/codehelper/',
+        cta: 'CodeHelper 소개 (영어)',
       },
     ] as SideItem[],
   },
