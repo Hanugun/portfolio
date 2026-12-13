@@ -1161,7 +1161,7 @@ a:hover {
   text-decoration-color: var(--blue);
   text-decoration-thickness: 2px;
 }
-.side-list .text-link::after {
+.side-list .text-link[href^="http"]::after {
   content: ' ↗';
 }
 
@@ -1818,6 +1818,213 @@ a:hover {
   max-width: 760px;
 }
 
+/* ---------- History of Esports: the studio is always on the dark stage ---------- */
+.studio-hero a {
+  color: inherit;
+}
+.studio-hero .case-facts,
+.studio-hero .case-facts div {
+  border-color: color-mix(in srgb, var(--paper) 30%, transparent);
+}
+.studio-hero .case-facts {
+  border-top: 2px solid var(--paper);
+}
+.studio-title {
+  font-size: 11.6cqi;
+  line-height: 0.84;
+  color: var(--paper);
+}
+.studio-title span {
+  display: block;
+}
+.studio-title span + span {
+  color: var(--gold);
+}
+.slates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-block: clamp(8px, 2vw, 16px) 0;
+}
+/* A film slate: number, player, title, with the three inks as the clapper stripe */
+.slate {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 26px 16px 16px;
+  border: 2px solid var(--paper);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.slate::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  background: repeating-linear-gradient(-45deg, var(--blue) 0 14px, var(--red) 14px 28px, var(--gold) 28px 42px);
+}
+.slate:hover,
+.slate:focus-visible {
+  background: var(--paper);
+  color: var(--key);
+}
+.slate-n {
+  font: italic 900 1rem / 1 var(--font-display);
+  font-stretch: 140%;
+  color: var(--gold);
+}
+.slate:hover .slate-n {
+  color: var(--red);
+}
+.slate-player {
+  font: 800 clamp(1.5rem, 3vw, 2.25rem) / 1 var(--font-display);
+  font-stretch: 125%;
+  text-transform: uppercase;
+}
+.slate-title {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.slate-go {
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.studio-channel {
+  padding-block: 18px clamp(28px, 4vw, 48px);
+  font-weight: 700;
+}
+.studio-channel a {
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* Who does what: four cards, one ink each */
+.roles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.roles li {
+  border: 2px solid var(--key);
+  padding: 16px;
+  background: var(--paper);
+}
+.roles li > * + * {
+  margin-top: 6px;
+}
+.roles p {
+  font-size: 0.9375rem;
+}
+.role-who {
+  font: 800 clamp(1.375rem, 2.4vw, 1.75rem) / 1.05 var(--font-display);
+  font-stretch: 120%;
+}
+.role-what {
+  font-weight: 700;
+}
+.role-gold {
+  box-shadow: inset 0 10px 0 var(--gold);
+}
+.role-red {
+  box-shadow: inset 0 10px 0 var(--red);
+}
+.role-blue {
+  box-shadow: inset 0 10px 0 var(--blue);
+}
+.role-paper {
+  box-shadow: inset 0 10px 0 var(--key);
+}
+.roles li {
+  padding-top: 24px;
+}
+
+/* From a name to a film: numbered steps on a production line */
+.line {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(24px, 5vw, 80px);
+}
+.line li {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 16px;
+  border-top: 2px solid var(--key);
+}
+.line li > div > * + * {
+  margin-top: 4px;
+}
+.line-n {
+  white-space: nowrap;
+  font: italic 900 2rem / 1 var(--font-display);
+  font-stretch: 140%;
+  color: var(--blue);
+}
+.line li:last-child .line-n {
+  color: var(--red);
+}
+.line-tools {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--key-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* A note becomes a check: the note in red pencil, the check on gold */
+.notes-checks {
+  display: grid;
+  gap: 12px;
+  max-width: 1000px;
+}
+.notes-checks li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border: 2px solid var(--key);
+}
+.notes-checks p {
+  padding: 14px 16px;
+  max-width: none;
+}
+.notes-checks span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+.nc-note {
+  color: var(--key);
+}
+.nc-note span {
+  color: var(--red);
+}
+.nc-check {
+  position: relative;
+  background: var(--gold);
+  font-weight: 700;
+  border-left: 2px solid var(--key);
+}
+.nc-check::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 24px;
+  height: 18px;
+  translate: 0 -50%;
+  background: var(--key);
+  clip-path: polygon(0 38%, 55% 38%, 55% 0, 100% 50%, 55% 100%, 55% 62%, 0 62%);
+}
+
 /* One bug: a dated column, a red rule down the middle */
 .bug {
   max-width: 920px;
@@ -1978,6 +2185,15 @@ a:hover {
   .gates {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .slates {
+    grid-template-columns: 1fr;
+  }
+  .roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .line {
+    grid-template-columns: 1fr;
+  }
 }
 @media (max-width: 559px) {
   .top nav {
@@ -2082,6 +2298,25 @@ a:hover {
   }
   .bug-when {
     font-size: 0.875rem;
+  }
+  .roles {
+    grid-template-columns: 1fr;
+  }
+  .notes-checks li {
+    grid-template-columns: 1fr;
+  }
+  .nc-check {
+    border-left: 0;
+    border-top: 2px solid var(--key);
+  }
+  .nc-check::before {
+    left: 16px;
+    top: -14px;
+    translate: 0 0;
+    rotate: 90deg;
+  }
+  .studio-title {
+    font-size: 11.6cqi;
   }
 }
 

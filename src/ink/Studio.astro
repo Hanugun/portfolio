@@ -1,0 +1,231 @@
+---
+// The History of Esports case study: the film studio on Leonid's PC. English only for now.
+// Facts follow D:\EsportsStudio (channel/HistoryOfEsports.md, AGENTS.md, tools/, episodes/*/plan.md), checked 13 Dec 2026.
+// No view counts or retention (single snapshots, not for publishing), no footage, no player photos.
+import Layout from './Layout.astro';
+import { copy } from './content';
+
+interface Props {
+  home?: string;
+  other?: string;
+}
+const { home = '/', other = '/ko/' } = Astro.props;
+const t = copy.en;
+
+const channel = 'https://www.youtube.com/@TheHistoryOfEsports';
+
+const facts = [
+  ['Role', 'Creator and director. I set the rules; AI agents do the work.'],
+  ['Period', 'November 2026 to now'],
+  ['Output', 'Documentary films and Shorts in English, with Korean, Spanish and Portuguese subtitles'],
+  ['Runs on', 'One PC with an RTX 4080, plus Claude Code and Codex'],
+];
+
+// Public films, titles as YouTube shows them
+const films = [
+  { n: '01', player: 'TenZ', title: 'The Story of TenZ, Day One to T1', href: 'https://youtu.be/eQlKp99p5rg' },
+  {
+    n: '02',
+    player: 'Sacy',
+    title: 'The Story of Sacy, From League Substitute to VALORANT Champion',
+    href: 'https://youtu.be/orqD7ukqxwY',
+  },
+  { n: '03', player: 'Crashies', title: 'The Story of Crashies, Masters Champion With No Crowd', href: 'https://youtu.be/uqwVSIbaRqQ' },
+];
+
+const roles = [
+  {
+    who: 'Me',
+    what: 'The creator',
+    does: 'Picks the player, talks the story through once, watches the finished film once and sends one batch of notes.',
+    ink: 'gold',
+  },
+  {
+    who: 'Claude',
+    what: 'The showrunner',
+    does: 'Research, story, scripts, editorial and brand calls, and the final check before anything ships.',
+    ink: 'red',
+  },
+  {
+    who: 'Codex',
+    what: 'The contractor',
+    does: 'Builds, edits, renders and runs technical checks from written briefs. Claude reviews the diff and commits.',
+    ink: 'blue',
+  },
+  {
+    who: 'Local models',
+    what: 'The crew, on my GPU',
+    does: 'Transcripts, fact extraction, the footage catalogue, music, sound effects and listening checks.',
+    ink: 'paper',
+  },
+];
+
+const line = [
+  ['Research', 'Web pages, wikis and video transcripts are collected. A local model pulls out dated events, each with a quote. An event whose quote isn’t found in its source is dropped.', 'Ollama, Whisper'],
+  ['Script', 'Claude writes the story. A local voice reads it first, so I can accept the script by ear before any paid narration.', 'Claude, VoxCPM2'],
+  ['Narration', 'The narrator reads the film once. Local Whisper flags misread lines, and only those are read again.', 'ElevenLabs, Whisper'],
+  ['Picture', 'A local vision model catalogues the footage shot by shot. FFmpeg renders the film from a plan written as text.', 'Gemma, FFmpeg'],
+  ['Sound', 'Every film gets its own music, a cue for each chapter, made locally. Sound effects are generated too, never taken from a library.', 'ACE-Step, Stable Audio'],
+  ['Review', 'An automated review checks every cut, every line of speech and the sound. A local "listener" describes what a clip sounds like.', '34 checks'],
+  ['Upload', 'Each film goes up unlisted first and turns public only once YouTube’s copyright check and claims page are clear.', 'YouTube Studio'],
+];
+
+// A note from my viewing, and the check that now catches it on every film
+const notes = [
+  ['A shot flashed on screen for a split second.', 'Every cut in the film must be in the edit plan.'],
+  ['A clip’s own voice played under the narrator.', 'No speech from a clip may sit under narration.'],
+  ['The narrator’s pitch jumped between paragraphs.', 'Pitch, pace and loudness are measured on every paragraph.'],
+  ['A name was pronounced wrong.', 'Every name in a script is checked against a pronunciation dictionary before recording.'],
+];
+
+const rules = [
+  [
+    'Local first',
+    'Anything a local model can do runs on my PC. Paid models are kept for judgment, and every step has a set model and effort level.',
+  ],
+  [
+    'One queue for the GPU',
+    'Heavy jobs wait their turn in one queue, and the whole studio pauses when I need the PC for something else.',
+  ],
+  ['Fixes become tools', 'A problem I find while watching becomes a check, a hook or a rule, so the next film can’t repeat it.'],
+  ['Nobody else’s voice', 'The narrators are a library voice and a voice designed from scratch. No real person’s voice is cloned.'],
+];
+---
+<Layout t={t} home={home} other={other} title="History of Esports case study | Leonid Tsoy">
+  <article>
+    <header class="field-key case-hero studio-hero">
+      <div class="wrap fit">
+        <p class="crumb"><a href={`${home}#work`}>Work</a> / History of Esports</p>
+        <h1 class="case-title studio-title"><span>History</span> <span>of Esports</span></h1>
+        <div class="case-top">
+          <p class="lead">A film studio that runs on my PC. AI agents research, narrate, edit and check documentaries about pro esports players.</p>
+          <dl class="case-facts">
+            {facts.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="slates">
+          {films.map((f) => (
+            <a class="slate" href={f.href}>
+              <span class="slate-n">{f.n}</span>
+              <span class="slate-player">{f.player}</span>
+              <span class="slate-title">{f.title}</span>
+              <span class="slate-go">Watch on YouTube ↗</span>
+            </a>
+          ))}
+        </div>
+        <p class="studio-channel"><a href={channel}>The channel: @TheHistoryOfEsports ↗</a></p>
+      </div>
+    </header>
+    <canvas class="tone-edge tone-edge-after" data-tone="down" data-ink="key" data-cell="10" data-angle="45" aria-hidden="true"></canvas>
+
+    <div class="wrap">
+      <section class="block two" aria-label="The idea and my part">
+        <div>
+          <h2 class="h-sub">The idea</h2>
+          <p>
+            Long, well-researched films about the careers of pro players, told the way a fan tells a friend. Every film needs
+            research, a script, narration, an edit, music and packaging, and I wanted one person to be able to make them.
+          </p>
+        </div>
+        <div>
+          <h2 class="h-sub">My part</h2>
+          <p>
+            I designed the studio as a team of AI agents with clear roles, and wrote the rules they work by. I pick the players,
+            discuss each story once and review each film once. The agents and the tools they built do the rest.
+          </p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="who-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="who-h">Who does what</h2>
+          <p>Each role has its own model, its own effort level and written hand-over rules.</p>
+        </div>
+        <ul class="roles">
+          {roles.map((r) => (
+            <li class={`role-${r.ink}`}>
+              <h3 class="role-who">{r.who}</h3>
+              <p class="role-what">{r.what}</p>
+              <p>{r.does}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="block" aria-labelledby="line-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="line-h">From a name to a film</h2>
+          <p>Seven steps, from research to upload. The tools under each step are what does the work.</p>
+        </div>
+        <ol class="line">
+          {line.map(([title, text, tools], i) => (
+            <li>
+              <span class="line-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 class="h-small">{title}</h3>
+                <p>{text}</p>
+                <p class="line-tools">{tools}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="block" aria-labelledby="notes-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="notes-h">A note becomes a check</h2>
+          <p>When I find a fault while watching, it isn’t fixed once. It becomes an automated check that every later film has to pass.</p>
+        </div>
+        <ul class="notes-checks">
+          {notes.map(([note, check]) => (
+            <li>
+              <p class="nc-note"><span>My note</span>{note}</p>
+              <p class="nc-check"><span>The check</span>{check}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="block" aria-labelledby="rules-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="rules-h">How it runs</h2>
+        </div>
+        <ul class="decisions">
+          {rules.map(([title, text]) => (
+            <li>
+              <h3 class="h-small">{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="block two" aria-label="Stack and what is not public">
+        <div>
+          <h2 class="h-sub">Stack</h2>
+          <p>
+            Python, FFmpeg, Ollama (gpt-oss, Gemma), Whisper, VoxCPM2, ElevenLabs, ACE-Step, Stable Audio, CLAP. Claude Code
+            and Codex, with hooks and skills for each step. A local web board shows each film’s progress on my phone.
+          </p>
+        </div>
+        <div>
+          <h2 class="h-sub">What you can see</h2>
+          <p>
+            The films are public on YouTube. The studio’s code is private, so this page describes how it works rather than
+            linking to it.
+          </p>
+        </div>
+      </section>
+
+      <nav class="block next" aria-label="More">
+        <a class="btn" href={`${home}#work`}>Back to all work</a>
+        <a class="btn btn-line" href={`${home}#contact`}>Contact</a>
+      </nav>
+    </div>
+  </article>
+</Layout>
