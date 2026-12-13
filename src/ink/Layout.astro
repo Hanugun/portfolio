@@ -1,0 +1,71 @@
+---
+// Shell of the "Three inks" mockups: fonts, header, footer, and the script that prints the halftones.
+import './ink.css';
+import Mark from './Mark.astro';
+import type { Copy } from './content';
+
+interface Props {
+  t: Copy;
+  home: string; // this language's home page
+  other: string; // the same page in the other language
+  title?: string;
+  // Search engines skip the page unless this is set; turn it on when the site launches
+  index?: boolean;
+}
+const { t, home, other, title, index = false } = Astro.props;
+const ko = t.htmlLang === 'ko';
+---
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {!index && <meta name="robots" content="noindex" />}
+    <title>{title ?? t.title}</title>
+    <meta name="description" content={t.description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&display=swap"
+    />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css"
+    />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body class="ink">
+    <a class="skip" href="#main">{ko ? '본문으로 건너뛰기' : 'Skip to content'}</a>
+    <header class="top">
+      <div class="wrap top-row">
+        <a class="brand" href={home}><Mark /><span>Leonid Tsoy</span></a>
+        <nav aria-label={ko ? '주요 메뉴' : 'Main'}>
+          <a href={`${home}#work`}>{t.nav.work}</a>
+          <a href={`${home}#career`}>{t.nav.career}</a>
+          <a href={`${home}#contact`}>{t.nav.contact}</a>
+        </nav>
+        <a class="lang" href={other} lang={t.nav.otherLang} hreflang={t.nav.otherLang}>{t.nav.other}</a>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="field-key">
+      <div class="wrap foot-row">
+        <p>Leonid Tsoy, {ko ? '대한민국' : 'South Korea'}, 2026. {t.footer.note}</p>
+        <a href="#main">{t.footer.top}</a>
+      </div>
+      <div class="foot-bar" aria-hidden="true">
+        <i class="ink-blue"></i><i class="ink-red"></i><i class="ink-gold"></i>
+      </div>
+    </footer>
+    <script>
+      import './ink.ts';
+    </script>
+  </body>
+</html>

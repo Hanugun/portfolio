@@ -1,0 +1,292 @@
+---
+// Home page of the "Three inks" mockups, in English or Korean.
+import { Image } from 'astro:assets';
+import Layout from './Layout.astro';
+import { copy, careerBar, careerMonths, careerYears, links, type Lang } from './content';
+import shotSale from './assets/orta-sale.png';
+import shotToday from './assets/orta-today.png';
+import shotCustomer from './assets/orta-customer.png';
+// Leonid's photo, background cut out (BiRefNet), on white in the 4:5 frame
+import portrait from './assets/portrait.jpg';
+
+interface Props {
+  lang: Lang;
+  photo?: string; // path of the portrait photo; without it a stand-in figure is printed
+  home?: string; // this page's own address
+  other?: string; // the same page in the other language
+  orta?: string; // the Orta case study
+}
+const base = '/mockups/ink';
+const { lang, photo = portrait.src } = Astro.props;
+const {
+  home = lang === 'ko' ? `${base}/ko` : `${base}/home`,
+  other = lang === 'ko' ? `${base}/home` : `${base}/ko`,
+  orta = `${base}/orta`,
+} = Astro.props;
+const t = copy[lang];
+const shots = [shotSale, shotToday, shotCustomer];
+const w = t.work;
+---
+<Layout t={t} home={home} other={other}>
+  <section class="hero" data-hero>
+    <div class="wrap">
+      <div class="hero-grid">
+        <h1 class="name on-blue"><span>Leonid</span> <span>Tsoy</span></h1>
+        <div class="portrait">
+          <div class="print" data-print data-src={photo} data-cell="4.6" role="img" aria-label={t.hero.portraitAlt}>
+            <canvas class="plate plate-blue"></canvas>
+            <canvas class="plate plate-red"></canvas>
+            <canvas class="plate plate-gold"></canvas>
+          </div>
+          <span class="reg" aria-hidden="true"></span>
+        </div>
+        <div class="hero-text">
+          <p class="role">{t.hero.role}</p>
+          <p class="intro">{t.hero.intro}</p>
+          <p class="actions">
+            <a class="btn" href="#work">{t.hero.seeWork}</a>
+            {links.resume[lang] && <a class="btn btn-line" href={links.resume[lang]}>{t.hero.resume}</a>}
+            <a class="text-link" href={links.linkedin} rel="me">LinkedIn</a>
+          </p>
+        </div>
+        <dl class="facts">
+          {t.hero.facts.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <nav class="cbar" aria-label={t.bar.label}>
+        <ol class="cbar-track">
+          {careerBar.map((s) =>
+            s.id === 'gap' ? (
+              <li class="cbar-seg" style={`--m:${s.months}`} aria-hidden="true" />
+            ) : (
+              <li class:list={['cbar-seg', `ink-${s.ink}`]} style={`--m:${s.months}`}>
+                <a href={`#career-${s.id}`}>
+                  <span class:list={['cbar-name', { 'is-tight': s.id === 'vectorsis' || s.id === 'mesis' }]}>
+                    {t.bar.names[s.id]}
+                  </span>
+                </a>
+              </li>
+            ),
+          )}
+        </ol>
+        <div class="cbar-years" aria-hidden="true">
+          {careerYears.map((y) => <span style={`--at:${y.at};--of:${careerMonths}`}>{y.y}</span>)}
+          <b class="cbar-now">{t.bar.now}</b>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="wrap work-head">
+      <h2 class="h-section" id="work-h">{w.heading}</h2>
+    </div>
+
+    <canvas class="tone-edge" data-tone="up" data-ink="gold" data-cell="10" data-angle="45" aria-hidden="true"></canvas>
+    <article class="field-gold on-field" id="orta">
+      <div class="wrap feature">
+        <div class="feature-text">
+          <h3 class="h-project">{w.orta.name}</h3>
+          <p class="lead">{w.orta.kind}</p>
+          <p>{w.orta.body}</p>
+          <p class="meta">{w.orta.meta}</p>
+          <dl class="figures">
+            {w.orta.figures.map(([n, l]) => (
+              <div>
+                <dt>{n}</dt>
+                <dd>{l}</dd>
+              </div>
+            ))}
+          </dl>
+          <a class="btn" href={orta}>{w.orta.cta}</a>
+        </div>
+        <div class="deck" data-deck>
+          <div class="deck-stage" role="group" aria-label={w.orta.deckLabel}>
+            <canvas class="deck-sun" data-tone="sun" data-ink="red" data-cell="11" data-angle="30" data-max="0.9" aria-hidden="true"></canvas>
+            {shots.map((img, i) => (
+              <button type="button" class="card" data-card data-pos={i} data-caption={w.orta.screens[i]}>
+                <Image src={img} alt={w.orta.screens[i]} widths={[320, 600]} sizes="(max-width: 819px) 52vw, 300px" loading="lazy" />
+              </button>
+            ))}
+          </div>
+          <p class="deck-caption" data-deck-caption aria-live="polite">{w.orta.screens[0]}</p>
+          <p class="deck-note">{w.orta.screensNote}</p>
+        </div>
+      </div>
+    </article>
+    <canvas class="tone-edge tone-edge-after" data-tone="down" data-ink="gold" data-cell="10" data-angle="45" aria-hidden="true"></canvas>
+
+    <div class="wrap">
+      <article class="job" id="curizm">
+        <div class="panel panel-red">
+          <canvas class="panel-tone" data-tone="right" data-ink="gold" data-cell="12" data-angle="20" data-max="0.55" aria-hidden="true"></canvas>
+          <ol class="pipe" aria-label={w.curizm.figureAlt}>
+            <li>
+              <div class="pipe-card">
+                <svg viewBox="0 0 100 110" aria-hidden="true">
+                  <rect x="6" y="4" width="88" height="70" fill="none" stroke="var(--key)" stroke-width="5" />
+                  <circle class="m" cx="40" cy="42" r="20" fill="var(--gold)" />
+                  <rect class="m" x="46" y="26" width="34" height="34" fill="var(--blue)" />
+                  <rect x="6" y="86" width="62" height="7" fill="var(--key)" />
+                  <rect x="6" y="100" width="40" height="7" fill="var(--key)" />
+                </svg>
+              </div>
+              <b>{w.curizm.steps[0]}</b><span>{w.curizm.stepTools[0]}</span>
+            </li>
+            <li>
+              <div class="pipe-card">
+                <svg viewBox="0 0 100 110" aria-hidden="true">
+                  {[92, 80, 88, 60, 84, 72, 44].map((len, i) => <rect x="4" y={6 + i * 15} width={len} height="7" fill="var(--key)" />)}
+                </svg>
+              </div>
+              <b>{w.curizm.steps[1]}</b><span>{w.curizm.stepTools[1]}</span>
+            </li>
+            <li>
+              <div class="pipe-card">
+                <svg viewBox="0 0 100 110" aria-hidden="true">
+                  {[22, 46, 78, 38, 96, 58, 30, 70, 44, 18].map((bar, i) => (
+                    <rect x={3 + i * 9.7} y={55 - bar / 2} width="5.6" height={bar} rx="2.8" fill="var(--key)" />
+                  ))}
+                </svg>
+              </div>
+              <b>{w.curizm.steps[2]}</b><span>{w.curizm.stepTools[2]}</span>
+            </li>
+            <li>
+              <div class="pipe-card">
+                <svg viewBox="0 0 100 110" aria-hidden="true">
+                  {[0, 1, 2].map((i) => (
+                    <g transform={`translate(0 ${4 + i * 36})`}>
+                      <rect x="4" y="0" width="46" height="7" fill="var(--red)" />
+                      <rect x="4" y="12" width={[88, 72, 80][i]} height="7" fill="var(--key)" />
+                    </g>
+                  ))}
+                </svg>
+              </div>
+              <b>{w.curizm.steps[3]}</b><span>{w.curizm.stepTools[3]}</span>
+            </li>
+          </ol>
+          <p class="pipe-review">{w.curizm.review}</p>
+        </div>
+        <div class="job-text">
+          <h3 class="h-sub" lang="en">{w.curizm.name}</h3>
+          <p class="lead">{w.curizm.kind}</p>
+          {w.curizm.body.map((p) => <p>{p}</p>)}
+          <p class="meta">{w.curizm.meta}</p>
+          <p class="meta">{w.curizm.stack}</p>
+        </div>
+      </article>
+
+      <article class="job job-flip" id="nodamen">
+        <div class="panel panel-blue">
+          <canvas class="panel-tone" data-tone="right" data-ink="red" data-cell="12" data-angle="60" data-max="0.45" aria-hidden="true"></canvas>
+          <div class="toy" data-remote data-now={w.nodamen.toy.now(0, 0).replace('0', '{n}').replace('0', '{total}')}>
+            <div class="toy-phone">
+              <span class="toy-label">{w.nodamen.toy.phone}</span>
+              <span class="toy-now" data-remote-now aria-live="polite">{w.nodamen.toy.now(1, 3)}</span>
+              <button type="button" class="toy-next" data-remote-next>{w.nodamen.toy.next}</button>
+            </div>
+            <div class="toy-link" data-remote-link aria-hidden="true"><i></i><span>{w.nodamen.toy.link}</span></div>
+            <div class="toy-display">
+              <div class="toy-screen" data-remote-screen data-art="0" aria-hidden="true">
+                <i class="a"></i><i class="b"></i><i class="c"></i>
+              </div>
+              <span class="toy-label">{w.nodamen.toy.screen}</span>
+            </div>
+          </div>
+          <p class="toy-hint">{w.nodamen.toy.hint}</p>
+          <p class="toy-note">{w.nodamen.toy.note}</p>
+        </div>
+        <div class="job-text pair">
+          <section>
+            <h3 class="h-sub" lang="en">{w.nodamen.patron.name}</h3>
+            <p class="lead">{w.nodamen.patron.kind}</p>
+            <p>{w.nodamen.patron.body}</p>
+            <p class="meta">{w.nodamen.patron.stack}</p>
+          </section>
+          <section>
+            <h3 class="h-sub" lang="en">{w.nodamen.mindsight.name}</h3>
+            <p class="lead">{w.nodamen.mindsight.kind}</p>
+            <p>{w.nodamen.mindsight.body}</p>
+            <ol class="flow" aria-label={w.nodamen.mindsight.flowAlt}>
+              {w.nodamen.mindsight.flow.map((step, i) => <li class:list={[{ gate: i === 1 || i === 2 }]}>{step}</li>)}
+            </ol>
+            <p class="meta">{w.nodamen.mindsight.stack}</p>
+          </section>
+          <p class="meta">{w.nodamen.meta}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="career" id="career" aria-labelledby="career-h">
+    <div class="wrap">
+      <h2 class="h-section" id="career-h">{t.career.heading}</h2>
+      <div class="career-grid">
+        <ol class="rows">
+          {t.career.rows.map((r) => (
+            <li class="row" id={`career-${r.id}`}>
+              <span class:list={['swatch', `ink-${r.ink}`]} aria-hidden="true"></span>
+              <span class="row-when">{r.when}</span>
+              <div class="row-main">
+                <p class="row-where">{r.where}</p>
+                <p class="row-role">{r.role}</p>
+                {r.note && <p class="row-note">{r.note}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="aside">
+          <div class="aside-block">
+            <h3 class="h-small">{t.career.educationHeading}</h3>
+            <p>{t.career.education}</p>
+          </div>
+          <div>
+            <h3 class="h-small">{t.career.toolsHeading}</h3>
+            <dl class="tools">
+              {t.career.tools.map(([k, v]) => (
+                <div>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="side" aria-labelledby="side-h">
+    <div class="wrap">
+      <h2 class="h-sub" id="side-h">{t.side.heading}</h2>
+      <ul class="side-list">
+        {t.side.items.map(({ name, text, href, cta }) => (
+          <li>
+            <h3 class="h-small">{name}</h3>
+            <p>{text}</p>
+            {href && <a class="text-link" href={href}>{cta}</a>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <canvas class="tone-edge" data-tone="up" data-ink="key" data-cell="10" data-angle="45" aria-hidden="true"></canvas>
+  <section class="field-key" id="contact" aria-labelledby="contact-h">
+    <div class="wrap contact">
+      <h2 class="h-section" id="contact-h">{t.contact.heading}</h2>
+      <p class="lead">{t.contact.line}</p>
+      <p class="contact-mail"><a href={`mailto:${links.email}`}>{links.email}</a></p>
+      <p class="contact-links">
+        <a class="btn" href={links.linkedin} rel="me">{t.contact.linkedin}</a>
+        {links.resume[lang] && <a class="btn btn-line" href={links.resume[lang]}>{t.contact.resume}</a>}
+      </p>
+    </div>
+  </section>
+</Layout>

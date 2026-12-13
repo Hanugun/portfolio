@@ -1,0 +1,440 @@
+---
+// Orta case study, "Three inks" mockup. English only for now.
+// Text follows build_portfolio.py and build_resume.py; screen notes describe what the demo screens show.
+import { Image } from 'astro:assets';
+import Layout from './Layout.astro';
+import { copy } from './content';
+import shotSale from './assets/orta-sale.png';
+import shotToday from './assets/orta-today.png';
+import shotCustomer from './assets/orta-customer.png';
+import shotCargo from './assets/orta-cargo.png';
+
+interface Props {
+  home?: string; // the home page this page belongs to
+  other?: string; // the same page in the other language
+}
+const { home = '/mockups/ink/home', other = '/mockups/ink/ko' } = Astro.props;
+const t = copy.en;
+
+const facts = [
+  ['Role', 'Product engineer, the only engineer'],
+  ['Period', 'March 2026 to now'],
+  ['Where', 'In daily use in Tashkent, Uzbekistan'],
+  ['Built with', 'React, Capacitor, Fastify, PostgreSQL, Cloudflare'],
+];
+
+const steps = [
+  ['A normal sale', 'While the shop is online, each sale goes straight to the server and into the ledger.'],
+  ['The internet drops', 'The app keeps working, because everything a seller needs is already on the phone.'],
+  [
+    'Sales are saved on the phone',
+    'Each sale becomes a command in a queue on the phone (IndexedDB). Every command carries its own idempotency key.',
+  ],
+  ['The connection returns', 'The phone sends the queue in order. The server applies the first sale and adds it to the ledger.'],
+  [
+    'The reply is lost, so the phone sends it again',
+    'The same command arrives twice with the same key. The server has already applied that key, so it skips the copy. Nothing is counted twice.',
+  ],
+  [
+    'Everything catches up',
+    'The second sale is applied. The phone then pulls the change log from its last position, a cursor, and matches the server.',
+  ],
+];
+
+const screens = [
+  {
+    img: shotSale,
+    title: 'Ringing up a sale',
+    alt: 'Orta sale screen with a wholesale order of eight shirts for one customer',
+    pins: [
+      ['r', 89, 10.25],
+      ['r', 77.5, 24.4],
+      ['r', 90.5, 77.8],
+    ],
+    notes: [
+      ['Опт / Розница', 'Sale type: wholesale or retail.'],
+      ['Без долга', "The customer's debt shows before the sale is made. This one owes nothing."],
+      ['Оформить', 'Finalize. After this the sale never changes: a correction or a return becomes a new record.'],
+    ],
+  },
+  {
+    img: shotToday,
+    title: 'The day so far',
+    alt: 'Orta today screen with total sold, cash received, new debt and the list of sales',
+    pins: [
+      ['l', 11.6, 27.4],
+      ['r', 88.5, 39.3],
+      ['l', 10.6, 58.4],
+    ],
+    notes: [
+      ['Продано', 'Sold today: 3,960,000 sum in three sales.'],
+      ['Новый долг', 'New debt today. Nobody types this number in: it comes from the sales and the payments.'],
+      ['Долг, Наличные', 'Each sale shows how it was paid. Here 800,000 came in cash and 1,160,000 became debt.'],
+    ],
+  },
+  {
+    img: shotCustomer,
+    title: 'What a customer owes',
+    alt: 'Orta customer screen with the current balance and the sale it comes from',
+    pins: [
+      ['l', 10.6, 33],
+      ['r', 89.5, 42.5],
+      ['l', 10.6, 68.25],
+    ],
+    notes: [
+      ['Текущий баланс', 'Current balance: this customer owes 600,000 sum.'],
+      ['Записать оплату', 'Record a payment. A payment is a new record. It never edits the sale.'],
+      ['Долг по продажам', 'The debt, sale by sale: 1,500,000 sold, 900,000 paid, 600,000 owed. Every balance can be traced this way.'],
+    ],
+  },
+  {
+    img: shotCargo,
+    title: 'Goods on the way',
+    alt: 'Orta purchasing screen with one cargo shipment in transit',
+    pins: [
+      ['l', 6.8, 17.85],
+      ['l', 11.2, 48.65],
+      ['l', 11.2, 69.5],
+    ],
+    notes: [
+      ['1 карго в пути', 'One cargo shipment is in transit.'],
+      ['96 USD', 'Cargo is charged in US dollars. Supplier prices are in yuan or Kyrgyz som, with the exchange rate saved at the time.'],
+      ['Принять', 'Receive the goods when they arrive.'],
+    ],
+  },
+];
+
+const decisions = [
+  [
+    'Offline sync',
+    'Commands queue in IndexedDB (Dexie) while offline. Every command carries an idempotency key, so a retried request is never applied twice. Clients pull a versioned change log by cursor, and the server rejects stale edits.',
+  ],
+  [
+    'Append-only ledger',
+    'Finalized sales remain immutable; returns, voids and corrections create new or compensating records. Stock derives from movements and customer debt from sales and payments, so every balance can be traced. Database triggers enforce immutability on financial tables.',
+  ],
+  [
+    'Safe releases',
+    'Tested database migration rules and a minimum app-version gate keep old clients compatible. Signed over-the-air updates ship through Cloudflare R2, with automatic rollback when a bundle fails its health check.',
+  ],
+  [
+    'Cross-border purchasing',
+    'Inbound purchasing from suppliers in China and Kyrgyzstan, with CNY/KGS supplier prices, USD cargo charges, goods-in-transit tracking and exchange-rate snapshots.',
+  ],
+  [
+    'Room for another business',
+    'Per-business currency and pricing configuration lets another business onboard without code changes.',
+  ],
+];
+
+// What every release passes before it reaches the shops (scripts/release-apk.ts in the Orta repo)
+const gates = [
+  ['Typecheck', 'Eight TypeScript projects: the app, the server, the workers, the web apps and the release scripts.'],
+  ['Dependency audit', 'Production dependencies are checked for known vulnerabilities.'],
+  ['Database gate', 'Integration tests run against a real PostgreSQL database before anything else.'],
+  ['Full test suite', 'Every test, in isolated workers.'],
+  ['Update on a real phone', 'An Android phone on the current release updates to the new one and must come up working.'],
+  ['Publish', 'Only now does the release go out. It becomes a required update only after the phone test has passed.'],
+];
+
+// The credit and debt bug, November 2026 (commits ad64958c and 8951a88a in the Orta repo)
+const bug = [
+  [
+    '18 Nov',
+    'Found',
+    "At checkout, a seller's screen offered to spend a customer's credit, while the customer's card showed a debt.",
+  ],
+  [
+    '18 Nov',
+    'Cause',
+    'Unspent credit and open debt could sit side by side. A debt entered by hand did not use up earlier credit. The customer card netted the two, but other screens did not.',
+  ],
+  [
+    '19 Nov',
+    'Fix',
+    "Every money command now ends with the credit paying the oldest open debts, in the same transaction. The phone's offline path does the same, so a phone that has not synced yet prices a sale exactly as the server does.",
+  ],
+  [
+    '19 Nov',
+    'Release',
+    'A required app update, right after the backend, because older apps would reject the new payment rows in their backups.',
+  ],
+  [
+    '20 Nov',
+    'Repair',
+    'A read-only dry run on the production database found one affected customer. The repair ran only after the owner approved it. It moved existing credit onto the debt and created no new debt or credit.',
+  ],
+];
+
+// One record from docs/multistore/DECISIONS.md in the Orta repo, shortened
+const record = {
+  id: 'D3',
+  title: "Sellers see a customer's total debt, not other stores' sales",
+  rows: [
+    ['Context', 'A seller needs to know what a customer owes across all stores, without receiving the other stores’ sales.'],
+    [
+      'Options',
+      'Sync every row to the phone and hide the other stores in the interface. Or sync only this store’s rows, plus a total balance worked out on the server.',
+    ],
+    ['Chosen', 'The second. The phone and the desktop app both read the same server-side total.'],
+    ['Why', 'Hiding data in the interface is not authorization, and whatever sits in the phone’s offline database can leak.'],
+  ],
+};
+---
+<Layout t={t} home={home} other={other} title="Orta case study | Leonid Tsoy">
+  <article>
+    <header class="field-gold on-field case-hero">
+      <div class="wrap fit">
+        <p class="crumb"><a href={`${home}#work`}>Work</a> / Orta</p>
+        <h1 class="case-title">Orta</h1>
+        <div class="case-top">
+          <p class="lead">An offline-first sales and inventory system</p>
+          <dl class="case-facts">
+            {facts.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <dl class="case-figures">
+          {t.work.orta.figures.map(([n, l]) => (
+            <div>
+              <dt>{n}</dt>
+              <dd>{l}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </header>
+    <canvas class="tone-edge tone-edge-after" data-tone="down" data-ink="gold" data-cell="10" data-angle="45" aria-hidden="true"></canvas>
+
+    <div class="wrap">
+      <section class="block two" aria-label="Problem and my part">
+        <div>
+          <h2 class="h-sub">The problem</h2>
+          <p>
+            Two wholesale clothing shops kept sales, stock and customer debt on paper. Sellers needed to keep selling when the
+            internet dropped, and the owners needed balances they could trust.
+          </p>
+        </div>
+        <div>
+          <h2 class="h-sub">My part</h2>
+          <p>
+            I gathered requirements by shipping working prototypes to the shop owners and iterating on their feedback. Then I
+            designed, built, tested, released and supported the system. I used Claude Code and Codex as development tools, and
+            documented the key design trade-offs in decision records.
+          </p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="replay-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="replay-h">How a sale survives an outage</h2>
+          <p>Step through it. The phone is on the left, the server on the right.</p>
+        </div>
+        <div class="replay" data-replay data-step="0">
+          <div class="replay-stage">
+            <div class="lane">
+              <h3>
+                Seller's phone
+                <span class="state" data-show="0 3 4">Online</span>
+                <span class="state state-off" data-show="1 2">Offline</span>
+                <span class="state" data-show="5">In sync</span>
+              </h3>
+              <div class="slips device">
+                <p class="meta" data-show="0 1">Nothing is waiting to be sent.</p>
+                <div class="slip slip-wait" data-show="2"><b>Sale 1043</b><span>key 7f3a, waiting</span></div>
+                <div class="slip" data-show="3"><b>Sale 1043</b><span>key 7f3a, sent, no reply yet</span></div>
+                <div class="slip" data-show="4"><b>Sale 1043</b><span>key 7f3a, sent again</span></div>
+                <div class="slip slip-wait" data-show="2 3 4"><b>Sale 1044</b><span>key c21e, waiting</span></div>
+                <p class="meta" data-show="5">The queue is empty. The phone has every change up to 1044.</p>
+              </div>
+            </div>
+            <div class="wire" aria-hidden="true">
+              <i></i>
+              <span class="wire-label" data-show="0 3 4 5">Connected</span>
+              <span class="wire-label" data-show="1 2">No connection</span>
+            </div>
+            <div class="lane">
+              <h3>Server ledger</h3>
+              <div class="slips ledger">
+                <div class="slip"><b>Sale 1041</b><span>applied</span></div>
+                <div class="slip"><b>Sale 1042</b><span>applied</span></div>
+                <div class="slip" data-show="3 4 5"><b>Sale 1043</b><span>key 7f3a, applied</span></div>
+                <div class="slip slip-skip" data-show="4 5"><b>Sale 1043 again</b><span>key 7f3a seen before, skipped</span></div>
+                <div class="slip" data-show="5"><b>Sale 1044</b><span>key c21e, applied</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="replay-foot">
+            <div class="replay-text" aria-live="polite">
+              {steps.map(([title, text], i) => (
+                <p data-step-text hidden={i !== 0}>
+                  <b>{i + 1}. {title}</b>
+                  {text}
+                </p>
+              ))}
+            </div>
+            <div class="replay-controls">
+              <button type="button" class="btn btn-line" data-step-prev>Back</button>
+              <button type="button" class="btn" data-step-next>Next</button>
+              <button type="button" class="btn btn-line" data-step-play data-label-play="Play" data-label-pause="Pause">Play</button>
+            </div>
+          </div>
+          <div class="steps">
+            {steps.map(([title], i) => <button type="button" data-step-go aria-label={`Step ${i + 1}: ${title}`}></button>)}
+          </div>
+        </div>
+        <p class="replay-note">A simplified picture of the flow. Sale numbers and keys are made up.</p>
+      </section>
+
+      <section class="block" aria-labelledby="screens-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="screens-h">The app</h2>
+          <p>Real screens with demo data. The interface is in Russian and Uzbek, so the notes translate the parts that matter.</p>
+        </div>
+        <div class="shots">
+          {screens.map((s) => (
+            <figure class="shot">
+              <div class="shot-img">
+                <Image src={s.img} alt={s.alt} widths={[320, 640]} sizes="320px" loading="lazy" />
+                {s.pins.map(([side, x, y], i) => (
+                  <span class:list={['pin', `pin-${side}`]} style={`--xn:${x};--y:${y}%`} aria-hidden="true">{i + 1}</span>
+                ))}
+              </div>
+              <figcaption>
+                <h3 class="h-sub">{s.title}</h3>
+                <ol class="notes">
+                  {s.notes.map(([label, text]) => (
+                    <li>
+                      <p>
+                        <span lang="ru">{label}</span>
+                        <br />
+                        <b>{text}</b>
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="arch-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="arch-h">How it's built</h2>
+          <p>Everything a seller needs is on the phone. The server is the one place where money is decided.</p>
+        </div>
+        <div class="arch-groups" aria-hidden="true"><span>On the phone</span><span>On the server</span></div>
+        <ol class="arch">
+          <li class="on-phone"><b>Android app and PWA</b><span>React, Capacitor</span></li>
+          <li class="on-phone"><b>Offline queue</b><span>IndexedDB (Dexie)</span></li>
+          <li><b>Fastify API</b><span>Zod validation, idempotency keys</span></li>
+          <li><b>PostgreSQL</b><span>Drizzle, triggers, append-only ledger</span></li>
+        </ol>
+        <p class="arch-extra">App updates: signed over-the-air bundles from Cloudflare R2, rolled back automatically if a bundle fails its health check.</p>
+      </section>
+
+      <section class="block" aria-labelledby="dec-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="dec-h">Key design decisions</h2>
+        </div>
+        <ul class="decisions">
+          {decisions.map(([title, text]) => (
+            <li>
+              <h3 class="h-small">{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="block" aria-labelledby="rec-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="rec-h">A decision, on record</h2>
+          <p>
+            Choices that are hard to undo get a written record: the context, the options, the choice, the reason and what it
+            changes. This is one of them, shortened.
+          </p>
+        </div>
+        <div class="record">
+          <p class="record-id">{record.id}</p>
+          <h3 class="record-title">{record.title}</h3>
+          <dl>
+            {record.rows.map(([k, v]) => (
+              <div class:list={{ 'record-why': k === 'Why' }}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="gates-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="gates-h">How a release reaches the shops</h2>
+          <p>
+            One command ships a release. It runs these gates in order and stops at the first one that fails.
+          </p>
+        </div>
+        <ol class="gates">
+          {gates.map(([title, text], i) => (
+            <li class:list={{ 'gate-last': i === gates.length - 1 }}>
+              <span class="gate-n" aria-hidden="true">{i + 1}</span>
+              <h3 class="h-small">{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="arch-extra gates-extra">
+          Database migrations only add, never drop or rename, so the database can change while the previous server is still
+          running. A test enforces it. The database goes first, then the server, then the app.
+        </p>
+      </section>
+
+      <section class="block" aria-labelledby="bug-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="bug-h">One bug, start to finish</h2>
+          <p>A money bug from November 2026, from the first report to the repaired data.</p>
+        </div>
+        <ol class="bug">
+          {bug.map(([when, title, text]) => (
+            <li>
+              <p class="bug-when">{when}</p>
+              <div>
+                <h3 class="h-small">{title}</h3>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="block two" aria-label="Testing and stack">
+        <div>
+          <h2 class="h-sub">Testing</h2>
+          <p>
+            Vitest unit tests and integration tests against a real PostgreSQL database run in GitHub Actions, with a regression
+            test for each bug fix. Once a month a drill restores the production backup into a fresh database to prove it works.
+          </p>
+        </div>
+        <div>
+          <h2 class="h-sub">Stack</h2>
+          <p>
+            React, TypeScript, Capacitor (Android), PWA, IndexedDB (Dexie). Fastify, Zod, Drizzle ORM, PostgreSQL (triggers,
+            row-level security). Cloudflare Workers and R2. GitHub Actions, Vitest.
+          </p>
+        </div>
+      </section>
+
+      <nav class="block next" aria-label="More">
+        <a class="btn" href={`${home}#work`}>Back to all work</a>
+        <a class="btn btn-line" href={`${home}#contact`}>Contact</a>
+      </nav>
+    </div>
+  </article>
+</Layout>
