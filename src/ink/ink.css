@@ -2025,6 +2025,99 @@ a:hover {
   clip-path: polygon(0 38%, 55% 38%, 55% 0, 100% 50%, 55% 100%, 55% 62%, 0 62%);
 }
 
+/* ---------- Pattern Table: printed in blue ---------- */
+.field-blue {
+  background: var(--blue);
+  color: var(--paper);
+}
+.field-blue a {
+  color: inherit;
+}
+.field-blue .case-facts,
+.field-blue .case-figures {
+  border-top-color: var(--paper);
+}
+.field-blue .case-facts div {
+  border-bottom-color: color-mix(in srgb, var(--paper) 40%, transparent);
+}
+.field-blue .btn {
+  background: var(--gold);
+  border-color: var(--key);
+  color: var(--key);
+}
+.field-blue .btn:hover {
+  background: var(--paper);
+}
+.field-blue :focus-visible {
+  outline-color: var(--gold);
+}
+.pt-title {
+  font-size: 13.4cqi;
+  line-height: 0.86;
+}
+.pt-hero .case-figures {
+  padding-bottom: 20px;
+}
+.pt-open {
+  padding-bottom: clamp(28px, 4vw, 48px);
+}
+
+/* A screenshot of the app, framed in key with a blue offset print */
+.pt-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--key);
+  box-shadow: 10px 10px 0 var(--blue);
+}
+.pt-shot figcaption {
+  margin-top: 20px;
+  max-width: 70ch;
+  font-size: 0.9375rem;
+  color: var(--key-2);
+}
+
+/* Counted, not claimed: two bars at true scale (40,201 against 401 steps) */
+.pt-race {
+  display: grid;
+  gap: 18px;
+  max-width: 1000px;
+}
+.pt-race-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  align-items: end;
+}
+.pt-race-name {
+  font-weight: 700;
+}
+.pt-race-n {
+  font: 800 clamp(1.5rem, 3.4vw, 2.5rem) / 1 var(--font-display);
+  font-stretch: 125%;
+  text-align: right;
+}
+.pt-race-n span {
+  font: 600 0.875rem / 1 var(--font-text);
+  font-stretch: 100%;
+}
+.pt-bar {
+  grid-column: 1 / -1;
+  height: 22px;
+  border: 2px solid var(--key);
+}
+.pt-bar-slow {
+  background: var(--red);
+}
+.pt-bar-fast {
+  /* 401 / 40,201 is about 1%, so the bar is drawn at that share, never thinner than a visible stub */
+  width: max(1%, 10px);
+  background: var(--gold);
+}
+.pt-runner {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
 /* One bug: a dated column, a red rule down the middle */
 .bug {
   max-width: 920px;

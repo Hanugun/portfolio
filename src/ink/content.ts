@@ -190,9 +190,9 @@ const en = {
       },
       {
         name: 'Pattern Table',
-        text: 'A coding-interview course in one web page: 16 topics, 60 patterns and 478 problems, with tests that run in the browser. Also an offline Android app.',
-        href: links.patternTable,
-        cta: 'Open Pattern Table',
+        text: 'A coding-interview course in one web page: 16 topics, 60 patterns and 481 problems, with tests that run in the browser. Also an offline Android app.',
+        href: '/work/pattern-table/',
+        cta: 'How it works',
       },
       {
         name: 'CodeHelper',
@@ -365,9 +365,9 @@ const ko: typeof en = {
       },
       {
         name: 'Pattern Table',
-        text: '코딩 인터뷰 대비 코스를 웹 페이지 하나에 담았습니다. 16개 주제, 60개 패턴, 478개 문제와 브라우저에서 실행되는 테스트. 오프라인 Android 앱도 있습니다.',
-        href: links.patternTable,
-        cta: 'Pattern Table 열기',
+        text: '코딩 인터뷰 대비 코스를 웹 페이지 하나에 담았습니다. 16개 주제, 60개 패턴, 481개 문제와 브라우저에서 실행되는 테스트. 오프라인 Android 앱도 있습니다.',
+        href: '/work/pattern-table/',
+        cta: 'Pattern Table 소개 (영어)',
       },
       {
         name: 'CodeHelper',

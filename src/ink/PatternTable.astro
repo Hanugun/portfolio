@@ -1,0 +1,220 @@
+---
+// The Pattern Table case study. English only for now.
+// Facts follow the live app at pattern-table.pages.dev (checked 13 Dec 2026: 16 topics, 60 patterns, 481 problems,
+// each with tests; reviews at 1, 3, 7 and 21 days; a 5,000,000-step limit) and D:\pattern-table (build script,
+// code runner, Android README). Screenshots are of the live app, taken with headless Edge on 13 Dec 2026.
+import { Image } from 'astro:assets';
+import Layout from './Layout.astro';
+import { copy, links } from './content';
+import mapShot from './assets/pattern-table/map.jpg';
+import problemShot from './assets/pattern-table/problem.jpg';
+
+interface Props {
+  home?: string;
+  other?: string;
+}
+const { home = '/', other = '/ko/' } = Astro.props;
+const t = copy.en;
+
+const facts = [
+  ['Role', 'Course design and every product decision. The code was written with Claude as the coding agent.'],
+  ['Period', 'Autumn 2026'],
+  ['Runs on', 'One HTML page on Cloudflare Pages, and an offline Android app'],
+  ['Built with', 'TypeScript, Preact, CodeMirror, the TypeScript compiler running in the browser'],
+];
+
+const figures = [
+  ['16', 'topics'],
+  ['60', 'patterns'],
+  ['481', 'problems, each with tests'],
+  ['0', 'servers: progress stays on the device'],
+];
+
+// The six parts of every worked example, as the app names them
+const steps = [
+  ['The problem', 'The pattern’s home problem, with examples.'],
+  ['Brute force', 'The first thing anyone would write, and exactly where it wastes work.'],
+  ['The pattern', 'The real code in labelled blocks. At each block you pick why a line is there before the reasoning shows.'],
+  ['The whole code', 'The same code in one piece, to copy and keep.'],
+  ['Watch it run', 'Line by line on a small input, with a few predictions to make on the way.'],
+  ['Say it back', 'Close the page and say what each block does, out loud. The next steps make you write it.'],
+];
+
+const practice = [
+  ['Reviews', 'After your first clean write from memory, a pattern comes back at 1, 3, 7 and 21 days.'],
+  ['Mixed sets', 'Problems without labels. Choosing the method is the exercise.'],
+  ['Look-alikes', 'Near misses side by side, such as six ways to “make a total”, then the same problems unlabelled.'],
+  ['Tests', 'Each level ends with a timed test. Moving on doesn’t depend on the result.'],
+  ['Mock test', 'Three problems you have never seen, each on its own clock, with no hints.'],
+];
+
+const built = [
+  [
+    'One page, no backend',
+    'A build script joins about 200 source files (course content, the engine and the screens) into one HTML page. There is nothing to run on a server.',
+  ],
+  [
+    'Progress only grows',
+    'Progress is saved in the browser. A backup code moves it to another device, and two copies are merged, never replaced, so an older copy can’t wipe out newer work.',
+  ],
+  [
+    'Offline on Android',
+    'The same page, with its libraries and fonts, packed into an APK with one Java screen. It is built and signed from the command line with the JDK and Android build tools, without Android Studio.',
+  ],
+];
+---
+<Layout t={t} home={home} other={other} title="Pattern Table case study | Leonid Tsoy">
+  <article>
+    <header class="field-blue case-hero pt-hero">
+      <div class="wrap fit">
+        <p class="crumb"><a href={`${home}#work`}>Work</a> / Pattern Table</p>
+        <h1 class="case-title pt-title">Pattern Table</h1>
+        <div class="case-top">
+          <p class="lead">A course for coding interviews that I built for my own preparation. Sixty patterns, each taught from brute force to the pattern, with code that runs in the page.</p>
+          <dl class="case-facts">
+            {facts.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <dl class="case-figures">
+          {figures.map(([n, l]) => (
+            <div>
+              <dt>{n}</dt>
+              <dd>{l}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="pt-open"><a class="btn" href={links.patternTable}>Open Pattern Table ↗</a></p>
+      </div>
+    </header>
+    <canvas class="tone-edge tone-edge-after" data-tone="down" data-ink="blue" data-cell="10" data-angle="45" aria-hidden="true"></canvas>
+
+    <div class="wrap">
+      <section class="block two" aria-label="Why I built it and my part">
+        <div>
+          <h2 class="h-sub">Why</h2>
+          <p>
+            Problem lists teach answers one at a time. An interview asks for a problem you haven’t seen, so what helps is
+            knowing the sixty or so moves behind the answers, and spotting which one a new problem needs.
+          </p>
+        </div>
+        <div>
+          <h2 class="h-sub">My part</h2>
+          <p>
+            I designed the course: the order of the topics, how one pattern is taught, what counts as learned and when it
+            comes back for review. Claude wrote most of the code to that design. I used each version and sent back what
+            didn’t work.
+          </p>
+        </div>
+      </section>
+
+      <figure class="block pt-shot">
+        <Image src={mapShot} alt="The map screen: sixteen topics laid out as a periodic table, with the Arrays and hashing panel open on the right." widths={[800, 1600]} sizes="(min-width: 1180px) 1100px, 100vw" loading="lazy" />
+        <figcaption>The map. Each topic is an element, numbered in the suggested order, because later topics lean on earlier ones.</figcaption>
+      </figure>
+
+      <section class="block" aria-labelledby="steps-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="steps-h">One pattern, six steps</h2>
+          <p>Every pattern starts with the same worked example, so the path from slow code to the pattern is always visible.</p>
+        </div>
+        <ol class="line">
+          {steps.map(([title, text], i) => (
+            <li>
+              <span class="line-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 class="h-small">{title}</h3>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="block" aria-labelledby="steps-count-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="steps-count-h">Counted, not claimed</h2>
+          <p>
+            The page doesn’t just say the pattern is faster. It runs both versions and counts the steps. Here is the
+            first pattern, the counting map, on 200 letters:
+          </p>
+        </div>
+        <div class="pt-race">
+          <div class="pt-race-row">
+            <p class="pt-race-name">Brute force: recount for every position</p>
+            <p class="pt-race-n">40,201 <span>steps</span></p>
+            <span class="pt-bar pt-bar-slow" aria-hidden="true"></span>
+          </div>
+          <div class="pt-race-row">
+            <p class="pt-race-name">The pattern: count once, then scan</p>
+            <p class="pt-race-n">401 <span>steps</span></p>
+            <span class="pt-bar pt-bar-fast" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="two pt-runner">
+          <div>
+            <h3 class="h-small">How the steps are counted</h3>
+            <p>
+              Your TypeScript is compiled in the browser. On the way, a counter is added to the top of every loop and every
+              function, so a step is one loop turn or one call.
+            </p>
+          </div>
+          <div>
+            <h3 class="h-small">Slow code stops, the tab doesn’t</h3>
+            <p>
+              A run stops at 5,000,000 steps with a plain message: too slow, or a loop that never ends. A recursion too deep
+              for the browser is reported the same way, instead of freezing the page.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <figure class="block pt-shot">
+        <Image src={problemShot} alt="A problem screen: Valid Anagram on the left, and three questions on the right (the key, the value, the scan) to answer before the editor opens." widths={[800, 1600]} sizes="(min-width: 1180px) 1100px, 100vw" loading="lazy" />
+        <figcaption>
+          Before the editor opens, you answer three questions that build the solution and compare them with model answers.
+          You can skip them, but then the problem doesn’t count as solved on your own.
+        </figcaption>
+      </figure>
+
+      <section class="block" aria-labelledby="practice-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="practice-h">Practice that comes back</h2>
+          <p>Learning a pattern once isn’t enough. The app brings each one back and hides the labels.</p>
+        </div>
+        <ul class="decisions">
+          {practice.map(([title, text]) => (
+            <li>
+              <h3 class="h-small">{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="block" aria-labelledby="built-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="built-h">How it’s built</h2>
+        </div>
+        <ul class="decisions">
+          {built.map(([title, text]) => (
+            <li>
+              <h3 class="h-small">{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <nav class="block next" aria-label="More">
+        <a class="btn" href={links.patternTable}>Open Pattern Table</a>
+        <a class="btn btn-line" href={`${home}#work`}>Back to all work</a>
+        <a class="btn btn-line" href={`${home}#contact`}>Contact</a>
+      </nav>
+    </div>
+  </article>
+</Layout>
