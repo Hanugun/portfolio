@@ -186,7 +186,9 @@ const en = {
       },
       {
         name: 'Vsya Korea, a news video pipeline',
-        text: 'Short Russian-language videos about news from South Korea, made on my PC: Remotion for the edit, ComfyUI for the pictures and a Telegram bot to run it.',
+        text: 'Russian-language videos about news from South Korea, made on my PC for a news channel: Remotion for the edit, ComfyUI for the pictures and a Telegram bot to run it.',
+        href: '/work/vsya-korea/',
+        cta: 'How the pipeline works',
       },
       {
         name: 'Pattern Table',
@@ -361,7 +363,9 @@ const ko: typeof en = {
       },
       {
         name: 'Vsya Korea, 뉴스 영상 파이프라인',
-        text: '한국 뉴스를 다루는 러시아어 숏폼 영상을 제 PC에서 제작합니다. 편집은 Remotion, 이미지는 ComfyUI, 운영은 Telegram 봇으로 합니다.',
+        text: '한 뉴스 채널을 위해 한국 뉴스를 다루는 러시아어 영상을 제 PC에서 제작합니다. 편집은 Remotion, 이미지는 ComfyUI, 운영은 Telegram 봇으로 합니다.',
+        href: '/work/vsya-korea/',
+        cta: '파이프라인 작동 방식 (영어)',
       },
       {
         name: 'Pattern Table',

@@ -2118,6 +2118,29 @@ a:hover {
   margin-top: clamp(28px, 4vw, 44px);
 }
 
+/* ---------- Vsya Korea: printed in red, key ink on top ---------- */
+.field-red {
+  background: var(--red);
+  color: var(--key);
+}
+.field-red a {
+  color: inherit;
+}
+.field-red .crumb a {
+  text-decoration-color: var(--key);
+}
+.field-red :focus-visible {
+  outline-color: var(--key);
+}
+.vk-title {
+  font-size: 15.6cqi;
+  line-height: 0.86;
+  padding-bottom: 0.04em;
+}
+.vk-hero .case-top {
+  padding-bottom: clamp(28px, 4vw, 48px);
+}
+
 /* One bug: a dated column, a red rule down the middle */
 .bug {
   max-width: 920px;
