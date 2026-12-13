@@ -9,10 +9,10 @@ interface Props {
   home: string; // this language's home page
   other: string; // the same page in the other language
   title?: string;
-  // Search engines skip the page unless this is set; turn it on when the site launches
+  // Set to false to keep search engines off a page
   index?: boolean;
 }
-const { t, home, other, title, index = false } = Astro.props;
+const { t, home, other, title, index = true } = Astro.props;
 const ko = t.htmlLang === 'ko';
 ---
 <!doctype html>
@@ -21,6 +21,8 @@ const ko = t.htmlLang === 'ko';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {!index && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="alternate" hreflang={t.nav.otherLang} href={new URL(other, Astro.site)} />
     <title>{title ?? t.title}</title>
     <meta name="description" content={t.description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
