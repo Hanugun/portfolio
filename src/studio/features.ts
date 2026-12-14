@@ -10,6 +10,11 @@ let selected = 0;
 let paletteFocus: HTMLElement | null = null;
 
 function setXray(enabled: boolean) {
+  const focused = document.activeElement;
+  const focusWillHide = world.querySelector(enabled ? '.timber-art' : '.systems-overlay')?.contains(focused)
+    || (!enabled && (world.querySelector('.mobile-systems')?.contains(focused)
+      || focused === world.querySelector('.xray-mobile-prompt')));
+  if (focusWillHide) xrayButton.focus({ preventScroll: true });
   // Keep all seven notes in view even when the room itself uses a full-bleed crop.
   world.querySelector('.timber-scene > svg')!.setAttribute('preserveAspectRatio', enabled ? 'xMidYMid meet' : 'xMidYMid slice');
   world.classList.toggle('xray', enabled);
