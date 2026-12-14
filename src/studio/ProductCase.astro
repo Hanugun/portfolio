@@ -1,0 +1,93 @@
+---
+import type { Lang } from '../ink/content';
+import { productFor, productPath, type ProductKey } from './products';
+import ScreenGallery from './ScreenGallery.astro';
+interface Props { product: ProductKey; lang: Lang }
+const { product, lang } = Astro.props;
+const p = productFor(product, lang);
+const home = lang === 'ko' ? '/ko/' : '/';
+const otherLang = lang === 'ko' ? 'en' : 'ko';
+const otherProduct = product === 'curizm' ? 'mindsight' : 'curizm';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#eeeee5" />
+    <title>{p.name} — Leonid Tsoy</title>
+    <meta name="description" content={p.intro} />
+    <link rel="canonical" href={new URL(productPath(product, lang), Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(productPath(product, 'en'), Astro.site)} />
+    <link rel="alternate" hreflang="ko" href={new URL(productPath(product, 'ko'), Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(productPath(product, 'en'), Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  </head>
+  <body>
+    <a class="case-skip" href="#main">{lang === 'ko' ? '본문으로 건너뛰기' : 'Skip to content'}</a>
+    <header class="case-header"><a href={home}>lt / Leonid Tsoy</a><nav aria-label={lang === 'ko' ? '탐색' : 'Navigation'}><a href={`${home}#${p.deskKey}`}>← {lang === 'ko' ? '책상으로' : 'Back to the desk'}</a><a href={productPath(product, otherLang)} lang={otherLang} hreflang={otherLang}>{lang === 'ko' ? 'English' : '한국어'}</a></nav></header>
+    <main id="main">
+      <section class="case-hero">
+        <article>
+          <p class="case-eyebrow">{p.eyebrow}</p>
+          <h1>{p.name}</h1><p class="case-headline">{p.headline}</p><p class="case-intro">{p.intro}</p>
+          <div class="case-role"><h2>{p.roleTitle}</h2><p>{p.role}</p>{p.body.map(paragraph => <p>{paragraph}</p>)}<p class="case-stack">{p.stack}</p></div>
+        </article>
+        <div class="case-gallery"><ScreenGallery product={product} lang={lang} /><p class="case-source-note">{p.screenNote}</p></div>
+      </section>
+      <section class="case-flow"><div><p class="case-eyebrow">{lang === 'ko' ? '백엔드 설계' : 'BEHIND THE SCREENS'}</p><h2>{p.flowTitle}</h2></div><div><ol>{p.flow.map((step, i) => <li><span>0{i + 1}</span>{step}</li>)}</ol><p>{p.review}</p></div></section>
+      <footer class="case-footer"><a href={`${home}#${p.deskKey}`}>← {lang === 'ko' ? '작업실로 돌아가기' : 'Return to the studio'}</a><a href={productPath(otherProduct, lang)}>{otherProduct === 'curizm' ? 'Curizm' : 'Mindsight'} ↗</a></footer>
+    </main>
+  </body>
+</html>
+<style>
+  @font-face { font-family:DM; src:url('/fonts/dm-sans-regular.ttf'); font-display:swap; }
+  @font-face { font-family:Instrument; src:url('/fonts/instrument-serif-regular.ttf'); font-display:swap; }
+  :global(body) { margin:0; background:#eeeee5; color:#333e32; font-family:DM,'Wanted Sans Variable',sans-serif; -webkit-font-smoothing:antialiased; }
+  :global(*) { box-sizing:border-box; }
+  :global(a) { color:inherit; text-decoration:none; }
+  :global(button) { font:inherit; }
+  :global(a:focus-visible) { outline:2px solid #ad6d48; outline-offset:5px; }
+  .case-skip { position:absolute; top:12px; left:12px; padding:12px; background:#f8f8ef; transform:translateY(-150%); z-index:3; }
+  .case-skip:focus { transform:none; }
+  .case-header { max-width:1480px; margin:auto; padding:30px 5%; display:flex; justify-content:space-between; align-items:center; gap:25px; font-size:13px; border-bottom:1px solid #d2d7c7; }
+  .case-header nav { display:flex; gap:30px; color:#68745f; }
+  main { max-width:1480px; margin:auto; }
+  .case-hero { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:7%; padding:70px 5% 65px; }
+  .case-eyebrow { color:#78836b; font:10px/1.8 'Courier New','Wanted Sans Variable',monospace; letter-spacing:1.5px; }
+  h1 { font:clamp(68px,8vw,120px)/1.05 Instrument,'Wanted Sans Variable',serif; margin:22px 0; font-weight:400; }
+  .case-headline { font-size:26px; line-height:1.4; max-width:510px; margin-bottom:20px; }
+  .case-intro { max-width:510px; font-size:16px; line-height:1.85; color:#65735a; }
+  .case-role { border-top:1px solid #d2d7c7; padding-top:22px; margin-top:35px; }
+  .case-role h2 { font-size:18px; font-weight:400; }
+  .case-role p { font-size:13px; line-height:1.9; color:#68745f; }
+  .case-role .case-stack { font:10px/1.9 'Courier New','Wanted Sans Variable',monospace; margin-top:25px; }
+  .case-gallery { padding:30px 28px; border:1px solid #d2d7c7; border-radius:8px; background:#e3e7da; }
+  .case-source-note { font-size:11px; line-height:1.7; color:#6c785f; text-align:center; margin:22px 0 0; }
+  .case-flow { border-top:1px solid #d2d7c7; margin:0 5%; padding:45px 0 65px; display:grid; grid-template-columns:1fr 1fr; gap:7%; }
+  .case-flow h2 { font:36px/1.25 Instrument,'Wanted Sans Variable',serif; margin:10px 0 25px; max-width:400px; font-weight:400; }
+  .case-flow ol { list-style:none; padding:0; margin:0; }
+  .case-flow li { padding:14px 0; border-bottom:1px solid #d2d7c7; font-size:14px; }
+  .case-flow li span { font:10px 'Courier New',monospace; color:#879078; margin-right:20px; }
+  .case-flow p { font-size:13px; line-height:1.8; color:#68745f; }
+  .case-footer { display:flex; justify-content:space-between; gap:20px; padding:30px 5%; border-top:1px solid #d2d7c7; font-size:13px; }
+  :global(html[lang=ko]) .case-headline { font-size:24px; }
+  :global(html[lang=ko]) .case-flow h2 { font-family:DM,'Wanted Sans Variable',sans-serif; font-size:30px; }
+  @media(max-width:800px) {
+    .case-header { padding:22px; font-size:11px; gap:12px; }
+    .case-header nav { gap:16px; }
+    .case-hero { display:flex; flex-direction:column; padding:38px 22px; gap:30px; }
+    .case-hero article { display:contents; }
+    h1 { font-size:74px; margin:0; }
+    .case-eyebrow { margin:0; font-size:9px; }
+    .case-headline { font-size:24px; margin:0; }
+    .case-intro { margin:0; font-size:14px; }
+    .case-gallery { order:1; width:100%; padding:24px 18px; }
+    .case-role { order:2; margin:0; }
+    .case-flow { display:block; margin:0 22px; padding:25px 0 40px; }
+    .case-flow h2 { font-size:32px; }
+    .case-footer { padding:25px 22px; font-size:11px; }
+  }
+  @media(max-width:360px) { h1 { font-size:62px; } .case-header { padding:20px 16px; } .case-header nav { gap:10px; } .case-gallery { padding-inline:12px; } }
+</style>
