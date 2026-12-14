@@ -25,7 +25,7 @@
 .is-raining .rain-fall { animation-play-state:running; }
 .is-raining { --sky-top:#839f9e;--sky-bottom:#c7cbb4; }
 .is-raining.evening { --sky-top:#263e4b;--sky-bottom:#7e9291; }
-.is-raining .timber-art .day-only,.is-raining .window-moon { display:none; }
+.is-raining .timber-art .day-only,.timber-world.is-raining .window-moon { display:none; }
 .motion-paused .rain-fall { animation-play-state:paused; }
 .motion-paused .lamp-shade { transform:none!important; }
 .timber-scene .steam { opacity:.4;animation:coffee-steam 5s ease-in-out infinite; }
