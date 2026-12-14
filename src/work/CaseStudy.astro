@@ -9,7 +9,6 @@ interface Props { id: WorkId; lang: Lang }
 const { id, lang } = Astro.props;
 const ko = lang === 'ko';
 const study = studyFor(id, lang);
-const home = ko ? '/ko/' : '/';
 const index = workIds.indexOf(id);
 const next = studyFor(workIds[(index + 1) % workIds.length], lang);
 const product = isProduct(id) ? productFor(id, lang) : undefined;

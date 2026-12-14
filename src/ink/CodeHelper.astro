@@ -5,29 +5,15 @@
 // history was backed up first and restored after. His own scores and practice time are not shown.
 import { Image } from 'astro:assets';
 import Layout from '../work/LegacyCase.astro';
-import { copy } from './content';
 import problemShot from './assets/codehelper/problem.jpg';
 
 interface Props {
   home?: string;
   other?: string;
 }
-const { home = '/', other = '/ko/' } = Astro.props;
-const t = copy.en;
+const { home = '/' } = Astro.props;
 
-const facts = [
-  ['Role', 'Product design, the spec and the API contract. Codex built the backend and Claude the frontend, from my briefs.'],
-  ['Period', 'November 2026'],
-  ['Runs on', 'My PC only. No account, nothing online.'],
-  ['Built with', 'Python 3.12, FastAPI, SQLite, React, TypeScript, Monaco, Ollama with gpt-oss:20b'],
-];
 
-const figures = [
-  ['75', 'built-in problems, written in our own words'],
-  ['16', 'topics'],
-  ['8', 'written briefs for Codex'],
-  ['0', 'accounts or cloud services'],
-];
 
 // What help costs, as the app charges it (SPEC.md, "Scoring")
 const prices = [

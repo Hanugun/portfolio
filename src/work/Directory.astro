@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import WorkShell from './WorkShell.astro';
 import type { Lang } from '../ink/content';
-import { directoryUrl, groups, studyFor, workIds, workUrl } from './catalog';
+import { groups, studyFor, workIds, workUrl } from './catalog';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ko = lang === 'ko';
