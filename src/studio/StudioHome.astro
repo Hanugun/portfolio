@@ -7,8 +7,10 @@ import customer from '../ink/assets/orta-customer.png';
 import codeShot from '../ink/assets/codehelper/problem.jpg';
 import portrait from '../ink/assets/portrait.jpg';
 import patronTV from '../ink/assets/patron-tv-home.jpg';
+import curizmPlayer from '../ink/assets/curizm-player.png';
+import mindsightMood from '../ink/assets/mindsight-mood-wheel.png';
+import filmCover from '../ink/assets/film-tenz.jpg';
 import sceneSource from './timber.svg?raw';
-import leonidSource from './leonid.svg?raw';
 import { featuresCopy, systemsFor } from './features-copy';
 import CommandPalette from './CommandPalette.astro';
 import { studioCopy, projectsFor, projectKeys, catalogueFor } from './copy';
@@ -30,6 +32,11 @@ const home = lang === 'en' ? '/' : '/ko/';
 const other = lang === 'en' ? '/ko/' : '/';
 const catalogue = catalogueFor(lang);
 const patronThumbnail = await getImage({ src: patronTV, width: 540, format: 'webp' });
+const [curizmThumbnail, mindsightThumbnail, filmThumbnail] = await Promise.all([
+  getImage({ src: curizmPlayer, width: 400, format: 'webp' }),
+  getImage({ src: mindsightMood, width: 400, format: 'webp' }),
+  getImage({ src: filmCover, width: 480, format: 'webp' }),
+]);
 const [todayImg, saleImg, customerImg, codeImg, portraitImg] = await Promise.all([
   getImage({ src: today, width: 640, format: 'webp' }),
   getImage({ src: sale, width: 640, format: 'webp' }),
@@ -38,10 +45,15 @@ const [todayImg, saleImg, customerImg, codeImg, portraitImg] = await Promise.all
   getImage({ src: portrait, width: 440, format: 'webp' }),
 ]);
 const screenshots = [todayImg, saleImg, customerImg];
+const projectPreviews = { orta: saleImg, art: curizmThumbnail, film: filmThumbnail, code: codeImg, mindsight: mindsightThumbnail, patron: patronThumbnail, bio: portraitImg };
 const escape = (s: string) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const sceneStrings: Record<string, string> = {
   PATRON_SCREEN: patronThumbnail.src, PLAY_VINYL: f.playVinyl,
-  CHARACTER_LABEL: f.characterLabel, NOTE_SPEC: f.noteSpec, NOTE_TESTS: f.noteTests,
+  ORTA_SCREEN: saleImg.src, CURIZM_SCREEN: curizmThumbnail.src, MINDSIGHT_SCREEN: mindsightThumbnail.src, FILM_SCREEN: filmThumbnail.src,
+  CURIZM_TYPE: lang === 'ko' ? '미술관 오디오 가이드' : 'MUSEUM AUDIO',
+  LISTEN_ART: lang === 'ko' ? '작품을 듣고,' : 'Listen to the art.', ASK_CURI: lang === 'ko' ? 'Curi에게 질문하기.' : 'Ask Curi.',
+  AUDIO_GUIDE: lang === 'ko' ? '오디오 가이드' : 'AUDIO GUIDE',
+  NOTE_SPEC: f.noteSpec, NOTE_TESTS: f.noteTests,
   SCENE_TITLE: t.sceneTitle, SCENE_DESCRIPTION: t.sceneDescription,
   SCENE_CAPTION: t.sceneCaption, NAME_ART: projects.art.name, NAME_BIO: projects.bio.name, NAME_FILM: projects.film.name,
   ...Object.fromEntries(projectKeys.map(key => [`LABEL_${key.toUpperCase()}`, `${projects[key].n} · ${projects[key].name} — ${projects[key].object}`])),
@@ -56,7 +68,19 @@ const systemDiagram = `<g class="systems-overlay" aria-hidden="true">
   <text x="750" y="218" class="blueprint-note" text-anchor="middle">${escape(f.xrayNote)}</text>
   ${systems.map(note => `<g class="system-card object" data-project="${note.key}" role="button" tabindex="-1" aria-label="${escape(projects[note.key].name + ': ' + note.title)}" aria-describedby="system-steps-${note.key}" transform="translate(${note.x} ${note.y})"><desc id="system-steps-${note.key}">${escape(note.flow.join('. '))}</desc><rect width="${note.width}" height="127" rx="4"/><path d="M0 30H${note.width}" stroke="#8bb8a5" stroke-opacity=".35"/><text x="14" y="20" class="system-name">${projects[note.key].n} / ${escape(projects[note.key].name)} ↗</text><text x="14" y="51" class="system-title">${escape(note.title)}</text>${note.flow.map((step,i) => `<text x="14" y="${74+i*19}" class="system-step">${escape(step)}</text>`).join('')}</g>`).join('')}
   </g>`;
-const scene = sceneSource.replace('__LEONID__', leonidSource).replace('__SYSTEMS__', systemDiagram).replace(/__([A-Z_]+)__/g, (_, key) => escape(sceneStrings[key] ?? ''))
+// Resting captions make the projects discoverable without hovering. Native links
+// retain the same case-study fallbacks as the objects themselves.
+const captionSpecs = [
+  { key: 'orta' as const, x: 287, y: 789, w: 178, h: 28, title: 'Orta', detail: lang === 'ko' ? '오프라인 POS' : 'Offline POS' },
+  { key: 'art' as const, x: 1281, y: 341, w: 232, h: 18, title: 'Curizm', detail: lang === 'ko' ? '미술관 오디오 가이드' : 'Museum audio guides' },
+  { key: 'film' as const, x: 22, y: 642, w: 236, h: 28, title: 'History of Esports', detail: '' },
+  { key: 'code' as const, x: 586, y: 449, w: 266, h: 27, title: 'CodeHelper', detail: lang === 'ko' ? '로컬 코딩 연습' : 'Local coding practice' },
+  { key: 'mindsight' as const, x: 1301, y: 757, w: 177, h: 44, title: 'Mindsight', detail: lang === 'ko' ? '감정 기록 · Jia AI' : 'Mood check-in · Jia AI' },
+  { key: 'patron' as const, x: 1301, y: 591, w: 218, h: 24, title: 'Patron', detail: lang === 'ko' ? 'TV 아트 갤러리' : 'Art on the big screen' },
+  { key: 'bio' as const, x: 29, y: 728, w: 176, h: 27, title: projects.bio.name, detail: '' },
+];
+const projectCaptions = captionSpecs.map(({key, x, y, w, h, title, detail}) => `<a class="object room-caption${h === 44 ? ' stacked-caption' : ''}${h === 18 ? ' slim-caption' : ''}" data-project="${key}" href="${escape(projects[key].url)}" tabindex="0" aria-label="${escape(projects[key].name)}" transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="3"/><text x="9" y="${h === 18 ? 12 : 18}"><tspan class="caption-number">${projects[key].n}</tspan><tspan dx="7">${escape(title)}</tspan>${detail && h !== 44 ? `<tspan class="caption-detail" dx="7">/ ${escape(detail)}</tspan>` : ''}</text>${h === 44 ? `<text x="9" y="33" class="caption-detail">${escape(detail)}</text>` : ''}<text x="${w-12}" y="${h === 18 ? 12 : 18}" text-anchor="middle" class="caption-arrow">↗</text></a>`).join('');
+const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJECT_CAPTIONS__', projectCaptions).replace(/__([A-Z_]+)__/g, (_, key) => escape(sceneStrings[key] ?? ''))
   .replace('</defs>', '</defs><g class="timber-art">').replace('<g class="systems-overlay"', '</g><g class="systems-overlay"')
   .replace('GOOD RECORDS. GOOD IDEAS.', escape(f.recordNote));
 ---
@@ -117,7 +141,7 @@ const scene = sceneSource.replace('__LEONID__', leonidSource).replace('__SYSTEMS
       <footer class="studio-dock">
         <div class="dock-intro">{lang === 'ko' ? '물건을 골라' : 'PICK AN OBJECT.'}<br />{lang === 'ko' ? '이야기를 살펴보세요.' : 'FIND ITS STORY.'}</div>
         <nav class="timber-index" id="project-index" aria-label={t.index}>
-          {projectKeys.map(key => <a href={projects[key].url} data-project={key}><span class="project-number">{projects[key].n}</span><span>{projects[key].name}</span><span class="mobile-object">{projects[key].object}</span><span class="mobile-arrow" aria-hidden="true">↗</span></a>)}
+          {projectKeys.map(key => <a href={projects[key].url} data-project={key}><span class:list={['project-preview', `project-preview-${key}`]} aria-hidden="true"><img src={projectPreviews[key].src} width={projectPreviews[key].attributes.width} height={projectPreviews[key].attributes.height} alt="" loading="lazy" /></span><span class="project-number">{projects[key].n}</span><span>{projects[key].name}</span><span class="mobile-object">{projects[key].object}</span><span class="mobile-arrow" aria-hidden="true">↗</span></a>)}
         </nav>
         <div class="dock-utilities">
           <a href={lang === 'ko' ? '/ko/work/' : '/work/'} data-project="work">{f.allWork} ↗</a>

@@ -16,8 +16,6 @@
 <filter id="shadow" x="-12%" y="-12%" width="130%" height="136%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#263529" flood-opacity=".17"/></filter>
 <clipPath id="window"><rect x="329" y="132" width="838" height="492"/></clipPath>
 <clipPath id="tv-screen"><rect x="1235" y="379" width="324" height="182" rx="2"/></clipPath>
-<clipPath id="print"><rect x="1306" y="151" width="182" height="147"/></clipPath>
-<clipPath id="clapper-stripes"><rect x="39" y="520" width="139" height="20" rx="1"/></clipPath>
 </defs>
 <rect x="-4000" y="-4000" width="9600" height="4000" fill="var(--ceiling)"/>
 <rect x="-4000" y="1000" width="9600" height="4000" fill="var(--floor-front)"/>
@@ -714,26 +712,7 @@
 <ellipse cx="244" cy="429" rx="4" ry="2" fill="#3d4c39" />
 <text x="37" y="419" font-size="3.8" fill="#f1dfb4" >33</text>
 <text x="217" y="419" font-size="3.8" fill="#f1dfb4" >45</text></g>
-<a class="object" data-project="film" href="__HREF_FILM__" tabindex="0" aria-label="__LABEL_FILM__"><title>__LABEL_FILM__</title>
-<rect x="26" y="496" width="161" height="132" rx="0" fill="transparent" />
-<ellipse cx="108" cy="627" rx="85" ry="5" fill="#1f2e23" opacity=".13"/>
-<rect x="41" y="540" width="135" height="88" rx="2" fill="#3e5142" stroke="#2d4336" stroke-width="1"/>
-<rect x="39" y="520" width="139" height="20" rx="1" fill="#dbd8b9" />
-<g clip-path="url(#clapper-stripes)">
-<path d="M42 520h17l-12 20h-17Z" fill="#3c5140" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M76 520h17l-12 20h-17Z" fill="#3c5140" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M110 520h17l-12 20h-17Z" fill="#3c5140" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M144 520h17l-12 20h-17Z" fill="#3c5140" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-<ellipse cx="45" cy="535" rx="2" ry="2" fill="#a5aa85" />
-<text x="54" y="560" font-size="6.3" fill="#e1d8b2" letter-spacing=".7">HISTORY OF ESPORTS</text>
-<path d="M53 572L164 572" fill="none" stroke="#9fa687" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
-<text x="54" y="583" font-size="4.5" fill="#abb494" letter-spacing=".8">SCENE</text>
-<text x="108" y="583" font-size="4.5" fill="#abb494" letter-spacing=".8">TAKE</text>
-<path d="M102 575L102 617" fill="none" stroke="#91a284" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" />
-<text x="57" y="611" font-size="17" fill="#ded6b0" font-family="Georgia,serif">01</text>
-<text x="111" y="611" font-size="17" fill="#ded6b0" font-family="Georgia,serif">07</text>
-</a>
+
 <rect x="201" y="541" width="12" height="88" rx="1" fill="#bca179" stroke="#202c252c" stroke-width=".8"/>
 <path d="M204 546L204 625" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
 <path d="M204 551L210 551" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
@@ -748,23 +727,33 @@
 <path d="M240 546L244 546" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
 <path d="M240 621L244 621" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
 <text x="244.0" y="593.66" font-size="5.5" fill="#e5d4b4" text-anchor="middle" letter-spacing="1.2" transform="rotate(-90 244.0 593.66)">FFMPEG</text>
-<text x="24" y="678" font-size="7" fill="var(--quiet-text)" letter-spacing="1.7">GOOD RECORDS. GOOD IDEAS.</text>
-<path d="M24 689L161 689" fill="none" stroke="var(--quiet-text)" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+<text x="24" y="705" font-size="7" fill="var(--quiet-text)" letter-spacing="1.7">GOOD RECORDS. GOOD IDEAS.</text>
+<path d="M24 716L161 716" fill="none" stroke="var(--quiet-text)" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
 </g>
+<a class="object" data-project="film" href="__HREF_FILM__" tabindex="0" aria-label="__LABEL_FILM__"><title>__LABEL_FILM__</title>
+<!-- Official thumbnail of the public documentary linked by the portfolio. -->
+<rect x="22" y="480" width="236" height="151" rx="3" fill="#293b32" stroke="#91a182" stroke-width="1.5"/>
+<image x="29" y="487" width="222" height="125" href="__FILM_SCREEN__" preserveAspectRatio="xMidYMid slice"/>
+<text x="33" y="624" font-size="8" letter-spacing="1" fill="#e8dfc5">HISTORY OF ESPORTS</text>
+<g transform="translate(218 601)">
+<rect width="34" height="29" rx="1" fill="#354b3b" stroke="#d6d7ba" stroke-width=".6"/>
+<path d="M0 0H34V7H0Z" fill="#ddd8bd"/><path d="M4 0L0 7M15 0L11 7M26 0L22 7" stroke="#394c3c" stroke-width="4"/>
+<text x="17" y="21" font-size="6" text-anchor="middle" fill="#e4ddc5">TAKE 01</text>
+</g>
+</a>
 <a class="object" data-project="art" href="__HREF_ART__" tabindex="0" aria-label="__LABEL_ART__"><title>__LABEL_ART__</title>
-<rect x="1281" y="124" width="232" height="220" rx="2" fill="#29372b" opacity=".12" transform="translate(4 5)"/>
-<rect x="1281" y="124" width="232" height="220" rx="1" fill="var(--wood-dark)" />
-<rect x="1286" y="129" width="222" height="210" rx="0" fill="var(--wood)" />
-<rect x="1292" y="135" width="210" height="198" rx="0" fill="var(--art-mat)" />
-<rect x="1306" y="151" width="182" height="147" rx="0" fill="#657e6c" />
-<g clip-path="url(#print)">
-<ellipse cx="1428" cy="195" rx="25" ry="25" fill="#c5a16a" />
-<path d="M1300 244Q1333 206 1378 250T1495 224V303H1300Z" fill="#31594e" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M1299 277Q1345 235 1400 278T1501 262V306H1299Z" fill="#ab7957" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M1299 291Q1358 267 1427 293T1498 284V306H1299Z" fill="#c39468" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-<text x="1306" y="317" font-size="7.4" fill="#65715c" >C U R I Z M</text>
-<text x="1487" y="317" font-size="5.1" fill="#7d8068" text-anchor="end">01 / 07</text>
+<rect x="1281" y="124" width="232" height="212" rx="2" fill="#29372b" opacity=".14" transform="translate(4 5)"/>
+<rect x="1281" y="124" width="232" height="212" rx="2" fill="var(--wood-dark)"/>
+<rect x="1287" y="130" width="220" height="200" fill="var(--wood)"/>
+<rect x="1293" y="136" width="208" height="188" fill="#eee9db"/>
+<image x="1302" y="141" width="82.5" height="180" href="__CURIZM_SCREEN__" preserveAspectRatio="xMidYMid meet"/>
+<path d="M1395 148V320" stroke="#d2cebf" stroke-width=".7"/>
+<text x="1405" y="165" font-size="13" font-weight="600" fill="#263b33">Curizm</text>
+<text x="1405" y="186" font-size="8" fill="#657269">__CURIZM_TYPE__</text>
+<g transform="translate(1407 206)" fill="none" stroke="#e76f4e" stroke-width="2.2" stroke-linecap="round"><path d="M0 9V20M6 4V25M12 0V29M18 7V22M24 3V26M30 9V20M36 5V24M42 10V19M48 7V22M54 2V27M60 9V20"/></g>
+<text x="1405" y="261" font-size="8" fill="#475e50">__LISTEN_ART__</text>
+<text x="1405" y="276" font-size="8" fill="#475e50">__ASK_CURI__</text>
+<text x="1405" y="318" font-size="7.4" fill="#536c59">02 / __AUDIO_GUIDE__ ↗</text>
 </a>
 <a class="object" data-project="patron" href="__HREF_PATRON__" tabindex="0" aria-label="__LABEL_PATRON__"><title>__LABEL_PATRON__</title>
 <rect x="1219" y="365" width="356" height="220" rx="6" fill="#22372b" opacity=".15" transform="translate(3 5)"/>
@@ -846,6 +835,7 @@
 <path d="M16-73L50-101" fill="none" stroke="#c2c590" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity=".48"/>
 <path d="M-9-68L-37-85" fill="none" stroke="#c2c590" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity=".48"/>
 </g>
+<g class="desk-lamp" transform="translate(65 0)">
 <ellipse cx="444" cy="759" rx="60" ry="10" fill="#4e5140" opacity=".12"/>
 <ellipse cx="444" cy="750" rx="45" ry="9" fill="var(--lamp-dark)" />
 <ellipse cx="444" cy="748" rx="44" ry="8" fill="var(--lamp)" />
@@ -861,31 +851,15 @@
 <path d="M418 570L354 786H556L479 570Z" fill="#fdd58a" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="night-only" opacity=".055"/>
 <ellipse cx="453" cy="696" rx="239" ry="202" fill="url(#lamplight)" class="night-only" pointer-events="none"/>
 <path d="M444 753Q464 771 518 751" fill="none" stroke="var(--cord)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
-<a class="object" data-project="orta" href="__HREF_ORTA__" tabindex="0" aria-label="__LABEL_ORTA__"><title>__LABEL_ORTA__</title>
-<rect x="274" y="654" width="101" height="111" rx="0" fill="transparent" />
-<ellipse cx="322" cy="757" rx="52" ry="8" fill="#514e37" opacity=".17"/>
-<path d="M301 686L296 650L344 654L348 689Z" fill="#dfd7b5" stroke="#8b9679" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M304 660L336 662" fill="none" stroke="#8e9b80" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M304 665L336 667" fill="none" stroke="#8e9b80" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M304 670L336 672" fill="none" stroke="#8e9b80" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M304 678L323 679" fill="none" stroke="#8e9b80" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M286 679H350L365 749Q366 756 357 757H283Q275 757 277 749Z" fill="var(--device-dark)" stroke="#3d5841" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M292 686H345L351 724H288Z" fill="#789575" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M296 690H340L345 718H293Z" fill="#b1c29a" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<text x="299" y="700" font-size="5.5" fill="#506b51" letter-spacing="1">ORTA</text>
-<path d="M298 706L339 706" fill="none" stroke="#7c9675" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M298 711L324 711" fill="none" stroke="#7c9675" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
-<rect x="292" y="730" width="10" height="3.5" rx="0.7" fill="#a7b990" />
-<rect x="308" y="730" width="10" height="3.5" rx="0.7" fill="#a7b990" />
-<rect x="324" y="730" width="10" height="3.5" rx="0.7" fill="#a7b990" />
-<rect x="292" y="736" width="10" height="3.5" rx="0.7" fill="#a7b990" />
-<rect x="308" y="736" width="10" height="3.5" rx="0.7" fill="#a7b990" />
-<rect x="324" y="736" width="10" height="3.5" rx="0.7" fill="#a7b990" />
-<rect x="292" y="742" width="10" height="3.5" rx="0.7" fill="#a7b990" />
-<rect x="308" y="742" width="10" height="3.5" rx="0.7" fill="#a7b990" />
-<rect x="324" y="742" width="10" height="3.5" rx="0.7" fill="#a7b990" />
-<rect x="345" y="733" width="8" height="14" rx="1" fill="#719276" />
-<path d="M283 753L358 753" fill="none" stroke="#95aa82" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+</g>
+<a class="object" data-project="orta" href="__HREF_ORTA__" tabindex="0" aria-label="__LABEL_ORTA__" transform="translate(60 0)"><title>__LABEL_ORTA__</title>
+<ellipse cx="311" cy="781" rx="77" ry="8" fill="#2b3c30" opacity=".18"/>
+<path d="M301 727H328L340 766L364 776H254L288 765Z" fill="var(--monitor-stand)" stroke="#586d54" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M261 776H359" stroke="#a9b28e" stroke-width="2"/>
+<g transform="matrix(1 0 -.06 1 252 470)">
+<rect x="-5" y="-5" width="154" height="283" rx="14" fill="#26372f" stroke="#84917b" stroke-width="1.5"/>
+<image width="144" height="272.9" href="__ORTA_SCREEN__" preserveAspectRatio="xMidYMid meet"/>
+</g>
 </a>
 <path d="M565 764H1050L1071 811H545Z" fill="var(--mat-edge)" stroke="#9caa7f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M574 769H1041L1058 806H559Z" fill="var(--mat)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
@@ -895,51 +869,37 @@
 <a class="object" data-project="code" href="__HREF_CODE__" tabindex="0" aria-label="__LABEL_CODE__"><title>__LABEL_CODE__</title>
 <rect x="586" y="482" width="430" height="259" rx="7" fill="#263b2e" opacity=".16" transform="translate(3 4)"/>
 <rect x="586" y="482" width="430" height="259" rx="7" fill="var(--monitor-case)" stroke="var(--screen-rim)" stroke-width="2.4"/>
-<rect x="598" y="494" width="406" height="224" rx="2" fill="#1e3930" />
-<rect x="598" y="494" width="406" height="25" rx="2" fill="#244035" />
-<ellipse cx="610" cy="506" rx="1.8" ry="1.8" fill="#c99e6a" />
-<ellipse cx="618" cy="506" rx="1.8" ry="1.8" fill="#cbb97c" />
-<ellipse cx="626" cy="506" rx="1.8" ry="1.8" fill="#7f9f7b" />
-<text x="639" y="508" font-size="5.8" fill="#b6c29f" letter-spacing=".7">CodeHelper</text>
-<text x="989" y="508" font-size="5.1" fill="#849e81" text-anchor="end">main.py</text>
-<path d="M721 523L721 700" fill="none" stroke="#5e765c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
-<text x="612" y="536" font-size="5" fill="#8ba384" letter-spacing="1.4">PRACTICE</text>
-<text x="612" y="557" font-size="7.3" fill="#d7d8b3" >Top K Frequent</text>
-<text x="612" y="570" font-size="7.3" fill="#d7d8b3" >Elements</text>
-<path d="M612 591L689 591" fill="none" stroke="#8ba484" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity=".74"/>
-<path d="M612 598L700 598" fill="none" stroke="#8ba484" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity=".74"/>
-<path d="M612 605L677 605" fill="none" stroke="#8ba484" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity=".74"/>
-<path d="M612 618L691 618" fill="none" stroke="#8ba484" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity=".74"/>
-<path d="M612 625L700 625" fill="none" stroke="#8ba484" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity=".74"/>
-<path d="M612 632L666 632" fill="none" stroke="#8ba484" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity=".74"/>
-<rect x="611" y="658" width="87" height="20" rx="2" fill="#49664d" />
-<text x="654" y="670" font-size="5" fill="#d0d8ad" text-anchor="middle" letter-spacing="1.2">RUN TESTS</text>
-<text x="733" y="536.0" font-size="4.3" fill="#67876e" font-family="monospace">1</text>
-<path d="M750 534.0L859 534.0" fill="none" stroke="#b8c798" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<text x="733" y="547.7" font-size="4.3" fill="#67876e" font-family="monospace">2</text>
-<path d="M760 545.7L913 545.7" fill="none" stroke="#d5b583" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<text x="733" y="559.4" font-size="4.3" fill="#67876e" font-family="monospace">3</text>
-<path d="M770 557.4L868 557.4" fill="none" stroke="#8eb29e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<text x="733" y="571.1" font-size="4.3" fill="#67876e" font-family="monospace">4</text>
-<path d="M770 569.1L944 569.1" fill="none" stroke="#b4bf83" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<text x="733" y="582.8" font-size="4.3" fill="#67876e" font-family="monospace">5</text>
-<path d="M770 580.8L832 580.8" fill="none" stroke="#c49e79" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<text x="733" y="594.5" font-size="4.3" fill="#67876e" font-family="monospace">6</text>
-<path d="M760 592.5L908 592.5" fill="none" stroke="#7baba0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<text x="733" y="606.2" font-size="4.3" fill="#67876e" font-family="monospace">7</text>
-<path d="M770 604.2L884 604.2" fill="none" stroke="#b9c893" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<text x="733" y="617.9" font-size="4.3" fill="#67876e" font-family="monospace">8</text>
-<path d="M780 615.9L867 615.9" fill="none" stroke="#d1b280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<text x="733" y="629.6" font-size="4.3" fill="#67876e" font-family="monospace">9</text>
-<path d="M770 627.6L929 627.6" fill="none" stroke="#9cb999" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<text x="733" y="641.3" font-size="4.3" fill="#67876e" font-family="monospace">10</text>
-<path d="M760 639.3L863 639.3" fill="none" stroke="#97aa78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<text x="733" y="653.0" font-size="4.3" fill="#67876e" font-family="monospace">11</text>
-<path d="M760 651.0L822 651.0" fill="none" stroke="#caa27d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<text x="733" y="664.7" font-size="4.3" fill="#67876e" font-family="monospace">12</text>
-<path d="M750 662.7L795 662.7" fill="none" stroke="#c5cfa0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M747 685L990 685" fill="none" stroke="#617e61" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
-<text x="751" y="699" font-size="5" fill="#a8bf8e" letter-spacing="1.1">✓  ALL TESTS PASSED</text>
+<!-- Representative practice session: documented problem, real example inputs and executable Python. -->
+<rect x="598" y="494" width="406" height="224" rx="2" fill="#0f141d"/>
+<rect x="598" y="494" width="406" height="23" rx="2" fill="#171f2b"/>
+<rect x="607" y="501" width="10" height="10" rx="2" fill="#628df0"/>
+<text x="612" y="509" font-size="7" text-anchor="middle" fill="white">⌘</text>
+<text x="624" y="509" font-size="9" font-weight="600" fill="#edf1f7">CodeHelper</text>
+<circle cx="917" cy="506" r="2" fill="#57c7a0"/><text x="924" y="509" font-size="6.5" fill="#a8b8c8">Local AI ready</text>
+<text x="609" y="534" font-size="11.5" font-weight="600" fill="#f1f3f7">Top K Frequent Elements</text>
+<rect x="609" y="541" width="35" height="12" rx="5" fill="#493d24"/><text x="626.5" y="549.5" font-size="6" text-anchor="middle" fill="#ebcb82">Medium</text>
+<text x="652" y="549" font-size="6.5" fill="#9baac1">Arrays &amp; Hashing</text>
+<path d="M598 561H1004M752 561V718" stroke="#2a3444" stroke-width=".7"/>
+<text x="609" y="576" font-size="7.5" fill="#c6d5ea">DESCRIPTION</text>
+<text x="609" y="592" font-size="7" fill="#a8b8ce">Return the k most frequent</text>
+<text x="609" y="604" font-size="7" fill="#a8b8ce">elements in nums.</text>
+<rect x="607" y="615" width="136" height="48" rx="3" fill="#171f2c"/>
+<text x="614" y="628" font-size="6.7" fill="#9eb3ce" font-family="monospace">nums = [7,4,7,9,4,7,2]</text>
+<text x="614" y="641" font-size="6.7" fill="#9eb3ce" font-family="monospace">k = 2</text>
+<text x="614" y="654" font-size="7" fill="#6bd3b0" font-family="monospace">Output: [7, 4]</text>
+<rect x="609" y="677" width="131" height="21" rx="3" fill="#1f5546"/>
+<text x="674.5" y="691" font-size="7" text-anchor="middle" fill="#a8e5cc">REFERENCE = BRUTE FORCE</text>
+<text x="763" y="576" font-size="7" fill="#a6b9d5" font-family="monospace">Python 3</text>
+<g font-family="monospace" font-size="9">
+<text x="764" y="596" fill="#d8bbf7">from <tspan fill="#dde6ee">collections</tspan> import <tspan fill="#dde6ee">Counter</tspan></text>
+<text x="764" y="612" fill="#88b7f4">def <tspan fill="#e6d38d">top_k</tspan><tspan fill="#dce5ec">(nums, k):</tspan></text>
+<text x="764" y="628" xml:space="preserve" fill="#dce5ec">  counts = Counter(nums)</text>
+<text x="764" y="644" xml:space="preserve" fill="#d8bbf7">  return <tspan fill="#dce5ec">[n for n, _ in</tspan></text>
+<text x="764" y="660" xml:space="preserve" fill="#dce5ec">    counts.most_common(k)]</text>
+</g>
+<path d="M760 671H996" stroke="#2a3444"/>
+<text x="765" y="686" font-size="8.3" fill="#70d0a8">✓  Case 1   [7, 4]        PASS</text>
+<text x="765" y="702" font-size="8.3" fill="#70d0a8">✓  Case 2   [-3]          PASS</text>
 <ellipse cx="801" cy="730" rx="2" ry="2" fill="#b7c7a0" />
 <g class="engineering-note" transform="rotate(-2 950 739)">
 <rect x="902" y="725" width="99" height="31" rx="1" fill="#293d2e" opacity=".15" transform="translate(2 2)"/>
@@ -1029,8 +989,7 @@
 <path d="M50 775L128 767L122 798L35 809Z" fill="#ded6b2" stroke="#a4a58a" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M128 767L197 779L180 808L122 798Z" fill="#e5dbb8" stroke="#a4a58a" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M128 769L123 798" fill="none" stroke="#9ca58b" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M59 781L113.0 774" fill="none" stroke="#8c9a80" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
-<path d="M56 785L112.2 778" fill="none" stroke="#8c9a80" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+<text x="54" y="783" font-size="6.2" fill="#425d47" transform="rotate(-7 54 783)">Leonid Tsoy</text>
 <path d="M53 789L111.4 782" fill="none" stroke="#8c9a80" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
 <path d="M50 793L110.6 786" fill="none" stroke="#8c9a80" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
 <path d="M47 797L109.8 790" fill="none" stroke="#8c9a80" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
@@ -1054,26 +1013,22 @@
 <path d="M1053 717L1057 690" fill="none" stroke="#756747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M1047 716L1041 694" fill="none" stroke="#a8734f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 <a class="object" data-project="mindsight" href="__HREF_MINDSIGHT__" tabindex="0" aria-label="__LABEL_MINDSIGHT__"><title>__LABEL_MINDSIGHT__</title>
-<ellipse cx="1220" cy="808" rx="72" ry="5" fill="#4e513b" opacity=".12"/>
-<path d="M1156 776H1270L1286 805H1170Z" fill="#4d634c" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M1156 772H1271L1287 801H1171Z" fill="#849274" stroke="#4c654b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M1163 773L1176 797H1281" fill="none" stroke="#b3bf95" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M1261 775L1273 798" fill="none" stroke="#4f6a4c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-<ellipse cx="1221" cy="784" rx="13" ry="6" fill="#a5b38d" />
-<path d="M1215 784Q1221 789 1227 784" fill="none" stroke="#718a65" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
-<ellipse cx="1217" cy="782" rx="1" ry="0.5" fill="#718a65" />
-<ellipse cx="1225" cy="782" rx="1" ry="0.5" fill="#718a65" />
-<text x="1197" y="796" font-size="4.8" fill="#d3d8ad" letter-spacing="1.1">MINDSIGHT</text>
+<ellipse cx="1231" cy="809" rx="62" ry="6" fill="#293d32" opacity=".18"/>
+<path d="M1212 765H1248L1257 799L1275 809H1185L1206 798Z" fill="#8a987f" stroke="#586f58" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="1178" y="595" width="106" height="210" rx="12" fill="#273c34" stroke="#a3af94" stroke-width="1.4"/>
+<image x="1185" y="601" width="92" height="200.7" href="__MINDSIGHT_SCREEN__" preserveAspectRatio="xMidYMid meet"/>
+<path d="M1219 599H1242" stroke="#65776a" stroke-width="2" stroke-linecap="round"/>
 </a>
-__LEONID__
+<g class="studio-chair" transform="translate(-205 0)" aria-hidden="true">
+<ellipse cx="743" cy="992" rx="132" ry="7" fill="#263c30" opacity=".12"/>
+<path d="M611 963V905Q612 882 635 881H850Q875 882 875 905V963Q875 976 862 976H624Q611 976 611 963Z" fill="var(--chair-dark)" stroke="#576d51" stroke-width="2" stroke-linejoin="round"/>
+<path d="M620 960V907Q621 890 642 890H843Q865 890 866 907V960Q866 967 858 967H629Q620 967 620 960Z" fill="var(--chair)"/>
+<path d="M632 899Q740 889 854 900M630 927Q741 915 855 927M630 955Q741 943 855 956" fill="none" stroke="#b5bb91" stroke-width="1.1" opacity=".35"/>
+<path d="M601 965V928M885 965V928" fill="none" stroke="var(--wood-dark)" stroke-width="7" stroke-linecap="round"/>
+<path d="M743 977V988M694 994L743 987L793 994" fill="none" stroke="var(--hardware)" stroke-width="5" stroke-linecap="round"/>
+</g>
 <rect x="-4000" y="0" width="9600" height="1000" rx="0" fill="#9e967e" filter="url(#paper)" opacity=".032" pointer-events="none" style="mix-blend-mode:multiply"/>
 <ellipse cx="807" cy="695" rx="792" ry="550" fill="url(#ambient)" class="night-only" pointer-events="none"/>
 <rect x="-4000" y="-4000" width="9600" height="9000" fill="url(#vignette)" class="night-only" pointer-events="none"/>
-<g class="pin" data-project="film" transform="translate(187 539)" aria-hidden="true"><circle class="pin-halo" r="21"/><circle class="pin-disc" r="11.5"/><text text-anchor="middle" y="3">03</text></g>
-<g class="pin" data-project="art" transform="translate(1511 332)" aria-hidden="true"><circle class="pin-halo" r="21"/><circle class="pin-disc" r="11.5"/><text text-anchor="middle" y="3">02</text></g>
-<g class="pin" data-project="patron" transform="translate(1570 365)" aria-hidden="true"><circle class="pin-halo" r="21"/><circle class="pin-disc" r="11.5"/><text text-anchor="middle" y="3">06</text></g>
-<g class="pin" data-project="orta" transform="translate(366 675)" aria-hidden="true"><circle class="pin-halo" r="21"/><circle class="pin-disc" r="11.5"/><text text-anchor="middle" y="3">01</text></g>
-<g class="pin" data-project="code" transform="translate(1014 490)" aria-hidden="true"><circle class="pin-halo" r="21"/><circle class="pin-disc" r="11.5"/><text text-anchor="middle" y="3">04</text></g>
-<g class="pin" data-project="bio" transform="translate(207 773)" aria-hidden="true"><circle class="pin-halo" r="21"/><circle class="pin-disc" r="11.5"/><text text-anchor="middle" y="3">07</text></g>
-<g class="pin" data-project="mindsight" transform="translate(1288 773)" aria-hidden="true"><circle class="pin-halo" r="21"/><circle class="pin-disc" r="11.5"/><text text-anchor="middle" y="3">05</text></g>
+__PROJECT_CAPTIONS__
 __SYSTEMS__</svg>

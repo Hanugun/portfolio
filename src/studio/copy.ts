@@ -50,7 +50,7 @@ const en = {
   object: 'OBJECT',
   closer: 'A CLOSER LOOK',
   sceneTitle: "Leonid’s timber and vinyl studio",
-  sceneDescription: 'Leonid sits at his desk in a front-facing Seoul studio, wearing headphones beside his CodeHelper monitor. Engineering notebooks, a History of Esports sleeve and a handwritten development note make the room his own. The illustrated Leonid and open notebook reveal his bio; seven project objects and the project index open the portfolio stories.',
+  sceneDescription: 'A front-facing Seoul studio displaying Leonid’s work: the real Orta sales screen on a countertop terminal, Curizm’s museum audio guide in a wall frame, a History of Esports documentary thumbnail on the shelf, a CodeHelper practice session on the monitor, the real Mindsight mood wheel on a phone, and Patron’s real TV interface. Named captions identify every project. An open notebook and the presence card introduce Leonid.',
   sceneCaption: 'A SMALL STUDIO. MANY POSSIBILITIES.',
   shotTabs: ['Today', 'New sale', 'Customer'],
   shotAlts: ['Orta Today screen: sales, received cash and customer debt totals', 'Orta New sale screen: products and checkout', 'Orta customer balance and transaction history'],
@@ -88,7 +88,7 @@ const ko: StudioCopy = {
   switchDay: '낮의 조명으로 바꾸기', switchEvening: '저녁의 조명으로 바꾸기', pauseMotion: '배경 애니메이션 멈추기',
   playMotion: '배경 애니메이션 다시 재생', back: '책상으로 돌아가기', close: '프로젝트를 닫고 책상으로 돌아가기',
   object: '물건', closer: '자세히 살펴보기', sceneTitle: '레오니드의 나무와 레코드 작업실',
-  sceneDescription: '남산이 보이는 서울 작업실에서 헤드폰을 쓴 레오니드가 CodeHelper 모니터를 향해 앉아 있습니다. 개발 노트, History of Esports 커버와 개발 과정 메모가 놓여 있습니다. 레오니드 캐릭터와 펼친 수첩은 소개를, 일곱 프로젝트 물건과 아래 목록은 각 프로젝트 이야기를 엽니다.',
+  sceneDescription: '남산이 보이는 작업실에 레오니드의 프로젝트가 놓여 있습니다. 카운터 단말기의 실제 Orta 판매 화면, 벽 액자의 Curizm 미술관 오디오 가이드, 선반의 History of Esports 다큐멘터리 썸네일, 모니터의 CodeHelper 코딩 연습 화면, 휴대폰의 실제 Mindsight 감정 휠, 실제 Patron TV 화면입니다. 이름표로 각 프로젝트를 구분하며, 펼친 수첩과 소개 카드는 레오니드의 소개를 엽니다.',
   sceneCaption: '작은 작업실, 다양한 가능성.', shotTabs: ['오늘', '새 판매', '고객'],
   shotAlts: ['Orta 오늘 화면: 판매, 수금, 신규 외상 합계', 'Orta 새 판매 화면: 상품과 결제', 'Orta 고객 잔액과 거래 내역'],
   shotCaption: '데모 데이터를 사용한 실제 앱 화면입니다. UI는 러시아어와 우즈베크어입니다.',
@@ -110,7 +110,7 @@ export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
   const korean = lang === 'ko';
   return {
     orta: {
-      n: '01', name: 'Orta', object: korean ? '휴대용 판매 단말기' : 'THE HANDHELD TERMINAL',
+      n: '01', name: 'Orta', object: korean ? '카운터 POS 단말기' : 'THE COUNTERTOP POS',
       type: korean ? '독립 제품 / 2026' : 'INDEPENDENT PRODUCT / 2026', title: 'Orta',
       intro: korean ? '좋은 소프트웨어는 일상을 따라갑니다. 인터넷이 끊겨도요.' : 'Good software should keep up with real life. Even when the internet doesn’t.',
       body: c.work.orta.body,
@@ -128,7 +128,7 @@ export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
       link: korean ? 'Curizm 사례 연구 읽기' : 'Explore Curizm', caption: korean ? 'Curizm 실제 제품 디자인' : 'Original Curizm product designs',
     },
     film: {
-      n: '03', name: korean ? '다큐멘터리' : 'Film studio', object: korean ? '영화 슬레이트' : 'THE CLAPPERBOARD',
+      n: '03', name: korean ? '다큐멘터리' : 'Film studio', object: korean ? 'History of Esports 다큐멘터리' : 'HISTORY OF ESPORTS',
       type: korean ? '개인 프로젝트 / 2026' : 'PERSONAL EXPERIMENT / 2026', title: 'History of Esports',
       intro: korean ? '한 대의 PC에서 돌아가는 영화 스튜디오.' : 'A film studio. On one PC.',
       body: korean ? 'AI 에이전트 팀이 프로 e스포츠 선수의 다큐멘터리를 조사하고, 내레이션을 만들고, 편집하고, 검토합니다. 대부분의 작업은 로컬 모델이 처리합니다. 저는 이야기를 고르고 규칙을 정한 뒤 완성된 영화를 봅니다.' : 'A team of AI agents researches, narrates, edits and checks documentaries about pro esports players. Local models do most of the work. I choose the story, set the rules and review the finished film.',
@@ -146,7 +146,7 @@ export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
       link: korean ? '사례 연구 읽기 (영어)' : 'Open the case study', caption: korean ? '실제 CodeHelper 문제 화면' : 'A real CodeHelper problem screen',
     },
     mindsight: {
-      n: '05', name: 'Mindsight', object: korean ? '감정 일지' : 'THE MOOD JOURNAL',
+      n: '05', name: 'Mindsight', object: korean ? '감정 기록 앱' : 'THE MOOD CHECK-IN APP',
       type: korean ? 'NODAMEN / 2021–2024' : 'NODAMEN / 2021–2024', title: 'Mindsight',
       intro: korean ? '잠시 멈추고, 내 마음을 돌아보는 시간.' : 'Pause. Check in. Find a little perspective.',
       body: c.work.nodamen.mindsight.body,
