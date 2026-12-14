@@ -92,8 +92,8 @@ const screenshots = {
   .project-gold { --accent: var(--gold); }
   .project-red { --accent: var(--red); }
   .project-number { font: 800 2rem/1 var(--font-display); border-top: 8px solid var(--accent); padding-top: 12px; }
-  .project-description { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
-  .project-description h2 { font-size: clamp(1.8rem, 3.3vw, 3rem); }
+  .project-description { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .project-description h2 { max-width: 100%; overflow-wrap: anywhere; font-size: clamp(1.8rem, 3.3vw, 3rem); }
   .project-description h2 a { text-decoration-color: var(--accent); text-decoration-thickness: .07em; }
   .project-evidence { font-weight: 700; }
   .project-tools { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--key-2); font-size: .875rem; }
@@ -113,8 +113,9 @@ const screenshots = {
     .project-phone img { max-height: 360px; }
   }
   @media (max-width: 479px) {
-    .project-entry { column-gap: 16px; }
-    .project-picture, .project-type { grid-column: 1 / -1; }
+    .project-entry { grid-template-columns: minmax(0, 1fr); }
+    .project-number { width: 40px; }
+    .project-picture, .project-type { grid-column: auto; }
     .directory-contact .btn { width: 100%; }
   }
 </style>
