@@ -170,6 +170,9 @@ body.work-paper{font-size:15px;line-height:1.65;background:var(--paper);color:va
 .engineering-notebook .line-n{font:400 24px WorkSerif,serif}
 .engineering-notebook .two{gap:8%}
 .engineering-notebook .pt-race-n{font-weight:400}
+/* Prefer a Hangul font for Korean labels; some system monospace faces claim
+   glyph coverage but render missing-glyph boxes instead of falling back. */
+:root:lang(ko){--work-mono:'Wanted Sans Variable','Wanted Sans',system-ui,sans-serif}
 :lang(ko) .work-directory-hero h1{font-family:WorkSans,'Wanted Sans Variable',sans-serif;font-size:clamp(43px,5.8vw,78px);line-height:1.2;letter-spacing:-3px}
 :lang(ko) .work-directory-hero h1 em{font-style:normal}
 :lang(ko) :is(.directory-colophon h2,.section-heading h2,.contribution-section h2,.private-blueprint h2){font-family:WorkSans,'Wanted Sans Variable',sans-serif;font-size:clamp(26px,3vw,35px);line-height:1.4;word-break:keep-all;letter-spacing:-1px}
