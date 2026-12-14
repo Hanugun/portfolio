@@ -22,18 +22,21 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   let synced = new Set<string>();
   let toastTimer: number;
   let previousNotesFocus: HTMLElement | null = null;
-  try {
+  function mergeSaved() { try {
     const saved = JSON.parse(localStorage.getItem(storageKey) ?? '{}');
     if (Array.isArray(saved.sales)) {
-      const ids = new Set<string>();
-      sales = saved.sales.filter((s: Sale) => s && typeof s.id === 'string' && s.amount === 1960000 && typeof s.created === 'string' && !ids.has(s.id) && !!ids.add(s.id));
+      const ids = new Set(sales.map(s => s.id));
+      sales = [...sales, ...saved.sales.filter((s: Sale) => s && typeof s.id === 'string' && s.amount === 1960000 && typeof s.created === 'string' && !ids.has(s.id) && !!ids.add(s.id))];
     }
-    if (Array.isArray(saved.synced)) synced = new Set(saved.synced.filter((id: unknown) => typeof id === 'string' && sales.some(s => s.id === id)));
-  } catch { /* The desk also works without browser storage. */ }
+    if (Array.isArray(saved.synced)) saved.synced.forEach((id: unknown) => { if (typeof id === 'string' && sales.some(s => s.id === id)) synced.add(id); });
+  } catch { /* The desk also works without browser storage. */ } }
+  mergeSaved();
   function persist() {
+    mergeSaved();
     try { localStorage.setItem(storageKey, JSON.stringify({ sales, synced: [...synced] })); return true; }
     catch { return false; }
   }
+  window.addEventListener('storage', event => { if (event.key === storageKey) { mergeSaved(); renderLedger(); } });
   function fit() {
     const scale = Math.min(root.clientWidth / 1440, root.clientHeight / 960);
     $('desk').style.setProperty('--scale', String(scale));
@@ -83,6 +86,7 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
     toast(say('One request. One sale.','요청 하나, 판매 하나.'), say('The repeated command ID was already recorded.','같은 명령 ID가 이미 기록되어 있습니다.'));
   });
   $('connect').addEventListener('click', () => {
+    mergeSaved();
     online = !online;
     if (online) sales.forEach(s => synced.add(s.id));
     persist(); renderLedger();
