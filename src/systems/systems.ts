@@ -7,6 +7,12 @@ const { s } = t;
 const panels = [...lab.querySelectorAll<HTMLElement>('[data-experiment]')];
 const links = [...lab.querySelectorAll<HTMLAnchorElement>('[data-experiment-link]')];
 
+document.querySelector<HTMLAnchorElement>('.skip-link')!.addEventListener('click', event => {
+  event.preventDefault();
+  lab.focus({ preventScroll: true });
+  lab.scrollIntoView({ block: 'start' });
+});
+
 function selectExperiment() {
   const requested = location.hash.slice(1) as Experiment;
   const id = experimentIds.includes(requested) ? requested : 'orta';

@@ -36,7 +36,7 @@ const casePath = (id: string) => `${lang === 'ko' && (id === 'curizm' || id === 
       <a class="lab-brand" href={home}><span class="brand-mark" aria-hidden="true">lt<span> /</span></span> Leonid Tsoy</a>
       <nav aria-label={s('Navigation', '탐색')}><a class="back-link" href={home}>← <span>{t.back}</span></a><a class="language-link" href={path(other)} lang={other} hreflang={other} data-language>{lang === 'ko' ? 'EN' : '한국어'}</a></nav>
     </header>
-    <main id="main" data-lab data-lang={lang}>
+    <main id="main" tabindex="-1" data-lab data-lang={lang}>
       <section class="lab-hero" aria-labelledby="lab-title">
         <div><p class="eyebrow">{t.eyebrow}</p><h1 id="lab-title">{t.titleA}<br /><em>{t.titleB}</em></h1><p class="hero-intro">{t.intro}</p></div>
         <div class="lab-seal" aria-hidden="true"><div class="seal-record"><span>lt /</span></div><p>SYSTEMS LAB<span>01 — 04 / INTERACTIVE</span></p></div>
