@@ -10,7 +10,8 @@
 .product-capture { height:500px; display:flex; align-items:center; justify-content:center; }
 .product-capture img { display:block; height:100%; width:auto; max-width:100%; object-fit:contain; box-shadow:0 10px 32px #344a4214; }
 .screen-gallery figcaption { font:11px/1.7 DM,'Wanted Sans Variable',sans-serif; text-align:center; min-height:38px; max-width:390px; margin:16px auto 0; color:#65745d; }
-.screen-options { display:flex; justify-content:center; gap:7px; flex-wrap:wrap; margin-top:14px; }
+.screen-options { display:none; justify-content:center; gap:7px; flex-wrap:wrap; margin-top:14px; }
+.has-screen-gallery .screen-options { display:flex; }
 .screen-options button { display:flex; align-items:center; justify-content:center; gap:7px; min-height:44px; padding:9px 13px; border:1px solid #bbc5ae; border-radius:5px; background:transparent; font:11px/1.4 DM,'Wanted Sans Variable',sans-serif; color:#53664a; cursor:pointer; }
 .screen-options button span { font:9px 'Courier New',monospace; opacity:.65; }
 .screen-options button[aria-pressed=true] { background:#415b49; color:#fffcec; border-color:#415b49; }

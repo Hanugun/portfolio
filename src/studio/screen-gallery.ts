@@ -1,5 +1,6 @@
 // Delegation also works for galleries cloned from the desk's drawer templates.
 const requests = new WeakMap<HTMLElement, number>();
+document.documentElement.classList.add('has-screen-gallery');
 document.addEventListener('click', async event => {
   const button = (event.target as Element).closest<HTMLButtonElement>('[data-screen-src]');
   const gallery = button?.closest<HTMLElement>('[data-screen-gallery]');
