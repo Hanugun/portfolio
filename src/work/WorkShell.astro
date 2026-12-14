@@ -1,6 +1,6 @@
 ---
 import type { Lang } from '../ink/content';
-import { directoryUrl, workUrl, type WorkId } from './catalog';
+import { directoryUrl, workUrl, isProduct, studyFor, type WorkId } from './catalog';
 import '../ink/ink.css';
 import './work.css';
 import portrait from '../ink/assets/portrait.jpg';
@@ -8,6 +8,7 @@ interface Props { lang: Lang; title: string; description: string; id?: WorkId }
 const { lang, title, description, id } = Astro.props;
 const ko = lang === 'ko';
 const home = ko ? '/ko/' : '/';
+const studioTarget = id && isProduct(id) ? `${home}#${studyFor(id, lang).desk}` : home;
 const otherLang = ko ? 'en' : 'ko';
 const path = id ? workUrl(id, lang) : directoryUrl(lang);
 const other = id ? workUrl(id, otherLang) : directoryUrl(otherLang);
@@ -45,7 +46,7 @@ const other = id ? workUrl(id, otherLang) : directoryUrl(otherLang);
     <header class="work-header work-wrap">
       <a class="work-brand" href={home}><span class="work-monogram" aria-hidden="true">lt.</span><span>Leonid Tsoy<small>{ko ? '엔지니어의 작업실' : 'An engineer’s studio'}</small></span></a>
       <nav aria-label={ko ? '주요 메뉴' : 'Main navigation'}>
-        <a class="studio-return" href={home}><span aria-hidden="true">↖</span> {ko ? '작업실' : 'The studio'}</a>
+        <a class="studio-return" href={studioTarget}><span aria-hidden="true">↖</span> {ko ? '작업실' : 'The studio'}</a>
         <a href={directoryUrl(lang)} aria-current={!id ? 'page' : undefined}>{ko ? '작업' : 'Work'}<span class="nav-dot" aria-hidden="true"></span></a>
         <a class="work-language" href={other} lang={otherLang} hreflang={otherLang}>{ko ? 'EN' : '한국어'}</a>
       </nav>
