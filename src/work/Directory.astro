@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import WorkShell from './WorkShell.astro';
+import type { Lang } from '../ink/content';
+import { directoryUrl, groups, studyFor, workIds, workUrl } from './catalog';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const studies = workIds.map(id => studyFor(id, lang));
+---
+<WorkShell lang={lang} title={ko ? '작업' : 'Selected work'} description={ko ? '실제로 쓰이는 제품, 로컬 AI 시스템, 학습 도구. Leonid Tsoy의 여덟 프로젝트와 그 뒤의 설계 결정을 소개합니다.' : 'Eight products, learning tools and local AI systems by Leonid Tsoy. Real screens, clear responsibilities and the engineering decisions behind them.'}>
+  <div class="work-wrap">
+    <header class="work-directory-hero"><div><p class="work-eyebrow">{ko ? '작업실 아카이브 / 01—08' : 'The studio archive / 01—08'}</p><h1>{ko ? <>쓰이는 제품.<br /><em>그 뒤의 설계.</em></> : <>Built to be used.<br /><em>Made with care.</em></>}</h1></div><div class="directory-intro"><span class="archive-mark" aria-hidden="true">↙</span><p>{ko ? '매장에서 쓰는 소프트웨어부터 PC 한 대의 AI 스튜디오까지. 실제 화면과 설계 결정으로 들여다보는 여덟 가지 작업입니다.' : 'From software on the shop floor to an AI studio on one PC. Eight projects, with the real screens and considered decisions behind them.'}</p><a href={`${ko ? '/ko/' : '/'}#bio`}>{ko ? '만드는 사람에 대해' : 'A little about the maker'} <span aria-hidden="true">↗</span></a></div></header>
+    <section class="work-collection" aria-labelledby="collection-title" data-work-directory>
+      <div class="collection-toolbar"><h2 class="work-eyebrow" id="collection-title">{ko ? '작업 목록' : 'Selected work'}</h2><div class="collection-filters" role="group" aria-label={ko ? '작업 분류' : 'Filter work'}>{Object.entries(groups[lang]).map(([key, label]) => <button type="button" data-work-filter={key} aria-pressed={key === 'all'}>{label}<span>{key === 'all' ? studies.length : studies.filter(study => study.group === key).length}</span></button>)}</div><p class="collection-count" role="status" aria-live="polite" data-work-count data-en="projects" data-ko="개 프로젝트">08 {ko ? '개 프로젝트' : 'projects'}</p></div>
+      <ol class="work-grid">
+        {studies.map((study, i) => <li class:list={['work-card', { 'work-card-featured': i === 0 }]} data-work-group={study.group}>
+          <article aria-labelledby={`title-${study.id}`}>
+            <a class:list={['work-card-visual', `card-visual-${study.id}`]} href={workUrl(study.id, lang)} tabindex="-1" aria-hidden="true">
+              <div class="card-visual-label"><span>{String(i + 1).padStart(2, '0')} / {study.name}</span><span>{study.period}</span></div>
+              {study.captures[0] ? <Image src={study.captures[0].image} alt="" widths={[480, 960]} sizes={i === 0 ? '(max-width: 760px) 90vw, 50vw' : '(max-width: 650px) 90vw, 45vw'} loading={i === 0 ? 'eager' : 'lazy'} /> : <div class="card-process"><span>POST <i>↗</i> PLAN</span><span>VOICE <i>↘</i> FILM</span><small>{ko ? '비공개 프로젝트 · 문서화된 작업 흐름' : 'Private project · documented workflow'}</small></div>}
+              <span class="card-open" aria-hidden="true">↗</span>
+            </a>
+            <div class="work-card-copy"><p class="work-eyebrow">{study.category}</p><h3 id={`title-${study.id}`}><a href={workUrl(study.id, lang)}>{study.name}<span aria-hidden="true">↗</span></a></h3><p class="card-summary">{study.summary}</p><p class="card-evidence"><span aria-hidden="true">↳</span>{study.evidence}</p><ul class="work-tags" aria-label={ko ? '사용 기술' : 'Built with'}>{study.stack.slice(0, 4).map(tool => <li>{tool}</li>)}</ul><a class="work-read" href={workUrl(study.id, lang)}>{ko ? '프로젝트 노트 읽기' : 'Read the project notes'}<span class="sr">: {study.name}</span> <span aria-hidden="true">↗</span></a></div>
+          </article>
+        </li>)}
+      </ol>
+      <noscript><p class="directory-no-script">{ko ? '모든 프로젝트가 표시됩니다. 제목을 선택해 상세 글을 읽으세요.' : 'All projects are shown. Choose a title to read the study.'}</p></noscript>
+    </section>
+    <aside class="directory-colophon"><p class="work-eyebrow">{ko ? '작업실에서 남기는 메모' : 'A note from the studio'}</p><h2>{ko ? '좋은 설계는 디테일에 남습니다.' : 'The interesting part is in the details.'}</h2><p>{ko ? '직접 맡은 역할과 에이전트가 구현한 부분을 구분하고, 공개할 수 있는 실제 화면을 담았습니다. 더 깊은 이야기가 궁금하다면 연락해 주세요.' : 'Each study separates my contribution from the work of coding agents, and shows real screens where they can be shared. If something sparks a question, I’d love to talk.'}</p><a class="work-button" href={`${ko ? '/ko/' : '/'}#contact`}>{ko ? '이야기 나누기' : 'Start a conversation'} <span aria-hidden="true">↗</span></a></aside>
+  </div>
+</WorkShell>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-work-directory]').forEach(directory => {
+    const buttons = directory.querySelectorAll<HTMLButtonElement>('[data-work-filter]');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      let count = 0;
+      directory.querySelectorAll<HTMLElement>('[data-work-group]').forEach(card => {
+        const visible = button.dataset.workFilter === 'all' || card.dataset.workGroup === button.dataset.workFilter;
+        card.hidden = !visible; if (visible) count++;
+      });
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      const status = directory.querySelector<HTMLElement>('[data-work-count]')!;
+      status.textContent = `${String(count).padStart(2, '0')} ${document.documentElement.lang === 'ko' ? status.dataset.ko : status.dataset.en}`;
+    }));
+    directory.classList.add('filters-ready');
+  });
+</script>

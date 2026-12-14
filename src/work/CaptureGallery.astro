@@ -1,0 +1,43 @@
+---
+import { getImage } from 'astro:assets';
+import type { Study } from './catalog';
+import type { Lang } from '../ink/content';
+interface Props { study: Study; lang: Lang }
+const { study, lang } = Astro.props;
+const ko = lang === 'ko';
+const shots = await Promise.all(study.captures.map(async shot => ({ ...shot, optimized: await getImage({ src: shot.image, width: Math.min(shot.image.width, 1440), format: 'webp' }) })));
+const first = shots[0];
+---
+{first && <section class:list={['work-capture', { 'work-capture-phone': study.id === 'orta' }]} data-work-gallery aria-label={`${study.name} — ${ko ? '화면 갤러리' : 'Image gallery'}`}>
+  <div class="capture-toolbar"><span><i aria-hidden="true"></i>{study.id === 'history-of-esports' ? (ko ? '공개된 작품' : 'From the studio') : (ko ? '제품 노트' : 'Product notes')}</span><span data-capture-count>01 / {String(shots.length).padStart(2, '0')}</span></div>
+  <figure>
+    <a class="capture-stage" data-capture-full href={first.optimized.src} target="_blank" rel="noopener" aria-label={ko ? '이미지를 새 탭에서 크게 보기' : 'Open full-size image in a new tab'}><img data-capture-image src={first.optimized.src} width={first.optimized.attributes.width} height={first.optimized.attributes.height} alt={first.alt} fetchpriority="high" /><span class="capture-zoom" aria-hidden="true">↗</span></a>
+    <figcaption data-capture-caption aria-live="polite">{first.note}</figcaption>
+  </figure>
+  {shots.length > 1 && <div class="capture-options" role="group" aria-label={ko ? '화면 선택' : 'Choose a screen'}>
+    {shots.map((shot, i) => <button type="button" aria-pressed={i === 0} data-capture-src={shot.optimized.src} data-capture-alt={shot.alt} data-capture-note={shot.note} data-capture-number={`${String(i + 1).padStart(2, '0')} / ${String(shots.length).padStart(2, '0')}`}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{shot.label}</button>)}
+  </div>}
+  <noscript>{shots.slice(1).map(shot => <figure><img src={shot.optimized.src} width={shot.optimized.attributes.width} height={shot.optimized.attributes.height} alt={shot.alt} loading="lazy" /><figcaption>{shot.note}</figcaption></figure>)}</noscript>
+</section>}
+<script>
+  const galleryRequests = new WeakMap<HTMLElement, number>();
+  document.querySelectorAll<HTMLElement>('[data-work-gallery]').forEach(gallery => {
+    gallery.classList.add('gallery-ready');
+    gallery.addEventListener('click', async event => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('[data-capture-src]');
+      const image = gallery.querySelector<HTMLImageElement>('[data-capture-image]');
+      if (!button || !image || button.getAttribute('aria-pressed') === 'true') return;
+      const token = (galleryRequests.get(gallery) ?? 0) + 1;
+      galleryRequests.set(gallery, token);
+      const next = new Image(); next.src = button.dataset.captureSrc!;
+      try { await next.decode(); } catch { return; }
+      if (galleryRequests.get(gallery) !== token) return;
+      image.src = next.src; image.alt = button.dataset.captureAlt ?? '';
+      gallery.querySelector<HTMLAnchorElement>('[data-capture-full]')!.href = next.src;
+      image.width = next.naturalWidth; image.height = next.naturalHeight;
+      gallery.querySelector('[data-capture-caption]')!.textContent = button.dataset.captureNote!;
+      gallery.querySelector('[data-capture-count]')!.textContent = button.dataset.captureNumber!;
+      gallery.querySelectorAll('[data-capture-src]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    });
+  });
+</script>

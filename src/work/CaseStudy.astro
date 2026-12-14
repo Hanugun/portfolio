@@ -1,0 +1,42 @@
+---
+import type { Lang } from '../ink/content';
+import { links } from '../ink/content';
+import WorkShell from './WorkShell.astro';
+import CaptureGallery from './CaptureGallery.astro';
+import { directoryUrl, studyFor, workIds, workUrl, isProduct, type WorkId } from './catalog';
+import { productFor } from '../studio/products';
+interface Props { id: WorkId; lang: Lang }
+const { id, lang } = Astro.props;
+const ko = lang === 'ko';
+const study = studyFor(id, lang);
+const home = ko ? '/ko/' : '/';
+const index = workIds.indexOf(id);
+const next = studyFor(workIds[(index + 1) % workIds.length], lang);
+const product = isProduct(id) ? productFor(id, lang) : undefined;
+const hasNotebook = Astro.slots.has('default');
+---
+<WorkShell lang={lang} title={study.name} description={study.summary} id={id}>
+  <article class="work-study">
+    <div class="work-wrap">
+      <nav class="case-breadcrumb" aria-label={ko ? '현재 위치' : 'Breadcrumb'}><a href={directoryUrl(lang)}>{ko ? '모든 작업' : 'All work'}</a><span aria-hidden="true">/</span><span>{study.name}</span><span class="case-edition">{String(index + 1).padStart(2, '0')} — 08</span></nav>
+      <header class="study-title"><p class="work-eyebrow">{study.category} <span> / {study.period}</span></p><h1>{study.name}<span aria-hidden="true">.</span></h1></header>
+      <div class="study-opening">
+        <div class="study-introduction"><p class="study-deck">{study.summary}</p><div class="study-evidence"><span class="work-eyebrow">{ko ? '핵심 결과' : 'At a glance'}</span><p>{study.evidence}</p></div><a class="work-button" href="#system-map">{ko ? '설계 살펴보기' : 'Inside the system'} <span aria-hidden="true">↓</span></a>
+        {id === 'pattern-table' && <a class="work-outlink" href={links.patternTable}>{ko ? '실제 앱 열기' : 'Open the live app'} ↗</a>}
+        {id === 'history-of-esports' && <a class="work-outlink" href="https://www.youtube.com/@TheHistoryOfEsports">{ko ? '공개된 영화 보기' : 'Watch the published films'} ↗</a>}
+        </div>
+        <div class="study-visual">
+          {study.captures.length ? <CaptureGallery study={study} lang={lang} /> : <div class="private-blueprint"><span class="work-eyebrow">{ko ? '비공개 프로젝트 / 작업 흐름' : 'Private project / process study'}</span><div class="blueprint-orbit" aria-hidden="true"><span>POST</span><i>→</i><span>PLAN</span><i>→</i><span>FILM</span></div><h2>{ko ? '하나의 게시물.\n하나의 제작 파이프라인.' : 'One post.\nA whole production line.'}</h2><p>{study.source}</p></div>}
+          {study.captures.length > 0 && <p class="capture-provenance">{study.source}</p>}
+        </div>
+      </div>
+      <dl class="study-facts"><div><dt>{ko ? '제가 맡은 일' : 'My contribution'}</dt><dd>{study.role}</dd></div><div><dt>{ko ? '사용 기술' : 'Built with'}</dt><dd><ul>{study.stack.map(tool => <li>{tool}</li>)}</ul></dd></div></dl>
+      <nav class="study-contents" aria-label={ko ? '이 글의 목차' : 'On this page'}><span class="work-eyebrow">{ko ? '이 글에서' : 'In this study'}</span><a href="#system-map">01 / {ko ? '시스템 흐름' : 'System map'}</a>{product && <a href="#contribution">02 / {ko ? '구현과 결정' : 'Work & decisions'}</a>}{hasNotebook && <a href="#engineering-notebook">02 / {ko ? '엔지니어링 노트' : 'Engineering notebook'}</a>}{ko && !product && <a href={`${workUrl(id, 'en')}#engineering-notebook`}>{ko ? '영어 상세 글' : 'Full notebook'} ↗</a>}</nav>
+      <section class="system-section" id="system-map" aria-labelledby="system-heading"><div class="section-heading"><p class="work-eyebrow">01 / {ko ? '설계 노트' : 'The architecture'}</p><h2 id="system-heading">{ko ? '어떻게 연결되는가' : 'How the pieces connect'}<span aria-hidden="true"> ↘</span></h2><p>{ko ? '문서에 근거한 논리적 흐름입니다. 배포 구성도가 아닙니다.' : 'A documented logical flow, not a deployment topology.'}</p></div><ol class="system-map">{study.flow.map((step, i) => <li><span class="system-node-number">{String(i + 1).padStart(2, '0')}</span><strong>{step}</strong>{i < study.flow.length - 1 && <span class="system-arrow" aria-hidden="true">→</span>}</li>)}</ol><aside class="system-principle"><span aria-hidden="true">↳</span><div><h3>{ko ? '중요한 설계 결정' : 'The decision that matters'}</h3><p>{study.principle}</p></div></aside></section>
+      {product && <section class="contribution-section" id="contribution"><div class="section-heading"><p class="work-eyebrow">02 / {ko ? '구현과 결정' : 'Work & decisions'}</p><h2>{ko ? '화면 뒤에서 한 일' : 'Behind the experience'}</h2></div><div class="contribution-prose">{product.body.map(paragraph => <p>{paragraph}</p>)}</div></section>}
+      {ko && !product && <aside class="translation-note"><p>{ko ? '이 페이지는 한국어 프로젝트 개요입니다. 설계 결정, 문제 해결 과정과 구현 세부사항은 영어 엔지니어링 노트에서 읽을 수 있습니다.' : ''}</p><a href={`${workUrl(id, 'en')}#engineering-notebook`}>영어 엔지니어링 노트 읽기 <span aria-hidden="true">↗</span></a></aside>}
+    </div>
+    {hasNotebook && <section class="engineering-notebook" id="engineering-notebook" lang="en"><div class="work-wrap notebook-heading"><p class="work-eyebrow">02 / Field notes</p><h2>The engineering notebook</h2><p>The decisions, constraints and lessons behind the system.</p></div><slot /></section>}
+  </article>
+  <nav class="study-next work-wrap" aria-label={ko ? '다음 프로젝트' : 'Next project'}><div><p class="work-eyebrow">{ko ? '다음 작업' : 'Next on the shelf'} / {String((index + 1) % workIds.length + 1).padStart(2, '0')}</p><a class="next-project" href={workUrl(next.id, lang)}>{next.name}<span aria-hidden="true">↗</span></a><p>{next.evidence}</p></div><a class="back-to-index" href={directoryUrl(lang)}>{ko ? '모든 작업' : 'Back to all work'} <span aria-hidden="true">↗</span></a></nav>
+</WorkShell>

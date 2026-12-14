@@ -1,9 +1,9 @@
 ---
-import ProductCase from '../../../studio/ProductCase.astro';
-import { productKeys } from '../../../studio/products';
+import CaseStudy from '../../../work/CaseStudy.astro';
+import { workIds } from '../../../work/catalog';
 export function getStaticPaths() {
-  return productKeys.map(product => ({ params: { product }, props: { product } }));
+  return workIds.map(product => ({ params: { product }, props: { product } }));
 }
 const { product } = Astro.props;
 ---
-<ProductCase product={product} lang="ko" />
+<CaseStudy id={product} lang="ko" />

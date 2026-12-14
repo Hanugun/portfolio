@@ -1,0 +1,61 @@
+---
+import type { Lang } from '../ink/content';
+import { directoryUrl, workUrl, type WorkId } from './catalog';
+import '../ink/ink.css';
+import './work.css';
+import portrait from '../ink/assets/portrait.jpg';
+interface Props { lang: Lang; title: string; description: string; id?: WorkId }
+const { lang, title, description, id } = Astro.props;
+const ko = lang === 'ko';
+const home = ko ? '/ko/' : '/';
+const otherLang = ko ? 'en' : 'ko';
+const path = id ? workUrl(id, lang) : directoryUrl(lang);
+const other = id ? workUrl(id, otherLang) : directoryUrl(otherLang);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3eedf" />
+    <title>{title} — Leonid Tsoy</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    {(['en', 'ko'] as const).map(locale => <link rel="alternate" hreflang={locale} href={new URL(id ? workUrl(id, locale) : directoryUrl(locale), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(id ? workUrl(id, 'en') : directoryUrl('en'), Astro.site)} />
+    <meta property="og:title" content={`${title} — Leonid Tsoy`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={id ? 'article' : 'website'} />
+    <meta property="og:url" content={new URL(path, Astro.site)} />
+    <meta property="og:locale" content={ko ? 'ko_KR' : 'en_US'} />
+    <meta property="og:site_name" content="Leonid Tsoy" />
+    <meta property="og:image" content={new URL(portrait.src, Astro.site)} />
+    <meta property="og:image:width" content={portrait.width} />
+    <meta property="og:image:height" content={portrait.height} />
+    <meta property="og:image:alt" content="Leonid Tsoy" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content={new URL(portrait.src, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/instrument-serif-regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans-regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  </head>
+  <body class="work-paper ink">
+    <a class="skip" href="#main">{ko ? '본문으로 건너뛰기' : 'Skip to content'}</a>
+    <header class="work-header work-wrap">
+      <a class="work-brand" href={home}><span class="work-monogram" aria-hidden="true">lt.</span><span>Leonid Tsoy<small>{ko ? '엔지니어의 작업실' : 'An engineer’s studio'}</small></span></a>
+      <nav aria-label={ko ? '주요 메뉴' : 'Main navigation'}>
+        <a class="studio-return" href={home}><span aria-hidden="true">↖</span> {ko ? '작업실' : 'The studio'}</a>
+        <a href={directoryUrl(lang)} aria-current={!id ? 'page' : undefined}>{ko ? '작업' : 'Work'}<span class="nav-dot" aria-hidden="true"></span></a>
+        <a class="work-language" href={other} lang={otherLang} hreflang={otherLang}>{ko ? 'EN' : '한국어'}</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="work-footer work-wrap">
+      <div><a class="footer-name" href={home}>Leonid Tsoy</a><p>{ko ? '한국에서 만드는, 실제로 쓰이는 소프트웨어.' : 'Thoughtful software, made in South Korea.'}</p></div>
+      <a href={`${home}#contact`}>{ko ? '함께 이야기해요' : 'Let’s make something useful'} <span aria-hidden="true">↗</span></a>
+      <span class="work-copyright">© 2026 · {ko ? '계속 만드는 중' : 'Always a work in progress'}</span>
+    </footer>
+    <script>import '../ink/ink';</script>
+  </body>
+</html>

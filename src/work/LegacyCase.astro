@@ -1,0 +1,7 @@
+---
+import CaseStudy from './CaseStudy.astro';
+import type { WorkId } from './catalog';
+interface Props { project: WorkId }
+const { project } = Astro.props;
+---
+<CaseStudy id={project} lang="en"><slot /></CaseStudy>

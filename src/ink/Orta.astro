@@ -2,7 +2,7 @@
 // Orta case study, "Three inks" mockup. English only for now.
 // Text follows build_portfolio.py and build_resume.py; screen notes describe what the demo screens show.
 import { Image } from 'astro:assets';
-import Layout from './Layout.astro';
+import Layout from '../work/LegacyCase.astro';
 import { copy } from './content';
 import shotSale from './assets/orta-sale.png';
 import shotToday from './assets/orta-today.png';
@@ -181,33 +181,8 @@ const record = {
   ],
 };
 ---
-<Layout t={t} home={home} other={other} project="orta" title="Orta case study | Leonid Tsoy">
+<Layout project="orta">
   <article>
-    <header class="field-gold on-field case-hero">
-      <div class="wrap fit">
-        <p class="crumb"><a href="/work/">All projects</a> / Orta</p>
-        <h1 class="case-title">Orta</h1>
-        <div class="case-top">
-          <p class="lead">An offline-first sales and inventory system</p>
-          <dl class="case-facts">
-            {facts.map(([k, v]) => (
-              <div>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <dl class="case-figures">
-          {t.work.orta.figures.map(([n, l]) => (
-            <div>
-              <dt>{n}</dt>
-              <dd>{l}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </header>
     <canvas class="tone-edge tone-edge-after" data-tone="down" data-ink="gold" data-cell="10" data-angle="45" aria-hidden="true"></canvas>
 
     <div class="wrap">
