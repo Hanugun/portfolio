@@ -10,8 +10,8 @@
 .desk-experience .back-tag span:first-child { font-size:21px; }
 .desk-experience .back-tag #back-text { font-size:12px; }
 .desk-utilities { position:absolute; top:22px; right:24px; display:flex; gap:16px; z-index:21; padding:10px 14px; background:#efe5cc; box-shadow:2px 4px 8px #27180c66; font:12px var(--sans); transform:rotate(1deg); }
-.desk-experience .desk-retry { position:absolute; top:748px; left:170px; width:260px; padding:8px; background:#e8dec4; font:11px var(--sans); transform:rotate(-7deg); box-shadow:2px 4px 5px #0003; z-index:8; }
-.desk-experience .desk-retry-result { position:absolute; top:790px; left:140px; max-width:300px; color:#f6edcf; font:11px/1.5 var(--sans); z-index:8; }
+.desk-experience .desk-retry { position:absolute; top:258px; left:170px; width:260px; padding:8px; background:#e8dec4; font:11px var(--sans); transform:rotate(-7deg); box-shadow:2px 4px 5px #0003; z-index:8; }
+.desk-experience .desk-retry-result { position:absolute; top:302px; left:170px; max-width:260px; color:#f6edcf; font:11px/1.5 var(--sans); z-index:8; }
 .desk-experience[data-lang=ko] { --hand:'Wanted Sans Variable',DeskDM,sans-serif; }
 .desk-experience[data-lang=ko] .sticky .front { font-size:21px; line-height:1.4; }
 .desk-experience[data-lang=ko] .sticky .rear { font-size:17px; line-height:1.45; }
