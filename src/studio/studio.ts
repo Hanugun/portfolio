@@ -15,7 +15,6 @@ let active: string | null = null;
 let previousFocus: HTMLElement | SVGElement | null = null;
 let transition = 0;
 let shotRequest = 0;
-let art = false;
 let paused = false;
 let pointerFrame = 0;
 
@@ -26,14 +25,6 @@ function animate(element: Element, keyframes: Keyframe[], duration: number, dela
 
 function reflectSelection() {
   document.querySelectorAll<SVGElement>('.object').forEach(object => object.classList.toggle('selected', object.dataset.project === active));
-}
-
-function syncArt() {
-  world.classList.toggle('art-second', art);
-  document.querySelector('#gallery-art')?.classList.toggle('second', art);
-  const next = document.querySelector<HTMLButtonElement>('#next-art');
-  const name = document.querySelector('#art-name');
-  if (next && name) name.textContent = `${art ? next.dataset.second : next.dataset.first} · ${art ? 2 : 1}/2`;
 }
 
 async function openProject(key: string, updateHistory = true) {
@@ -61,7 +52,6 @@ async function openProject(key: string, updateHistory = true) {
   content.scrollTop = 0;
   dialog.scrollTop = 0;
   document.querySelector('#drawer-label')!.textContent = template.dataset.label ?? '';
-  syncArt();
   if (!dialog.open) dialog.showModal();
   world.classList.add('is-inspecting');
   veil.classList.add('visible');
@@ -120,7 +110,6 @@ document.addEventListener('click', event => {
   }
   const shot = target.closest<HTMLButtonElement>('[data-shot]');
   if (shot) void changeShot(shot);
-  if (target.closest('#next-art')) { art = !art; syncArt(); }
 });
 
 document.querySelectorAll<SVGElement>('.object').forEach(object => {
@@ -132,7 +121,7 @@ document.querySelectorAll<SVGElement>('.object').forEach(object => {
 function highlight(target: EventTarget | null, enabled: boolean) {
   const project = (target as Element | null)?.closest<HTMLElement>('[data-project]');
   if (!project) return;
-  document.querySelector<SVGElement>(`.object[data-project="${project.dataset.project}"]`)?.classList.toggle('highlighted', enabled);
+  document.querySelectorAll<SVGElement>(`.object[data-project="${project.dataset.project}"]`).forEach(object => object.classList.toggle('highlighted', enabled));
 }
 document.addEventListener('pointerover', e => highlight(e.target, true));
 document.addEventListener('pointerout', e => highlight(e.target, false));

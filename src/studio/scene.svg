@@ -23,6 +23,21 @@
 <path d="M0 0L13 6 M0 12L13 18" stroke="#806e4c" stroke-opacity=".07" stroke-width=".5"/>
 </pattern>
 </defs>
+<!-- Wall-mounted Patron TV: distinct from Curizm's tabletop gallery frame. -->
+<g class="object wall-tv" role="button" tabindex="0" data-project="patron" aria-label="__LABEL_PATRON__">
+<title>__LABEL_PATRON__</title>
+<g transform="translate(130 48)">
+<rect x="8" y="12" width="290" height="187" rx="10" fill="#34473d" opacity=".2" filter="url(#softshadow)"/>
+<rect x="126" y="177" width="38" height="18" rx="3" fill="#5f6a5b"/>
+<rect width="290" height="187" rx="9" fill="#35433e" stroke="#243b30" stroke-width="2"/>
+<rect x="5" y="5" width="280" height="177" rx="6" fill="#192d28"/>
+<image href="__PATRON_SCREEN__" x="10" y="10" width="270" height="152" preserveAspectRatio="xMidYMid meet" aria-hidden="true"/>
+<path d="M10 10H280" stroke="#d8e8d4" stroke-opacity=".25"/>
+<text class="object-name" x="13" y="180" fill="#e0dfc6" font-size="19" letter-spacing=".7">Patron</text>
+<text x="224" y="177" fill="#a1b197" font-size="9" letter-spacing="1.2">TV / 06</text>
+<circle class="tv-status" cx="275" cy="175" r="2.5" fill="#bfd2a0"/>
+</g>
+</g>
 <ellipse cx="715" cy="772" rx="432" ry="83" fill="#798476" opacity=".16" filter="url(#shadow)"/>
 <polygon points="569.64,277.00 569.64,437.00 539.33,450.30 539.33,290.30" fill="#3d4b40" />
 <polygon points="509.02,277.00 539.33,290.30 539.33,450.30 509.02,437.00" fill="#515f50" />
@@ -80,16 +95,13 @@
 <path d="M105 225V144C105 112 167 117 167 154V225" fill="#f2eee2"/>
 <path d="M162 225V181L205 127V225" fill="#b6bda4"/>
 </g>
-<g class="artwork-two">
-<rect x="20" y="20" width="185" height="205" fill="#254f63"/>
-<circle cx="85" cy="91" r="43" fill="#f1c967"/>
-<path d="M20 225L108 111L205 225" fill="#b9c7c0"/>
-<path d="M98 225L158 150L205 225" fill="#df9075"/>
-</g>
 <text class="object-name" x="21" y="241" fill="#68745d" font-size="12" letter-spacing=".5">__NAME_ART__</text>
 </g>
 </g>
+</g>
 <!-- Physical button remote, deliberately unlike a phone. -->
+<g class="object" role="button" tabindex="0" data-project="patron" aria-label="__LABEL_PATRON__">
+<title>__LABEL_PATRON__</title>
 <g transform="matrix(0.8660254 0.38 -0.8660254 0.38 930 440)">
 <rect x="0" y="5" width="34" height="76" rx="15" fill="#9b9d89"/>
 <rect width="34" height="76" rx="15" fill="#f2ead5" stroke="#b9bba7"/>

@@ -107,12 +107,16 @@
 @keyframes room-dust { from { transform:translate(0,0); } to { transform:translate(14px,-22px); } }
 @keyframes room-rain { from { transform:translate(0,-14px); } to { transform:translate(-12px,26px); } }
 @media(max-width:700px) {
-  .scene { width:min(480px,calc(100vw + 65px)); height:auto; aspect-ratio:1300/920; }
+  .world { min-height:750px; }
+  .scene { top:290px; width:min(480px,calc(100vw + 65px)); height:auto; aspect-ratio:1300/920; }
   .room-rug,.room-rug-edge,.room-floor-lines { display:none; }
   .room { width:100%; height:100%; }
   .room-shelf { opacity:.24; }
   .room-window { transform:translate(-110px,45px); }
   .evening .room-shelf { opacity:.2; }
+}
+@media(max-width:700px) and (max-height:780px) {
+  .scene { top:255px; }
 }
 @media(prefers-reduced-motion:reduce) {
   .room * { animation:none !important; transition:none !important; }
