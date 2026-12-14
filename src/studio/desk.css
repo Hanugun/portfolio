@@ -46,6 +46,22 @@
 .desk-experience .notes-content .pin,.desk-experience .notes-content .halftone,.desk-experience .notes-content .registration,.desk-experience .notes-content .section-num { display:none; }
 .desk-experience .notes-content code { overflow-wrap:anywhere; font-size:.85em; }
 .desk-experience .notes-content pre { white-space:pre-wrap; }
+.desk-experience .notes-content .replay { border:1px solid #b9ae91; padding:14px; }
+.desk-experience .notes-content .replay-stage { display:grid; grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr); gap:12px; }
+.desk-experience .notes-content .lane h3 { font-size:16px; }
+.desk-experience .notes-content .state { display:block; font-size:11px; color:#476c4a; }
+.desk-experience .notes-content .state-off { color:#a34332; }
+.desk-experience .notes-content .slips { display:grid; gap:8px; }
+.desk-experience .notes-content .slip { display:grid; border:1px solid #b9ae91; padding:8px; font-size:12px; }
+.desk-experience .notes-content .slip-wait { background:#e4d49e; }
+.desk-experience .notes-content .slip-skip { border-style:dashed; }
+.desk-experience .notes-content .wire { align-self:center; font-size:10px; text-align:center; }
+.desk-experience .notes-content .replay-controls { display:flex; flex-wrap:wrap; gap:8px; }
+.desk-experience .notes-content .replay button { padding:10px; background:#e5d9bc; min-height:40px; }
+.desk-experience .notes-content .replay button:disabled { opacity:.4; }
+.desk-experience .notes-content .steps { display:flex; gap:5px; margin-top:12px; }
+.desk-experience .notes-content .steps button { flex:1; background:#cfc5aa; }
+.desk-experience .notes-content .steps button[aria-current=step] { background:#8f603d; }
 .desk-experience .notes-language { background:#e4dac1; padding:12px 15px; font-size:13px; }
 .desk-experience .notes-archive { padding:0 7% 30px; font-size:13px; }
 .desk-experience .notes-archive button { margin-right:18px; background:transparent; text-decoration:underline; padding:5px 0; }
@@ -131,5 +147,7 @@
   .desk-experience .notes-content { padding:20px 6%; font-size:14px; }
   .desk-experience .notes-content h1 { font-size:40px; }
   .desk-experience .notes-content h2 { font-size:27px; }
+  .desk-experience .notes-content .replay-stage { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .desk-experience .notes-content .wire { grid-column:1 / -1; grid-row:2; }
 }
 @media(prefers-reduced-motion:reduce) { .desk-portal,.desk-experience * { scroll-behavior:auto!important; } }

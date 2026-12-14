@@ -1,4 +1,5 @@
 import { deskAssets } from './desk-markup';
+import { startNoteReplays } from './notes-replay';
 import { deskKey, deskKeys, deskPath, projectsForDesk, roomKey, type DeskKey } from './desk-copy';
 import type { Lang } from '../ink/content';
 
@@ -22,6 +23,7 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   let synced = new Set<string>();
   let toastTimer: number;
   let previousNotesFocus: HTMLElement | null = null;
+  let stopNoteReplays = () => {};
   function mergeSaved() { try {
     const saved = JSON.parse(localStorage.getItem(storageKey) ?? '{}');
     if (Array.isArray(saved.sales)) {
@@ -100,7 +102,9 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
     const template = root.querySelector<HTMLTemplateElement>(`template[data-field-notes="${key}"]`);
     if (!template) return;
     previousNotesFocus = document.activeElement as HTMLElement;
+    stopNoteReplays();
     notesContent.replaceChildren(template.content.cloneNode(true));
+    stopNoteReplays = startNoteReplays(notesContent);
     if (ko && ['orta','film','codehelper','pattern-table','vsya-korea'].includes(key)) {
       const notice = document.createElement('p'); notice.className = 'notes-language';
       notice.textContent = '아래는 사실과 기술 세부 사항을 그대로 보존한 영어 원문입니다. 책상 위 설계 노트와 제품 설명은 한국어로 제공됩니다.';
@@ -110,7 +114,7 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
     notes.scrollTop = 0;
   }
   root.querySelector('[data-close-notes]')!.addEventListener('click', () => notes.close());
-  notes.addEventListener('close', () => { if (previousNotesFocus?.isConnected) previousNotesFocus.focus({ preventScroll:true }); });
+  notes.addEventListener('close', () => { stopNoteReplays(); if (previousNotesFocus?.isConnected) previousNotesFocus.focus({ preventScroll:true }); });
   notes.addEventListener('click', event => { if (event.target === notes) { const r = notes.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) notes.close(); } });
   $('receipt').addEventListener('click', () => openNotes());
   $('receipt').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openNotes(); } });
