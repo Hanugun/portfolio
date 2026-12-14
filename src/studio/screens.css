@@ -1,6 +1,7 @@
 .screen-gallery { width:100%; max-width:680px; margin-inline:auto; color:#394e41; }
 /* Real screen galleries size the grid row from their full content. The old
    centered flex viewer could shrink the gallery beneath its own contents. */
+.drawer-content:has(> .product-viewer) { grid-auto-rows:max-content; }
 .drawer-content > .viewer.product-viewer { display:block; min-height:max-content; padding:64px 30px 30px; overflow:visible; }
 .screen-heading { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:18px; }
 .screen-heading strong { font:24px/1.1 Instrument,'Wanted Sans Variable',serif; font-weight:400; }
