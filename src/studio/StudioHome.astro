@@ -51,7 +51,7 @@ const scene = sceneSource.replace(/__([A-Z_]+)__/g, (_, key) => escape(sceneStri
     <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/instrument-serif-regular.ttf" as="font" type="font/ttf" crossorigin />
-    {lang === 'ko' && <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
   </head>
   <body class:list={[lang === 'ko' && 'korean']}>
     <a class="studio-skip" href="#project-index">{t.skip}</a>
