@@ -10,6 +10,8 @@ let selected = 0;
 let paletteFocus: HTMLElement | null = null;
 
 function setXray(enabled: boolean) {
+  // Keep all seven notes in view even when the room itself uses a full-bleed crop.
+  world.querySelector('.timber-scene > svg')!.setAttribute('preserveAspectRatio', enabled ? 'xMidYMid meet' : 'xMidYMid slice');
   world.classList.toggle('xray', enabled);
   xrayButton.setAttribute('aria-pressed', String(enabled));
   world.querySelector('.systems-overlay')!.setAttribute('aria-hidden', String(!enabled));

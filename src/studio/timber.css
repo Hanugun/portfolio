@@ -71,6 +71,7 @@ html:not(.js) .turntable { cursor:default;pointer-events:none; }
 @keyframes vinyl-spin { to { transform:rotate(360deg); } }
 .systems-overlay { display:none; }
 .xray .systems-overlay { display:block; }
+.xray .timber-scene { background:#173a40; }
 .xray .timber-art { pointer-events:none; }
 .blueprint-heading { fill:#e8eed2;font:32px Instrument,'Wanted Sans Variable',serif; }
 .blueprint-note { fill:#b7d0bc;font-size:11px; }
@@ -103,6 +104,7 @@ html:not(.js) .turntable { cursor:default;pointer-events:none; }
 .no-script { position:relative;z-index:1; }
 
 @media(min-width:1101px) and (max-height:720px) { .world.timber-world { min-height:100svh; }.timber-room-note{display:none}.timber-header{top:14px}.studio-dock{bottom:14px} }
+@media(min-width:1101px) { .xray .studio-dock { left:auto;right:24px;translate:none; } }
 @media(max-width:1250px) { .dock-intro { display:none; }.studio-dock{gap:8px}.timber-index a{padding:12px 8px} }
 @media(max-width:1100px) {
   .world.timber-world { height:auto;min-height:100svh;overflow:visible;background:var(--wall);padding-bottom:25px; }
