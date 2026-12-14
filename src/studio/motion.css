@@ -124,6 +124,7 @@ body:has(.drawer[open]) { overflow: hidden; }
   .drawer-content > .viewer { min-height: 390px; }
   .photo-frame { height: 330px; }
   .bio-details { padding: 20px 24px 35px; }
+  .bio-details h3[id] { scroll-margin-block-start: 76px; }
   .career-list li { grid-template-columns: 1fr; gap: 7px; }
   .tools-list > div { grid-template-columns: 1fr; gap: 4px; }
   .bio-details .bio-links { flex-wrap: wrap; }
