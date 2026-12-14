@@ -39,7 +39,8 @@ export function studyFor(id: WorkId, lang: Lang): Study {
     return {
       id, name: p.name, group: 'product', category: p.eyebrow, summary: p.intro,
       evidence: id === 'curizm' ? (ko ? '4인 스타트업의 유일한 엔지니어' : 'The only engineer in a four-person startup') : (ko ? '프론트엔드 3명·디자이너 2명과 협업한 유일한 백엔드 엔지니어' : 'Sole backend engineer, alongside three frontend engineers and two designers'),
-      role: p.role, period: id === 'curizm' ? '2024–2025' : '2021–2024', stack: p.stack.split(', '), desk: p.deskKey,
+      // Commas inside a parenthesized service family belong to the same tag.
+      role: p.role, period: id === 'curizm' ? '2024–2025' : '2021–2024', stack: p.stack.split(/, (?![^()]*\))/), desk: p.deskKey,
       flow: p.flow, principle: p.review,
       captures: id === 'patron' ? [...p.screens,
         { image: patronConnect, label: ko ? 'TV 연결' : 'Connect TV', alt: ko ? 'Patron 모바일 TV 연결 화면' : 'Patron mobile screen for connecting a TV', note: ko ? '제공된 제품 기획서의 TV 연결 디자인입니다. 실제 연결 기능이 아닙니다.' : 'TV connection design from the supplied product plan, not a live connection.' },
