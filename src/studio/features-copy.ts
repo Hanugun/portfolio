@@ -2,6 +2,11 @@ import type { Lang } from '../ink/content';
 import type { ProjectKey } from './copy';
 
 const en = {
+  name: 'Leonid Tsoy', presenceLabel: 'The person behind the projects',
+  presenceRole: 'I’m a backend engineer. I like making things.',
+  seoul: 'SEOUL', seoulTime: 'Current time in Seoul',
+  characterLabel: 'Leonid at his desk — open About me',
+  noteSpec: 'SPEC → CONTRACT', noteTests: 'BUILD → TESTS',
   role: 'BACKEND ENGINEER / SOUTH KOREA', search: 'Find anything', palette: 'Command palette',
   placeholder: 'Search projects, actions, links…', commands: 'PROJECTS & ROOM CONTROLS',
   noResults: 'No matches. Try a project name or “light”.', navigate: 'Navigate', select: 'Select', dismiss: 'Close',
@@ -12,12 +17,17 @@ const en = {
   vinylOff: 'Vinyl · off', vinylOn: 'Vinyl · on', audioError: 'Audio is unavailable in this browser.',
   audioPlaying: 'Gentle synthesized audio is playing.', audioStopped: 'Audio is muted.',
   contact: 'Contact', resume: 'Résumé', language: 'Switch to Korean', allWork: 'All work',
-  room: 'WARM TIMBER & VINYL / SEOUL', roomNote: 'Good records. Quiet ideas.',
-  recordNote: 'GOOD RECORDS. GOOD IDEAS.', keyboard: 'Keyboard shortcuts',
+  room: 'LEONID’S STUDIO / SEOUL', roomNote: 'Backends. Films. Always building.',
+  recordNote: 'RU / EN / KO · MY WORKING NOTES', keyboard: 'Keyboard shortcuts',
   blueprints: 'Toggle Systems X-Ray', dayAction: 'Switch to daylight', nightAction: 'Switch to evening',
 };
 
 const ko: typeof en = {
+  name: '레오니드 최', presenceLabel: '프로젝트를 만드는 사람',
+  presenceRole: '만들기를 좋아하는 백엔드 엔지니어입니다.',
+  seoul: '서울', seoulTime: '현재 서울 시각',
+  characterLabel: '책상 앞의 레오니드 — 소개 열기',
+  noteSpec: '명세 → 계약', noteTests: '구현 → 테스트',
   role: '백엔드 엔지니어 / 대한민국', search: '빠른 검색', palette: '명령 팔레트',
   placeholder: '프로젝트, 기능, 링크 검색…', commands: '프로젝트와 작업실 기능',
   noResults: '검색 결과가 없습니다. 프로젝트 이름이나 “조명”을 입력해 보세요.', navigate: '이동', select: '선택', dismiss: '닫기',
@@ -28,8 +38,8 @@ const ko: typeof en = {
   vinylOff: '레코드 · 꺼짐', vinylOn: '레코드 · 재생 중', audioError: '이 브라우저에서는 오디오를 사용할 수 없습니다.',
   audioPlaying: '잔잔한 합성 배경음이 재생 중입니다.', audioStopped: '배경음이 꺼졌습니다.',
   contact: '연락', resume: '이력서', language: '영어로 전환', allWork: '모든 작업',
-  room: '따뜻한 나무와 레코드 / 서울', roomNote: '좋은 음악, 차분한 생각.',
-  recordNote: '좋은 음악에서 시작되는 생각.', keyboard: '키보드 단축키',
+  room: '레오니드의 작업실 / 서울', roomNote: '백엔드도, 다큐멘터리도. 계속 만드는 중.',
+  recordNote: 'RU / EN / KO · 나의 작업 노트', keyboard: '키보드 단축키',
   blueprints: '시스템 X-Ray 전환', dayAction: '낮의 조명으로 바꾸기', nightAction: '저녁의 조명으로 바꾸기',
 };
 export const featuresCopy = (lang: Lang) => lang === 'ko' ? ko : en;
@@ -49,10 +59,10 @@ export function systemsFor(lang: Lang): SystemNote[] {
       x: 240, y: 535, width: 285, line: 'M322 662V679' },
     { key: 'art', title: ko ? '작품에서 음성과 자막까지' : 'The audio generation pipeline',
       flow: ko ? ['작품 → 한국어 설명 생성', 'CLOVA 음성 → VTT 자막', '공개 전 관리자 검수·편집'] : ['Artwork → Korean description', 'CLOVA voice → VTT subtitles', 'Human review before publishing'],
-      x: 1250, y: 140, width: 300, line: 'M1397 267V344' },
+      x: 1250, y: 180, width: 300, line: 'M1397 307V344' },
     { key: 'film', title: ko ? 'PC 한 대로 만드는 다큐멘터리' : 'A one-PC documentary pipeline',
       flow: ko ? ['조사 → 대본 → 내레이션', '편집 → 34가지 자동 검토', 'Ollama · FFmpeg · Whisper'] : ['Research → script → narration', 'Edit → 34 automated checks', 'Ollama · FFmpeg · Whisper'],
-      x: 18, y: 339, width: 270, line: 'M145 466V520' },
+      x: 18, y: 339, width: 270, line: 'M145 466V539' },
     { key: 'code', title: ko ? '실행 결과로 검증하는 로컬 AI' : 'Test-backed local AI',
       flow: ko ? ['Ollama → 두 가지 풀이 생성', '참조 풀이 ↔ 완전 탐색 결과 비교', 'FastAPI · SQLite · 로컬 실행'] : ['Ollama → two candidate solutions', 'Reference ↔ brute-force agreement', 'FastAPI · SQLite · local execution'],
       x: 632, y: 263, width: 340, line: 'M802 390V482' },

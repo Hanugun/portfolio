@@ -1,4 +1,4 @@
-<svg id="room" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-labelledby="room-title room-description">
+<svg id="room" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-labelledby="room-title room-description">
 <title id="room-title">__SCENE_TITLE__</title><desc id="room-description">__SCENE_DESCRIPTION__</desc>
 <defs>
 <linearGradient id="plaster" x2="0" y2="1"><stop stop-color="var(--wall-top)"/><stop offset="1" stop-color="var(--wall)"/></linearGradient>
@@ -11,7 +11,7 @@
 <radialGradient id="lamplight"><stop stop-color="#ffcf76" stop-opacity=".49"/><stop offset=".45" stop-color="#ffcd75" stop-opacity=".18"/><stop offset="1" stop-color="#ffcd75" stop-opacity="0"/></radialGradient>
 <radialGradient id="bulbglow"><stop stop-color="#ffe5a7" stop-opacity=".8"/><stop offset=".16" stop-color="#ffd184" stop-opacity=".55"/><stop offset="1" stop-color="#ffc870" stop-opacity="0"/></radialGradient>
 <radialGradient id="ambient"><stop stop-color="#f6c173" stop-opacity=".13"/><stop offset="1" stop-color="#df9c5d" stop-opacity="0"/></radialGradient>
-<radialGradient id="vignette"><stop offset=".5" stop-color="#162d30" stop-opacity="0"/><stop offset="1" stop-color="#162d30" stop-opacity=".2"/></radialGradient>
+<radialGradient id="vignette" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(4800 0 0 500 800 500)"><stop offset=".5" stop-color="#162d30" stop-opacity="0"/><stop offset="1" stop-color="#162d30" stop-opacity=".2"/></radialGradient>
 <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
 <filter id="shadow" x="-12%" y="-12%" width="130%" height="136%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#263529" flood-opacity=".17"/></filter>
 <clipPath id="window"><rect x="329" y="132" width="838" height="492"/></clipPath>
@@ -19,38 +19,41 @@
 <clipPath id="print"><rect x="1306" y="151" width="182" height="147"/></clipPath>
 <clipPath id="clapper-stripes"><rect x="39" y="520" width="139" height="20" rx="1"/></clipPath>
 </defs>
-<rect x="0" y="0" width="1600" height="1000" rx="0" fill="url(#plaster)" />
-<rect x="0" y="0" width="1600" height="27" rx="0" fill="var(--ceiling)" />
-<rect x="0" y="27" width="1600" height="11" rx="0" fill="var(--wood-dark)" />
-<path d="M0 39L1600 39" fill="none" stroke="var(--wood-highlight)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-<rect x="0" y="39" width="292" height="679" rx="0" fill="var(--nook-wall)" />
+<rect x="-4000" y="-4000" width="9600" height="4000" fill="var(--ceiling)"/>
+<rect x="-4000" y="1000" width="9600" height="4000" fill="var(--floor-front)"/>
+<rect x="-4000" y="0" width="9600" height="1000" rx="0" fill="url(#plaster)" />
+<rect x="-4000" y="0" width="9600" height="27" rx="0" fill="var(--ceiling)" />
+<rect x="-4000" y="27" width="9600" height="11" rx="0" fill="var(--wood-dark)" />
+<path d="M-4000 39L5600 39" fill="none" stroke="var(--wood-highlight)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="-4000" y="39" width="4292" height="679" rx="0" fill="var(--nook-wall)" />
 <rect x="291" y="39" width="13" height="692" rx="0" fill="url(#timber)" />
 <rect x="1192" y="39" width="14" height="695" rx="0" fill="url(#timber)" />
 <rect x="1584" y="39" width="16" height="700" rx="0" fill="url(#timber)" />
 <path d="M1208 39L1208 727" fill="none" stroke="var(--wood-highlight)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".58"/>
-<rect x="0" y="802" width="1600" height="198" rx="0" fill="url(#floor)" />
-<rect x="0" y="790" width="1600" height="15" rx="0" fill="var(--wood-dark)" />
-<path d="M0 790L1600 790" fill="none" stroke="var(--wood-highlight)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 837L1600 837" fill="none" stroke="var(--floor-line)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M0 886L1600 886" fill="none" stroke="var(--floor-line)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M0 945L1600 945" fill="none" stroke="var(--floor-line)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M0 1009L1600 1009" fill="none" stroke="var(--floor-line)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M29.999999999999886 804L-600 1000" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M134.5 804L-410 1000" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M239.0 804L-220 1000" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M343.49999999999994 804L-30 1000" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M448.0 804L160 1000" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M552.5 804L350 1000" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M657.0 804L540 1000" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M761.5 804L730 1000" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M866.0 804L920 1000" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M970.5 804L1110 1000" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M1075.0 804L1300 1000" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M1179.5 804L1490 1000" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M1284.0 804L1680 1000" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M1388.5 804L1870 1000" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M1493.0 804L2060 1000" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-<path d="M1597.5 804L2250 1000" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<rect x="-4000" y="802" width="9600" height="198" rx="0" fill="url(#floor)" />
+<rect x="-4000" y="790" width="9600" height="15" rx="0" fill="var(--wood-dark)" />
+<path d="M-4000 790L5600 790" fill="none" stroke="var(--wood-highlight)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-4000 837L5600 837" fill="none" stroke="var(--floor-line)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M-4000 886L5600 886" fill="none" stroke="var(--floor-line)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M-4000 945L5600 945" fill="none" stroke="var(--floor-line)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M-4000 1009L5600 1009" fill="none" stroke="var(--floor-line)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M-4000 1078H5600M-4000 1155H5600M-4000 1242H5600M-4000 1340H5600M-4000 1450H5600M-4000 1575H5600M-4000 1718H5600" fill="none" stroke="var(--floor-line)" stroke-width="1.3" opacity=".6"/>
+<path d="M29.999999999999886 804L-3171.43 1800" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M134.5 804L-2632.45 1800" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M239.0 804L-2093.47 1800" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M343.49999999999994 804L-1554.49 1800" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M448.0 804L-1015.51 1800" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M552.5 804L-476.53 1800" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M657.0 804L62.45 1800" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M761.5 804L601.43 1800" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M866.0 804L1140.41 1800" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M970.5 804L1679.39 1800" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M1075.0 804L2218.37 1800" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M1179.5 804L2757.35 1800" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M1284.0 804L3296.33 1800" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M1388.5 804L3835.31 1800" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M1493.0 804L4374.29 1800" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M1597.5 804L4913.27 1800" fill="none" stroke="var(--floor-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
 <path d="M310 837L338 886" fill="none" stroke="var(--floor-line)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
 <path d="M1160 837L1188 886" fill="none" stroke="var(--floor-line)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
 <path d="M740 886L768 935" fill="none" stroke="var(--floor-line)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
@@ -545,6 +548,8 @@
 <path d="M1101.73 101.38L1101.73 109.38" fill="none" stroke="var(--light-wire)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
 <ellipse cx="1101.73" cy="113.38" rx="24" ry="31" fill="url(#bulbglow)" class="night-only"/>
 <ellipse cx="1101.73" cy="113.38" rx="3" ry="5" fill="var(--bulb)" />
+<!-- Leave a dedicated patch of wall for the personal presence card. -->
+<g class="personal-bookshelf" transform="translate(0 195) scale(1 .83) translate(0 -105)">
 <rect x="0" y="106" width="279" height="543" rx="0" fill="var(--wood-dark)" />
 <rect x="11" y="117" width="257" height="129" rx="0" fill="var(--nook-interior)" />
 <rect x="11" y="259" width="257" height="171" rx="0" fill="var(--nook-interior)" />
@@ -590,12 +595,12 @@
 <path d="M53 151L53 242" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
 <path d="M53 156L64 156" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
 <path d="M53 238L64 238" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
-<text x="60.5" y="208.0" font-size="5.5" fill="#e5d4b4" text-anchor="middle" letter-spacing="1.2" transform="rotate(-90 60.5 208.0)">ESSAYS</text>
+<text x="60.5" y="208.0" font-size="5.5" fill="#e5d4b4" text-anchor="middle" letter-spacing="1.2" transform="rotate(-90 60.5 208.0)">TYPESCRIPT</text>
 <rect x="68" y="130" width="15" height="116" rx="1" fill="#6c7d69" stroke="#202c252c" stroke-width=".8"/>
 <path d="M71 135L71 242" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
 <path d="M71 140L80 140" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
 <path d="M71 238L80 238" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
-<text x="77.5" y="201.92000000000002" font-size="5.5" fill="#e5d4b4" text-anchor="middle" letter-spacing="1.2" transform="rotate(-90 77.5 201.92000000000002)">SPACES</text>
+<text x="77.5" y="201.92000000000002" font-size="5.5" fill="#e5d4b4" text-anchor="middle" letter-spacing="1.2" transform="rotate(-90 77.5 201.92000000000002)">JAVA</text>
 <rect x="84" y="149" width="9" height="97" rx="1" fill="#ccba92" stroke="#202c252c" stroke-width=".8"/>
 <path d="M87 154L87 242" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
 <path d="M87 159L90 159" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
@@ -604,7 +609,7 @@
 <path d="M97 140L97 242" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
 <path d="M97 145L107 145" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
 <path d="M97 238L107 238" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
-<text x="104.0" y="203.82" font-size="5.5" fill="#e5d4b4" text-anchor="middle" letter-spacing="1.2" transform="rotate(-90 104.0 203.82)">DESIGN</text>
+<text x="104.0" y="203.82" font-size="5.5" fill="#e5d4b4" text-anchor="middle" letter-spacing="1.2" transform="rotate(-90 104.0 203.82)">POSTGRESQL</text>
 <rect x="113" y="143" width="10" height="103" rx="1" fill="#b4b08c" stroke="#202c252c" stroke-width=".8"/>
 <path d="M116 148L116 242" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
 <path d="M116 153L120 153" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
@@ -613,7 +618,7 @@
 <path d="M128 135L128 242" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
 <path d="M128 140L135 140" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
 <path d="M128 238L135 238" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
-<text x="133.5" y="201.92000000000002" font-size="5.5" fill="#e5d4b4" text-anchor="middle" letter-spacing="1.2" transform="rotate(-90 133.5 201.92000000000002)">SIDE A</text>
+<text x="133.5" y="201.92000000000002" font-size="5.5" fill="#e5d4b4" text-anchor="middle" letter-spacing="1.2" transform="rotate(-90 133.5 201.92000000000002)">RU · EN · KO</text>
 <rect x="139" y="135" width="9" height="111" rx="1" fill="#cdad7a" stroke="#202c252c" stroke-width=".8"/>
 <path d="M142 140L142 242" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
 <path d="M142 145L145 145" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
@@ -622,7 +627,7 @@
 <path d="M153 132L153 242" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
 <path d="M153 137L159 137" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
 <path d="M153 238L159 238" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
-<text x="158.0" y="200.78" font-size="5.5" fill="#e5d4b4" text-anchor="middle" letter-spacing="1.2" transform="rotate(-90 158.0 200.78)">FIELD</text>
+<text x="158.0" y="200.78" font-size="5.5" fill="#e5d4b4" text-anchor="middle" letter-spacing="1.2" transform="rotate(-90 158.0 200.78)">API NOTES</text>
 <rect x="183" y="168" width="61" height="78" rx="4" fill="#a58b60" stroke="#6a6648" stroke-width="1.5"/>
 <rect x="190" y="176" width="47" height="62" rx="2" fill="#69715b" />
 <ellipse cx="213.5" cy="204" rx="18" ry="23" fill="#58644e" />
@@ -641,8 +646,8 @@
 <rect x="37" y="292" width="94" height="94" rx="0" fill="#64745f" />
 <ellipse cx="84" cy="339" rx="35" ry="35" fill="#d4bd8a" />
 <path d="M49 356Q80 321 119 343V379H49Z" fill="#8b6b51" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<text x="46" y="307" font-size="5.7" fill="#ebe0ba" letter-spacing="1.3">SEOUL / SIDE B</text>
-<text x="46" y="377" font-size="5" fill="#e7d9b1" letter-spacing="1">SLOW MORNINGS</text>
+<text x="46" y="307" font-size="5.7" fill="#ebe0ba" letter-spacing="1.3">HISTORY OF ESPORTS</text>
+<text x="46" y="377" font-size="5" fill="#e7d9b1" letter-spacing="1">THE STORY OF TENZ</text>
 </g>
 <rect x="151" y="316" width="4" height="114" rx="1" fill="#bca176" stroke="#202c252c" stroke-width=".8"/>
 <path d="M154 321L154 426" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
@@ -721,7 +726,7 @@
 <path d="M144 520h17l-12 20h-17Z" fill="#3c5140" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
 </g>
 <ellipse cx="45" cy="535" rx="2" ry="2" fill="#a5aa85" />
-<text x="54" y="560" font-size="8.5" fill="#e1d8b2" letter-spacing="1.5">FILM STUDIO</text>
+<text x="54" y="560" font-size="6.3" fill="#e1d8b2" letter-spacing=".7">HISTORY OF ESPORTS</text>
 <path d="M53 572L164 572" fill="none" stroke="#9fa687" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
 <text x="54" y="583" font-size="4.5" fill="#abb494" letter-spacing=".8">SCENE</text>
 <text x="108" y="583" font-size="4.5" fill="#abb494" letter-spacing=".8">TAKE</text>
@@ -733,7 +738,7 @@
 <path d="M204 546L204 625" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
 <path d="M204 551L210 551" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
 <path d="M204 621L210 621" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
-<text x="209.0" y="595.56" font-size="5.5" fill="#e5d4b4" text-anchor="middle" letter-spacing="1.2" transform="rotate(-90 209.0 595.56)">NOTES</text>
+<text x="209.0" y="595.56" font-size="5.5" fill="#e5d4b4" text-anchor="middle" letter-spacing="1.2" transform="rotate(-90 209.0 595.56)">OLLAMA</text>
 <rect x="216" y="527" width="18" height="102" rx="1" fill="#928267" stroke="#202c252c" stroke-width=".8"/>
 <path d="M219 532L219 625" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
 <path d="M219 537L231 537" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
@@ -742,9 +747,10 @@
 <path d="M240 541L240 625" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
 <path d="M240 546L244 546" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
 <path d="M240 621L244 621" fill="none" stroke="#f6e7bf" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
-<text x="244.0" y="593.66" font-size="5.5" fill="#e5d4b4" text-anchor="middle" letter-spacing="1.2" transform="rotate(-90 244.0 593.66)">CUTS</text>
+<text x="244.0" y="593.66" font-size="5.5" fill="#e5d4b4" text-anchor="middle" letter-spacing="1.2" transform="rotate(-90 244.0 593.66)">FFMPEG</text>
 <text x="24" y="678" font-size="7" fill="var(--quiet-text)" letter-spacing="1.7">GOOD RECORDS. GOOD IDEAS.</text>
 <path d="M24 689L161 689" fill="none" stroke="var(--quiet-text)" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+</g>
 <a class="object" data-project="art" href="__HREF_ART__" tabindex="0" aria-label="__LABEL_ART__"><title>__LABEL_ART__</title>
 <rect x="1281" y="124" width="232" height="220" rx="2" fill="#29372b" opacity=".12" transform="translate(4 5)"/>
 <rect x="1281" y="124" width="232" height="220" rx="1" fill="var(--wood-dark)" />
@@ -797,11 +803,11 @@
 <path d="M152 911q57.9 -2 111.9 0t81.1 0" fill="none" stroke="var(--wood-line)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"/>
 <path d="M152 983q57.9 -2 111.9 0t81.1 0" fill="none" stroke="var(--wood-line)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.2"/>
 <rect x="114" y="841" width="16" height="159" rx="0" fill="#243a2b" opacity=".14"/>
-<path d="M0 718H1600V821H0Z" fill="url(#deskwood)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<rect x="0" y="819" width="1600" height="20" rx="0" fill="var(--desk-front)" />
-<path d="M0 719L1600 719" fill="none" stroke="var(--wood-highlight)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 820L1600 820" fill="none" stroke="var(--wood-highlight)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 838L1600 838" fill="none" stroke="var(--wood-dark)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-4000 718H5600V821H-4000Z" fill="url(#deskwood)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="-4000" y="819" width="9600" height="20" rx="0" fill="var(--desk-front)" />
+<path d="M-4000 719L5600 719" fill="none" stroke="var(--wood-highlight)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-4000 820L5600 820" fill="none" stroke="var(--wood-highlight)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-4000 838L5600 838" fill="none" stroke="var(--wood-dark)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M8 730q93.6 -2 181.0 0t131.0 0" fill="none" stroke="var(--wood-line)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.24"/>
 <path d="M359 732q143.7 -2 277.8 0t201.2 0" fill="none" stroke="var(--wood-line)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.24"/>
 <path d="M1141 731q128.7 -2 248.8 0t180.2 0" fill="none" stroke="var(--wood-line)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.24"/>
@@ -935,6 +941,13 @@
 <path d="M747 685L990 685" fill="none" stroke="#617e61" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
 <text x="751" y="699" font-size="5" fill="#a8bf8e" letter-spacing="1.1">✓  ALL TESTS PASSED</text>
 <ellipse cx="801" cy="730" rx="2" ry="2" fill="#b7c7a0" />
+<g class="engineering-note" transform="rotate(-2 950 739)">
+<rect x="902" y="725" width="99" height="31" rx="1" fill="#293d2e" opacity=".15" transform="translate(2 2)"/>
+<rect x="900" y="723" width="99" height="31" rx="1" fill="var(--personal-note)" stroke="#b4a26d" stroke-width=".6"/>
+<path d="M937 724H960" stroke="#f1e4b4" stroke-width="5" opacity=".6"/>
+<text x="908" y="737" font-size="6.2" fill="#4f6349" letter-spacing=".4">__NOTE_SPEC__</text>
+<text x="908" y="748" font-size="6.2" fill="#4f6349" letter-spacing=".4">__NOTE_TESTS__</text>
+</g>
 </a>
 <path d="M629 774H940L948 800H620Z" fill="#b5bba0" stroke="#687c60" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M633.0 778.0h9.8l.5 3.5h-10Z" fill="#d4d6b7" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
@@ -1025,7 +1038,7 @@
 <path d="M136.4 784L180 791" fill="none" stroke="#8c9a80" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
 <path d="M134.8 788L178 795" fill="none" stroke="#8c9a80" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
 <path d="M133.2 792L176 799" fill="none" stroke="#8c9a80" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
-<text x="141" y="778" font-size="3.6" fill="#71846c" transform="rotate(9 141 778)" letter-spacing=".8">HELLO.</text>
+<text x="141" y="778" font-size="3.6" fill="#71846c" transform="rotate(9 141 778)" letter-spacing=".8">LEONID.</text>
 <path d="M173 786L162 803" fill="none" stroke="#945a40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 </a>
 <ellipse cx="1090" cy="778" rx="27" ry="6" fill="#514c34" opacity=".13"/>
@@ -1052,14 +1065,11 @@
 <ellipse cx="1225" cy="782" rx="1" ry="0.5" fill="#718a65" />
 <text x="1197" y="796" font-size="4.8" fill="#d3d8ad" letter-spacing="1.1">MINDSIGHT</text>
 </a>
-<path d="M611 1000V905Q612 882 635 881H850Q875 882 875 905V1000Z" fill="var(--chair-dark)" stroke="#576d51" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M620 1000V907Q621 890 642 890H843Q865 890 866 907V1000Z" fill="var(--chair)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M632 899Q740 889 854 900M630 927Q741 915 855 927M630 955Q741 943 855 956M631 984Q741 974 854 985" fill="none" stroke="#b5bb91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
-<path d="M601 1000V928M885 1000V928" fill="none" stroke="var(--wood-dark)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#9e967e" filter="url(#paper)" opacity=".032" pointer-events="none" style="mix-blend-mode:multiply"/>
+__LEONID__
+<rect x="-4000" y="0" width="9600" height="1000" rx="0" fill="#9e967e" filter="url(#paper)" opacity=".032" pointer-events="none" style="mix-blend-mode:multiply"/>
 <ellipse cx="807" cy="695" rx="792" ry="550" fill="url(#ambient)" class="night-only" pointer-events="none"/>
-<rect x="0" y="0" width="1600" height="1000" rx="0" fill="url(#vignette)" class="night-only" pointer-events="none"/>
-<g class="pin" data-project="film" transform="translate(187 520)" aria-hidden="true"><circle class="pin-halo" r="21"/><circle class="pin-disc" r="11.5"/><text text-anchor="middle" y="3">03</text></g>
+<rect x="-4000" y="-4000" width="9600" height="9000" fill="url(#vignette)" class="night-only" pointer-events="none"/>
+<g class="pin" data-project="film" transform="translate(187 539)" aria-hidden="true"><circle class="pin-halo" r="21"/><circle class="pin-disc" r="11.5"/><text text-anchor="middle" y="3">03</text></g>
 <g class="pin" data-project="art" transform="translate(1511 332)" aria-hidden="true"><circle class="pin-halo" r="21"/><circle class="pin-disc" r="11.5"/><text text-anchor="middle" y="3">02</text></g>
 <g class="pin" data-project="patron" transform="translate(1570 365)" aria-hidden="true"><circle class="pin-halo" r="21"/><circle class="pin-disc" r="11.5"/><text text-anchor="middle" y="3">06</text></g>
 <g class="pin" data-project="orta" transform="translate(366 675)" aria-hidden="true"><circle class="pin-halo" r="21"/><circle class="pin-disc" r="11.5"/><text text-anchor="middle" y="3">01</text></g>

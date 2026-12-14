@@ -9,14 +9,28 @@ let results = options;
 let selected = 0;
 let paletteFocus: HTMLElement | null = null;
 
+const seoulTime = document.querySelector<HTMLTimeElement>('#seoul-time')!;
+const seoulFormat = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+});
+let clockTimer: number;
+function updateSeoulClock() {
+  window.clearTimeout(clockTimer);
+  const now = new Date();
+  seoulTime.dateTime = now.toISOString();
+  seoulTime.textContent = `${seoulFormat.format(now)} KST`;
+  clockTimer = window.setTimeout(updateSeoulClock, 60_000 - Date.now() % 60_000);
+}
+updateSeoulClock();
+window.addEventListener('pageshow', updateSeoulClock);
+window.addEventListener('pagehide', () => window.clearTimeout(clockTimer));
+
 function setXray(enabled: boolean) {
   const focused = document.activeElement;
   const focusWillHide = world.querySelector(enabled ? '.timber-art' : '.systems-overlay')?.contains(focused)
     || (!enabled && (world.querySelector('.mobile-systems')?.contains(focused)
       || focused === world.querySelector('.xray-mobile-prompt')));
   if (focusWillHide) xrayButton.focus({ preventScroll: true });
-  // Keep all seven notes in view even when the room itself uses a full-bleed crop.
-  world.querySelector('.timber-scene > svg')!.setAttribute('preserveAspectRatio', enabled ? 'xMidYMid meet' : 'xMidYMid slice');
   world.classList.toggle('xray', enabled);
   xrayButton.setAttribute('aria-pressed', String(enabled));
   world.querySelector('.systems-overlay')!.setAttribute('aria-hidden', String(!enabled));
@@ -197,6 +211,6 @@ vinylTargets.forEach(target => {
     if (event.key === 'Enter' || event.key === ' ') { event.preventDefault();void toggleVinyl(); }
   });
 });
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopVinyl(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopVinyl(); else updateSeoulClock(); });
 window.addEventListener('pagehide', stopVinyl);
 reflectVinyl(false);

@@ -8,6 +8,7 @@ import codeShot from '../ink/assets/codehelper/problem.jpg';
 import portrait from '../ink/assets/portrait.jpg';
 import patronTV from '../ink/assets/patron-tv-home.jpg';
 import sceneSource from './timber.svg?raw';
+import leonidSource from './leonid.svg?raw';
 import { featuresCopy, systemsFor } from './features-copy';
 import CommandPalette from './CommandPalette.astro';
 import { studioCopy, projectsFor, projectKeys, catalogueFor } from './copy';
@@ -40,6 +41,7 @@ const screenshots = [todayImg, saleImg, customerImg];
 const escape = (s: string) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const sceneStrings: Record<string, string> = {
   PATRON_SCREEN: patronThumbnail.src, PLAY_VINYL: f.playVinyl,
+  CHARACTER_LABEL: f.characterLabel, NOTE_SPEC: f.noteSpec, NOTE_TESTS: f.noteTests,
   SCENE_TITLE: t.sceneTitle, SCENE_DESCRIPTION: t.sceneDescription,
   SCENE_CAPTION: t.sceneCaption, NAME_ART: projects.art.name, NAME_BIO: projects.bio.name, NAME_FILM: projects.film.name,
   ...Object.fromEntries(projectKeys.map(key => [`LABEL_${key.toUpperCase()}`, `${projects[key].n} · ${projects[key].name} — ${projects[key].object}`])),
@@ -47,14 +49,14 @@ const sceneStrings: Record<string, string> = {
 };
 const systemDiagram = `<g class="systems-overlay" aria-hidden="true">
   <defs><pattern id="blueprint-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#8ec7bd" stroke-width=".65" opacity=".18"/></pattern></defs>
-  <rect width="1600" height="1000" fill="#173a40" opacity=".88"/><rect width="1600" height="1000" fill="url(#blueprint-grid)"/>
-  <g class="blueprint-structure" fill="none" stroke="#b6dbbf" stroke-width="1" opacity=".4"><path d="M304 39V718M1192 39V718M329 132H1167V624H329ZM600 132V624M881 132V624M329 551H1167M0 718H1600V839H0M586 482H1016V741H586ZM1219 365H1575V585H1219ZM1281 124H1513V344H1281ZM11 117H268V629H11ZM11 246H268M11 430H268"/></g>
+  <rect x="-4000" y="-4000" width="9600" height="9000" fill="#173a40" opacity=".88"/><rect x="-4000" y="-4000" width="9600" height="9000" fill="url(#blueprint-grid)"/>
+  <g class="blueprint-structure" fill="none" stroke="#b6dbbf" stroke-width="1" opacity=".4"><path d="M304 39V718M1192 39V718M329 132H1167V624H329ZM600 132V624M881 132V624M329 551H1167M0 718H1600V839H0M586 482H1016V741H586ZM1219 365H1575V585H1219ZM1281 124H1513V344H1281ZM11 205H268V630H11ZM11 312H268M11 465H268"/></g>
   <g class="system-wires" fill="none" stroke="#bce5bd" stroke-width="1.8">${systems.map(note => `<path d="${note.line}"/><path class="signal" d="${note.line}"/>`).join('')}</g>
   <text x="750" y="191" class="blueprint-heading" text-anchor="middle">${escape(f.xrayTitle)}</text>
   <text x="750" y="218" class="blueprint-note" text-anchor="middle">${escape(f.xrayNote)}</text>
   ${systems.map(note => `<g class="system-card object" data-project="${note.key}" role="button" tabindex="-1" aria-label="${escape(projects[note.key].name + ': ' + note.title)}" aria-describedby="system-steps-${note.key}" transform="translate(${note.x} ${note.y})"><desc id="system-steps-${note.key}">${escape(note.flow.join('. '))}</desc><rect width="${note.width}" height="127" rx="4"/><path d="M0 30H${note.width}" stroke="#8bb8a5" stroke-opacity=".35"/><text x="14" y="20" class="system-name">${projects[note.key].n} / ${escape(projects[note.key].name)} ↗</text><text x="14" y="51" class="system-title">${escape(note.title)}</text>${note.flow.map((step,i) => `<text x="14" y="${74+i*19}" class="system-step">${escape(step)}</text>`).join('')}</g>`).join('')}
   </g>`;
-const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace(/__([A-Z_]+)__/g, (_, key) => escape(sceneStrings[key] ?? ''))
+const scene = sceneSource.replace('__LEONID__', leonidSource).replace('__SYSTEMS__', systemDiagram).replace(/__([A-Z_]+)__/g, (_, key) => escape(sceneStrings[key] ?? ''))
   .replace('</defs>', '</defs><g class="timber-art">').replace('<g class="systems-overlay"', '</g><g class="systems-overlay"')
   .replace('GOOD RECORDS. GOOD IDEAS.', escape(f.recordNote));
 ---
@@ -81,7 +83,15 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace(/__([A-Z
     <main class="world timber-world" id="world" data-lang={lang} data-play-vinyl={f.playVinyl} data-stop-vinyl={f.stopVinyl} data-vinyl-on={f.vinylOn} data-vinyl-off={f.vinylOff} data-audio-error={f.audioError} data-audio-playing={f.audioPlaying} data-audio-stopped={f.audioStopped}>
       <h1 class="sr-only">Leonid Tsoy — {f.role}</h1>
       <header class="timber-header">
-        <a class="timber-brand" href={home} aria-label="Leonid Tsoy"><span class="timber-monogram" aria-hidden="true">lt</span><span><strong>LEONID TSOY</strong><small>{f.role}</small></span></a>
+        <aside class="presence-card" aria-label={f.presenceLabel}>
+          <div class="presence-heading">
+            <a class="presence-name" href={projects.bio.url} data-project="bio">{f.name}<span aria-hidden="true">↗</span></a>
+            <div class="seoul-clock"><span>{f.seoul}</span><time id="seoul-time" datetime={new Date().toISOString()} aria-label={f.seoulTime}>UTC+9</time></div>
+          </div>
+          <p class="presence-role">{f.presenceRole}</p>
+          <p class="presence-stack">{projects.bio.stack.slice(0, 3).join(' · ')}</p>
+          <div class="presence-availability"><p><span aria-hidden="true"></span>{t.available}</p><p>{c.hero.facts[1][1]}</p></div>
+        </aside>
         <div class="timber-toolbar">
           <div class="utility-links">
             <button class="command-trigger js-only" id="command-trigger" aria-haspopup="dialog" aria-controls="command-palette" aria-label={f.palette}><span aria-hidden="true">⌕</span><span class="search-word">{f.search}</span><kbd>⌘ K</kbd></button>
