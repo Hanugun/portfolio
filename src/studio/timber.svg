@@ -9,6 +9,8 @@
 <linearGradient id="floor" x2="0" y2="1"><stop stop-color="var(--floor-back)"/><stop offset="1" stop-color="var(--floor-front)"/></linearGradient>
 <linearGradient id="linen" x2="1" y2="0"><stop stop-color="var(--curtain-shadow)"/><stop offset=".22" stop-color="var(--curtain)"/><stop offset=".62" stop-color="var(--curtain)"/><stop offset="1" stop-color="var(--curtain-shadow)"/></linearGradient>
 <radialGradient id="lamplight"><stop stop-color="#ffcf76" stop-opacity=".49"/><stop offset=".45" stop-color="#ffcd75" stop-opacity=".18"/><stop offset="1" stop-color="#ffcd75" stop-opacity="0"/></radialGradient>
+<linearGradient id="desk-light-cone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe7a3" stop-opacity=".38"/><stop offset="1" stop-color="#ffd28a" stop-opacity=".02"/></linearGradient>
+<pattern id="window-rain" width="118" height="150" patternUnits="userSpaceOnUse"><path d="M19-18l-8 28M72 42l-6 23M111 105l-9 31" fill="none" stroke="#e2efdf" stroke-width="1.3" stroke-linecap="round"/><path d="M46 84l-3 12M96 5l-3 10" fill="none" stroke="#cadfd8" stroke-width=".8" stroke-linecap="round"/></pattern>
 <radialGradient id="bulbglow"><stop stop-color="#ffe5a7" stop-opacity=".8"/><stop offset=".16" stop-color="#ffd184" stop-opacity=".55"/><stop offset="1" stop-color="#ffc870" stop-opacity="0"/></radialGradient>
 <radialGradient id="ambient"><stop stop-color="#f6c173" stop-opacity=".13"/><stop offset="1" stop-color="#df9c5d" stop-opacity="0"/></radialGradient>
 <radialGradient id="vignette" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(4800 0 0 500 800 500)"><stop offset=".5" stop-color="#162d30" stop-opacity="0"/><stop offset="1" stop-color="#162d30" stop-opacity=".2"/></radialGradient>
@@ -67,7 +69,7 @@
 <rect x="329" y="132" width="838" height="492" rx="0" fill="url(#sky)" />
 <g clip-path="url(#window)">
 <ellipse cx="1008" cy="283" rx="43" ry="43" fill="#fff0b9" class="day-only" opacity=".86"/>
-<path d="M1017 219A30 30 0 1 0 1040 264A29 29 0 0 1 1017 219Z" fill="#f5d9a1" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="night-only"/>
+<path d="M1017 219A30 30 0 1 0 1040 264A29 29 0 0 1 1017 219Z" fill="#f5d9a1" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="night-only window-moon"/>
 <ellipse cx="459" cy="180" rx="1" ry="1" fill="#f1d9b6" class="night-only" opacity=".7"/>
 <ellipse cx="635" cy="224" rx="1" ry="1" fill="#f1d9b6" class="night-only" opacity=".7"/>
 <ellipse cx="770" cy="170" rx="1.1" ry="1.1" fill="#f1d9b6" class="night-only" opacity=".7"/>
@@ -477,6 +479,11 @@
 <path d="M1086 577L1086 624" fill="none" stroke="var(--balcony)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="329" y="132" width="838" height="492" rx="0" fill="url(#glass)" />
 <path d="M476 132H555L329 503V389Z" fill="#fff5d3" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".035"/>
+<g class="window-weather" aria-hidden="true" pointer-events="none">
+<rect class="rain-haze" x="329" y="132" width="838" height="492" fill="#32545c"/>
+<g class="rain-fall"><rect x="300" y="-18" width="900" height="800" fill="url(#window-rain)"/></g>
+<g class="rain-glass" fill="none" stroke="#e7efdf" stroke-linecap="round"><path d="M389 180v29m0 9v13M572 291v45m0 8v8M795 159v30M1056 351v39M1119 203v22"/><path d="M487 371v19M697 245v36M943 184v19" opacity=".55"/></g>
+</g>
 </g>
 <rect x="320" y="122" width="12" height="511" rx="0" fill="url(#timber)" />
 <path d="M322 126L322 628" fill="none" stroke="var(--wood-highlight)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
@@ -844,7 +851,14 @@
 <path d="M16-73L50-101" fill="none" stroke="#c2c590" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity=".48"/>
 <path d="M-9-68L-37-85" fill="none" stroke="#c2c590" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity=".48"/>
 </g>
-<g class="desk-lamp" transform="translate(65 0)">
+<g class="desk-lamp" transform="translate(65 0)" data-lamp tabindex="-1" aria-label="__LAMP_ACTION__" aria-pressed="true">
+<title>__LAMP_ACTION__</title>
+<rect class="lamp-hit-area" x="397" y="500" width="105" height="263" rx="12" fill="transparent"/>
+<g class="lamp-light" aria-hidden="true" pointer-events="none">
+<path d="M418 566L354 786H556L479 566Z" fill="url(#desk-light-cone)"/>
+<ellipse cx="453" cy="696" rx="180" ry="150" fill="url(#lamplight)"/>
+<ellipse cx="455" cy="777" rx="100" ry="14" fill="url(#lamplight)"/>
+</g>
 <ellipse cx="444" cy="759" rx="60" ry="10" fill="#4e5140" opacity=".12"/>
 <ellipse cx="444" cy="750" rx="45" ry="9" fill="var(--lamp-dark)" />
 <ellipse cx="444" cy="748" rx="44" ry="8" fill="var(--lamp)" />
@@ -854,11 +868,13 @@
 <ellipse cx="444" cy="651" rx="8" ry="8" fill="var(--lamp-dark)" />
 <ellipse cx="444" cy="651" rx="4.3" ry="4.3" fill="var(--lamp-highlight)" />
 <ellipse cx="491" cy="562" rx="5" ry="5" fill="var(--lamp-dark)" />
+<g class="lamp-shade">
 <path d="M487 558Q480 525 463 510Q450 500 438 509Q418 523 410 563Z" fill="var(--lamp)" stroke="#677559" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
 <ellipse cx="449" cy="563" rx="40" ry="9" fill="var(--lamp-inner)" />
-<ellipse cx="449" cy="565" rx="28" ry="4" fill="#f6dfa4" class="night-only"/>
-<path d="M418 570L354 786H556L479 570Z" fill="#fdd58a" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="night-only" opacity=".055"/>
-<ellipse cx="453" cy="696" rx="239" ry="202" fill="url(#lamplight)" class="night-only" pointer-events="none"/>
+<ellipse cx="449" cy="565" rx="28" ry="4" fill="#ffe7a3" class="lamp-light"/>
+</g>
+<circle cx="462" cy="747" r="3" fill="var(--lamp-dark)"/>
+<circle class="lamp-light" cx="462" cy="747" r="1.6" fill="#ffe7a3"/>
 <path d="M444 753Q464 771 518 751" fill="none" stroke="var(--cord)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
 </g>
 <a class="object" data-project="orta" href="__HREF_ORTA__" tabindex="0" aria-label="__LABEL_ORTA__"><title>__LABEL_ORTA__</title>
@@ -1016,7 +1032,7 @@
 <ellipse cx="1090" cy="724" rx="21" ry="7" fill="#e6ddbc" />
 <ellipse cx="1090" cy="724" rx="16" ry="4.7" fill="#66533c" />
 <path d="M1077 734L1081 762" fill="none" stroke="#fff2cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/>
-<path d="M1089 711Q1078 700 1089 687Q1096 675 1087 667" fill="none" stroke="#ebdcb5" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="night-only" opacity=".45"/>
+<g aria-hidden="true" pointer-events="none"><path d="M1089 711Q1078 700 1089 687Q1096 675 1087 667" fill="none" stroke="#f2e8cb" stroke-width="1.4" stroke-linecap="round" class="steam"/><path d="M1100 709Q1108 697 1099 689" fill="none" stroke="#f2e8cb" stroke-width="1" stroke-linecap="round" class="steam steam-late"/></g>
 <rect x="1045" y="718" width="13" height="39" rx="2" fill="#af8a57" />
 <ellipse cx="1051.5" cy="718" rx="6.5" ry="2" fill="#98784f" />
 <path d="M1050 717L1047 687" fill="none" stroke="#596c50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
