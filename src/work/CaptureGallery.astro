@@ -26,9 +26,11 @@ const first = shots[0];
     gallery.addEventListener('click', async event => {
       const button = (event.target as Element).closest<HTMLButtonElement>('[data-capture-src]');
       const image = gallery.querySelector<HTMLImageElement>('[data-capture-image]');
-      if (!button || !image || button.getAttribute('aria-pressed') === 'true') return;
+      if (!button || !image) return;
       const token = (galleryRequests.get(gallery) ?? 0) + 1;
       galleryRequests.set(gallery, token);
+      // Re-selecting the visible image also cancels any pending selection.
+      if (button.getAttribute('aria-pressed') === 'true') return;
       const next = new Image(); next.src = button.dataset.captureSrc!;
       try { await next.decode(); } catch { return; }
       if (galleryRequests.get(gallery) !== token) return;
