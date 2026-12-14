@@ -156,7 +156,7 @@ export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
       type: korean ? 'NODAMEN / 2021–2024' : 'NODAMEN / 2021–2024', title: 'Mindsight',
       intro: korean ? '잠시 멈추고, 내 마음을 돌아보는 시간.' : 'Pause. Check in. Find a little perspective.',
       body: c.work.nodamen.mindsight.body,
-      facts: korean ? [['감정 휠', '에너지와 긍정·부정의 두 축'], ['Jia', '사용자별 사용량 제한이 있는 AI 채팅']] : [['Mood wheel', 'energy and negative-to-positive axes'], ['Jia', 'AI chat with a per-user quota']],
+      facts: korean ? [['두 축', '에너지와 긍정·부정의 감정 휠'], ['Jia', '사용자별 사용량 제한이 있는 AI 채팅']] : [['2 axes', 'mood: energy and negative-to-positive'], ['Jia', 'AI chat with a per-user quota']],
       stack: ['NestJS', 'Prisma', 'Stripe', 'OpenAI'], url: productPath('mindsight', lang),
       link: korean ? 'Mindsight 사례 연구 읽기' : 'Explore Mindsight', caption: korean ? '제공된 Figma 제품 화면' : 'Original product screens from Figma',
     },

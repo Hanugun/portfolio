@@ -102,7 +102,7 @@ const scene = sceneSource.replace(/__([A-Z_]+)__/g, (_, key) => escape(sceneStri
 
     {projectKeys.map(key => <template data-panel={key} data-label={`${projects[key].n} / ${projects[key].object}`}>
       <ProjectStory project={projects[key]} />
-      <div class="viewer">
+      <div class:list={['viewer', (key === 'art' || key === 'mindsight') && 'product-viewer']}>
         <div class="view-topline"><span>{t.object} / {projects[key].n}</span><span>{t.closer}</span></div>
         {key === 'orta' && <>
           <div class="app-capture"><img id="app-shot" src={todayImg.src} width={todayImg.attributes.width} height={todayImg.attributes.height} alt={t.shotAlts[0]} /></div>
