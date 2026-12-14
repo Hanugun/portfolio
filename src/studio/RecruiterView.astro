@@ -56,7 +56,7 @@ const summaries = ko ? [
     <section class="recruiter-career" aria-label={ko ? '경력 요약' : 'Career at a glance'}>
       <h3>{ko ? '경력' : 'Experience'}</h3>
       <p>{c.career.rows.slice(0, 3).map((row, i) => <>{i > 0 && <span aria-hidden="true"> / </span>}<span>{row.where.split(',')[0]}</span></>)}</p>
-      <a href={projects.bio.url} data-recruiter-project="bio">{ko ? '전체 경력 보기' : 'Full background'} ↗</a>
+      <a href={lang === 'ko' ? '/ko/#career' : '/#career'} data-recruiter-project="career">{ko ? '전체 경력 보기' : 'Full background'} ↗</a>
     </section>
     <footer class="recruiter-actions">
       <a href={`mailto:${links.email}`}>{links.email} ↗</a>
