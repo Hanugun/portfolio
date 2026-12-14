@@ -165,6 +165,11 @@ panels.forEach(section => {
       q('[data-vtt]').textContent = model.vtt();
     }
     on('advance', () => {
+      if (model.stage >= 1 && description.value.trim() !== model.description) {
+        report(s('Save your description edit before continuing. Your draft is still here.', '계속하기 전에 설명 수정을 저장하세요. 입력한 내용은 그대로 보관됩니다.'), true);
+        description.focus();
+        return;
+      }
       model.next();
       const messages = [
         '', s('Korean description fixture created. Review it or continue to narration.', '한국어 설명 예시 생성. 검토하거나 내레이션으로 진행하세요.'),
