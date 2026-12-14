@@ -61,7 +61,8 @@ async function openProject(key: string, updateHistory = true) {
   world.classList.add('is-inspecting');
   veil.classList.add('visible');
   closeButton.focus({ preventScroll: true });
-  if (updateHistory) history.pushState(null, '', `#${key}`);
+  // Drawers are transient views of this desk, not additional page visits.
+  if (updateHistory) history.replaceState(null, '', `#${key}`);
   if (!wasOpen) void animate(dialog, [{ opacity: 0, transform: 'translateX(75px)' }, { opacity: 1, transform: 'translateX(0)' }], 490);
   const story = content.querySelector('.story, .catalogue');
   const viewer = content.querySelector('.viewer');
