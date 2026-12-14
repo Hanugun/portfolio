@@ -152,7 +152,7 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJE
           {projectKeys.map(key => <a href={projects[key].url} data-project={key}><span class:list={['project-preview', `project-preview-${key}`]} aria-hidden="true"><img src={projectPreviews[key].src} width={projectPreviews[key].attributes.width} height={projectPreviews[key].attributes.height} alt="" loading="lazy" /></span><span class="project-number">{projects[key].n}</span><span>{projects[key].name}</span><span class="mobile-object">{projects[key].object}</span><span class="mobile-arrow" aria-hidden="true">↗</span></a>)}
         </nav>
         <div class="dock-utilities">
-          <a href={lang === 'ko' ? '/ko/work/' : '/work/'} data-project="work">{f.allWork} ↗</a>
+          <a href={lang === 'ko' ? '/ko/work/' : '/work/'}>{f.allWork} ↗</a>
           <button class="quiet-control js-only" id="motion" aria-label={t.pauseMotion} aria-pressed="false" data-pause-label={t.pauseMotion} data-play-label={t.playMotion}><span class="motion-symbol" aria-hidden="true">Ⅱ</span></button>
         </div>
       </footer>
