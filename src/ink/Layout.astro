@@ -5,6 +5,7 @@ import Mark from './Mark.astro';
 import ProjectNav from './ProjectNav.astro';
 import type { Copy } from './content';
 import { projects, workPath, type ProjectId } from './projects';
+import portrait from './assets/portrait.jpg';
 
 interface Props {
   t: Copy;
@@ -22,6 +23,7 @@ const selectedProject = projects.find((item) => item.id === project);
 const pageTitle = title ?? t.title;
 const pageDescription = description ?? selectedProject?.summary.en ?? t.description;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL(portrait.src, Astro.site);
 const directory = workPath(ko ? 'ko' : 'en');
 // An English-only study has no translated equivalent. Its language switch
 // leads to the Korean directory, not a falsely advertised translation.
@@ -46,7 +48,14 @@ const languageTarget = project ? workPath('ko') : other;
     <meta property="og:type" content={project ? 'article' : 'website'} />
     <meta property="og:locale" content={ko ? 'ko_KR' : 'en_US'} />
     <meta property="og:site_name" content="Leonid Tsoy" />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={portrait.width} />
+    <meta property="og:image:height" content={portrait.height} />
+    <meta property="og:image:alt" content={t.hero.portraitAlt} />
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={t.hero.portraitAlt} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
