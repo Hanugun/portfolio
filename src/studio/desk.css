@@ -71,6 +71,11 @@
 .desk-portal { position:fixed; inset:0; margin:0; padding:0; border:0; width:100vw; height:100dvh; max-width:none; max-height:none; background:#765135; overflow:hidden; }
 .desk-portal::backdrop { background:transparent; }
 .desk-no-script { position:absolute; inset:0; overflow:auto; background:#f6efdc; padding:30px; z-index:30; }
+@media(min-width:701px) {
+  .desk-experience[data-lang=ko] .sticky-one { top:420px; height:200px; }
+  .desk-experience[data-lang=ko] .sticky-one .front { font-size:18px; line-height:1.3; }
+  .desk-experience[data-lang=ko] .sticky-one .rear { font-size:16px; line-height:1.35; }
+}
 @media(max-width:700px) {
   .desk-experience { overflow:hidden; }
   .desk-experience .desk-canvas { height:calc(100dvh - 145px); overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; }
