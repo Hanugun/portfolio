@@ -247,7 +247,12 @@ syncMotion();
 
 function followHash() {
   const key = location.hash.slice(1);
-  if (templates.has(aliases[key] ?? key) || ['orta','art','curizm','patron','mindsight','code','codehelper','film','history-of-esports','work'].includes(key)) void openProject(key, false);
+  if (key === 'recruiter') void (async () => {
+    await closeDesk(false);
+    await closeProject(false);
+    if (location.hash === '#recruiter') (await import('./recruiter')).openRecruiter();
+  })();
+  else if (templates.has(aliases[key] ?? key) || ['orta','art','curizm','patron','mindsight','code','codehelper','film','history-of-esports','work'].includes(key)) void openProject(key, false);
   else if (deskPortal.open) void closeDesk(false);
   else if (dialog.open) void closeProject(false);
 }
