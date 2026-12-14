@@ -1,5 +1,4 @@
 /* Keep the room itself quiet; a hand on an object is what brings it forward. */
-.timber-toolbar { flex-direction:column;align-items:flex-end;gap:8px; }
 .timber-world .object { transition:filter .25s,translate .3s cubic-bezier(.2,.75,.2,1); }
 .timber-world .object:is(:hover,.highlighted,:focus-visible) { translate:0 -3px;filter:drop-shadow(0 6px 4px #233c3a30) brightness(1.035); }
 .timber-world .wall-tv:is(:hover,.highlighted,:focus-visible),.timber-world .object[data-project="art"]:is(:hover,.highlighted,:focus-visible) { translate:none;filter:drop-shadow(0 0 5px #f2da9d70) brightness(1.04); }
@@ -35,8 +34,11 @@
 @keyframes coffee-steam { 0%,100% { opacity:.15;transform:translateY(0); } 50% { opacity:.5;transform:translateY(-5px); } }
 
 @media(min-width:1101px) {
-  .timber-toolbar .room-controls { gap:2px; }
-  .timber-toolbar .quiet-control { padding:10px; }
+  .timber-toolbar { flex-shrink:0;gap:6px; }
+  .timber-toolbar .room-controls { gap:1px; }
+  .timber-toolbar .quiet-control { padding:9px 8px; }
+  .timber-toolbar .utility-links { padding:3px 5px;gap:2px; }
+  .timber-toolbar .utility-links > a { padding:8px 7px; }
 }
 @media(max-width:1100px) {
   .timber-toolbar { max-width:600px; }
