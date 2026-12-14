@@ -39,7 +39,10 @@ export class OfflineSales {
 
   replay() {
     const sale = this.ledger.at(-1);
-    return this.online && sale ? this.deliver(sale) : null;
+    if (!this.online || !sale) return null;
+    const acknowledged = !this.dropReply;
+    this.dropReply = false;
+    return this.deliver(sale, acknowledged);
   }
 }
 

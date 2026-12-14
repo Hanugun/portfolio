@@ -148,6 +148,7 @@ panels.forEach(section => {
     on('replay', () => {
       const result = model.replay();
       if (result) report(s(`${result.sale.key}: replay skipped. The ledger still has ${model.ledger.length} unique sales.`, `${result.sale.key}: 재전송 건너뜀. 장부는 고유 판매 ${model.ledger.length}건을 유지합니다.`));
+      if (result && !result.acknowledged) report(s('Replay reply lost. You can replay the same request again; the ledger is unchanged.', '재전송 응답 유실. 같은 요청을 다시 보낼 수 있으며 장부는 그대로입니다.'), true);
       inspect(2); render();
     });
     q<HTMLInputElement>('[data-drop-reply]').addEventListener('change', event => {

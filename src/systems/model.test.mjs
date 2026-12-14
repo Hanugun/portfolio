@@ -51,6 +51,20 @@ test('pipeline advances sequentially and an edit invalidates downstream fixtures
   assert.equal(pipeline.edit('  '), false);
 });
 
+test('reply loss applies to replay and is consumed before the next queued command', () => {
+  const sales = new OfflineSales();
+  sales.add(); sales.sync();
+  sales.dropReply = true;
+  const replay = sales.replay();
+  assert.equal(replay.acknowledged, false);
+  assert.equal(replay.duplicate, true);
+  assert.equal(sales.dropReply, false);
+  assert.equal(sales.ledger.length, 1);
+  sales.add();
+  assert.equal(sales.sync()[0].acknowledged, true);
+  assert.equal(sales.queue.length, 0);
+});
+
 test('display control requires pairing and a connection, and disconnected commands do not replay', () => {
   const display = new DisplayControl();
   assert.equal(display.send('next'), false);
