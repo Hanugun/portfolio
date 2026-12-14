@@ -139,7 +139,7 @@ body:has(.drawer[open]) { overflow: hidden; }
   .intro .eyebrow { margin-bottom:14px; }
   .intro h1 { font-size:52px; line-height:1; margin-bottom:14px; }
   .intro h1 br { display:none; }
-  .intro h1 em { display:inline; }
+  .intro h1 em, .korean .intro h1 em { display:inline; }
   .intro-description { font-size:11px; }
   .availability, .desk-note { display:none; }
   .korean .intro h1 { font-size:38px; line-height:1.2; letter-spacing:-1.6px; }
