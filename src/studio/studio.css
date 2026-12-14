@@ -22,7 +22,7 @@
   --line:#d2d7c7;
   --accent:#ad6d48;
   --panel:#f8f8ef;
-  --mono:'Courier New',monospace;
+  --mono:'Courier New','Wanted Sans Variable',monospace;
   color-scheme:light
 }
 * {
@@ -105,7 +105,7 @@ button:focus:not(:focus-visible) {
   border-radius:50%;
   display:grid;
   place-items:center;
-  font-family:Instrument,serif;
+  font-family:Instrument,'Wanted Sans Variable',serif;
   font-size:25px;
   letter-spacing:-2px;
   padding-right:2px
@@ -162,7 +162,7 @@ button:focus:not(:focus-visible) {
   margin:0 0 23px
 }
 .intro h1 {
-  font:400 clamp(65px,6.3vw,96px)/.94 Instrument,Georgia,serif;
+  font:400 clamp(65px,6.3vw,96px)/.94 Instrument,'Wanted Sans Variable',Georgia,serif;
   letter-spacing:-1.7px;
   margin:0 0 23px
 }
@@ -422,7 +422,7 @@ button:focus:not(:focus-visible) {
   margin:0 0 18px
 }
 .story h2 {
-  font:54px/.96 Instrument,serif;
+  font:54px/.96 Instrument,'Wanted Sans Variable',serif;
   letter-spacing:-.5px;
   font-weight:400;
   margin:0 0 22px
@@ -440,7 +440,7 @@ button:focus:not(:focus-visible) {
   margin:10px 0 25px
 }
 .project-facts dt {
-  font:36px Instrument,serif;
+  font:36px Instrument,'Wanted Sans Variable',serif;
   color:#657951
 }
 .project-facts dd {
@@ -677,7 +677,7 @@ button:focus:not(:focus-visible) {
 }
 .remote-label strong {
   display:block;
-  font:12px DM;
+  font:12px DM,'Wanted Sans Variable',sans-serif;
   color:#5e7052
 }
 .remote button {
@@ -718,7 +718,7 @@ button:focus:not(:focus-visible) {
   color:#a6b38b
 }
 .film-card h3 {
-  font:clamp(30px,4.3vw,64px)/.95 Instrument,serif;
+  font:clamp(30px,4.3vw,64px)/.95 Instrument,'Wanted Sans Variable',serif;
   position:relative;
   margin:30px 0 14px;
   max-width:300px;
@@ -791,7 +791,7 @@ button:focus:not(:focus-visible) {
   rotate:-9deg
 }
 .bio-note {
-  font:italic 30px Instrument,serif;
+  font:italic 30px Instrument,'Wanted Sans Variable',serif;
   color:#718263;
   rotate:-5deg;
   margin-top:25px
