@@ -26,7 +26,7 @@
 <!-- Wall-mounted Patron TV: distinct from Curizm's tabletop gallery frame. -->
 <g class="object wall-tv" role="button" tabindex="0" data-project="patron" aria-label="__LABEL_PATRON__">
 <title>__LABEL_PATRON__</title>
-<g transform="translate(130 88)">
+<g transform="translate(130 48)">
 <rect x="8" y="12" width="290" height="187" rx="10" fill="#34473d" opacity=".2" filter="url(#softshadow)"/>
 <rect x="126" y="177" width="38" height="18" rx="3" fill="#5f6a5b"/>
 <rect width="290" height="187" rx="9" fill="#35433e" stroke="#243b30" stroke-width="2"/>

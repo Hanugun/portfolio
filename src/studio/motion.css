@@ -132,6 +132,19 @@ body:has(.drawer[open]) { overflow: hidden; }
   .korean .story h2 { font-size: 34px; }
 }
 @media (max-width: 360px) { .header-right { gap: 8px; } .studio-word { display: none; } .korean .intro h1 { font-size: 35px; } }
+/* The added wall object needs a clear wall at intermediate widths too.
+   Keep the introduction above, rather than over, the interactive scene. */
+@media (min-width:701px) and (max-width:1190px) {
+  .intro, .korean .intro { top:115px; width:calc(100% - 60px); pointer-events:none; }
+  .intro .eyebrow { margin-bottom:14px; }
+  .intro h1 { font-size:52px; line-height:1; margin-bottom:14px; }
+  .intro h1 br { display:none; }
+  .intro h1 em { display:inline; }
+  .intro-description { font-size:11px; }
+  .availability, .desk-note { display:none; }
+  .korean .intro h1 { font-size:38px; line-height:1.2; letter-spacing:-1.6px; }
+  .scene { top:235px; bottom:100px; left:40px; right:20px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .desk-svg { transform: none !important; }
