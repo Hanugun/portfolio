@@ -1,0 +1,336 @@
+<svg class="desk-svg" viewBox="0 0 1300 920" xmlns="http://www.w3.org/2000/svg" aria-labelledby="scene-title scene-desc">
+<title id="scene-title">__SCENE_TITLE__</title>
+<desc id="scene-desc">__SCENE_DESCRIPTION__</desc>
+<defs>
+ <filter id="shadow" x="-40%" y="-40%" width="200%" height="200%">
+<feGaussianBlur stdDeviation="20"/>
+</filter>
+ <filter id="softshadow" x="-40%" y="-50%" width="200%" height="220%">
+<feGaussianBlur stdDeviation="6"/>
+</filter>
+ <linearGradient id="screen" x2="0" y2="1">
+<stop stop-color="#1d3430"/>
+<stop offset="1" stop-color="#344940"/>
+</linearGradient>
+ <linearGradient id="lampGlow">
+<stop stop-color="#f8df9b" stop-opacity=".43"/>
+<stop offset="1" stop-color="#fff6d7" stop-opacity="0"/>
+</linearGradient>
+ <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+<path d="M0 0H4" stroke="#c1ddaa" stroke-opacity=".07"/>
+</pattern>
+ <pattern id="grain" width="13" height="24" patternUnits="userSpaceOnUse">
+<path d="M0 0L13 6 M0 12L13 18" stroke="#806e4c" stroke-opacity=".07" stroke-width=".5"/>
+</pattern>
+</defs>
+<ellipse cx="715" cy="772" rx="432" ry="83" fill="#798476" opacity=".16" filter="url(#shadow)"/>
+<polygon points="569.64,277.00 569.64,437.00 539.33,450.30 539.33,290.30" fill="#3d4b40" />
+<polygon points="509.02,277.00 539.33,290.30 539.33,450.30 509.02,437.00" fill="#515f50" />
+<polygon points="539.33,263.70 569.64,277.00 539.33,290.30 509.02,277.00" fill="#677363" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<polygon points="576.57,435.00 576.57,443.00 539.33,459.34 539.33,451.34" fill="#343f35" />
+<polygon points="502.09,435.00 539.33,451.34 539.33,459.34 502.09,443.00" fill="#424d3e" />
+<polygon points="539.33,418.66 576.57,435.00 539.33,451.34 502.09,435.00" fill="#525e4c" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<polygon points="1123.90,520.20 1123.90,680.20 1093.59,693.50 1093.59,533.50" fill="#3d4b40" />
+<polygon points="1063.28,520.20 1093.59,533.50 1093.59,693.50 1063.28,680.20" fill="#515f50" />
+<polygon points="1093.59,506.90 1123.90,520.20 1093.59,533.50 1063.28,520.20" fill="#677363" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<polygon points="1130.83,678.20 1130.83,686.20 1093.59,702.54 1093.59,694.54" fill="#343f35" />
+<polygon points="1056.35,678.20 1093.59,694.54 1093.59,702.54 1056.35,686.20" fill="#424d3e" />
+<polygon points="1093.59,661.86 1130.83,678.20 1093.59,694.54 1056.35,678.20" fill="#525e4c" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<polygon points="296.84,396.70 296.84,556.70 266.53,570.00 266.53,410.00" fill="#3d4b40" />
+<polygon points="236.22,396.70 266.53,410.00 266.53,570.00 236.22,556.70" fill="#515f50" />
+<polygon points="266.53,383.40 296.84,396.70 266.53,410.00 236.22,396.70" fill="#677363" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<polygon points="303.77,554.70 303.77,562.70 266.53,579.04 266.53,571.04" fill="#343f35" />
+<polygon points="229.29,554.70 266.53,571.04 266.53,579.04 229.29,562.70" fill="#424d3e" />
+<polygon points="266.53,538.36 303.77,554.70 266.53,571.04 229.29,554.70" fill="#525e4c" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<polygon points="851.10,639.90 851.10,799.90 820.79,813.20 820.79,653.20" fill="#3d4b40" />
+<polygon points="790.48,639.90 820.79,653.20 820.79,813.20 790.48,799.90" fill="#515f50" />
+<polygon points="820.79,626.60 851.10,639.90 820.79,653.20 790.48,639.90" fill="#677363" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<polygon points="858.03,797.90 858.03,805.90 820.79,822.24 820.79,814.24" fill="#343f35" />
+<polygon points="783.55,797.90 820.79,814.24 820.79,822.24 783.55,805.90" fill="#424d3e" />
+<polygon points="820.79,781.56 858.03,797.90 820.79,814.24 783.55,797.90" fill="#525e4c" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<polygon points="859.76,654.90 859.76,692.90 837.24,702.78 837.24,664.78" fill="#3b483c" />
+<polygon points="235.36,400.68 837.24,664.78 837.24,702.78 235.36,438.68" fill="#485646" />
+<polygon points="257.87,390.80 859.76,654.90 837.24,664.78 235.36,400.68" fill="#65715f" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<polygon points="1175.86,516.20 1175.86,536.20 829.45,688.20 829.45,668.20" fill="#c5b99e" />
+<polygon points="188.59,387.00 829.45,668.20 829.45,688.20 188.59,407.00" fill="#b2a48a" />
+<polygon points="535.00,235.00 1175.86,516.20 829.45,668.20 188.59,387.00" fill="#e2e4d7" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<g transform="matrix(0.8660254 0.38 -0.8660254 0.38 535.0 234.6)">
+<rect width="740" height="400" fill="url(#grain)"/>
+</g>
+<polyline points="188.59,392.00 829.45,673.20" fill="none" stroke="#d6cbb5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="matrix(0.8660254 0.38 -0.8660254 0.38 552.320508 321.4)">
+<rect width="385" height="260" rx="16" fill="#9ba996" opacity=".75"/>
+<rect x="5" y="5" width="375" height="250" rx="13" fill="none" stroke="#c1c9b7" stroke-width="1"/>
+</g>
+<g transform="matrix(0.8660254 0.38 0 1 453.5936124 535.04)">
+<text x="0" y="17" fill="#c9cfbd" font-size="10" letter-spacing="3">LT / BUILDS &amp; EXPERIMENTS</text>
+</g>
+<g class="object" role="button" tabindex="0" data-project="art" aria-label="__LABEL_ART__">
+<title>__LABEL_ART__</title>
+<g transform="translate(103.68 48.6) scale(.88)">
+<polygon points="1091.85,221.26 1091.85,491.26 1076.27,498.10 1076.27,228.10" fill="#74543c" />
+<polygon points="864.09,135.00 1076.27,228.10 1076.27,498.10 864.09,405.00" fill="#98714f" />
+<polygon points="879.68,128.16 1091.85,221.26 1076.27,228.10 864.09,135.00" fill="#ae8661" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<g transform="matrix(0.8660254 0.38 0 1 871.8838806 149.18)">
+<rect width="225" height="250" fill="#f2eee2"/>
+<rect x="20" y="20" width="185" height="205" fill="#d9dfc8"/>
+<g class="artwork-one">
+<circle cx="146" cy="80" r="35" fill="#d18360"/>
+<path d="M20 225V160C71 83 113 139 130 225" fill="#6b805e"/>
+<path d="M105 225V144C105 112 167 117 167 154V225" fill="#f2eee2"/>
+<path d="M162 225V181L205 127V225" fill="#b6bda4"/>
+</g>
+<g class="artwork-two">
+<rect x="20" y="20" width="185" height="205" fill="#254f63"/>
+<circle cx="85" cy="91" r="43" fill="#f1c967"/>
+<path d="M20 225L108 111L205 225" fill="#b9c7c0"/>
+<path d="M98 225L158 150L205 225" fill="#df9075"/>
+</g>
+<text class="object-name" x="21" y="241" fill="#68745d" font-size="12" letter-spacing=".5">__NAME_ART__</text>
+</g>
+</g>
+<!-- Physical button remote, deliberately unlike a phone. -->
+<g transform="matrix(0.8660254 0.38 -0.8660254 0.38 930 440)">
+<rect x="0" y="5" width="34" height="76" rx="15" fill="#9b9d89"/>
+<rect width="34" height="76" rx="15" fill="#f2ead5" stroke="#b9bba7"/>
+<circle cx="17" cy="17" r="5" fill="#c87c56"/>
+<circle cx="17" cy="40" r="10" fill="#d8dac6" stroke="#bbc2aa"/>
+<circle cx="17" cy="40" r="4" fill="#85947a"/>
+<rect x="10" y="59" width="14" height="4" rx="2" fill="#a7b298"/>
+</g>
+</g>
+<path d="M 495.95827620000006 276.02 v 8 a 41.639799999999994 18.2716 0 0 0 83.27959999999999 0 v -8" fill="#ac6244"/>
+<ellipse cx="537.5980762" cy="276.02" rx="41.639799999999994" ry="18.2716" fill="#d7865b"/>
+<path d="M 495.95827620000006 276.02 a 41.639799999999994 18.2716 0 0 0 83.27959999999999 0" fill="none" stroke="#b16d4a" stroke-opacity=".4"/>
+<polyline points="537.60,274.02 537.60,127.02 634.59,39.10" fill="none" stroke="#a65435" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="537.60,274.02 537.60,127.02 634.59,39.10" fill="none" stroke="#da946a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="537.5980762" cy="127.01999999999998" r="9" fill="#be724b"/>
+<circle cx="537.5980762" cy="127.01999999999998" r="3" fill="#744c38"/>
+<circle cx="634.5929209999999" cy="39.10000000000002" r="9" fill="#be724b"/>
+<circle cx="634.5929209999999" cy="39.10000000000002" r="3" fill="#744c38"/>
+<path d="M 611.5929209999999 24.100000000000023 Q 649.5929209999999 9.100000000000023 672.5929209999999 53.10000000000002 L 606.5929209999999 69.10000000000002 Q 590.5929209999999 42.10000000000002 611.5929209999999 24.100000000000023" fill="#cc8054"/>
+<ellipse cx="639.5929209999999" cy="61.10000000000002" rx="34" ry="12" transform="rotate(-13 639.5929209999999 61.10000000000002)" fill="#f9e2a9"/>
+<polygon points="612.94,51.20 491.70,358.40 690.88,445.80 651.91,68.30" fill="url(#lampGlow)" class="lamp-pool" pointer-events="none"/>
+<g class="object" role="button" tabindex="0" data-project="code" aria-label="__LABEL_CODE__">
+<title>__LABEL_CODE__</title>
+<polygon points="672.70,398.78 672.70,416.78 604.28,446.80 604.28,428.80" fill="#8b9081" />
+<polygon points="509.02,387.00 604.28,428.80 604.28,446.80 509.02,405.00" fill="#959887" />
+<polygon points="577.44,356.98 672.70,398.78 604.28,428.80 509.02,387.00" fill="#b9b9a8" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<polygon points="632.86,349.94 632.86,396.94 594.76,413.66 594.76,366.66" fill="#919a84" />
+<polygon points="553.19,348.42 594.76,366.66 594.76,413.66 553.19,395.42" fill="#a8ad98" />
+<polygon points="591.29,331.70 632.86,349.94 594.76,366.66 553.19,348.42" fill="#b8bcaa" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<polygon points="765.36,174.92 765.36,367.92 646.72,419.98 646.72,226.98" fill="#b5bba5" />
+<polygon points="443.20,137.68 646.72,226.98 646.72,419.98 443.20,330.68" fill="#c9c9b4" />
+<polygon points="561.85,85.62 765.36,174.92 646.72,226.98 443.20,137.68" fill="#e2dfc9" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<g transform="matrix(0.8660254 0.38 0 1 453.5936124 154.0)">
+<rect width="209" height="169" rx="15" fill="#d8d7c3"/>
+<rect x="10" y="10" width="188" height="134" rx="14" fill="#697363"/>
+<rect x="16" y="15" width="177" height="124" rx="11" fill="url(#screen)"/>
+<rect x="16" y="15" width="177" height="124" rx="11" fill="url(#scan)"/>
+<g fill="#bbd1a8" font-family="monospace">
+<text x="32" y="43" font-size="10">~/codehelper</text>
+<text x="32" y="76" font-size="18">think.</text>
+<text x="32" y="97" font-size="18">build. repeat<tspan class="blink">_</tspan>
+</text>
+<text x="32" y="125" font-size="8" opacity=".6">LOCAL-FIRST / HUMAN ALWAYS</text>
+</g>
+<circle cx="186" cy="156" r="3" fill="#9fb68a"/>
+<text class="object-name" x="15" y="158" font-size="11" letter-spacing=".5" fill="#65715b">CodeHelper</text>
+</g>
+<g transform="matrix(0.8660254 0.38 0 1 738.515969 239.22000000000003)">
+<path d="M0 0V60" stroke="#849079" stroke-width="2"/>
+</g>
+<g transform="matrix(0.8660254 0.38 0 1 729.8557149999999 243.01999999999998)">
+<path d="M0 0V60" stroke="#849079" stroke-width="2"/>
+</g>
+<g transform="matrix(0.8660254 0.38 0 1 721.195461 246.82)">
+<path d="M0 0V60" stroke="#849079" stroke-width="2"/>
+</g>
+<g transform="matrix(0.8660254 0.38 0 1 712.535207 250.62)">
+<path d="M0 0V60" stroke="#849079" stroke-width="2"/>
+</g>
+<g transform="matrix(0.8660254 0.38 0 1 703.874953 254.42000000000002)">
+<path d="M0 0V60" stroke="#849079" stroke-width="2"/>
+</g>
+<g transform="matrix(0.8660254 0.38 0 1 695.214699 258.22)">
+<path d="M0 0V60" stroke="#849079" stroke-width="2"/>
+</g>
+<g transform="matrix(0.8660254 0.38 0 1 686.554445 262.02)">
+<path d="M0 0V60" stroke="#849079" stroke-width="2"/>
+</g>
+<polygon points="819.06,351.52 819.06,445.52 762.76,470.22 762.76,376.22" fill="#9ea68f" />
+<polygon points="721.20,357.98 762.76,376.22 762.76,470.22 721.20,451.98" fill="#b4baa4" />
+<polygon points="777.49,333.28 819.06,351.52 762.76,376.22 721.20,357.98" fill="#d5d4c0" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<g transform="matrix(0.8660254 0.38 0 1 723.7935372 367.88)">
+<circle cx="20" cy="25" r="14" fill="#5b6655"/>
+<circle cx="20" cy="25" r="10" fill="#65725c"/>
+<circle cx="20" cy="60" r="6" fill="#65725c"/>
+</g>
+<polygon points="679.63,493.74 679.63,508.74 607.75,540.28 607.75,525.28" fill="#a4ad95" />
+<polygon points="379.98,425.34 607.75,525.28 607.75,540.28 379.98,440.34" fill="#b2b4a0" />
+<polygon points="451.86,393.80 679.63,493.74 607.75,525.28 379.98,425.34" fill="#dbd9c4" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<g transform="matrix(0.8660254 0.38 -0.8660254 0.38 451.8615616 392.8)">
+<rect x="7" y="6" width="15" height="13" rx="2" fill="#bcc5ad" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="25" y="6" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="43" y="6" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="61" y="6" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="79" y="6" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="97" y="6" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="115" y="6" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="133" y="6" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="151" y="6" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="169" y="6" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="187" y="6" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="205" y="6" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="223" y="6" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="241" y="6" width="15" height="13" rx="2" fill="#bcc5ad" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="7" y="23" width="15" height="13" rx="2" fill="#bcc5ad" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="25" y="23" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="43" y="23" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="61" y="23" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="79" y="23" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="97" y="23" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="115" y="23" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="133" y="23" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="151" y="23" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="169" y="23" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="187" y="23" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="205" y="23" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="223" y="23" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="241" y="23" width="15" height="13" rx="2" fill="#bcc5ad" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="7" y="40" width="15" height="13" rx="2" fill="#bcc5ad" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="25" y="40" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="43" y="40" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="61" y="40" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="79" y="40" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="97" y="40" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="115" y="40" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="133" y="40" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="151" y="40" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="169" y="40" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="187" y="40" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="205" y="40" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="223" y="40" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="241" y="40" width="15" height="13" rx="2" fill="#cb7b52" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="7" y="57" width="15" height="13" rx="2" fill="#bcc5ad" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="25" y="57" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="43" y="57" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="61" y="57" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="79" y="57" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="97" y="57" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="115" y="57" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="133" y="57" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="151" y="57" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="169" y="57" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="187" y="57" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="205" y="57" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="223" y="57" width="15" height="13" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="241" y="57" width="15" height="13" rx="2" fill="#bcc5ad" stroke="#a5ad98" stroke-width=".7"/>
+<rect x="69" y="59" width="110" height="14" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
+</g>
+
+
+</g>
+<ellipse cx="829.4678739999999" cy="441.12" rx="14" ry="15" fill="none" stroke="#b4a15b" stroke-width="7"/>
+<path d="M 775.299774 414.12 v 58 a 28.1681 12.360199999999999 0 0 0 56.3362 0 v -58" fill="#c0ae6a"/>
+<ellipse cx="803.4678739999999" cy="414.12" rx="28.1681" ry="12.360199999999999" fill="#d5c68d"/>
+<path d="M 775.299774 414.12 a 28.1681 12.360199999999999 0 0 0 56.3362 0" fill="none" stroke="#b2a369" stroke-opacity=".4"/>
+<ellipse cx="803.4678739999999" cy="413.12" rx="22" ry="9" fill="#62543c"/>
+<path class="steam" d="M798.4678739999999 399.12q-8-12 0-24t0-24 M811.4678739999999 404.12q-8-12 0-24" stroke="#b4b4a0" opacity=".5" stroke-width="2" fill="none"/>
+<g transform="matrix(0.8660254 0.38 -0.8660254 0.38 716.865334 501.28000000000003)">
+<rect width="83" height="72" fill="#e7d690"/>
+<path d="M13 19H62M13 30H52M13 41H66" stroke="#9b905e" stroke-width="1.5"/>
+<text x="13" y="60" font-size="9" fill="#786c45">keep it simple.</text>
+</g>
+<g transform="matrix(0.8660254 0.38 -0.8660254 0.38 709.0711054 501.7)">
+<rect x="35" y="0" width="5" height="83" rx="1" transform="rotate(-24 35 0)" fill="#ac6746"/>
+</g>
+<g class="object" role="button" tabindex="0" data-project="orta" aria-label="__LABEL_ORTA__">
+<title>__LABEL_ORTA__</title>
+<!-- Upright POS terminal: receipt printer, display, keypad and card slot. -->
+<ellipse cx="1100" cy="519" rx="54" ry="13" fill="#4b5642" opacity=".16"/>
+<g transform="matrix(0.8660254 0.38 0 1 1070 355)">
+<path d="M0 3L13 -5H103V123L90 132Z" fill="#945c43"/>
+<rect y="1" width="90" height="131" rx="12" fill="#d3936c" stroke="#f1c59e" stroke-width="1.5"/>
+<rect x="10" y="10" width="70" height="8" rx="4" fill="#563f32"/>
+<path d="M20 14V-25H70V14L65 10L60 14L55 10L50 14L45 10L40 14L35 10L30 14L25 10Z" fill="#fff5d9" stroke="#d8caa7"/>
+<path d="M29 -15H61M29 -9H55M29 -3H61" stroke="#9aa58a" stroke-width="1.4"/>
+<rect x="10" y="25" width="70" height="52" rx="5" fill="#253d34"/>
+<text class="object-name" x="19" y="44" font-size="16" fill="#f5e5bc">Orta</text>
+<path d="M19 52H66" stroke="#567363"/>
+<rect x="19" y="59" width="20" height="10" rx="2" fill="#8da87b"/>
+<path d="M46 61H68M46 67H61" stroke="#c6d7b3" stroke-width="2"/>
+<rect x="12" y="84" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="30" y="84" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="48" y="84" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="12" y="94" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="30" y="94" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="48" y="94" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="12" y="104" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="30" y="104" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="48" y="104" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="67" y="84" width="12" height="27" rx="3" fill="#4b6852"/>
+<rect x="21" y="119" width="49" height="4" rx="2" fill="#74573f"/>
+</g>
+</g>
+<g class="desk-plant" transform="translate(-194.4 -47.4) scale(.65)" aria-hidden="true">
+<path d="M 870.3525695999999 580.56 v 38 a 31.8422 13.9724 0 0 0 63.6844 0 v -38" fill="#af7556"/>
+<ellipse cx="902.1947696" cy="580.56" rx="31.8422" ry="13.9724" fill="#ca9875"/>
+<path d="M 870.3525695999999 580.56 a 31.8422 13.9724 0 0 0 63.6844 0" fill="none" stroke="#b97e5e" stroke-opacity=".4"/>
+<ellipse cx="902.1947696" cy="579.56" rx="25" ry="10" fill="#76694b"/>
+<path d="M 902.1947696 579.56 Q 887.1947696 540.56 874.1947696 504.55999999999995" stroke="#6b7e55" stroke-width="3" fill="none"/>
+<ellipse cx="874.1947696" cy="504.55999999999995" rx="12" ry="25" transform="rotate(-28 874.1947696 504.55999999999995)" fill="#83946a"/>
+<path d="M 902.1947696 579.56 Q 908.1947696 529.56 923.1947696 485.55999999999995" stroke="#6b7e55" stroke-width="3" fill="none"/>
+<ellipse cx="923.1947696" cy="485.55999999999995" rx="12" ry="25" transform="rotate(30 923.1947696 485.55999999999995)" fill="#a0ac7e"/>
+<path d="M 902.1947696 579.56 Q 914.1947696 559.56 942.1947696 527.56" stroke="#6b7e55" stroke-width="3" fill="none"/>
+<ellipse cx="942.1947696" cy="527.56" rx="12" ry="25" transform="rotate(30 942.1947696 527.56)" fill="#a0ac7e"/>
+<path d="M 902.1947696 579.56 Q 897.1947696 509.55999999999995 888.1947696 468.55999999999995" stroke="#6b7e55" stroke-width="3" fill="none"/>
+<ellipse cx="888.1947696" cy="468.55999999999995" rx="12" ry="25" transform="rotate(-28 888.1947696 468.55999999999995)" fill="#83946a"/>
+<path d="M 902.1947696 579.56 Q 902.1947696 555.56 877.1947696 531.56" stroke="#6b7e55" stroke-width="3" fill="none"/>
+<ellipse cx="877.1947696" cy="531.56" rx="12" ry="25" transform="rotate(-28 877.1947696 531.56)" fill="#83946a"/>
+</g>
+<g class="object" role="button" tabindex="0" data-project="bio" aria-label="__LABEL_BIO__">
+<title>__LABEL_BIO__</title>
+<polygon points="432.81,391.16 432.81,398.16 347.07,435.78 347.07,428.78" fill="#b8b59e" />
+<polygon points="242.28,382.80 347.07,428.78 347.07,435.78 242.28,389.80" fill="#cec8b0" />
+<polygon points="328.02,345.18 432.81,391.16 347.07,428.78 242.28,382.80" fill="#eee9d6" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<g transform="matrix(0.8660254 0.38 -0.8660254 0.38 328.88595480000004 343.04)">
+<rect width="123" height="102" rx="4" fill="#5c756c"/>
+<path d="M7 0V102" stroke="#324f47" stroke-width="3"/>
+<circle cx="66" cy="39" r="15" stroke="#d7c68a" fill="none" stroke-width="1.2"/>
+<ellipse cx="66" cy="39" rx="7" ry="15" stroke="#d7c68a" fill="none"/>
+<path d="M51 39H81M54 31H78M54 47H78" stroke="#d7c68a" fill="none" stroke-width=".8"/>
+<text class="object-name" x="66" y="72" text-anchor="middle" font-size="12" letter-spacing=".5" fill="#e2d3a5">__NAME_BIO__</text>
+<text x="66" y="85" text-anchor="middle" font-size="6" letter-spacing="1.5" fill="#d0c9a8">LEONID TSOY</text>
+<path d="M91 95V116L96 112L101 116V95" fill="#c27f5e"/>
+</g>
+
+
+</g>
+<g class="object" role="button" tabindex="0" data-project="film" aria-label="__LABEL_FILM__">
+<title>__LABEL_FILM__</title>
+<polygon points="828.58,538.30 828.58,647.30 819.06,651.48 819.06,542.48" fill="#1c2d24" />
+<polygon points="670.10,477.12 819.06,542.48 819.06,651.48 670.10,586.12" fill="#26362e" />
+<polygon points="679.63,472.94 828.58,538.30 819.06,542.48 670.10,477.12" fill="#38433b" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<g transform="matrix(0.8660254 0.38 0 1 674.4300894 486.78)">
+<rect width="160" height="94" fill="#2b3a30"/>
+<text class="object-name" x="12" y="20" fill="#bdc6ad" font-size="10" letter-spacing=".5">__NAME_FILM__</text>
+<path d="M12 28H148M12 71H148" stroke="#6d7e66" stroke-width=".7"/>
+<text x="12" y="46" fill="#f2e9cb" font-family="serif" font-size="15">HISTORY OF</text>
+<text x="12" y="63" fill="#f2e9cb" font-family="serif" font-size="15">ESPORTS</text>
+<text x="12" y="86" fill="#a3b394" font-size="7" letter-spacing="2">SCENE 03 / TAKE 01</text>
+</g>
+<g class="clapper-arm" transform="matrix(0.8660254 0.38 0 1 665.7698354 451.5)">
+<g transform="translate(0 0)">
+<rect width="176" height="25" fill="#dce0cf"/>
+<path d="M0 0H23L3 25H0ZM44 0H67L47 25H24ZM88 0H111L91 25H68ZM132 0H155L135 25H112ZM176 0V25H156Z" fill="#334137"/>
+</g>
+</g>
+
+
+</g>
+<g class="scene-caption" transform="translate(485 858)">
+<path d="M0 0H40" stroke="#b4bbac"/>
+<text x="55" y="4" font-size="10" fill="#8a9480" letter-spacing="3">__SCENE_CAPTION__</text>
+</g>
+</svg>
