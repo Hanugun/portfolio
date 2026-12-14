@@ -48,7 +48,7 @@
   .room-controls button { min-height:40px; }
 }
 @media(max-width:600px) {
-  .room-controls { display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px; }
+  .js .room-controls.js-only { display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px; }
   .light-options { grid-column:span 2; }
   .light-options button { flex:1;justify-content:center;padding-inline:7px; }
   .room-controls > .quiet-control { padding:9px 5px;min-width:0; }
