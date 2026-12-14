@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import Layout from './Layout.astro';
 import { copy, careerBar, careerMonths, careerYears, links, type Lang } from './content';
+import { projectCopy, workPath } from './projects';
 import shotSale from './assets/orta-sale.png';
 import shotToday from './assets/orta-today.png';
 import shotCustomer from './assets/orta-customer.png';
@@ -86,6 +87,7 @@ const w = t.work;
   <section id="work" aria-labelledby="work-h">
     <div class="wrap work-head">
       <h2 class="h-section" id="work-h">{w.heading}</h2>
+      <p><a class="text-link" href={workPath(lang)}>{projectCopy[lang].all} <span aria-hidden="true">↗</span></a></p>
     </div>
 
     <canvas class="tone-edge" data-tone="up" data-ink="gold" data-cell="10" data-angle="45" aria-hidden="true"></canvas>

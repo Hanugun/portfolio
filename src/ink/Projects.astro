@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import Layout from './Layout.astro';
+import { copy, type Lang } from './content';
+import { projects, projectCopy, projectPath, workPath } from './projects';
+import ortaShot from './assets/orta-sale.png';
+import patternShot from './assets/pattern-table/map.jpg';
+import codeShot from './assets/codehelper/problem.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const p = projectCopy[lang];
+const home = lang === 'ko' ? '/ko/' : '/';
+const other = workPath(lang === 'ko' ? 'en' : 'ko');
+const screenshots = {
+  orta: { image: ortaShot, alt: { en: 'Orta sales screen with demo data', ko: '데모 데이터가 표시된 Orta 판매 화면' } },
+  'pattern-table': { image: patternShot, alt: { en: 'Pattern Table course map', ko: 'Pattern Table 학습 지도' } },
+  codehelper: { image: codeShot, alt: { en: 'CodeHelper coding problem and editor', ko: 'CodeHelper 코딩 문제와 편집기' } },
+};
+---
+<Layout t={t} home={home} other={other} title={p.title} description={p.description}>
+  <header class="directory-hero field-blue">
+    <div class="wrap">
+      <p class="directory-eyebrow">{p.eyebrow}</p>
+      <h1 class="h-section">{p.heading}</h1>
+      <p class="directory-intro">{p.intro}</p>
+    </div>
+  </header>
+
+  <div class="wrap directory-body">
+    <nav class="directory-jump" aria-label={p.jump}>
+      <ol>
+        {projects.map((project, i) => (
+          <li><a href={`#${project.id}`}><span aria-hidden="true">0{i + 1}</span> {project.name}</a></li>
+        ))}
+      </ol>
+    </nav>
+    {lang === 'ko' && <p class="directory-language">{p.languageNote}</p>}
+
+    <ol class="project-list">
+      {projects.map((project, i) => {
+        const shot = screenshots[project.id as keyof typeof screenshots];
+        return (
+          <li>
+            <article id={project.id} class:list={['project-entry', `project-${project.ink}`]} aria-labelledby={`${project.id}-title`}>
+              <div class="project-number" aria-hidden="true">0{i + 1}</div>
+              <div class="project-description">
+                <p class="directory-eyebrow">{project.category[lang]}</p>
+                <h2 class="h-sub" id={`${project.id}-title`}><a href={projectPath(project.id)} lang="en">{project.name}</a></h2>
+                <p>{project.summary[lang]}</p>
+                <p class="project-evidence">{project.evidence[lang]}</p>
+                <ul class="project-tools" aria-label={lang === 'ko' ? '사용 기술' : 'Built with'}>
+                  {project.tools.map((tool) => <li>{tool}</li>)}
+                </ul>
+                <a class="text-link" href={projectPath(project.id)} hreflang="en">{p.read}<span class="sr">: {project.name}</span> <span aria-hidden="true">↗</span></a>
+              </div>
+              {shot ? (
+                <figure class:list={['project-picture', { 'project-phone': project.id === 'orta' }]}>
+                  <Image src={shot.image} alt={shot.alt[lang]} widths={[400, 720]} sizes="(max-width: 819px) 90vw, 38vw" loading="lazy" />
+                </figure>
+              ) : (
+                <div class="project-type" aria-hidden="true">
+                  <span>{project.id === 'history-of-esports' ? 'REC / 01' : 'REC / 02'}</span>
+                  <strong>{project.id === 'history-of-esports' ? 'History\nof Esports' : 'Vsya\nKorea'}</strong>
+                  <span>{project.tools.slice(0, 3).join(' / ')}</span>
+                </div>
+              )}
+            </article>
+          </li>
+        );
+      })}
+    </ol>
+    <div class="directory-contact">
+      <h2 class="h-sub">{p.contact}</h2>
+      <a class="btn" href={`${home}#contact`}>{p.contactLink}</a>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .directory-hero { padding-block: clamp(48px, 7vw, 96px); }
+  .directory-eyebrow { font-size: .875rem; font-weight: 700; letter-spacing: .04em; }
+  .directory-hero h1 { margin-block: 24px; }
+  .directory-intro { max-width: 48ch; font-size: clamp(1.2rem, 2vw, 1.5rem); }
+  .directory-jump { padding-block: 24px; border-bottom: 2px solid var(--key); }
+  .directory-jump ol { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .directory-jump a { display: inline-flex; gap: 8px; padding-block: 8px; font-size: .9375rem; font-weight: 700; }
+  .directory-jump span { color: var(--key-2); font-variant-numeric: tabular-nums; }
+  .directory-language { margin-top: 16px; color: var(--key-2); font-size: .9375rem; }
+  .project-entry { --accent: var(--blue); display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, .9fr); gap: clamp(20px, 3vw, 48px); padding-block: clamp(40px, 6vw, 72px); border-bottom: 2px solid var(--key); scroll-margin-top: 24px; }
+  .project-gold { --accent: var(--gold); }
+  .project-red { --accent: var(--red); }
+  .project-number { font: 800 2rem/1 var(--font-display); border-top: 8px solid var(--accent); padding-top: 12px; }
+  .project-description { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .project-description h2 { font-size: clamp(1.8rem, 3.3vw, 3rem); }
+  .project-description h2 a { text-decoration-color: var(--accent); text-decoration-thickness: .07em; }
+  .project-evidence { font-weight: 700; }
+  .project-tools { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--key-2); font-size: .875rem; }
+  .project-description > .text-link { margin-top: auto; padding-block: 8px; }
+  .project-picture { margin: 0; display: grid; align-content: center; padding: 20px; background: var(--paper-2); border-bottom: 8px solid var(--accent); }
+  .project-picture img { width: 100%; }
+  .project-phone img { width: auto; max-height: 440px; margin-inline: auto; }
+  .project-type { min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(24px, 3vw, 40px); background: var(--key); color: var(--paper); border-bottom: 8px solid var(--accent); }
+  .project-type span { font-size: .8125rem; }
+  .project-type strong { white-space: pre-line; color: var(--accent); font: 800 clamp(2rem, 4.2vw, 4rem)/1 var(--font-display); letter-spacing: -.03em; }
+  .directory-contact { padding-block: 64px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  @media (max-width: 819px) {
+    .project-entry { grid-template-columns: 40px minmax(0, 1fr); }
+    .project-number { font-size: 1.5rem; }
+    .project-picture, .project-type { grid-column: 2; }
+    .project-type { min-height: 240px; }
+    .project-phone img { max-height: 360px; }
+  }
+  @media (max-width: 479px) {
+    .project-entry { column-gap: 16px; }
+    .project-picture, .project-type { grid-column: 1 / -1; }
+    .directory-contact .btn { width: 100%; }
+  }
+</style>

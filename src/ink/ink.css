@@ -540,6 +540,11 @@ a:hover {
 /* ---------- Work ---------- */
 .work-head {
   padding-top: clamp(56px, 9vw, 120px);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
 }
 .tone-edge {
   width: 100%;
