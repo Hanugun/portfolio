@@ -144,6 +144,8 @@ body:has(.drawer[open]) { overflow: hidden; }
   .availability, .desk-note { display:none; }
   .korean .intro h1 { font-size:38px; line-height:1.2; letter-spacing:-1.6px; }
   .scene { top:235px; bottom:100px; left:40px; right:20px; }
+  .footer { gap:20px; }
+  .index { display:grid; grid-template-columns:repeat(4,max-content); gap:0 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
