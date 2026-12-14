@@ -1,0 +1,38 @@
+---
+import type { Lang } from '../ink/content';
+import { deskMarkup } from './desk-markup';
+import { deskKeys, deskPath, type DeskKey } from './desk-copy';
+import Orta from '../ink/Orta.astro';
+import CodeHelper from '../ink/CodeHelper.astro';
+import Film from '../ink/Studio.astro';
+import PatternTable from '../ink/PatternTable.astro';
+import VsyaKorea from '../ink/VsyaKorea.astro';
+import { productFor, productKeys } from './products';
+import './desk-base.css';
+import './desk.css';
+interface Props { lang: Lang; initial?: DeskKey; embedded?: boolean; notes?: string }
+const { lang, initial = 'orta', embedded = false, notes } = Astro.props;
+const ko = lang === 'ko';
+let markup = deskMarkup.replace(/<button class="tray-item" data-desk-project="([^"]+)"([^>]*)>/g, (_, key, attrs) => `<a class="tray-item" href="${deskPath(key, lang)}" data-desk-project="${key}"${attrs}>`).replace(/(<span class="name">[^<]+<\/span>)<\/button>/g, '$1</a>');
+---
+<div class="desk-experience" data-lang={lang} data-initial={initial} data-embedded={embedded} data-initial-notes={notes}>
+  <div class="desk-canvas" set:html={markup} />
+  <nav class="desk-utilities" aria-label={ko ? '작업실 탐색' : 'Workbench navigation'}>
+    <a class="desk-language" href={deskPath(initial, ko ? 'en' : 'ko')} lang={ko ? 'en' : 'ko'}>{ko ? 'EN' : 'KO'}</a>
+    <a href={ko ? '/ko/#bio' : '/#bio'}>{ko ? '소개' : 'About me'}</a>
+    <a href={ko ? '/ko/#recruiter' : '/#recruiter'}>{ko ? '채용 담당자 보기' : 'Recruiter View'}</a>
+  </nav>
+  <dialog class="field-notes" aria-labelledby="notes-heading">
+    <header class="notes-bar"><span id="notes-heading">{ko ? '엔지니어링 현장 노트' : 'Engineering field notes'}</span><button data-close-notes>{ko ? '내려놓기' : 'Put back'} <kbd>ESC</kbd></button></header>
+    <div class="notes-content"></div>
+    <footer class="notes-archive"><p>{ko ? '책상 서랍에서 더 찾아보기' : 'More from the desk drawer'}</p><button data-notes-key="pattern-table">Pattern Table ↗</button><button data-notes-key="vsya-korea">Vsya Korea ↗</button></footer>
+  </dialog>
+  <template data-field-notes="orta"><Orta /></template>
+  <template data-field-notes="codehelper"><CodeHelper /></template>
+  <template data-field-notes="film"><Film /></template>
+  <template data-field-notes="pattern-table"><PatternTable /></template>
+  <template data-field-notes="vsya-korea"><VsyaKorea /></template>
+  {productKeys.map(key => { const p = productFor(key, lang); return <template data-field-notes={key}><article class="product-notes"><p class="notes-eyebrow">{p.eyebrow}</p><h1>{p.name}</h1><h2>{p.headline}</h2><p>{p.intro}</p><h2>{p.roleTitle}</h2><p>{p.role}</p>{p.body.map(text => <p>{text}</p>)}<p>{p.stack}</p><h2>{p.flowTitle}</h2><ol>{p.flow.map(text => <li>{text}</li>)}</ol><p>{p.review}</p><p>{p.screenNote}</p></article></template>; })}
+  <noscript><div class="desk-no-script"><p>{ko ? '인터랙티브 책상은 JavaScript를 사용합니다. 아래에서 현장 노트를 읽을 수 있습니다.' : 'The interactive desk uses JavaScript. Read the complete field notes below.'}</p>{deskKeys.map(key => <a href={deskPath(key, lang)}>{key}</a>)}<Orta /><CodeHelper /><Film />{productKeys.map(key => { const p = productFor(key, lang); return <article><h2>{p.name}</h2><p>{p.intro}</p>{p.body.map(text => <p>{text}</p>)}<ol>{p.flow.map(text => <li>{text}</li>)}</ol></article>; })}</div></noscript>
+</div>
+<script>import './desk';</script>

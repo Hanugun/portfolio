@@ -4,7 +4,7 @@
 // docstrings, git log 6–13 Dec 2026), checked 13 Dec 2026.
 // Leonid built the studio for the channel's owner (his answer, 13 Dec 2026). The page doesn't name or link the channel,
 // shows no thumbnails or frames, and gives no spend, credit, view or subscriber figures.
-import Layout from './Layout.astro';
+
 import { copy } from './content';
 
 interface Props {
@@ -62,7 +62,7 @@ const rules = [
   ['One GPU, one queue', 'This studio and History of Esports take turns on the same graphics card through one shared queue, so neither breaks the other’s job.'],
 ];
 ---
-<Layout t={t} home={home} other={other} project="vsya-korea" title="Vsya Korea case study | Leonid Tsoy">
+<div class="legacy-notes" lang="en">
   <article>
     <header class="field-red case-hero vk-hero">
       <div class="wrap fit">
@@ -170,4 +170,4 @@ const rules = [
       </nav>
     </div>
   </article>
-</Layout>
+</div>

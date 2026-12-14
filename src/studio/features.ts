@@ -219,3 +219,4 @@ vinylTargets.forEach(target => {
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopVinyl(); else updateSeoulClock(); });
 window.addEventListener('pagehide', stopVinyl);
 reflectVinyl(false);
+if (location.hash === '#recruiter') openRecruiter();

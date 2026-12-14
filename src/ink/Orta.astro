@@ -2,7 +2,7 @@
 // Orta case study, "Three inks" mockup. English only for now.
 // Text follows build_portfolio.py and build_resume.py; screen notes describe what the demo screens show.
 import { Image } from 'astro:assets';
-import Layout from './Layout.astro';
+
 import { copy } from './content';
 import shotSale from './assets/orta-sale.png';
 import shotToday from './assets/orta-today.png';
@@ -181,7 +181,7 @@ const record = {
   ],
 };
 ---
-<Layout t={t} home={home} other={other} project="orta" title="Orta case study | Leonid Tsoy">
+<div class="legacy-notes" lang="en">
   <article>
     <header class="field-gold on-field case-hero">
       <div class="wrap fit">
@@ -437,4 +437,4 @@ const record = {
       </nav>
     </div>
   </article>
-</Layout>
+</div>

@@ -2,7 +2,7 @@
 // The History of Esports case study: the film studio on Leonid's PC. English only for now.
 // Facts follow D:\EsportsStudio (channel/HistoryOfEsports.md, AGENTS.md, tools/, episodes/*/plan.md), checked 13 Dec 2026.
 // No view counts or retention (single snapshots, not for publishing), no footage, no player photos.
-import Layout from './Layout.astro';
+
 import { copy } from './content';
 
 interface Props {
@@ -91,7 +91,7 @@ const rules = [
   ['Nobody else’s voice', 'The narrators are a library voice and a voice designed from scratch. No real person’s voice is cloned.'],
 ];
 ---
-<Layout t={t} home={home} other={other} project="history-of-esports" title="History of Esports case study | Leonid Tsoy">
+<div class="legacy-notes" lang="en">
   <article>
     <header class="field-key case-hero studio-hero">
       <div class="wrap fit">
@@ -228,4 +228,4 @@ const rules = [
       </nav>
     </div>
   </article>
-</Layout>
+</div>

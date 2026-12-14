@@ -14,10 +14,9 @@ import sceneSource from './timber.svg?raw';
 import { featuresCopy, systemsFor } from './features-copy';
 import CommandPalette from './CommandPalette.astro';
 import { studioCopy, projectsFor, projectKeys, catalogueFor } from './copy';
-import ProjectStory from './ProjectStory.astro';
-import ScreenGallery from './ScreenGallery.astro';
 import AboutStory from './AboutStory.astro';
 import RecruiterView from './RecruiterView.astro';
+import DeskSurface from './DeskSurface.astro';
 import './studio.css';
 import './motion.css';
 import './timber-palette.css';
@@ -167,43 +166,12 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJE
       <header class="drawer-bar"><span class="drawer-label" id="drawer-label"></span><button class="close" id="close" aria-label={t.close} autofocus>{t.back}<kbd>ESC</kbd><span class="cross" aria-hidden="true">×</span></button></header>
       <div class="drawer-content" id="drawer-content"></div>
     </dialog>
+    <dialog class="desk-portal" id="desk-portal" aria-label={lang === 'ko' ? '프로젝트 작업대' : 'Project workbench'}><DeskSurface lang={lang} embedded /></dialog>
 
     <CommandPalette lang={lang} />
     <RecruiterView lang={lang} previews={projectPreviews} />
 
-    {projectKeys.map(key => <template data-panel={key} data-label={`${projects[key].n} / ${projects[key].object}`}>
-      {key === 'bio' ? <AboutStory lang={lang} portrait={portraitImg} film={filmThumbnail} /> : <>
-      <ProjectStory project={projects[key]} />
-      <div class:list={['viewer', (key === 'art' || key === 'mindsight' || key === 'patron') && 'product-viewer']}>
-        <div class="view-topline"><span>{t.object} / {projects[key].n}</span><span>{t.closer}</span></div>
-        {key === 'orta' && <>
-          <div class="app-capture"><img id="app-shot" src={todayImg.src} width={todayImg.attributes.width} height={todayImg.attributes.height} alt={t.shotAlts[0]} /></div>
-          <div class="viewer-tabs" aria-label="Orta">
-            {screenshots.map((shot, i) => <button data-shot={shot.src} data-alt={t.shotAlts[i]} aria-pressed={i === 0 ? 'true' : 'false'}>{t.shotTabs[i]}</button>)}
-          </div>
-          <div class="viewer-caption">{t.shotCaption}</div>
-        </>}
-        {key === 'code' && <>
-          <div class="view-status"><i aria-hidden="true"></i>{t.codeStatus}</div>
-          <img class="wide-shot" src={codeImg.src} width={codeImg.attributes.width} height={codeImg.attributes.height} alt={t.codeAlt} />
-          <div class="viewer-caption code-caption">{t.codeCaption}</div>
-        </>}
-        {key === 'art' && <ScreenGallery product="curizm" lang={lang} />}
-        {key === 'mindsight' && <ScreenGallery product="mindsight" lang={lang} />}
-        {key === 'patron' && <ScreenGallery product="patron" lang={lang} />}
-        {key === 'film' && <>
-          <a class="film-card" href="https://youtu.be/eQlKp99p5rg" aria-label={t.watchFilm} target="_blank" rel="noopener noreferrer"><div class="film-grain"></div><span class="film-kicker">HISTORY OF ESPORTS / 001</span><h3>{t.filmTitle[0]}<br />{t.filmTitle[1]}</h3><span class="film-player">DAY ONE TO T1</span><span class="film-play" aria-hidden="true">▷</span></a>
-          <div class="pipeline">{t.pipeline.map((step, i) => <>{i > 0 && <b aria-hidden="true">→</b>}<span>{step}</span></>)}</div>
-          <div class="concept-caption">{t.filmCaption}</div>
-        </>}
-      </div>
-      </>}
-    </template>)}
-    <template data-panel="work" data-label={t.allWork}>
-      <section class="catalogue"><p class="project-type">{t.allWork}</p><h2 id="project-title">{t.catalogueTitle}</h2><p>{t.catalogueIntro}</p>
-        <div class="catalogue-grid">{catalogue.map((item, i) => <article><span class="catalogue-number">{String(i + 1).padStart(2, '0')}</span><h3>{item.name}</h3><p>{item.text}</p>{item.stack && <p class="catalogue-stack">{item.stack}</p>}{'href' in item && item.href ? <a href={item.href}>{t.open} ↗</a> : 'project' in item && item.project ? <a href={`#${item.project}`} data-project={item.project}>{t.open} ↗</a> : null}</article>)}</div>
-      </section>
-    </template>
+    <template data-panel="bio" data-label={`${projects.bio.n} / ${projects.bio.object}`}><AboutStory lang={lang} portrait={portraitImg} film={filmThumbnail} /></template>
     <noscript><section id="work" class="catalogue no-script"><h2>{t.allWork}</h2><p>{t.noScript}</p>{catalogue.map(item => <article><h3>{item.name}</h3><p>{item.text}</p>{'href' in item && item.href && <a href={item.href}>{t.open} ↗</a>}</article>)}<h2>{projects.bio.title}</h2><p>{projects.bio.body}</p><p><a href={links.resume[lang]}>{c.contact.resume} ↗</a> · <a href={links.linkedin}>LinkedIn ↗</a> · <a href={`mailto:${links.email}`}>{links.email}</a></p></section></noscript>
     <script>import './studio'; import './features'; import './atmosphere'; import './recruiter';</script>
   </body>

@@ -1,0 +1,23 @@
+---
+import type { Lang } from '../ink/content';
+import DeskSurface from './DeskSurface.astro';
+import { deskKey, deskPath, projectsForDesk } from './desk-copy';
+interface Props { lang: Lang; slug?: string }
+const { lang, slug = 'orta' } = Astro.props;
+const initial = deskKey(slug);
+const p = projectsForDesk(lang)[initial];
+const path = Astro.url.pathname;
+const other = lang === 'ko' ? path.replace(/^\/ko/, '') : `/ko${path}`;
+const archive = ['pattern-table','vsya-korea'].includes(slug) ? slug : undefined;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#765135" /><title>{archive ?? p.name} — {lang === 'ko' ? 'Leo의 작업대' : 'At Leo’s desk'}</title>
+    <meta name="description" content={p.rear} /><link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="alternate" hreflang={lang} href={new URL(path, Astro.site)} /><link rel="alternate" hreflang={lang === 'ko' ? 'en' : 'ko'} href={new URL(other, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  </head>
+  <body class="desk-page"><h1 class="desk-sr">{p.name} — Leonid Tsoy</h1><main><DeskSurface lang={lang} initial={initial} notes={archive} /></main></body>
+</html>
