@@ -1,0 +1,19 @@
+---
+import { getImage } from 'astro:assets';
+import type { Lang } from '../ink/content';
+import connect from '../ink/assets/patron-mobile-connect.jpg';
+import control from '../ink/assets/patron-mobile-control.jpg';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const screens = [
+  { image: connect, title: ko ? '01 / TV 연결' : '01 / Connect the TV', alt: ko ? 'Patron 모바일 TV 연결 화면: TV에 표시된 숫자코드 입력과 완료 버튼' : 'Patron mobile pairing screen with a field for the code shown on the TV and a completion button' },
+  { image: control, title: ko ? '02 / 재생 제어' : '02 / Control playback', alt: ko ? 'Patron 모바일 리모컨: Samsung TV 연결 상태, 이전·일시정지·다음 버튼과 작품 설명' : 'Patron mobile remote with Samsung TV connection status, previous, pause and next controls, and artwork information' },
+];
+const shots = await Promise.all(screens.map(async screen => ({ ...screen, optimized: await getImage({ src: screen.image, format: 'webp' }) })));
+---
+<section class="patron-controls" aria-label={ko ? 'Patron 모바일 연결과 재생 제어' : 'Patron mobile pairing and playback'}>
+  <h3>{ko ? '휴대폰이 리모컨이 됩니다.' : 'Your phone is the remote.'}</h3>
+  <p>{ko ? '제공된 웹모바일 기획서에서 추출한 실제 UI입니다. TV 연결과 재생 제어의 흐름을 보여줍니다.' : 'Original UI from the supplied Web/Mobile plan: pairing the TV, then controlling what plays.'}</p>
+  <div class="patron-mobile-grid">{shots.map(shot => <figure><figcaption>{shot.title}</figcaption><img src={shot.optimized.src} width={shot.image.width} height={shot.image.height} alt={shot.alt} loading="lazy" /></figure>)}</div>
+</section>
