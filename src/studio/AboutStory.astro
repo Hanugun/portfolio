@@ -1,0 +1,55 @@
+---
+import type { GetImageResult } from 'astro';
+import { copy, links, type Lang } from '../ink/content';
+import { studioCopy } from './copy';
+interface Props { lang: Lang; portrait: GetImageResult; film: GetImageResult }
+const { lang, portrait, film } = Astro.props;
+const c = copy[lang];
+const t = studioCopy[lang];
+const ko = lang === 'ko';
+---
+<article class="about-story story">
+  <div class="about-hero">
+    <figure class="about-portrait">
+      <img src={portrait.src} width={portrait.attributes.width} height={portrait.attributes.height} alt={t.portraitAlt} />
+      <figcaption><span>{ko ? '레오니드 최' : 'Leonid Tsoy'}</span><small>SEOUL · KR / UTC+9</small></figcaption>
+    </figure>
+    <div class="about-introduction">
+      <p class="project-type">{ko ? '작업실 안의 사람' : 'THE PERSON IN THE ROOM'}</p>
+      <h2 id="project-title">{ko ? '안녕하세요,\n레오니드입니다.' : 'Hi, I’m Leonid.'}</h2>
+      <p class="about-lead">{ko ? '쓸모 있는 시스템을 만들고,\n가끔은 한 편의 다큐멘터리도 만듭니다.' : 'I build useful systems.\nSometimes, a documentary too.'}</p>
+      <p>{ko ? '대한민국에서 일하는 백엔드 엔지니어입니다. 매일 쓰이는 제품부터 한 대의 PC에서 영상을 만드는 도구까지, 아이디어를 실제로 작동하는 것으로 만드는 일을 합니다.' : 'I’m a backend engineer in South Korea. From products people use every day to a film studio running on one PC, I take ideas through to something that works.'}</p>
+      <div class="about-highlights"><span>Seoul · KST</span><span>F–4</span><span>RU / EN / KO</span></div>
+      <p class="about-core-stack">TypeScript / Java / PostgreSQL</p>
+      <nav class="about-quick-links" aria-label={ko ? '레오니드의 링크' : 'Leonid’s links'}>
+        <a href={links.resume[lang]}>{ko ? '이력서' : 'Résumé'} <span>↗</span></a>
+        <a href="https://github.com/Hanugun" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+        <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
+      </nav>
+      <p class="about-availability">{ko ? '백엔드 포지션을 찾고 있습니다. F–4 비자로 별도의 스폰서십이 필요하지 않습니다.' : 'Open to backend roles. F–4 visa; no sponsorship required.'}</p>
+    </div>
+  </div>
+  <div class="about-chapters">
+    <section class="about-chapter">
+      <span class="about-chapter-number">01 / {ko ? '시스템' : 'SYSTEMS'}</span>
+      <h3>{ko ? '현실에서 쓰이는 코드.' : 'Code, out in the world.'}</h3>
+      <p>{ko ? 'Orta는 두 곳의 의류 도매 매장에서 매일 사용됩니다. 인터넷이 끊겨도 판매를 이어갈 수 있도록 만들었습니다. Curizm의 미술관 오디오 가이드, Patron과 Mindsight의 백엔드도 만들었습니다.' : 'Two wholesale clothing shops use Orta every day. I built it to keep sales moving when the internet doesn’t. My work also includes Curizm’s museum audio guides and the backends behind Patron and Mindsight.'}</p>
+      <a href="/work/orta/" data-project="orta">{ko ? 'Orta 이야기' : 'The Orta story'} →</a>
+    </section>
+    <section class="about-chapter about-film">
+      <span class="about-chapter-number">02 / {ko ? '이야기' : 'STORIES'}</span>
+      <h3>{ko ? '한 대의 PC. 하나의 영화 스튜디오.' : 'One PC. A film studio.'}</h3>
+      <p>{ko ? 'History of Esports에서는 AI 에이전트가 조사하고, 내레이션을 만들고, 영상을 편집합니다. 저는 이야기를 고르고, 제작 규칙을 정하고, 완성된 영화를 검토합니다.' : 'For History of Esports, AI agents research, narrate and edit documentaries. I choose the stories, set the production rules and review the finished films.'}</p>
+      <a class="about-film-link" href="/work/history-of-esports/" data-project="film"><img src={film.src} width={film.attributes.width} height={film.attributes.height} alt="" loading="lazy" /><span>{ko ? '다큐멘터리 작업실 보기' : 'Inside the documentary studio'} →</span></a>
+    </section>
+  </div>
+  <section class="about-background">
+    <h3 id="career">{t.career}</h3>
+    <ol class="career-list">{c.career.rows.map(row => <li><span>{row.when}</span><div><h4>{row.where}</h4><p>{row.role}</p><p>{row.note}</p></div></li>)}</ol>
+    <h3>{t.education}</h3><p>{c.career.education}</p>
+    <h3>{t.tools}</h3><dl class="tools-list">{c.career.tools.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+    <h3 id="contact">{t.contact}</h3><p>{c.contact.line}</p>
+    <p><a class="about-email" href={`mailto:${links.email}`}>{links.email} ↗</a></p>
+    <p class="about-languages">{c.hero.facts[2][1]}</p>
+  </section>
+</article>

@@ -20,7 +20,7 @@ export interface Project {
 }
 
 const en = {
-  title: 'Leonid Tsoy — The Working Desk',
+  title: 'Leonid Tsoy — Timber & Vinyl Studio',
   description: copy.en.description,
   skip: 'Skip to projects',
   studio: 'studio',
@@ -49,8 +49,8 @@ const en = {
   close: 'Close project and return to desk',
   object: 'OBJECT',
   closer: 'A CLOSER LOOK',
-  sceneTitle: "Leonid’s working desk",
-  sceneDescription: 'An isometric studio with a Patron TV mounted on the wall, a handheld terminal, Curizm gallery frame, film slate, computer, Mindsight mood journal and field notebook. Each opens its own project. The project index provides the same controls.',
+  sceneTitle: "Leonid’s timber and vinyl studio",
+  sceneDescription: 'A front-facing Seoul studio displaying Leonid’s work: the real Orta sales screen on a countertop terminal, Curizm’s museum audio guide in a wall frame, a History of Esports documentary thumbnail on the shelf, a CodeHelper practice session on the monitor, the real Mindsight mood wheel on a charging stand, and Patron’s real TV interface. A framed portrait, field notes and the presence card introduce Leonid. Focus an object for its name, or use the project directory.',
   sceneCaption: 'A SMALL STUDIO. MANY POSSIBILITIES.',
   shotTabs: ['Today', 'New sale', 'Customer'],
   shotAlts: ['Orta Today screen: sales, received cash and customer debt totals', 'Orta New sale screen: products and checkout', 'Orta customer balance and transaction history'],
@@ -77,7 +77,7 @@ const en = {
 
 type StudioCopy = { [K in keyof typeof en]: (typeof en)[K] };
 const ko: StudioCopy = {
-  title: 'Leonid Tsoy — 작업 책상', description: copy.ko.description,
+  title: 'Leonid Tsoy — 나무와 레코드 작업실', description: copy.ko.description,
   skip: '프로젝트로 건너뛰기', studio: '작업실', header: '백엔드 엔지니어 · 호기심을 동력으로',
   hello: '연락하기', allWork: '모든 작업', welcome: '저의 작은 작업실에 오신 것을 환영합니다',
   heading: ['생각을', '만들어 가는', '작업실.'], lead: '쓸모 있는 시스템, 세심한 디테일.',
@@ -87,8 +87,8 @@ const ko: StudioCopy = {
   mobileAction: '↓ 하나를 골라 보세요', explore: '천천히 둘러보세요 ↗', daylight: '낮', evening: '저녁',
   switchDay: '낮의 조명으로 바꾸기', switchEvening: '저녁의 조명으로 바꾸기', pauseMotion: '배경 애니메이션 멈추기',
   playMotion: '배경 애니메이션 다시 재생', back: '책상으로 돌아가기', close: '프로젝트를 닫고 책상으로 돌아가기',
-  object: '물건', closer: '자세히 살펴보기', sceneTitle: '레오니드의 작업 책상',
-  sceneDescription: '벽에 걸린 Patron TV, 휴대용 판매 단말기, Curizm 갤러리 액자, 영화 슬레이트, 컴퓨터, Mindsight 감정 일지, 수첩이 있는 아이소메트릭 작업실입니다. 각 물건이나 아래 프로젝트 목록을 누르면 해당 프로젝트의 이야기가 열립니다.',
+  object: '물건', closer: '자세히 살펴보기', sceneTitle: '레오니드의 나무와 레코드 작업실',
+  sceneDescription: '남산이 보이는 작업실에 레오니드의 프로젝트가 놓여 있습니다. 카운터 단말기의 실제 Orta 판매 화면, 벽 액자의 Curizm 미술관 오디오 가이드, 선반의 History of Esports 다큐멘터리 썸네일, 모니터의 CodeHelper 코딩 연습 화면, 충전 거치대 위 휴대폰의 실제 Mindsight 감정 휠, 실제 Patron TV 화면입니다. 사진 액자, 작업 수첩과 소개 카드는 레오니드의 소개를 엽니다. 물건에 초점을 맞추면 이름이 나타나며, 프로젝트 목록에서도 선택할 수 있습니다.',
   sceneCaption: '작은 작업실, 다양한 가능성.', shotTabs: ['오늘', '새 판매', '고객'],
   shotAlts: ['Orta 오늘 화면: 판매, 수금, 신규 외상 합계', 'Orta 새 판매 화면: 상품과 결제', 'Orta 고객 잔액과 거래 내역'],
   shotCaption: '데모 데이터를 사용한 실제 앱 화면입니다. UI는 러시아어와 우즈베크어입니다.',
@@ -110,7 +110,7 @@ export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
   const korean = lang === 'ko';
   return {
     orta: {
-      n: '01', name: 'Orta', object: korean ? '휴대용 판매 단말기' : 'THE HANDHELD TERMINAL',
+      n: '01', name: 'Orta', object: korean ? '카운터 POS 단말기' : 'THE COUNTERTOP POS',
       type: korean ? '독립 제품 / 2026' : 'INDEPENDENT PRODUCT / 2026', title: 'Orta',
       intro: korean ? '좋은 소프트웨어는 일상을 따라갑니다. 인터넷이 끊겨도요.' : 'Good software should keep up with real life. Even when the internet doesn’t.',
       body: c.work.orta.body,
@@ -128,7 +128,7 @@ export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
       link: korean ? 'Curizm 사례 연구 읽기' : 'Explore Curizm', caption: korean ? 'Curizm 실제 제품 디자인' : 'Original Curizm product designs',
     },
     film: {
-      n: '03', name: korean ? '다큐멘터리' : 'Film studio', object: korean ? '영화 슬레이트' : 'THE CLAPPERBOARD',
+      n: '03', name: korean ? '다큐멘터리' : 'Film studio', object: korean ? 'History of Esports 다큐멘터리' : 'HISTORY OF ESPORTS',
       type: korean ? '개인 프로젝트 / 2026' : 'PERSONAL EXPERIMENT / 2026', title: 'History of Esports',
       intro: korean ? '한 대의 PC에서 돌아가는 영화 스튜디오.' : 'A film studio. On one PC.',
       body: korean ? 'AI 에이전트 팀이 프로 e스포츠 선수의 다큐멘터리를 조사하고, 내레이션을 만들고, 편집하고, 검토합니다. 대부분의 작업은 로컬 모델이 처리합니다. 저는 이야기를 고르고 규칙을 정한 뒤 완성된 영화를 봅니다.' : 'A team of AI agents researches, narrates, edits and checks documentaries about pro esports players. Local models do most of the work. I choose the story, set the rules and review the finished film.',
@@ -146,7 +146,7 @@ export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
       link: korean ? '사례 연구 읽기 (영어)' : 'Open the case study', caption: korean ? '실제 CodeHelper 문제 화면' : 'A real CodeHelper problem screen',
     },
     mindsight: {
-      n: '05', name: 'Mindsight', object: korean ? '감정 일지' : 'THE MOOD JOURNAL',
+      n: '05', name: 'Mindsight', object: korean ? '감정 기록 앱' : 'THE MOOD CHECK-IN APP',
       type: korean ? 'NODAMEN / 2021–2024' : 'NODAMEN / 2021–2024', title: 'Mindsight',
       intro: korean ? '잠시 멈추고, 내 마음을 돌아보는 시간.' : 'Pause. Check in. Find a little perspective.',
       body: c.work.nodamen.mindsight.body,
@@ -164,7 +164,7 @@ export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
       link: korean ? 'Patron 사례 연구 읽기' : 'Explore Patron', caption: korean ? '제공된 Patron TV·웹모바일 기획서의 실제 UI' : 'Original UI from the supplied Patron TV and Web/Mobile plans',
     },
     bio: {
-      n: '07', name: korean ? '소개' : 'About me', object: korean ? '작업 수첩' : 'THE FIELD NOTES',
+      n: '07', name: korean ? '소개' : 'About me', object: korean ? '사진과 작업 수첩' : 'THE PORTRAIT & FIELD NOTES',
       type: korean ? '프로젝트를 만드는 사람' : 'THE PERSON BEHIND THE PROJECTS', title: korean ? '안녕하세요, 레오니드입니다.' : 'Hello, I’m Leonid.',
       intro: korean ? '백엔드 엔지니어. 만들기를 좋아하는 사람.' : 'Backend engineer. Builder. Endlessly curious.',
       body: c.hero.intro,
