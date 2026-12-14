@@ -1,0 +1,95 @@
+export type Experiment = 'orta' | 'curizm' | 'patron' | 'codehelper';
+export const experimentIds: Experiment[] = ['orta', 'curizm', 'patron', 'codehelper'];
+
+export function labCopy(lang: string) {
+  const ko = lang === 'ko';
+  const s = (en: string, kr: string) => ko ? kr : en;
+  return {
+    ko, s,
+    title: s('Systems Lab — Leonid Tsoy', '시스템 랩 — Leonid Tsoy'),
+    description: s('Pull a cable. Follow the signal. Four interactive engineering models from Leonid Tsoy’s real projects.', '연결을 끊고, 데이터의 흐름을 따라가 보세요. 실제 프로젝트를 바탕으로 만든 네 가지 인터랙티브 엔지니어링 모델입니다.'),
+    back: s('Back to the studio', '작업실로 돌아가기'),
+    eyebrow: s('THE STUDIO / ENGINEERING FIELD NOTES', '작업실 / 엔지니어링 노트'),
+    titleA: s('Pull a cable.', '연결을 끊고,'), titleB: s('Follow the signal.', '흐름을 따라가세요.'),
+    intro: s('The interesting part is what happens next. Get your hands on the systems behind my work — and see why they’re built this way.', '흥미로운 건 그다음에 일어나는 일입니다. 프로젝트 속 시스템을 직접 조작하며, 왜 이렇게 설계했는지 살펴보세요.'),
+    lab: s('Systems Lab', '시스템 랩'),
+    index: s('Choose an experiment', '실험 선택'),
+    local: s('LOCAL, INTERACTIVE MODELS', '브라우저 안에서 동작하는 모델'),
+    modelNote: s('Real design decisions. Small browser models. No live services, real sales, AI calls or TV connections.', '실제 설계 결정을 작은 브라우저 모델로 재현합니다. 실제 판매·AI 호출·TV 연결은 발생하지 않습니다.'),
+    reset: s('Reset experiment', '실험 초기화'),
+    source: s('The real project', '실제 프로젝트 보기'),
+    sourceEnglish: s('Case study ↗', '사례 연구 (영어) ↗'),
+    sourceLocal: s('Case study ↗', '사례 연구 ↗'),
+    inspectHint: s('SELECT A NODE TO LOOK INSIDE', '노드를 선택해 내부 살펴보기'),
+    diagram: s('Interactive system graph', '인터랙티브 시스템 그래프'),
+    inspect: s('Inside the node', '노드 안쪽 살펴보기'),
+    controls: s('YOUR CONTROLS', '직접 조작하기'),
+    events: s('Event journal', '이벤트 기록'),
+    journalNote: s('Your actions, not production telemetry.', '실제 운영 데이터가 아닌, 실험 기록입니다.'),
+    emptyEvents: s('Make a change. Watch it travel.', '조작한 결과가 어디로 가는지 살펴보세요.'),
+    footer: s('Built to be understood, not just looked at.', '보기 좋은 것을 넘어, 이해할 수 있는 시스템.'),
+    footerLink: s('Meet the engineer ↗', '만든 사람 만나기 ↗'),
+    noScript: s('These models need JavaScript. You can still read how each system works and follow the case-study links below.', '모델을 조작하려면 JavaScript가 필요합니다. 아래에서 설계 설명과 프로젝트 사례 연구를 읽을 수 있습니다.'),
+    online: s('Connected', '연결됨'), offline: s('Disconnected', '연결 끊김'),
+    ready: s('Ready', '준비됨'), waiting: s('Waiting', '대기 중'), done: s('Complete', '완료'),
+    empty: s('Nothing here yet.', '아직 비어 있습니다.'),
+    modules: {
+      orta: {
+        name: 'Orta', kind: s('Offline-first sales', '오프라인 우선 판매'), number: '01', icon: '↯',
+        heading: s('No internet. Still open for business.', '인터넷이 끊겨도 판매는 계속됩니다.'),
+        intro: s('Cut the connection, make a few sales, then reconnect. Retry the same request: the ledger should only count it once.', '연결을 끊고 판매를 기록한 뒤 다시 연결해 보세요. 같은 요청을 반복해도 장부에는 한 번만 반영됩니다.'),
+        tags: ['IndexedDB', 'Fastify', 'PostgreSQL'],
+        lesson: s('The connection can fail. The sale must not.', '연결은 끊겨도, 판매 기록은 사라지면 안 됩니다.'),
+        fact: s('Orta queues commands in IndexedDB with idempotency keys. The server skips a key it has already applied. This model keeps its queue in memory and resets on refresh.', 'Orta는 IndexedDB에 멱등성 키와 함께 명령을 저장합니다. 서버는 이미 처리한 키를 건너뜁니다. 이 모델은 메모리에만 저장하며 새로고침하면 초기화됩니다.'),
+        nodes: [
+          { name: s('Seller’s phone', '판매자 휴대폰'), tool: 'React · Capacitor', symbol: '▤', detail: s('A sale becomes a command with its own key before it is sent. Losing the connection does not prevent recording another sale.', '판매는 전송 전에 고유 키를 가진 명령으로 만들어집니다. 연결이 끊겨도 새로운 판매를 기록할 수 있습니다.') },
+          { name: s('Local queue', '로컬 대기열'), tool: 'IndexedDB / Dexie', symbol: '≡', detail: s('Pending commands leave the device in order. If an acknowledgement is lost, the command stays here with the same key so it can be retried safely.', '대기 중인 명령은 순서대로 전송됩니다. 응답이 유실되면 같은 키로 명령을 보관해 안전하게 재시도합니다.') },
+          { name: s('Sync API', '동기화 API'), tool: 'Fastify', symbol: '⇄', detail: s('An idempotency key identifies the operation, not the network request. Sending the same key again must not create another ledger entry.', '멱등성 키는 네트워크 요청이 아닌 작업 자체를 식별합니다. 같은 키를 다시 보내도 장부 항목이 추가되지 않습니다.') },
+          { name: s('Sales ledger', '판매 장부'), tool: 'PostgreSQL', symbol: '▱', detail: s('The ledger records each unique sale once. Try losing a reply, then retrying: queue length and ledger length can differ without duplicating a sale.', '장부에는 고유한 판매가 한 번씩 기록됩니다. 응답을 유실한 뒤 재시도해 보세요. 대기열과 장부의 길이가 달라도 판매는 중복되지 않습니다.') },
+        ],
+      },
+      curizm: {
+        name: 'Curizm', kind: s('Museum audio pipeline', '미술관 오디오 파이프라인'), number: '02', icon: '≋',
+        heading: s('An artwork becomes a voice.', '작품이 목소리를 얻기까지.'),
+        intro: s('Walk through the museum audio pipeline, one artifact at a time. Review the Korean description before following it into narration and subtitles.', '작품 설명에서 내레이션, 자막까지 한 단계씩 살펴보세요. 한국어 설명을 검토하고 수정해 볼 수도 있습니다.'),
+        tags: ['OpenAI', 'CLOVA', 'VTT'],
+        lesson: s('A pipeline needs a person, not just a prompt.', '파이프라인에는 프롬프트뿐 아니라 사람이 필요합니다.'),
+        fact: s('The documented flow uses OpenAI for Korean descriptions, CLOVA for narration, then OpenAI for VTT subtitles. Admins review and edit the result. All artifacts here are fixtures; no model or audio service runs.', '실제 흐름은 OpenAI의 한국어 설명, CLOVA 내레이션, OpenAI의 VTT 자막 변환으로 이어집니다. 관리자는 결과를 검수·편집합니다. 여기서는 미리 작성된 예시만 사용하며 AI·음성 서비스는 실행하지 않습니다.'),
+        nodes: [
+          { name: s('Artwork', '작품'), tool: s('Image · title · artist', '이미지 · 제목 · 작가'), symbol: '◈', detail: s('The admin supplies the image, artwork title and artist name. This playground uses an original abstract demo artwork, not a museum collection item.', '관리자가 작품 이미지, 제목, 작가명을 입력합니다. 이 실험은 실제 소장품이 아닌 추상적인 데모 작품을 사용합니다.') },
+          { name: s('Description', '작품 설명'), tool: 'OpenAI', symbol: '¶', detail: s('OpenAI produces a Korean description. You can edit the fixture below. Editing resets downstream artifacts in this model so the sample narration and subtitles reflect your text.', 'OpenAI가 한국어 설명을 생성합니다. 아래 예시를 편집할 수 있습니다. 이 모델에서는 수정된 설명이 반영되도록 이후 단계를 초기화합니다.') },
+          { name: s('Narration', '내레이션'), tool: 'CLOVA', symbol: '≋', detail: s('CLOVA turns the description into narration in the real pipeline. Here a waveform stands for that artifact; no audio is generated or played.', '실제 파이프라인에서 CLOVA가 설명을 내레이션으로 만듭니다. 여기서는 파형으로 결과물을 표현하며 음성을 생성하거나 재생하지 않습니다.') },
+          { name: s('Subtitles', '자막'), tool: 'OpenAI · VTT', symbol: 'CC', detail: s('OpenAI converts the narration into VTT subtitles. The preview below uses an illustrative four-second cue, not measured audio timings. Admins can review and edit the result.', 'OpenAI가 내레이션을 VTT 자막으로 변환합니다. 아래 4초 타임코드는 설명용 예시이며 실제 음성 측정값이 아닙니다. 결과는 관리자가 검수·편집할 수 있습니다.') },
+        ],
+      },
+      patron: {
+        name: 'Patron', kind: s('Phone → TV control', '휴대폰 → TV 제어'), number: '03', icon: '⌁',
+        heading: s('One command. Two screens.', '한 번의 조작, 두 개의 화면.'),
+        intro: s('Pair your demo phone with the display. Change the artwork, pause playback, then cut the control connection and see what stops.', '데모 휴대폰을 디스플레이에 연결하세요. 작품을 바꾸고 재생을 제어한 뒤, 제어 연결이 끊기면 어떻게 되는지 확인해 보세요.'),
+        tags: ['OAuth2', 'WebSocket', 'CDN'],
+        lesson: s('Control messages are not the media.', '제어 메시지와 미디어는 다릅니다.'),
+        fact: s('Patron authenticates users with OAuth2, controls displays over WebSocket and delivers artwork media through a CDN. Pairing and transport are local models here; no real authentication, socket or TV is involved.', 'Patron은 OAuth2로 사용자를 인증하고, WebSocket으로 디스플레이를 제어하며, CDN으로 미디어를 전송합니다. 여기서는 연결과 전송을 로컬로 재현하며 실제 인증·소켓·TV는 사용하지 않습니다.'),
+        nodes: [
+          { name: s('Phone', '휴대폰'), tool: s('Artwork & playback', '작품 선택 · 재생 제어'), symbol: '▯', detail: s('The web/mobile client chooses artwork and sends playback commands. Enter the code shown on the demo TV to enable the remote.', '웹·모바일 클라이언트에서 작품과 재생 명령을 선택합니다. 데모 TV에 표시된 코드를 입력하면 리모컨이 활성화됩니다.') },
+          { name: s('Identity', '사용자 인증'), tool: 'OAuth2', symbol: '⌘', detail: s('OAuth2 authenticates users in the real product. This node represents that boundary, not an actual login. The pairing code is a separate TV-connection interaction shown in the product plans.', '실제 제품은 OAuth2로 사용자를 인증합니다. 이 노드는 인증 경계를 표현하며 실제 로그인이 아닙니다. 페어링 코드는 제품 기획서의 별도 TV 연결 과정입니다.') },
+          { name: s('Control channel', '제어 채널'), tool: 'WebSocket', symbol: '⇄', detail: s('The WebSocket service carries display-control commands. In this model, disconnecting disables the remote; commands are not silently queued or replayed.', 'WebSocket 서비스가 디스플레이 제어 명령을 전달합니다. 이 모델은 연결이 끊기면 리모컨을 비활성화하며 명령을 대기열에 저장하거나 재전송하지 않습니다.') },
+          { name: s('Gallery display', '갤러리 디스플레이'), tool: s('Media via CDN', 'CDN 미디어 전송'), symbol: '▭', detail: s('The display reflects the selected artwork and playback state. Media comes through a CDN in the real product; this demo uses three original CSS artworks with no media requests.', '디스플레이는 선택된 작품과 재생 상태를 보여줍니다. 실제 미디어는 CDN에서 받습니다. 이 데모는 네트워크 요청 없이 CSS 작품 세 점을 사용합니다.') },
+        ],
+      },
+      codehelper: {
+        name: 'CodeHelper', kind: s('Trust through verification', '실행으로 검증하기'), number: '04', icon: '{ }',
+        heading: s('Don’t trust the answer. Run it.', '답을 믿기 전에, 실행해 보세요.'),
+        intro: s('Run a reference solution against an independent brute-force check. Introduce a subtle bug and watch a single counterexample close the gate.', '기준 풀이와 독립적인 완전 탐색 풀이를 비교하세요. 작은 버그를 넣으면, 반례 하나가 문제를 거부하는 모습을 볼 수 있습니다.'),
+        tags: ['Reference', 'Brute force', s('Agreement gate', '일치 검증')],
+        lesson: s('Agreement is a gate, not a proof.', '일치는 검증 조건이지, 증명은 아닙니다.'),
+        fact: s('CodeHelper keeps an AI-written problem only when its solution and a separately generated brute-force solution agree on every test. This demo executes two handwritten JavaScript algorithms, not AI-generated code. Passing a finite suite is not a correctness proof.', 'CodeHelper는 AI 문제의 기준 풀이와 별도로 생성된 완전 탐색 풀이가 모든 테스트에서 일치해야 문제를 저장합니다. 여기서는 직접 작성한 두 JavaScript 알고리즘을 실행합니다. 유한한 테스트 통과는 정확성의 증명이 아닙니다.'),
+        nodes: [
+          { name: s('Test cases', '테스트 케이스'), tool: s('6 fixtures + your input', '예시 6개 + 직접 입력'), symbol: '[ ]', detail: s('The sample problem asks whether two distinct array positions sum to the target. The suite includes duplicates, negative numbers, empty input and a single element, plus your custom case.', '예제 문제는 서로 다른 두 인덱스의 합이 목표값이 되는지 묻습니다. 중복 값, 음수, 빈 배열, 원소 하나와 직접 입력한 케이스를 테스트합니다.') },
+          { name: s('Reference', '기준 풀이'), tool: 'Set · O(n)', symbol: 'ƒ', detail: s('The reference stores previously seen values in a set. The optional bug preloads the whole array, so a value can incorrectly pair with itself. For [3] and target 6, it returns true.', '기준 풀이는 앞서 본 값을 Set에 저장합니다. 버그 옵션은 전체 배열을 미리 넣어 자기 자신을 짝으로 선택하게 합니다. [3], 목표 6에서 잘못된 true를 반환합니다.') },
+          { name: s('Brute force', '완전 탐색'), tool: s('All pairs · O(n²)', '모든 쌍 · O(n²)'), symbol: '⋈', detail: s('The independent checker enumerates every pair with i < j. It cannot reuse the same array position, and its actual boolean result becomes the expected answer in this model.', '독립적인 검사기는 i < j인 모든 쌍을 확인합니다. 같은 위치를 재사용할 수 없으며 이 모델에서는 실제 실행한 불리언 결과를 기대값으로 사용합니다.') },
+          { name: s('Agreement gate', '일치 검증'), tool: s('Every test must agree', '모든 테스트 일치 필수'), symbol: '✓', detail: s('One disagreement rejects this demo candidate. Changing the input or toggling the bug clears the previous verdict so an old passing result is never reused.', '불일치가 하나라도 있으면 데모 후보를 거부합니다. 입력이나 버그 설정이 바뀌면 이전 판정을 지워 과거의 통과 결과를 재사용하지 않습니다.') },
+        ],
+      },
+    },
+  };
+}

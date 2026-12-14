@@ -13,6 +13,7 @@ const commands = [
   { key: 'day', label: f.dayAction, detail: '☼', search: 'day daylight light 조명 낮', href: '' },
   { key: 'evening', label: f.nightAction, detail: '☾', search: 'night evening light 조명 밤 저녁', href: '' },
   { key: 'xray', label: f.blueprints, detail: 'X', search: 'systems xray blueprint architecture 시스템 설계 구조', href: '' },
+  { key: 'systems-lab', label: lang === 'ko' ? '시스템 랩' : 'Systems Lab', detail: lang === 'ko' ? '직접 실험하기 ↗' : 'Interactive playground ↗', search: 'systems lab playground offline sync pipeline websocket verifier 시스템 랩 실험 동기화 검증', href: lang === 'ko' ? '/ko/systems/' : '/systems/' },
   { key: 'vinyl', label: f.playVinyl, detail: '◉', search: 'vinyl audio music sound mute 레코드 소리 음악 배경음', href: '' },
   { key: 'language', label: f.language, detail: lang === 'en' ? 'KO' : 'EN', search: 'language english korean 언어 영어 한국어', href: lang === 'en' ? '/ko/' : '/' },
   { key: 'resume', label: f.resume, detail: 'PDF ↗', search: 'resume cv résumé 이력서', href: links.resume[lang] },

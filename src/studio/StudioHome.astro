@@ -120,6 +120,7 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJE
         <div class="timber-toolbar">
           <div class="utility-links">
             <button class="command-trigger js-only" id="command-trigger" aria-haspopup="dialog" aria-controls="command-palette" aria-label={f.palette}><span aria-hidden="true">⌕</span><span class="search-word">{f.search}</span><kbd>⌘ K</kbd></button>
+            <a href={lang === 'ko' ? '/ko/systems/' : '/systems/'}>{lang === 'ko' ? '시스템 랩' : 'Systems Lab'} ↗</a>
             <a class="timber-language" href={other} lang={lang === 'en' ? 'ko' : 'en'} hreflang={lang === 'en' ? 'ko' : 'en'}>{lang === 'en' ? 'KO' : 'EN'}</a>
             <a href={links.resume[lang]}>{f.resume} ↗</a>
             <a class="desktop-link" href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -135,7 +136,7 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJE
           </div>
         </div>
       </header>
-      <a class="xray-mobile-prompt" href="#mobile-systems-title" aria-controls="mobile-systems">{lang === 'ko' ? '시스템 설계 노트 보기 ↓' : 'Explore the architecture notes ↓'}</a>
+      <a class="xray-mobile-prompt" href={lang === 'ko' ? '/ko/systems/' : '/systems/'}>{lang === 'ko' ? '시스템 랩에서 직접 실험하기 ↗' : 'Try the interactive Systems Lab ↗'}</a>
       <div class="timber-scene" set:html={scene} />
       <section class="compact-intro"><p class="eyebrow">{f.room}</p><h2>{t.lead}</h2><p>{t.invitation}</p></section>
       <div class="timber-room-note" aria-hidden="true"><small>{f.room}</small><span>{f.roomNote}</span></div>
