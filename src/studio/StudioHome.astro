@@ -130,11 +130,11 @@ const scene = sceneSource.replace(/__([A-Z_]+)__/g, (_, key) => escape(sceneStri
         </>}
       </div>
       {key === 'bio' && <section class="bio-details">
-        <h3>{t.career}</h3>
+        <h3 id="career">{t.career}</h3>
         <ol class="career-list">{c.career.rows.map(row => <li><span>{row.when}</span><div><h4>{row.where}</h4><p>{row.role}</p><p>{row.note}</p></div></li>)}</ol>
         <h3>{t.education}</h3><p>{c.career.education}</p>
         <h3>{t.tools}</h3><dl class="tools-list">{c.career.tools.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
-        <h3>{t.contact}</h3><p>{c.contact.line}</p><div class="bio-links"><a href={`mailto:${links.email}`}>{links.email} ↗</a><a href={links.resume[lang]}>{c.contact.resume} ↗</a><a href={links.linkedin}>LinkedIn ↗</a></div>
+        <h3 id="contact">{t.contact}</h3><p>{c.contact.line}</p><div class="bio-links"><a href={`mailto:${links.email}`}>{links.email} ↗</a><a href={links.resume[lang]}>{c.contact.resume} ↗</a><a href={links.linkedin}>LinkedIn ↗</a></div>
       </section>}
     </template>)}
     <template data-panel="work" data-label={t.allWork}>

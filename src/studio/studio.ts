@@ -37,9 +37,14 @@ function syncArt() {
 }
 
 async function openProject(key: string, updateHistory = true) {
+  const section = key in aliases ? key : null;
   key = aliases[key] ?? key;
   const template = templates.get(key);
-  if (!template || (active === key && dialog.open)) return;
+  if (!template) return;
+  if (active === key && dialog.open) {
+    if (section) content.querySelector(`#${section}`)?.scrollIntoView({ block: 'start' });
+    return;
+  }
   const token = ++transition;
   const wasOpen = dialog.open;
   if (!wasOpen) previousFocus = document.activeElement as HTMLElement | SVGElement;
@@ -62,7 +67,8 @@ async function openProject(key: string, updateHistory = true) {
   veil.classList.add('visible');
   closeButton.focus({ preventScroll: true });
   // Drawers are transient views of this desk, not additional page visits.
-  if (updateHistory) history.replaceState(null, '', `#${key}`);
+  if (updateHistory) history.replaceState(null, '', `#${section ?? key}`);
+  if (section) content.querySelector(`#${section}`)?.scrollIntoView({ block: 'start' });
   if (!wasOpen) void animate(dialog, [{ opacity: 0, transform: 'translateX(75px)' }, { opacity: 1, transform: 'translateX(0)' }], 490);
   const story = content.querySelector('.story, .catalogue');
   const viewer = content.querySelector('.viewer');
@@ -187,8 +193,8 @@ try { setLight(localStorage.getItem('studio-light') === 'evening'); paused = loc
 syncMotion();
 
 function followHash() {
-  const key = aliases[location.hash.slice(1)] ?? location.hash.slice(1);
-  if (templates.has(key)) void openProject(key, false);
+  const key = location.hash.slice(1);
+  if (templates.has(aliases[key] ?? key)) void openProject(key, false);
   else if (dialog.open) void closeProject(false);
 }
 window.addEventListener('hashchange', followHash);
