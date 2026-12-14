@@ -142,7 +142,7 @@ const scene = sceneSource.replace(/__([A-Z_]+)__/g, (_, key) => escape(sceneStri
         <div class="catalogue-grid">{catalogue.map((item, i) => <article><span class="catalogue-number">{String(i + 1).padStart(2, '0')}</span><h3>{item.name}</h3><p>{item.text}</p>{item.stack && <p class="catalogue-stack">{item.stack}</p>}{'href' in item && item.href ? <a href={item.href}>{t.open} ↗</a> : 'project' in item && item.project ? <a href={`#${item.project}`} data-project={item.project}>{t.open} ↗</a> : null}</article>)}</div>
       </section>
     </template>
-    <noscript><section class="catalogue no-script"><h2>{t.allWork}</h2><p>{t.noScript}</p>{catalogue.map(item => <article><h3>{item.name}</h3><p>{item.text}</p>{'href' in item && item.href && <a href={item.href}>{t.open} ↗</a>}</article>)}<h2>{projects.bio.title}</h2><p>{projects.bio.body}</p><p><a href={links.resume[lang]}>{c.contact.resume} ↗</a> · <a href={links.linkedin}>LinkedIn ↗</a> · <a href={`mailto:${links.email}`}>{links.email}</a></p></section></noscript>
+    <noscript><section id="work" class="catalogue no-script"><h2>{t.allWork}</h2><p>{t.noScript}</p>{catalogue.map(item => <article><h3>{item.name}</h3><p>{item.text}</p>{'href' in item && item.href && <a href={item.href}>{t.open} ↗</a>}</article>)}<h2>{projects.bio.title}</h2><p>{projects.bio.body}</p><p><a href={links.resume[lang]}>{c.contact.resume} ↗</a> · <a href={links.linkedin}>LinkedIn ↗</a> · <a href={`mailto:${links.email}`}>{links.email}</a></p></section></noscript>
     <script>import './studio';</script>
   </body>
 </html>
