@@ -30,6 +30,7 @@
 .motion-paused .lamp-shade { transform:none!important; }
 .timber-scene .steam { opacity:.4;animation:coffee-steam 5s ease-in-out infinite; }
 .timber-scene .steam-late { animation-delay:-2.5s; }
+.timber-world.motion-paused .steam { animation-play-state:paused; }
 @keyframes window-rain-fall { to { transform:translateY(150px); } }
 @keyframes coffee-steam { 0%,100% { opacity:.15;transform:translateY(0); } 50% { opacity:.5;transform:translateY(-5px); } }
 
