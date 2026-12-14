@@ -329,6 +329,24 @@
 
 
 </g>
+<!-- A small journal adds a sixth story without another screen on the desk. -->
+<g class="object" role="button" tabindex="0" data-project="mindsight" aria-label="__LABEL_MINDSIGHT__">
+<title>__LABEL_MINDSIGHT__</title>
+<g transform="matrix(0.8660254 0.38 -0.8660254 0.38 950 490)">
+<rect y="6" width="132" height="90" rx="6" fill="#a49fbc"/>
+<rect y="3" x="4" width="126" height="88" rx="4" fill="#f1eadf"/>
+<rect width="132" height="88" rx="6" fill="#d2cde0" stroke="#afa8c1"/>
+<path d="M10 0V88" stroke="#b9b1ce" stroke-width="2"/>
+<circle cx="72" cy="33" r="21" fill="#e7e1ed"/>
+<path d="M51 33A21 21 0 0 1 72 12" fill="none" stroke="#b77c91" stroke-width="5"/>
+<path d="M72 12A21 21 0 0 1 93 33" fill="none" stroke="#d3ae74" stroke-width="5"/>
+<path d="M93 33A21 21 0 0 1 72 54" fill="none" stroke="#8ba99d" stroke-width="5"/>
+<path d="M72 54A21 21 0 0 1 51 33" fill="none" stroke="#8c91b1" stroke-width="5"/>
+<circle cx="57" cy="18" r="4" fill="#fbf5e7" stroke="#b77c91" stroke-width="2"/>
+<text class="object-name" x="23" y="76" font-size="14" fill="#554e6e">Mindsight</text>
+<path d="M119 0V88" stroke="#9188a9" stroke-width="4"/>
+</g>
+</g>
 <g class="scene-caption" transform="translate(485 858)">
 <path d="M0 0H40" stroke="#b4bbac"/>
 <text x="55" y="4" font-size="10" fill="#8a9480" letter-spacing="3">__SCENE_CAPTION__</text>

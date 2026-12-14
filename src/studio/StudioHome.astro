@@ -10,6 +10,7 @@ import sceneSource from './scene.svg?raw';
 import { studioCopy, projectsFor, projectKeys, catalogueFor } from './copy';
 import ProjectStory from './ProjectStory.astro';
 import Room from './Room.astro';
+import ScreenGallery from './ScreenGallery.astro';
 import './studio.css';
 import './motion.css';
 import './room.css';
@@ -101,7 +102,7 @@ const scene = sceneSource.replace(/__([A-Z_]+)__/g, (_, key) => escape(sceneStri
 
     {projectKeys.map(key => <template data-panel={key} data-label={`${projects[key].n} / ${projects[key].object}`}>
       <ProjectStory project={projects[key]} />
-      <div class="viewer">
+      <div class:list={['viewer', (key === 'art' || key === 'mindsight') && 'product-viewer']}>
         <div class="view-topline"><span>{t.object} / {projects[key].n}</span><span>{t.closer}</span></div>
         {key === 'orta' && <>
           <div class="app-capture"><img id="app-shot" src={todayImg.src} width={todayImg.attributes.width} height={todayImg.attributes.height} alt={t.shotAlts[0]} /></div>
@@ -115,11 +116,8 @@ const scene = sceneSource.replace(/__([A-Z_]+)__/g, (_, key) => escape(sceneStri
           <img class="wide-shot" src={codeImg.src} width={codeImg.attributes.width} height={codeImg.attributes.height} alt={t.codeAlt} />
           <div class="viewer-caption code-caption">{t.codeCaption}</div>
         </>}
-        {key === 'art' && <>
-          <div class="gallery-art" id="gallery-art" aria-hidden="true"><div class="art-canvas"><div class="art-sun"></div><div class="art-hill"></div><div class="art-arch"></div></div></div>
-          <div class="remote"><div class="remote-label">{t.remote}<strong id="art-name" aria-live="polite">{t.artNames[0]} · 1/2</strong></div><button id="next-art" aria-label={t.nextArt} data-first={t.artNames[0]} data-second={t.artNames[1]}>→</button></div>
-          <div class="concept-caption">{t.artCaption}</div>
-        </>}
+        {key === 'art' && <ScreenGallery product="curizm" lang={lang} />}
+        {key === 'mindsight' && <ScreenGallery product="mindsight" lang={lang} />}
         {key === 'film' && <>
           <a class="film-card" href="https://youtu.be/eQlKp99p5rg" aria-label={t.watchFilm} target="_blank" rel="noopener noreferrer"><div class="film-grain"></div><span class="film-kicker">HISTORY OF ESPORTS / 001</span><h3>{t.filmTitle[0]}<br />{t.filmTitle[1]}</h3><span class="film-player">DAY ONE TO T1</span><span class="film-play" aria-hidden="true">▷</span></a>
           <div class="pipeline">{t.pipeline.map((step, i) => <>{i > 0 && <b aria-hidden="true">→</b>}<span>{step}</span></>)}</div>
@@ -131,6 +129,13 @@ const scene = sceneSource.replace(/__([A-Z_]+)__/g, (_, key) => escape(sceneStri
           <div class="bio-links"><a href={`mailto:${links.email}`}>{t.email} ↗</a><a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
         </>}
       </div>
+      {key === 'art' && <section class="patron-demo">
+        <div><p class="project-type">Patron / {lang === 'ko' ? 'Nodamen에서 만든 또 다른 아트 제품' : 'A separate art product at Nodamen'}</p><h3>{lang === 'ko' ? '휴대폰에서 갤러리로.' : 'From the phone to the gallery.'}</h3><p>{c.work.nodamen.patron.body}</p><p>{t.artCaption}</p></div>
+        <div class="patron-playground">
+          <div class="gallery-art" id="gallery-art" aria-hidden="true"><div class="art-canvas"><div class="art-sun"></div><div class="art-hill"></div><div class="art-arch"></div></div></div>
+          <div class="remote"><div class="remote-label">{t.remote}<strong id="art-name" aria-live="polite">{t.artNames[0]} · 1/2</strong></div><button id="next-art" aria-label={t.nextArt} data-first={t.artNames[0]} data-second={t.artNames[1]}>→</button></div>
+        </div>
+      </section>}
       {key === 'bio' && <section class="bio-details">
         <h3 id="career">{t.career}</h3>
         <ol class="career-list">{c.career.rows.map(row => <li><span>{row.when}</span><div><h4>{row.where}</h4><p>{row.role}</p><p>{row.note}</p></div></li>)}</ol>
