@@ -9,8 +9,10 @@ import portrait from '../ink/assets/portrait.jpg';
 import sceneSource from './scene.svg?raw';
 import { studioCopy, projectsFor, projectKeys, catalogueFor } from './copy';
 import ProjectStory from './ProjectStory.astro';
+import Room from './Room.astro';
 import './studio.css';
 import './motion.css';
+import './room.css';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -20,18 +22,17 @@ const projects = projectsFor(lang);
 const home = lang === 'en' ? '/' : '/ko/';
 const other = lang === 'en' ? '/ko/' : '/';
 const catalogue = catalogueFor(lang);
-const [todayImg, saleImg, customerImg, codeImg, portraitImg, thumbnail] = await Promise.all([
+const [todayImg, saleImg, customerImg, codeImg, portraitImg] = await Promise.all([
   getImage({ src: today, width: 640, format: 'webp' }),
   getImage({ src: sale, width: 640, format: 'webp' }),
   getImage({ src: customer, width: 640, format: 'webp' }),
   getImage({ src: codeShot, width: 1200, format: 'webp' }),
   getImage({ src: portrait, width: 440, format: 'webp' }),
-  getImage({ src: today, width: 160, format: 'webp' }),
 ]);
 const screenshots = [todayImg, saleImg, customerImg];
 const escape = (s: string) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const sceneStrings: Record<string, string> = {
-  ORTA_TODAY: thumbnail.src, SCENE_TITLE: t.sceneTitle, SCENE_DESCRIPTION: t.sceneDescription,
+  SCENE_TITLE: t.sceneTitle, SCENE_DESCRIPTION: t.sceneDescription,
   SCENE_CAPTION: t.sceneCaption, NAME_ART: projects.art.name, NAME_BIO: projects.bio.name, NAME_FILM: projects.film.name,
   ...Object.fromEntries(projectKeys.map(key => [`LABEL_${key.toUpperCase()}`, `${projects[key].n} · ${projects[key].name} — ${projects[key].object}`])),
 };
@@ -56,6 +57,7 @@ const scene = sceneSource.replace(/__([A-Z_]+)__/g, (_, key) => escape(sceneStri
   <body class:list={[lang === 'ko' && 'korean']}>
     <a class="studio-skip" href="#project-index">{t.skip}</a>
     <main class="world" id="world">
+      <Room />
       <header class="header">
         <a class="brand" href={home} aria-label="Leonid Tsoy"><span class="monogram" aria-hidden="true">lt</span>Leonid Tsoy<span class="studio-word">/ {t.studio}</span></a>
         <div class="header-center">{t.header}</div>
@@ -102,7 +104,7 @@ const scene = sceneSource.replace(/__([A-Z_]+)__/g, (_, key) => escape(sceneStri
       <div class="viewer">
         <div class="view-topline"><span>{t.object} / {projects[key].n}</span><span>{t.closer}</span></div>
         {key === 'orta' && <>
-          <div class="photo-frame"><img id="app-shot" src={todayImg.src} width={todayImg.attributes.width} height={todayImg.attributes.height} alt={t.shotAlts[0]} /></div>
+          <div class="app-capture"><img id="app-shot" src={todayImg.src} width={todayImg.attributes.width} height={todayImg.attributes.height} alt={t.shotAlts[0]} /></div>
           <div class="viewer-tabs" aria-label="Orta">
             {screenshots.map((shot, i) => <button data-shot={shot.src} data-alt={t.shotAlts[i]} aria-pressed={i === 0 ? 'true' : 'false'}>{t.shotTabs[i]}</button>)}
           </div>

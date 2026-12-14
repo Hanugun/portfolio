@@ -67,6 +67,7 @@
 </g>
 <g class="object" role="button" tabindex="0" data-project="art" aria-label="__LABEL_ART__">
 <title>__LABEL_ART__</title>
+<g transform="translate(103.68 48.6) scale(.88)">
 <polygon points="1091.85,221.26 1091.85,491.26 1076.27,498.10 1076.27,228.10" fill="#74543c" />
 <polygon points="864.09,135.00 1076.27,228.10 1076.27,498.10 864.09,405.00" fill="#98714f" />
 <polygon points="879.68,128.16 1091.85,221.26 1076.27,228.10 864.09,135.00" fill="#ae8661" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
@@ -85,24 +86,17 @@
 <path d="M20 225L108 111L205 225" fill="#b9c7c0"/>
 <path d="M98 225L158 150L205 225" fill="#df9075"/>
 </g>
-<text x="21" y="241" fill="#8e8e7c" font-size="7" letter-spacing="2">A WINDOW INTO ANOTHER WORLD</text>
+<text class="object-name" x="21" y="241" fill="#68745d" font-size="12" letter-spacing=".5">__NAME_ART__</text>
 </g>
-<polygon points="1004.39,538.76 1004.39,550.76 925.58,585.34 925.58,573.34" fill="#192820" />
-<polygon points="886.61,556.24 925.58,573.34 925.58,585.34 886.61,568.24" fill="#26322d" />
-<polygon points="965.41,521.66 1004.39,538.76 925.58,573.34 886.61,556.24" fill="#343e39" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
-<g transform="matrix(0.8660254 0.38 -0.8660254 0.38 964.5485984 524.84)">
-<rect width="35" height="76" rx="4" fill="#e8e9df"/>
-<rect x="4" y="7" width="27" height="44" fill="#728569"/>
-<circle cx="22" cy="23" r="8" fill="#d3956b"/>
-<rect x="6" y="58" width="23" height="9" rx="4" fill="#4e6450"/>
 </g>
-<polyline points="985.33,198.80 1092.00,210.00 1123.00,210.00" fill="none" stroke="#a0aa95" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
-<g class="scene-tag" transform="translate(1065 175)">
-<rect width="150" height="34" rx="17" fill="#fcfcf7" stroke="#d7dbd0"/>
-<circle cx="18" cy="17" r="10" fill="#e9ede3"/>
-<text x="18" y="21" text-anchor="middle" font-size="10" fill="#4c5a48">02</text>
-<text x="37" y="22" font-size="13" fill="#343c31">__NAME_ART__</text>
-<path d="M 126 21 l 8 -8 m -8 0 h 8 v 8" stroke="#7a826f" fill="none" stroke-width="1.3"/>
+<!-- Physical button remote, deliberately unlike a phone. -->
+<g transform="matrix(0.8660254 0.38 -0.8660254 0.38 930 440)">
+<rect x="0" y="5" width="34" height="76" rx="15" fill="#9b9d89"/>
+<rect width="34" height="76" rx="15" fill="#f2ead5" stroke="#b9bba7"/>
+<circle cx="17" cy="17" r="5" fill="#c87c56"/>
+<circle cx="17" cy="40" r="10" fill="#d8dac6" stroke="#bbc2aa"/>
+<circle cx="17" cy="40" r="4" fill="#85947a"/>
+<rect x="10" y="59" width="14" height="4" rx="2" fill="#a7b298"/>
 </g>
 </g>
 <path d="M 495.95827620000006 276.02 v 8 a 41.639799999999994 18.2716 0 0 0 83.27959999999999 0 v -8" fill="#ac6244"/>
@@ -141,7 +135,7 @@
 <text x="32" y="125" font-size="8" opacity=".6">LOCAL-FIRST / HUMAN ALWAYS</text>
 </g>
 <circle cx="186" cy="156" r="3" fill="#9fb68a"/>
-<text x="15" y="158" font-size="8" letter-spacing="2" fill="#7a806c">LT—04</text>
+<text class="object-name" x="15" y="158" font-size="11" letter-spacing=".5" fill="#65715b">CodeHelper</text>
 </g>
 <g transform="matrix(0.8660254 0.38 0 1 738.515969 239.22000000000003)">
 <path d="M0 0V60" stroke="#849079" stroke-width="2"/>
@@ -234,14 +228,8 @@
 <rect x="241" y="57" width="15" height="13" rx="2" fill="#bcc5ad" stroke="#a5ad98" stroke-width=".7"/>
 <rect x="69" y="59" width="110" height="14" rx="2" fill="#eeecdc" stroke="#a5ad98" stroke-width=".7"/>
 </g>
-<polyline points="491.70,290.80 368.00,435.00 330.00,435.00" fill="none" stroke="#a0aa95" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
-<g class="scene-tag" transform="translate(186 417)">
-<rect width="157" height="34" rx="17" fill="#fcfcf7" stroke="#d7dbd0"/>
-<circle cx="18" cy="17" r="10" fill="#e9ede3"/>
-<text x="18" y="21" text-anchor="middle" font-size="10" fill="#4c5a48">04</text>
-<text x="37" y="22" font-size="13" fill="#343c31">CodeHelper</text>
-<path d="M 133 21 l 8 -8 m -8 0 h 8 v 8" stroke="#7a826f" fill="none" stroke-width="1.3"/>
-</g>
+
+
 </g>
 <ellipse cx="829.4678739999999" cy="441.12" rx="14" ry="15" fill="none" stroke="#b4a15b" stroke-width="7"/>
 <path d="M 775.299774 414.12 v 58 a 28.1681 12.360199999999999 0 0 0 56.3362 0 v -58" fill="#c0ae6a"/>
@@ -259,79 +247,33 @@
 </g>
 <g class="object" role="button" tabindex="0" data-project="orta" aria-label="__LABEL_ORTA__">
 <title>__LABEL_ORTA__</title>
-<polygon points="890.94,541.78 890.94,566.78 775.76,617.32 775.76,592.32" fill="#20382d" />
-<polygon points="698.68,558.50 775.76,592.32 775.76,617.32 698.68,583.50" fill="#2a3d34" />
-<polygon points="813.86,507.96 890.94,541.78 775.76,592.32 698.68,558.50" fill="#384e45" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
-<g transform="matrix(0.8660254 0.38 -0.8660254 0.38 812.1281280000001 511.52)">
-<rect width="79" height="118" rx="8" fill="#172c24"/>
-<image href="__ORTA_TODAY__" x="5" y="6" width="69" height="99" preserveAspectRatio="xMidYMin slice"/>
-<rect x="25" y="110" width="29" height="3" rx="1.5" fill="#6c7b6b"/>
-</g>
-<g transform="matrix(0.8660254 0.38 -0.8660254 0.38 844.1710678 531.8199999999999)">
-<path d="M0 0H63V46H0L5 41L0 36L5 31L0 26L5 21L0 16L5 11Z" fill="#f9f6e9"/>
-<path d="M10 12H51M10 18H45M10 24H51M10 33H29" stroke="#9da18e" stroke-width="1.2"/>
-</g>
-<polyline points="849.37,559.50 1060.00,511.00 1100.00,511.00" fill="none" stroke="#8b9b81" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
-<g class="scene-tag" transform="translate(1020 494)">
-<rect width="109" height="34" rx="17" fill="#fcfcf7" stroke="#d7dbd0"/>
-<circle cx="18" cy="17" r="10" fill="#e9ede3"/>
-<text x="18" y="21" text-anchor="middle" font-size="10" fill="#4c5a48">01</text>
-<text x="37" y="22" font-size="13" fill="#343c31">Orta</text>
-<path d="M 85 21 l 8 -8 m -8 0 h 8 v 8" stroke="#7a826f" fill="none" stroke-width="1.3"/>
-</g>
-</g>
-<g class="object" role="button" tabindex="0" data-project="bio" aria-label="__LABEL_BIO__">
-<title>__LABEL_BIO__</title>
-<polygon points="432.81,391.16 432.81,398.16 347.07,435.78 347.07,428.78" fill="#b8b59e" />
-<polygon points="242.28,382.80 347.07,428.78 347.07,435.78 242.28,389.80" fill="#cec8b0" />
-<polygon points="328.02,345.18 432.81,391.16 347.07,428.78 242.28,382.80" fill="#eee9d6" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
-<g transform="matrix(0.8660254 0.38 -0.8660254 0.38 328.88595480000004 343.04)">
-<rect width="123" height="102" rx="4" fill="#5c756c"/>
-<path d="M7 0V102" stroke="#324f47" stroke-width="3"/>
-<circle cx="66" cy="39" r="15" stroke="#d7c68a" fill="none" stroke-width="1.2"/>
-<ellipse cx="66" cy="39" rx="7" ry="15" stroke="#d7c68a" fill="none"/>
-<path d="M51 39H81M54 31H78M54 47H78" stroke="#d7c68a" fill="none" stroke-width=".8"/>
-<text x="66" y="72" text-anchor="middle" font-size="10" letter-spacing="3" fill="#e2d3a5">FIELD NOTES</text>
-<text x="66" y="85" text-anchor="middle" font-size="6" letter-spacing="1.5" fill="#d0c9a8">LEONID TSOY</text>
-<path d="M91 95V116L96 112L101 116V95" fill="#c27f5e"/>
-</g>
-<polyline points="301.17,368.16 220.00,552.00 170.00,552.00" fill="none" stroke="#a0aa95" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
-<g class="scene-tag" transform="translate(85 535)">
-<rect width="151" height="34" rx="17" fill="#fcfcf7" stroke="#d7dbd0"/>
-<circle cx="18" cy="17" r="10" fill="#e9ede3"/>
-<text x="18" y="21" text-anchor="middle" font-size="10" fill="#4c5a48">05</text>
-<text x="37" y="22" font-size="13" fill="#343c31">__NAME_BIO__</text>
-<path d="M 127 21 l 8 -8 m -8 0 h 8 v 8" stroke="#7a826f" fill="none" stroke-width="1.3"/>
+<!-- Upright POS terminal: receipt printer, display, keypad and card slot. -->
+<ellipse cx="1100" cy="519" rx="54" ry="13" fill="#4b5642" opacity=".16"/>
+<g transform="matrix(0.8660254 0.38 0 1 1070 355)">
+<path d="M0 3L13 -5H103V123L90 132Z" fill="#945c43"/>
+<rect y="1" width="90" height="131" rx="12" fill="#d3936c" stroke="#f1c59e" stroke-width="1.5"/>
+<rect x="10" y="10" width="70" height="8" rx="4" fill="#563f32"/>
+<path d="M20 14V-25H70V14L65 10L60 14L55 10L50 14L45 10L40 14L35 10L30 14L25 10Z" fill="#fff5d9" stroke="#d8caa7"/>
+<path d="M29 -15H61M29 -9H55M29 -3H61" stroke="#9aa58a" stroke-width="1.4"/>
+<rect x="10" y="25" width="70" height="52" rx="5" fill="#253d34"/>
+<text class="object-name" x="19" y="44" font-size="16" fill="#f5e5bc">Orta</text>
+<path d="M19 52H66" stroke="#567363"/>
+<rect x="19" y="59" width="20" height="10" rx="2" fill="#8da87b"/>
+<path d="M46 61H68M46 67H61" stroke="#c6d7b3" stroke-width="2"/>
+<rect x="12" y="84" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="30" y="84" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="48" y="84" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="12" y="94" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="30" y="94" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="48" y="94" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="12" y="104" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="30" y="104" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="48" y="104" width="13" height="7" rx="2" fill="#f3dfbd"/>
+<rect x="67" y="84" width="12" height="27" rx="3" fill="#4b6852"/>
+<rect x="21" y="119" width="49" height="4" rx="2" fill="#74573f"/>
 </g>
 </g>
-<g class="object" role="button" tabindex="0" data-project="film" aria-label="__LABEL_FILM__">
-<title>__LABEL_FILM__</title>
-<polygon points="828.58,538.30 828.58,647.30 819.06,651.48 819.06,542.48" fill="#1c2d24" />
-<polygon points="670.10,477.12 819.06,542.48 819.06,651.48 670.10,586.12" fill="#26362e" />
-<polygon points="679.63,472.94 828.58,538.30 819.06,542.48 670.10,477.12" fill="#38433b" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
-<g transform="matrix(0.8660254 0.38 0 1 674.4300894 486.78)">
-<rect width="160" height="94" fill="#2b3a30"/>
-<text x="12" y="20" fill="#bdc6ad" font-size="7" letter-spacing="2">A LOCAL FILM STUDIO</text>
-<path d="M12 28H148M12 71H148" stroke="#6d7e66" stroke-width=".7"/>
-<text x="12" y="46" fill="#f2e9cb" font-family="serif" font-size="15">HISTORY OF</text>
-<text x="12" y="63" fill="#f2e9cb" font-family="serif" font-size="15">ESPORTS</text>
-<text x="12" y="86" fill="#a3b394" font-size="7" letter-spacing="2">SCENE 03 / TAKE 01</text>
-</g>
-<g class="clapper-arm" transform="matrix(0.8660254 0.38 0 1 665.7698354 451.5)">
-<g transform="translate(0 0)">
-<rect width="176" height="25" fill="#dce0cf"/>
-<path d="M0 0H23L3 25H0ZM44 0H67L47 25H24ZM88 0H111L91 25H68ZM132 0H155L135 25H112ZM176 0V25H156Z" fill="#334137"/>
-</g>
-</g>
-<polyline points="772.29,550.96 938.00,700.00 978.00,700.00" fill="none" stroke="#89977f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
-<g class="scene-tag" transform="translate(962 684)">
-<rect width="151" height="34" rx="17" fill="#fcfcf7" stroke="#d7dbd0"/>
-<circle cx="18" cy="17" r="10" fill="#e9ede3"/>
-<text x="18" y="21" text-anchor="middle" font-size="10" fill="#4c5a48">03</text>
-<text x="37" y="22" font-size="13" fill="#343c31">__NAME_FILM__</text>
-<path d="M 127 21 l 8 -8 m -8 0 h 8 v 8" stroke="#7a826f" fill="none" stroke-width="1.3"/>
-</g>
-</g>
+<g class="desk-plant" transform="translate(-194.4 -47.4) scale(.65)" aria-hidden="true">
 <path d="M 870.3525695999999 580.56 v 38 a 31.8422 13.9724 0 0 0 63.6844 0 v -38" fill="#af7556"/>
 <ellipse cx="902.1947696" cy="580.56" rx="31.8422" ry="13.9724" fill="#ca9875"/>
 <path d="M 870.3525695999999 580.56 a 31.8422 13.9724 0 0 0 63.6844 0" fill="none" stroke="#b97e5e" stroke-opacity=".4"/>
@@ -346,6 +288,47 @@
 <ellipse cx="888.1947696" cy="468.55999999999995" rx="12" ry="25" transform="rotate(-28 888.1947696 468.55999999999995)" fill="#83946a"/>
 <path d="M 902.1947696 579.56 Q 902.1947696 555.56 877.1947696 531.56" stroke="#6b7e55" stroke-width="3" fill="none"/>
 <ellipse cx="877.1947696" cy="531.56" rx="12" ry="25" transform="rotate(-28 877.1947696 531.56)" fill="#83946a"/>
+</g>
+<g class="object" role="button" tabindex="0" data-project="bio" aria-label="__LABEL_BIO__">
+<title>__LABEL_BIO__</title>
+<polygon points="432.81,391.16 432.81,398.16 347.07,435.78 347.07,428.78" fill="#b8b59e" />
+<polygon points="242.28,382.80 347.07,428.78 347.07,435.78 242.28,389.80" fill="#cec8b0" />
+<polygon points="328.02,345.18 432.81,391.16 347.07,428.78 242.28,382.80" fill="#eee9d6" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<g transform="matrix(0.8660254 0.38 -0.8660254 0.38 328.88595480000004 343.04)">
+<rect width="123" height="102" rx="4" fill="#5c756c"/>
+<path d="M7 0V102" stroke="#324f47" stroke-width="3"/>
+<circle cx="66" cy="39" r="15" stroke="#d7c68a" fill="none" stroke-width="1.2"/>
+<ellipse cx="66" cy="39" rx="7" ry="15" stroke="#d7c68a" fill="none"/>
+<path d="M51 39H81M54 31H78M54 47H78" stroke="#d7c68a" fill="none" stroke-width=".8"/>
+<text class="object-name" x="66" y="72" text-anchor="middle" font-size="12" letter-spacing=".5" fill="#e2d3a5">__NAME_BIO__</text>
+<text x="66" y="85" text-anchor="middle" font-size="6" letter-spacing="1.5" fill="#d0c9a8">LEONID TSOY</text>
+<path d="M91 95V116L96 112L101 116V95" fill="#c27f5e"/>
+</g>
+
+
+</g>
+<g class="object" role="button" tabindex="0" data-project="film" aria-label="__LABEL_FILM__">
+<title>__LABEL_FILM__</title>
+<polygon points="828.58,538.30 828.58,647.30 819.06,651.48 819.06,542.48" fill="#1c2d24" />
+<polygon points="670.10,477.12 819.06,542.48 819.06,651.48 670.10,586.12" fill="#26362e" />
+<polygon points="679.63,472.94 828.58,538.30 819.06,542.48 670.10,477.12" fill="#38433b" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+<g transform="matrix(0.8660254 0.38 0 1 674.4300894 486.78)">
+<rect width="160" height="94" fill="#2b3a30"/>
+<text class="object-name" x="12" y="20" fill="#bdc6ad" font-size="10" letter-spacing=".5">__NAME_FILM__</text>
+<path d="M12 28H148M12 71H148" stroke="#6d7e66" stroke-width=".7"/>
+<text x="12" y="46" fill="#f2e9cb" font-family="serif" font-size="15">HISTORY OF</text>
+<text x="12" y="63" fill="#f2e9cb" font-family="serif" font-size="15">ESPORTS</text>
+<text x="12" y="86" fill="#a3b394" font-size="7" letter-spacing="2">SCENE 03 / TAKE 01</text>
+</g>
+<g class="clapper-arm" transform="matrix(0.8660254 0.38 0 1 665.7698354 451.5)">
+<g transform="translate(0 0)">
+<rect width="176" height="25" fill="#dce0cf"/>
+<path d="M0 0H23L3 25H0ZM44 0H67L47 25H24ZM88 0H111L91 25H68ZM132 0H155L135 25H112ZM176 0V25H156Z" fill="#334137"/>
+</g>
+</g>
+
+
+</g>
 <g class="scene-caption" transform="translate(485 858)">
 <path d="M0 0H40" stroke="#b4bbac"/>
 <text x="55" y="4" font-size="10" fill="#8a9480" letter-spacing="3">__SCENE_CAPTION__</text>

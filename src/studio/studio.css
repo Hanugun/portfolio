@@ -220,13 +220,7 @@ button:focus:not(:focus-visible) {
   translate:0 -9px;
   filter:drop-shadow(0 12px 5px #394e421a)
 }
-.object:focus-visible .scene-tag rect,.object:hover .scene-tag rect,.object.highlighted .scene-tag rect {
-  stroke:#849371;
-  stroke-width:1.5
-}
-.scene-tag {
-  transition:opacity .2s
-}
+.object-name { font-weight:500 }
 .blink {
   animation:blink 1.4s steps(1) infinite
 }
@@ -513,34 +507,16 @@ button:focus:not(:focus-visible) {
   letter-spacing:1px;
   color:#94a087
 }
-.photo-frame {
-  width:min(253px,72%);
-  max-height:calc(100% - 110px);
-  padding:10px;
-  background:#35483b;
-  border-radius:23px;
-  box-shadow:15px 23px 32px #40543922;
-  transform:rotate(-4deg);
+.app-capture {
+  width:min(290px,100%);
+  height:505px;
   display:flex;
-  position:relative;
-  transition:transform .4s
+  justify-content:center
 }
-.photo-frame:before {
-  content:'';
-  position:absolute;
-  background:#50604d;
-  width:26px;
-  height:3px;
-  top:4px;
-  left:calc(50% - 13px);
-  border-radius:2px
-}
-.photo-frame img {
+.app-capture img {
   width:100%;
-  max-height:100%;
-  object-fit:contain;
-  border-radius:14px;
-  background:white
+  height:100%;
+  object-fit:contain
 }
 .viewer-tabs {
   display:flex;
@@ -958,7 +934,7 @@ button:focus:not(:focus-visible) {
     height:397px;
     transform:translateX(-50%)
   }
-  .scene-tag,.scene-caption {
+  .scene-caption {
     display:none
   }
   .desk-svg {
@@ -1109,15 +1085,9 @@ button:focus:not(:focus-visible) {
     right:23px;
     font-size:8px
   }
-  .photo-frame {
-    width:175px;
-    height:330px;
-    max-height:none;
-    border-radius:16px;
-    padding:7px
-  }
-  .photo-frame img {
-    border-radius:10px
+  .app-capture {
+    width:100%;
+    height:330px
   }
   .viewer-tabs {
     margin-top:22px;
