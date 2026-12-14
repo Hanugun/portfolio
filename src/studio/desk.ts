@@ -115,7 +115,11 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   }
   root.querySelector('[data-close-notes]')!.addEventListener('click', () => notes.close());
   notes.addEventListener('close', () => { stopNoteReplays(); if (previousNotesFocus?.isConnected) previousNotesFocus.focus({ preventScroll:true }); });
-  notes.addEventListener('click', event => { if (event.target === notes) { const r = notes.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) notes.close(); } });
+  notes.addEventListener('click', event => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
+    if (link && link.origin === location.origin && link.pathname === location.pathname && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) notes.close();
+    if (event.target === notes) { const r = notes.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) notes.close(); }
+  });
   $('receipt').addEventListener('click', () => openNotes());
   $('receipt').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openNotes(); } });
   all('[data-notes-key]').forEach(b => b.addEventListener('click', () => openNotes(b.dataset.notesKey)));
