@@ -74,8 +74,7 @@ input.addEventListener('keydown', event => {
     event.preventDefault(); choose(selected + (event.key === 'ArrowDown' ? 1 : -1));
   } else if (event.key === 'Enter') {
     event.preventDefault(); results[selected]?.click();
-  } else if (event.key === 'Home' && !event.shiftKey) { event.preventDefault(); choose(0); }
-  else if (event.key === 'End' && !event.shiftKey) { event.preventDefault(); choose(results.length - 1); }
+  }
 });
 options.forEach(option => {
   option.addEventListener('pointermove', () => choose(results.indexOf(option), false));
