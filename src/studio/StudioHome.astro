@@ -17,10 +17,13 @@ import { studioCopy, projectsFor, projectKeys, catalogueFor } from './copy';
 import ProjectStory from './ProjectStory.astro';
 import ScreenGallery from './ScreenGallery.astro';
 import AboutStory from './AboutStory.astro';
+import RecruiterView from './RecruiterView.astro';
 import './studio.css';
 import './motion.css';
 import './timber-palette.css';
 import './timber.css';
+import './atmosphere.css';
+import './recruiter.css';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -50,6 +53,7 @@ const projectPreviews = { orta: saleImg, art: curizmThumbnail, film: filmThumbna
 const escape = (s: string) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const sceneStrings: Record<string, string> = {
   PATRON_SCREEN: patronThumbnail.src, PLAY_VINYL: f.playVinyl,
+  LAMP_ACTION: f.lampOff,
   ORTA_SCREEN: saleImg.src, CURIZM_SCREEN: curizmThumbnail.src, MINDSIGHT_SCREEN: mindsightThumbnail.src, FILM_SCREEN: filmThumbnail.src,
   PORTRAIT: portraitImg.src, PERSON_NAME: f.name,
   CURIZM_TYPE: lang === 'ko' ? '미술관 오디오 가이드' : 'MUSEUM AUDIO',
@@ -105,7 +109,7 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJE
   </head>
   <body class:list={[lang === 'ko' && 'korean']}>
     <a class="studio-skip" href="#project-index">{t.skip}</a>
-    <main class="world timber-world" id="world" data-lang={lang} data-play-vinyl={f.playVinyl} data-stop-vinyl={f.stopVinyl} data-vinyl-on={f.vinylOn} data-vinyl-off={f.vinylOff} data-audio-error={f.audioError} data-audio-playing={f.audioPlaying} data-audio-stopped={f.audioStopped}>
+    <main class="world timber-world" id="world" data-lang={lang} data-play-vinyl={f.playVinyl} data-stop-vinyl={f.stopVinyl} data-vinyl-on={f.vinylOn} data-vinyl-off={f.vinylOff} data-audio-error={f.audioError} data-audio-playing={f.audioPlaying} data-audio-stopped={f.audioStopped} data-lamp-on={f.lampOn} data-lamp-off={f.lampOff} data-rain-on={f.rainOn} data-rain-off={f.rainOff}>
       <h1 class="sr-only">Leonid Tsoy — {f.role}</h1>
       <header class="timber-header">
         <aside class="presence-card" aria-label={f.presenceLabel}>
@@ -119,6 +123,7 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJE
         </aside>
         <div class="timber-toolbar">
           <div class="utility-links">
+            <button class="recruiter-trigger js-only" id="recruiter-trigger" aria-haspopup="dialog" aria-controls="recruiter-view"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 2.5h7l3 3V16H4zM10.5 2.5V6H14M6.5 9h5M6.5 12h5" /></svg>{f.recruiter}<span aria-hidden="true">↗</span></button>
             <button class="command-trigger js-only" id="command-trigger" aria-haspopup="dialog" aria-controls="command-palette" aria-label={f.palette}><span aria-hidden="true">⌕</span><span class="search-word">{f.search}</span><kbd>⌘ K</kbd></button>
             <a class="timber-language" href={other} lang={lang === 'en' ? 'ko' : 'en'} hreflang={lang === 'en' ? 'ko' : 'en'}>{lang === 'en' ? 'KO' : 'EN'}</a>
             <a href={links.resume[lang]}>{f.resume} ↗</a>
@@ -130,6 +135,8 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJE
               <button id="light-day" aria-pressed="true" aria-label={f.dayAction}><span aria-hidden="true">☼</span>{f.daylight}</button>
               <button id="light" aria-pressed="false" aria-label={f.nightAction}><span aria-hidden="true">☾</span>{f.evening}</button>
             </div>
+            <button class="quiet-control lamp-control" data-lamp aria-pressed="true" aria-label={f.lampOff}><svg class="control-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 16h8M9 16v-5l4-5M7 7l3-5 5 3-3 5z" /></svg>{f.lamp}</button>
+            <button class="quiet-control rain-control" id="rain-toggle" aria-pressed="false" aria-label={f.rainOn} title={f.atmosphere}><svg class="control-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 10a3 3 0 0 1 0-6 4 4 0 0 1 7 1 2.5 2.5 0 0 1 1 5zM5 12l-1 3M9 12l-1 3M13 12l-1 3" /></svg>{f.rain}</button>
             <button class="quiet-control" id="xray-toggle" aria-label={f.blueprints} aria-pressed="false" aria-keyshortcuts="X"><svg class="control-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3h12v12H3ZM3 7h12M7 3v12M11 3v12M3 11h12" stroke-width=".8" /></svg>{f.xrayShort}<kbd>X</kbd></button>
             <button class="quiet-control vinyl-control" data-vinyl aria-label={f.playVinyl} aria-pressed="false"><span class="record-icon" aria-hidden="true">◉</span><span data-vinyl-label>{f.vinylOff}</span></button>
           </div>
@@ -162,6 +169,7 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJE
     </dialog>
 
     <CommandPalette lang={lang} />
+    <RecruiterView lang={lang} previews={projectPreviews} />
 
     {projectKeys.map(key => <template data-panel={key} data-label={`${projects[key].n} / ${projects[key].object}`}>
       {key === 'bio' ? <AboutStory lang={lang} portrait={portraitImg} film={filmThumbnail} /> : <>
@@ -197,6 +205,6 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJE
       </section>
     </template>
     <noscript><section id="work" class="catalogue no-script"><h2>{t.allWork}</h2><p>{t.noScript}</p>{catalogue.map(item => <article><h3>{item.name}</h3><p>{item.text}</p>{'href' in item && item.href && <a href={item.href}>{t.open} ↗</a>}</article>)}<h2>{projects.bio.title}</h2><p>{projects.bio.body}</p><p><a href={links.resume[lang]}>{c.contact.resume} ↗</a> · <a href={links.linkedin}>LinkedIn ↗</a> · <a href={`mailto:${links.email}`}>{links.email}</a></p></section></noscript>
-    <script>import './studio'; import './features';</script>
+    <script>import './studio'; import './features'; import './atmosphere'; import './recruiter';</script>
   </body>
 </html>

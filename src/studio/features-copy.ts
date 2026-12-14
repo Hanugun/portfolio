@@ -19,6 +19,9 @@ const en = {
   room: 'LEONID’S STUDIO / SEOUL', roomNote: 'Backends. Films. Always building.',
   recordNote: 'RU / EN / KO · MY WORKING NOTES', keyboard: 'Keyboard shortcuts',
   blueprints: 'Toggle Systems X-Ray', dayAction: 'Switch to daylight', nightAction: 'Switch to evening',
+  lamp: 'Desk lamp', lampOn: 'Turn on desk lamp', lampOff: 'Turn off desk lamp',
+  rain: 'Rain', rainOn: 'Add window rain', rainOff: 'Clear window rain',
+  atmosphere: 'Window atmosphere', recruiter: 'Recruiter View',
 };
 
 const ko: typeof en = {
@@ -39,6 +42,9 @@ const ko: typeof en = {
   room: '레오니드의 작업실 / 서울', roomNote: '백엔드도, 다큐멘터리도. 계속 만드는 중.',
   recordNote: 'RU / EN / KO · 나의 작업 노트', keyboard: '키보드 단축키',
   blueprints: '시스템 X-Ray 전환', dayAction: '낮의 조명으로 바꾸기', nightAction: '저녁의 조명으로 바꾸기',
+  lamp: '스탠드', lampOn: '책상 스탠드 켜기', lampOff: '책상 스탠드 끄기',
+  rain: '비', rainOn: '창밖에 비 내리기', rainOff: '창밖의 비 그치기',
+  atmosphere: '창밖 분위기', recruiter: '채용 담당자 보기',
 };
 export const featuresCopy = (lang: Lang) => lang === 'ko' ? ko : en;
 

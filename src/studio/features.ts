@@ -1,4 +1,6 @@
 import { openProject, setLight } from './studio';
+import { setLamp, setRain } from './atmosphere';
+import { openRecruiter } from './recruiter';
 
 const world = document.querySelector<HTMLElement>('#world')!;
 const xrayButton = document.querySelector<HTMLButtonElement>('#xray-toggle')!;
@@ -35,7 +37,7 @@ function setXray(enabled: boolean) {
   xrayButton.setAttribute('aria-pressed', String(enabled));
   world.querySelector('.systems-overlay')!.setAttribute('aria-hidden', String(!enabled));
   world.querySelector('.timber-art')!.setAttribute('aria-hidden', String(enabled));
-  world.querySelectorAll<SVGElement>('.timber-art .object,.timber-art [data-vinyl]').forEach(el => el.setAttribute('tabindex', enabled ? '-1' : '0'));
+  world.querySelectorAll<SVGElement>('.timber-art .object,.timber-art [data-vinyl],.timber-art [data-lamp]').forEach(el => el.setAttribute('tabindex', enabled ? '-1' : '0'));
   world.querySelectorAll<SVGElement>('.system-card').forEach(el => el.setAttribute('tabindex', enabled ? '0' : '-1'));
   world.querySelector<HTMLElement>('.mobile-systems')!.hidden = !enabled;
   try { localStorage.setItem('studio-xray', String(enabled)); } catch { /* Optional storage. */ }
@@ -75,7 +77,7 @@ function openPalette() {
 function closePalette() { palette.close(); }
 document.querySelector('#command-trigger')!.addEventListener('click', openPalette);
 document.querySelector('#command-close')!.addEventListener('click', closePalette);
-palette.addEventListener('close', () => { if (paletteFocus?.isConnected) paletteFocus.focus({ preventScroll: true }); });
+palette.addEventListener('close', () => { if (!document.querySelector('dialog[open]') && paletteFocus?.isConnected) paletteFocus.focus({ preventScroll: true }); });
 palette.addEventListener('click', event => {
   if (event.target !== palette) return;
   const rect = palette.getBoundingClientRect();
@@ -99,6 +101,9 @@ options.forEach(option => {
     else if (command === 'day') setLight(false);
     else if (command === 'evening') setLight(true);
     else if (command === 'xray') toggleXray();
+    else if (command === 'lamp') setLamp(world.classList.contains('lamp-off'));
+    else if (command === 'rain') setRain(!world.classList.contains('is-raining'));
+    else if (command === 'recruiter') openRecruiter();
     else if (command === 'vinyl') void toggleVinyl();
     else if (command === 'language') location.assign(option.dataset.href! + location.hash);
     else if (option.dataset.href) {

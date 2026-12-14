@@ -27,7 +27,7 @@ function reflectSelection() {
   document.querySelectorAll<SVGElement>('.object,.pin').forEach(object => object.classList.toggle('selected', object.dataset.project === active));
 }
 
-export async function openProject(key: string, updateHistory = true) {
+export async function openProject(key: string, updateHistory = true, returnFocus?: HTMLElement | SVGElement) {
   const section = key in aliases ? key : null;
   key = aliases[key] ?? key;
   const template = templates.get(key);
@@ -38,7 +38,7 @@ export async function openProject(key: string, updateHistory = true) {
   }
   const token = ++transition;
   const wasOpen = dialog.open;
-  if (!wasOpen) previousFocus = document.activeElement as HTMLElement | SVGElement;
+  if (!wasOpen) previousFocus = returnFocus ?? document.activeElement as HTMLElement | SVGElement;
   active = key;
   shotRequest++;
   reflectSelection();
