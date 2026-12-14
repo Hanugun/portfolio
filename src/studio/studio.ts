@@ -24,10 +24,10 @@ function animate(element: Element, keyframes: Keyframe[], duration: number, dela
 }
 
 function reflectSelection() {
-  document.querySelectorAll<SVGElement>('.object').forEach(object => object.classList.toggle('selected', object.dataset.project === active));
+  document.querySelectorAll<SVGElement>('.object,.pin').forEach(object => object.classList.toggle('selected', object.dataset.project === active));
 }
 
-async function openProject(key: string, updateHistory = true) {
+export async function openProject(key: string, updateHistory = true) {
   const section = key in aliases ? key : null;
   key = aliases[key] ?? key;
   const template = templates.get(key);
@@ -121,7 +121,7 @@ document.querySelectorAll<SVGElement>('.object').forEach(object => {
 function highlight(target: EventTarget | null, enabled: boolean) {
   const project = (target as Element | null)?.closest<HTMLElement>('[data-project]');
   if (!project) return;
-  document.querySelectorAll<SVGElement>(`.object[data-project="${project.dataset.project}"]`).forEach(object => object.classList.toggle('highlighted', enabled));
+  document.querySelectorAll<SVGElement>(`.object[data-project="${project.dataset.project}"],.pin[data-project="${project.dataset.project}"]`).forEach(object => object.classList.toggle('highlighted', enabled));
 }
 document.addEventListener('pointerover', e => highlight(e.target, true));
 document.addEventListener('pointerout', e => highlight(e.target, false));
@@ -158,17 +158,15 @@ reduced.addEventListener('change', () => {
   });
 });
 
-function setLight(evening: boolean) {
+export function setLight(evening: boolean) {
   world.classList.toggle('evening', evening);
   lightButton.setAttribute('aria-pressed', String(evening));
-  lightButton.setAttribute('aria-label', (evening ? lightButton.dataset.labelDay : lightButton.dataset.labelEvening)!);
-  document.querySelector('#light-text')!.textContent = (evening ? lightButton.dataset.evening : lightButton.dataset.day)!;
+  document.querySelector('#light-day')!.setAttribute('aria-pressed', String(!evening));
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', evening ? '#69705a' : '#d3c8ad');
+  try { localStorage.setItem('studio-light', evening ? 'evening' : 'day'); } catch { /* Storage is optional. */ }
 }
-lightButton.addEventListener('click', () => {
-  const evening = !world.classList.contains('evening');
-  setLight(evening);
-  try { localStorage.setItem('studio-light', evening ? 'evening' : 'day'); } catch { /* Storage may be unavailable in private browsers. */ }
-});
+lightButton.addEventListener('click', () => setLight(true));
+document.querySelector('#light-day')!.addEventListener('click', () => setLight(false));
 function syncMotion() {
   world.classList.toggle('motion-paused', paused || document.hidden);
   motionButton.setAttribute('aria-pressed', String(paused));

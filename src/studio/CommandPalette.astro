@@ -1,0 +1,34 @@
+---
+import type { Lang } from '../ink/content';
+import { links } from '../ink/content';
+import { featuresCopy } from './features-copy';
+import { projectKeys, projectsFor } from './copy';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const f = featuresCopy(lang);
+const projects = projectsFor(lang);
+const otherProjects = projectsFor(lang === 'en' ? 'ko' : 'en');
+const commands = [
+  ...projectKeys.map(key => ({ key: `project:${key}`, label: projects[key].name, detail: projects[key].object, search: `${key} ${projects[key].name} ${otherProjects[key].name} ${projects[key].object} ${otherProjects[key].object}`, href: '' })),
+  { key: 'day', label: f.dayAction, detail: '☼', search: 'day daylight light 조명 낮', href: '' },
+  { key: 'evening', label: f.nightAction, detail: '☾', search: 'night evening light 조명 밤 저녁', href: '' },
+  { key: 'xray', label: f.blueprints, detail: 'X', search: 'systems xray blueprint architecture 시스템 설계 구조', href: '' },
+  { key: 'vinyl', label: f.playVinyl, detail: '◉', search: 'vinyl audio music sound mute 레코드 소리 음악 배경음', href: '' },
+  { key: 'language', label: f.language, detail: lang === 'en' ? 'KO' : 'EN', search: 'language english korean 언어 영어 한국어', href: lang === 'en' ? '/ko/' : '/' },
+  { key: 'resume', label: f.resume, detail: 'PDF ↗', search: 'resume cv résumé 이력서', href: links.resume[lang] },
+  { key: 'github', label: 'GitHub', detail: '↗', search: 'github source code 코드 깃허브', href: 'https://github.com/Hanugun' },
+  { key: 'linkedin', label: 'LinkedIn', detail: '↗', search: 'linkedin contact 링크드인', href: links.linkedin },
+  { key: 'contact', label: f.contact, detail: links.email, search: 'contact email hello 연락 이메일', href: `mailto:${links.email}` },
+];
+---
+<dialog id="command-palette" class="command-palette" aria-labelledby="command-title">
+  <div class="command-heading"><h2 id="command-title">{f.palette}</h2><button id="command-close" aria-label={f.dismiss}>Esc <span aria-hidden="true">×</span></button></div>
+  <label class="sr-only" for="command-input">{f.placeholder}</label>
+  <input id="command-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results" autocomplete="off" spellcheck="false" placeholder={f.placeholder} />
+  <p class="command-section-label">{f.commands}</p>
+  <ul id="command-results" role="listbox" aria-label={f.commands}>
+    {commands.map((command,i) => <li role="presentation"><button id={`command-option-${i}`} role="option" aria-selected="false" tabindex="-1" data-command={command.key} data-search={command.search} data-href={command.href}><span>{command.label}</span><small>{command.detail}</small></button></li>)}
+  </ul>
+  <p id="command-empty" hidden role="status">{f.noResults}</p>
+  <footer><span><kbd>↑ ↓</kbd> {f.navigate}</span><span><kbd>↵</kbd> {f.select}</span><span><kbd>Esc</kbd> {f.dismiss}</span></footer>
+</dialog>

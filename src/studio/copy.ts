@@ -20,7 +20,7 @@ export interface Project {
 }
 
 const en = {
-  title: 'Leonid Tsoy — The Working Desk',
+  title: 'Leonid Tsoy — Timber & Vinyl Studio',
   description: copy.en.description,
   skip: 'Skip to projects',
   studio: 'studio',
@@ -49,8 +49,8 @@ const en = {
   close: 'Close project and return to desk',
   object: 'OBJECT',
   closer: 'A CLOSER LOOK',
-  sceneTitle: "Leonid’s working desk",
-  sceneDescription: 'An isometric studio with a Patron TV mounted on the wall, a handheld terminal, Curizm gallery frame, film slate, computer, Mindsight mood journal and field notebook. Each opens its own project. The project index provides the same controls.',
+  sceneTitle: "Leonid’s timber and vinyl studio",
+  sceneDescription: 'A front-facing Seoul studio with a timber-framed Namsan window, a vinyl and bookshelf nook, and a wide wooden desk. The Orta terminal, Curizm print, film slate, CodeHelper monitor, Mindsight journal, Patron wall TV and open notebook each reveal a project. The project index provides the same controls.',
   sceneCaption: 'A SMALL STUDIO. MANY POSSIBILITIES.',
   shotTabs: ['Today', 'New sale', 'Customer'],
   shotAlts: ['Orta Today screen: sales, received cash and customer debt totals', 'Orta New sale screen: products and checkout', 'Orta customer balance and transaction history'],
@@ -77,7 +77,7 @@ const en = {
 
 type StudioCopy = { [K in keyof typeof en]: (typeof en)[K] };
 const ko: StudioCopy = {
-  title: 'Leonid Tsoy — 작업 책상', description: copy.ko.description,
+  title: 'Leonid Tsoy — 나무와 레코드 작업실', description: copy.ko.description,
   skip: '프로젝트로 건너뛰기', studio: '작업실', header: '백엔드 엔지니어 · 호기심을 동력으로',
   hello: '연락하기', allWork: '모든 작업', welcome: '저의 작은 작업실에 오신 것을 환영합니다',
   heading: ['생각을', '만들어 가는', '작업실.'], lead: '쓸모 있는 시스템, 세심한 디테일.',
@@ -87,8 +87,8 @@ const ko: StudioCopy = {
   mobileAction: '↓ 하나를 골라 보세요', explore: '천천히 둘러보세요 ↗', daylight: '낮', evening: '저녁',
   switchDay: '낮의 조명으로 바꾸기', switchEvening: '저녁의 조명으로 바꾸기', pauseMotion: '배경 애니메이션 멈추기',
   playMotion: '배경 애니메이션 다시 재생', back: '책상으로 돌아가기', close: '프로젝트를 닫고 책상으로 돌아가기',
-  object: '물건', closer: '자세히 살펴보기', sceneTitle: '레오니드의 작업 책상',
-  sceneDescription: '벽에 걸린 Patron TV, 휴대용 판매 단말기, Curizm 갤러리 액자, 영화 슬레이트, 컴퓨터, Mindsight 감정 일지, 수첩이 있는 아이소메트릭 작업실입니다. 각 물건이나 아래 프로젝트 목록을 누르면 해당 프로젝트의 이야기가 열립니다.',
+  object: '물건', closer: '자세히 살펴보기', sceneTitle: '레오니드의 나무와 레코드 작업실',
+  sceneDescription: '남산이 보이는 나무 창틀, 레코드와 책이 있는 선반, 넓은 나무 책상을 정면에서 바라본 서울의 작업실입니다. Orta 단말기, Curizm 액자, 영화 슬레이트, CodeHelper 모니터, Mindsight 일지, Patron TV, 펼친 수첩과 아래 프로젝트 목록을 누르면 각각의 이야기가 열립니다.',
   sceneCaption: '작은 작업실, 다양한 가능성.', shotTabs: ['오늘', '새 판매', '고객'],
   shotAlts: ['Orta 오늘 화면: 판매, 수금, 신규 외상 합계', 'Orta 새 판매 화면: 상품과 결제', 'Orta 고객 잔액과 거래 내역'],
   shotCaption: '데모 데이터를 사용한 실제 앱 화면입니다. UI는 러시아어와 우즈베크어입니다.',
