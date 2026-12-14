@@ -233,13 +233,14 @@ html:not(.js) .turntable { cursor:default;pointer-events:none; }
 .about-background .tools-list dd { color:#64715c; }
 .about-email { color:#3f5c44;border-bottom:1px solid #a9b08c;padding-bottom:5px; }
 .about-story .about-languages { font:10px/1.8 var(--mono);margin-top:25px; }
-.korean .about-story :is(h2,h3,.about-lead,.about-portrait figcaption span) { font-family:DM,'Wanted Sans Variable',sans-serif;word-break:keep-all; }
+.korean .about-story :is(h2,h3,.about-lead,.about-portrait figcaption span,.about-languages) { font-family:DM,'Wanted Sans Variable',sans-serif;word-break:keep-all; }
 .korean .about-story p { word-break:keep-all;text-wrap:pretty; }
 .korean .about-story h2 { font-size:36px;line-height:1.35;letter-spacing:-1px; }
 .korean .about-story p.about-lead { font-size:19px;line-height:1.65;letter-spacing:-.6px; }
 .korean .about-story h3 { font-size:23px;line-height:1.5;letter-spacing:-.6px; }
 .korean .about-portrait figcaption span { font-size:22px; }
 @media(max-width:760px) {
+  .about-background h3[id] { scroll-margin-top:76px; }
   .about-story.story { padding:26px 24px 35px; }
   .about-hero { grid-template-columns:minmax(130px,.7fr) minmax(0,1.3fr);gap:24px; }
   .about-story h2 { font-size:46px; }
