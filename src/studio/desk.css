@@ -1,4 +1,5 @@
 /* The supplied close-up composition, shared by the room and every work URL. */
+.room-camera-frame { overflow:clip; }
 .desk-page { margin:0; background:#765135; }
 .desk-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .desk-experience { position:relative; width:100%; height:100dvh; overflow:hidden; background:#765135; color:#29342b; isolation:isolate; }

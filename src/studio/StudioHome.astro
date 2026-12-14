@@ -108,6 +108,7 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJE
   </head>
   <body class:list={[lang === 'ko' && 'korean']}>
     <a class="studio-skip" href="#project-index">{t.skip}</a>
+    <div class="room-camera-frame">
     <main class="world timber-world" id="world" data-lang={lang} data-play-vinyl={f.playVinyl} data-stop-vinyl={f.stopVinyl} data-vinyl-on={f.vinylOn} data-vinyl-off={f.vinylOff} data-audio-error={f.audioError} data-audio-playing={f.audioPlaying} data-audio-stopped={f.audioStopped} data-lamp-on={f.lampOn} data-lamp-off={f.lampOff} data-rain-on={f.rainOn} data-rain-off={f.rainOff}>
       <h1 class="sr-only">Leonid Tsoy — {f.role}</h1>
       <header class="timber-header">
@@ -161,6 +162,7 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJE
       </section>
       <p class="sr-only" id="vinyl-status" aria-live="polite">{f.audioStopped}</p>
     </main>
+    </div>
     <div class="veil" id="veil" aria-hidden="true"></div>
     <dialog class="drawer" id="drawer" aria-labelledby="project-title">
       <header class="drawer-bar"><span class="drawer-label" id="drawer-label"></span><button class="close" id="close" aria-label={t.close} autofocus>{t.back}<kbd>ESC</kbd><span class="cross" aria-hidden="true">×</span></button></header>
