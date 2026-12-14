@@ -62,7 +62,8 @@ export class AudioPipeline {
     return true;
   }
   vtt() {
-    return `WEBVTT\n\n00:00.000 --> 00:04.000\n${this.description}`;
+    const cue = this.description.replace(/\r\n?/g, '\n').split('\n').map(line => line.trim()).filter(Boolean).join('\n');
+    return `WEBVTT\n\n00:00.000 --> 00:04.000\n${cue}`;
   }
 }
 

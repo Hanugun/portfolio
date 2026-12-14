@@ -65,6 +65,13 @@ test('reply loss applies to replay and is consumed before the next queued comman
   assert.equal(sales.queue.length, 0);
 });
 
+test('VTT preserves all paragraphs inside one valid cue without blank payload lines', () => {
+  const pipeline = new AudioPipeline();
+  pipeline.next();
+  pipeline.edit('첫 문단\r\n\r\n  다음 문단\n \n마지막 문단');
+  assert.equal(pipeline.vtt(), 'WEBVTT\n\n00:00.000 --> 00:04.000\n첫 문단\n다음 문단\n마지막 문단');
+});
+
 test('display control requires pairing and a connection, and disconnected commands do not replay', () => {
   const display = new DisplayControl();
   assert.equal(display.send('next'), false);
