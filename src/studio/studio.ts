@@ -2,6 +2,7 @@
 export {};
 import './desk';
 import { deskKey, roomKey, type DeskKey } from './desk-copy';
+import { openRecruiter } from './recruiter';
 const world = document.querySelector<HTMLElement>('#world')!;
 const dialog = document.querySelector<HTMLDialogElement>('#drawer')!;
 const content = document.querySelector<HTMLElement>('#drawer-content')!;
@@ -247,10 +248,12 @@ syncMotion();
 
 function followHash() {
   const key = location.hash.slice(1);
+  const recruiter = document.querySelector<HTMLDialogElement>('#recruiter-view')!;
+  if (key !== 'recruiter' && recruiter.open) recruiter.close();
   if (key === 'recruiter') void (async () => {
     await closeDesk(false);
     await closeProject(false);
-    if (location.hash === '#recruiter') (await import('./recruiter')).openRecruiter();
+    if (location.hash === '#recruiter') openRecruiter();
   })();
   else if (templates.has(aliases[key] ?? key) || ['orta','art','curizm','patron','mindsight','code','codehelper','film','history-of-esports','work'].includes(key)) void openProject(key, false);
   else if (deskPortal.open) void closeDesk(false);
