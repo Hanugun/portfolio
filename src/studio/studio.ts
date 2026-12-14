@@ -118,15 +118,25 @@ document.querySelectorAll<SVGElement>('.object').forEach(object => {
   });
 });
 
-function highlight(target: EventTarget | null, enabled: boolean) {
-  const project = (target as Element | null)?.closest<HTMLElement>('[data-project]');
-  if (!project) return;
-  document.querySelectorAll<SVGElement>(`.object[data-project="${project.dataset.project}"],.pin[data-project="${project.dataset.project}"]`).forEach(object => object.classList.toggle('highlighted', enabled));
+let hoveredProject: string | null = null;
+let focusedProject: string | null = null;
+function projectAt(target: EventTarget | null) {
+  return target instanceof Element ? target.closest<HTMLElement>('[data-project]')?.dataset.project ?? null : null;
 }
-document.addEventListener('pointerover', e => highlight(e.target, true));
-document.addEventListener('pointerout', e => highlight(e.target, false));
-document.addEventListener('focusin', e => highlight(e.target, true));
-document.addEventListener('focusout', e => highlight(e.target, false));
+function highlight(target: EventTarget | null, source: 'pointer' | 'focus') {
+  const key = projectAt(target);
+  if (source === 'pointer') hoveredProject = key;
+  else focusedProject = key;
+  document.querySelectorAll<SVGElement>('.object,.pin,.room-tooltip').forEach(object => {
+    object.classList.toggle('highlighted', object.dataset.project === hoveredProject || object.dataset.project === focusedProject);
+  });
+}
+// Hover and keyboard focus are independent: leaving with the pointer must not
+// erase the label of an object that still holds focus (or vice versa).
+document.addEventListener('pointerover', e => highlight(e.target, 'pointer'));
+document.addEventListener('pointerout', e => highlight(e.relatedTarget, 'pointer'));
+document.addEventListener('focusin', e => highlight(e.target, 'focus'));
+document.addEventListener('focusout', e => highlight(e.relatedTarget, 'focus'));
 
 closeButton.addEventListener('click', () => void closeProject());
 dialog.addEventListener('cancel', event => { event.preventDefault(); void closeProject(); });
