@@ -7,19 +7,21 @@ import curizm from '../ink/assets/curizm-player.png';
 import mind from '../ink/assets/mindsight-mood-wheel.png';
 import film from '../ink/assets/film-tenz.jpg';
 import portrait from '../ink/assets/portrait.jpg';
+import code from '../ink/assets/codehelper/problem.jpg';
 import { projectsFor, studioCopy } from './copy';
 import { featuresCopy } from './features-copy';
 import type { Lang } from '../ink/content';
 const { lang } = Astro.props as { lang: Lang };
 const p = projectsFor(lang), f = featuresCopy(lang);
-const [ortaImage, patronImage, curizmImage, mindImage, filmImage, portraitImage] = await Promise.all([
+const [ortaImage, patronImage, curizmImage, mindImage, filmImage, portraitImage, codeImage] = await Promise.all([
   getImage({src:sale,width:640,format:'webp'}), getImage({src:patron,width:540,format:'webp'}),
   getImage({src:curizm,width:400,format:'webp'}), getImage({src:mind,width:400,format:'webp'}),
   getImage({src:film,width:480,format:'webp'}), getImage({src:portrait,width:440,format:'webp'}),
+  getImage({src:code,width:1200,format:'webp'}),
 ]);
 const values: Record<string,string> = {
   ORTA_SCREEN:ortaImage.src, PATRON_SCREEN:patronImage.src, CURIZM_SCREEN:curizmImage.src,
-  MINDSIGHT_SCREEN:mindImage.src, FILM_SCREEN:filmImage.src, PORTRAIT:portraitImage.src,
+  MINDSIGHT_SCREEN:mindImage.src, FILM_SCREEN:filmImage.src, PORTRAIT:portraitImage.src, CODE_SCREEN:codeImage.src,
   PERSON_NAME:f.name, SCENE_TITLE:studioCopy[lang].sceneTitle, SCENE_DESCRIPTION:studioCopy[lang].sceneDescription,
   CURIZM_TYPE:lang==='ko'?'미술관 오디오 가이드':'MUSEUM AUDIO', LISTEN_ART:lang==='ko'?'작품을 듣고,':'Listen to the art.',
   ASK_CURI:lang==='ko'?'Curi에게 질문하기.':'Ask Curi.', AUDIO_GUIDE:lang==='ko'?'오디오 가이드':'AUDIO GUIDE',
