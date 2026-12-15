@@ -99,5 +99,5 @@ export function createCodeStudy(root: HTMLElement, ko: boolean) {
     target?.focus({preventScroll:true});
   });
   updatePool();
-  return { close() { if (dialog.open) dialog.close(); }, reset() { excluded.clear(); drafts.clear(); drawn.length = 0; position = -1; current = null; } };
+  return { close() { if (dialog.open) dialog.close(); } };
 }

@@ -119,7 +119,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     }else if(action==='inspect')inspect();
     else if(action==='close')viewer.close();
     else if(action==='whole'){showWhole=!showWhole;renderViewer();viewer.querySelector<HTMLElement>('[data-workflow="whole"]')?.focus({preventScroll:true});}
-    else if(action==='restart'){selection.reset(active);if(active==='codehelper')study.reset();render();}
+    else if(action==='restart'){selection.reset(active);render();}
   });
   root.closest('dialog')?.addEventListener('close',pause);
   return {select(next: InspectionKey){if(next!==active)pause();active=next;if(active==='bio')surface.hidden=true;else render();},pause};
