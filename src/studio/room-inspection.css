@@ -110,3 +110,9 @@
   .room-inspection .inspection-toast{top:170px;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.room-inspection *{scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:700px) and (max-height:550px){
+  .inspection-heading{inset:10px 14px auto}.inspection-title{position:absolute;left:50%;top:0;transform:translateX(-50%);margin:0;padding:5px 14px;min-width:0;max-width:40%}.inspection-title h2{font-size:23px;margin:2px 0}.inspection-title>p:first-child{display:none}.inspection-title #inspection-location{font-size:8px}.room-inspection>.desk-utilities{top:10px;right:14px}.inspection-title #project-org{display:none}
+  .inspection-journal{bottom:auto;top:67px;left:14px;right:auto;display:grid;gap:6px;width:145px}.inspection-journal .journal-cover{font-size:8px;padding:7px 10px 7px 14px;gap:0}.inspection-journal .journal-open{display:none}.decision-folder{margin:0}.decision-folder summary{padding:7px 10px}
+  .inspection-console{bottom:8px;gap:6px;left:14px;right:14px}.inspection-controls{width:max-content;max-width:100%;padding:6px 12px}.inspection-caption{margin-bottom:5px;font-size:7px}.room-inspection #object-orta .screen-tabs{width:auto}.room-inspection .project-object>button,.room-inspection .screen-tabs button,.ledger-folder>summary{padding:5px 8px;min-height:29px;font-size:9px}.primary-action span{display:none}
+  .inspection-directory{display:flex;justify-content:center;padding:3px}.inspection-directory a{padding:4px 9px;font-size:8px;min-height:27px}.ledger-paper{bottom:130px;max-height:calc(100dvh - 160px)}
+}

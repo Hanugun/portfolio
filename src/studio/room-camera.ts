@@ -20,8 +20,10 @@ export function createRoomCamera(root:HTMLElement) {
   const matrix=(m:DOMMatrix)=>`matrix(${m.a},${m.b},${m.c},${m.d},${m.e},${m.f})`;
   function destination() {
     const b=objectFrames[key], w=root.clientWidth, h=root.clientHeight;
-    const scale=Math.min(w*(w<701?.86:.64)/b.width, Math.max(180,h-340)/b.height);
-    return `matrix(${scale},0,0,${scale},${w/2-(b.x+b.width/2)*scale},${(h-70)/2-(b.y+b.height/2)*scale})`;
+    const top=h<550?85:w<701?185:210, bottom=h<550?145:w<701?255:230;
+    const stageHeight=Math.max(130,h-top-bottom), centerY=(top+h-bottom)/2;
+    const scale=Math.min(w*(w<701?.86:.64)/b.width,stageHeight/b.height);
+    return `matrix(${scale},0,0,${scale},${w/2-(b.x+b.width/2)*scale},${centerY-(b.y+b.height/2)*scale})`;
   }
   async function travel(to:string,duration:number,from?:string) {
     const scene=svg(), start=from??getComputedStyle(scene).transform;
@@ -37,8 +39,10 @@ export function createRoomCamera(root:HTMLElement) {
     const map:Record<string,string>={'orta-screen':'orta','curizm-screen':'art','patron-screen':'patron','mind-screen':'mindsight'};
     Object.entries(map).forEach(([id,project])=>{
       const state=root.querySelector<HTMLImageElement>(`#${id}`);
-      const image=artwork.querySelector<SVGImageElement>(`:scope .object[data-project="${project}"] > image`);
-      if(state&&image) { image.setAttribute('href',state.src); image.style.opacity=state.style.opacity; }
+      const selector=`:scope .object[data-project="${project}"] > image`;
+      const image=artwork.querySelector<SVGImageElement>(selector);
+      const roomImage=root.dataset.embedded==='true'?document.querySelector('#world #room')?.querySelector<SVGImageElement>(selector):null;
+      if(state) for(const target of [image,roomImage]) if(target) { target.setAttribute('href',state.src); target.style.opacity=state.style.opacity; }
     });
     const stateId:Partial<Record<DeskKey,string>>={orta:'orta-screen',curizm:'curizm-screen',patron:'patron-screen',mindsight:'mind-screen'};
     const state=root.querySelector<HTMLImageElement>(`#${stateId[key]}`);
