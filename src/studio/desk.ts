@@ -161,9 +161,11 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   });
   function closeDecisions(){decisions.open=false;decisionToggle.focus();}
   $('close-decisions').addEventListener('click',closeDecisions);
-  root.addEventListener('keydown',event=>{
-    if(event.key==='Escape'&&decisions.open){event.preventDefault();event.stopPropagation();closeDecisions();}
-  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&decisions.open&&root.getClientRects().length){
+      event.preventDefault();event.stopImmediatePropagation();closeDecisions();
+    }
+  },true);
   $('step-back').addEventListener('click', () => {
     if (embedded) root.dispatchEvent(new CustomEvent('desk:back', { bubbles:true }));
     else {
