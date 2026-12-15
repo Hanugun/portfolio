@@ -15,10 +15,9 @@ const say=(en:string,kr:string)=>ko?kr:en;
   <button id="step-back" class="inspection-back"><span aria-hidden="true">←</span><span id="back-text">{say('Step back to room','작업실로 돌아가기')}</span><kbd>ESC</kbd></button>
   <div class="inspection-title"><p><span id="project-number"></span><span id="project-org"></span></p><h2 id="project-name"></h2><p id="inspection-location"></p></div>
 </header>
-<!-- A live surface tracks the exact glass rectangle of the original object.
-     The duplicated visual output is hidden from AT; the controls and result
-     below expose the same state in normal document/focus order. -->
-<div class="product-surface" aria-hidden="true"></div>
+<!-- The live output is outside the inert room artwork, so its actual answers
+     and per-case computed results remain available to assistive technology. -->
+<div id="product-output" class="product-surface" role="region" aria-label={say('Live product output','실시간 제품 결과')}></div>
 <aside class="project-lab inspection-chrome" aria-labelledby="lab-title">
   <div class="lab-eyebrow"><span>{say('YOUR TURN','직접 해보세요')} <i></i></span><button data-demo="reset">↶ {say('Start over','다시 시작')}</button></div>
   <h3 id="lab-title"></h3>

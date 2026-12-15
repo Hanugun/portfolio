@@ -13,7 +13,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   const $ = (id: string) => root.querySelector<HTMLElement>(`#${id}`)!;
   const controls = root.querySelector<HTMLElement>('.lab-controls')!;
   const surface = root.querySelector<HTMLElement>('.product-surface')!;
-  const button = (action: string, label: string, options = '') => `<button type="button" data-demo="${action}" ${options}>${label}</button>`;
+  const button = (action: string, label: string, options = '') => `<button type="button" data-demo="${action}" aria-controls="product-output" ${options}>${label}</button>`;
   const row = (label: string, value: string | number) => `<div class="demo-row"><span>${label}</span><b>${value}</b></div>`;
   const art = (index: number, extra = '') => `<div class="demo-art art-${index}" ${extra}><i></i><i></i><i></i><i></i></div>`;
   const titles = [s('Study in blue','푸른 습작'),s('Warm circles','따뜻한 원'),s('The green room','초록 방')];
