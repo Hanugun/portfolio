@@ -101,7 +101,7 @@ export const journeys: Record<DeskKey, readonly Journey[]> = {
       pipeline:[['Phone command','휴대폰 명령'],['Display channel','화면 제어 채널'],['CDN → TV','CDN → TV']],
       stages:[
         stage('artwork',['Choose','선택'],['Start from an artwork’s details. Continue to the supplied phone-and-TV playback example.','작품 상세에서 시작합니다. 제공된 휴대폰·TV 재생 예시로 이어집니다.'],['See phone + TV playback','휴대폰·TV 재생 보기']),
-        stage('playback',['Play','재생'],['The phone carries pause and next; the television keeps the artwork full-screen.','일시 정지·다음 재생은 휴대폰에서, 전체 화면 작품은 TV에서 보여줍니다.'],['Inspect the TV queue','TV 재생 대기열 보기']),
+        stage('playback',['Play','재생'],['The phone carries pause and next; the television keeps the artwork full-screen.','일시 정지·다음 재생은 휴대폰에서, 전체 화면 작품은 TV에서 보여줍니다.'],['Inspect the TV queue','TV 재생 대기열 보기'],[2,81,96,18]),
         stage('queue',['Up next','다음 재생'],['The queue makes the upcoming sequence visible instead of hiding it behind a single next button.','다음 버튼 하나에 숨기지 않고 앞으로 재생할 순서를 보여줍니다.']),
       ],
     },
