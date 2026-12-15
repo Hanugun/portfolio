@@ -1,0 +1,88 @@
+import type { DeskKey } from './desk-copy';
+
+// These are the actual objects' bounds in timber.svg's 1600 × 1000 room.
+// Only the camera moves: neither the object nor any surrounding furniture does.
+export const objectFrames: Record<DeskKey,{x:number;y:number;width:number;height:number}> = {
+  orta:{x:324,y:554,width:124,height:246},
+  curizm:{x:1281,y:124,width:232,height:220},
+  patron:{x:1219,y:365,width:356,height:220},
+  mindsight:{x:1209,y:668,width:88,height:146},
+  codehelper:{x:586,y:482,width:430,height:320},
+  film:{x:22,y:489,width:190,height:140},
+};
+const cameras = new WeakMap<HTMLElement,ReturnType<typeof createRoomCamera>>();
+export const cameraFor = (root:HTMLElement) => cameras.get(root)!;
+export function createRoomCamera(root:HTMLElement) {
+  const artwork=root.querySelector<HTMLElement>('.inspection-artwork')!;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let key=root.dataset.initial as DeskKey, animation:Animation|undefined;
+  const svg=()=>artwork.querySelector<SVGSVGElement>('svg')!;
+  const matrix=(m:DOMMatrix)=>`matrix(${m.a},${m.b},${m.c},${m.d},${m.e},${m.f})`;
+  function destination() {
+    const b=objectFrames[key], w=root.clientWidth, h=root.clientHeight;
+    const top=h<550?85:w<701?185:210, bottom=h<550?145:w<701?255:230;
+    const stageHeight=Math.max(130,h-top-bottom), centerY=(top+h-bottom)/2;
+    const scale=Math.min(w*(w<701?.86:.64)/b.width,stageHeight/b.height);
+    return `matrix(${scale},0,0,${scale},${w/2-(b.x+b.width/2)*scale},${centerY-(b.y+b.height/2)*scale})`;
+  }
+  async function travel(to:string,duration:number,from?:string) {
+    const scene=svg(), start=from??getComputedStyle(scene).transform;
+    animation?.cancel(); animation=undefined; scene.style.transform=to;
+    if(reduced.matches||!duration) { delete root.dataset.moving; return; }
+    root.dataset.moving='true';
+    const current=scene.animate([{transform:start},{transform:to}],{duration,easing:'cubic-bezier(.22,.7,.18,1)'});
+    animation=current;
+    await current.finished.catch(()=>{});
+    if(animation===current) { delete root.dataset.moving; animation=undefined; }
+  }
+  function syncScreens() {
+    const map:Record<string,string>={'orta-screen':'orta','curizm-screen':'art','patron-screen':'patron','mind-screen':'mindsight'};
+    Object.entries(map).forEach(([id,project])=>{
+      const state=root.querySelector<HTMLImageElement>(`#${id}`);
+      const selector=`:scope .object[data-project="${project}"] > image`;
+      const image=artwork.querySelector<SVGImageElement>(selector);
+      const roomImage=root.dataset.embedded==='true'?document.querySelector('#world #room')?.querySelector<SVGImageElement>(selector):null;
+      if(state) for(const target of [image,roomImage]) if(target) { target.setAttribute('href',state.src); target.style.opacity=state.style.opacity; }
+    });
+    const stateId:Partial<Record<DeskKey,string>>={orta:'orta-screen',curizm:'curizm-screen',patron:'patron-screen',mindsight:'mind-screen'};
+    const state=root.querySelector<HTMLImageElement>(`#${stateId[key]}`);
+    const ko=root.dataset.lang==='ko';
+    root.querySelector('#screen-description')!.textContent=state
+      ? (state.style.opacity==='0'?(ko?'Patron TV 전원이 꺼져 있습니다.':'Patron TV is switched off.'):state.alt)
+      : key==='codehelper'?(ko?'Python 편집기, 테스트, 힌트 비용이 있는 실제 CodeHelper 화면.':'Original CodeHelper screen with a Python editor, tests, and hint costs.')
+      : (ko?'선반 위에 놓인 공개 다큐멘터리 The Story of TenZ의 표지.':'The Story of TenZ documentary artwork, standing on the room’s shelf.');
+  }
+  function select(next:DeskKey,animate=true) {
+    key=next; root.dataset.project=next;
+    if(root.clientWidth) void travel(destination(),animate?850:0);
+    syncScreens();
+  }
+  async function enter(source:SVGSVGElement,instant=false) {
+    const start=source.getScreenCTM();
+    const clone=source.cloneNode(true) as SVGSVGElement;
+    clone.querySelectorAll('.systems-overlay,.room-tooltip,.pin').forEach(el=>el.remove());
+    clone.querySelectorAll('.highlighted,.selected').forEach(el=>el.classList.remove('highlighted','selected'));
+    clone.querySelectorAll('[id]').forEach(el=>el.id=`inspect-${el.id}`);
+    clone.id='inspect-room';
+    clone.querySelectorAll('*').forEach(el=>{
+      for(const attr of [...el.attributes]) if(attr.value.includes('url(#')) el.setAttribute(attr.name,attr.value.replaceAll('url(#','url(#inspect-'));
+      el.removeAttribute('tabindex');
+    });
+    clone.removeAttribute('aria-labelledby'); clone.setAttribute('aria-hidden','true');
+    artwork.replaceChildren(clone);
+    const world=source.closest<HTMLElement>('.timber-world')!;
+    for(const name of ['evening','lamp-off','is-raining','vinyl-playing']) artwork.classList.toggle(name,world.classList.contains(name));
+    syncScreens();
+    await travel(destination(),instant?0:1050,start?matrix(start):undefined);
+  }
+  async function exit(source:SVGSVGElement) {
+    const end=source.getScreenCTM();
+    if(end) await travel(matrix(end),800);
+  }
+  new MutationObserver(syncScreens).observe(root.querySelector('#orta-screen')!.parentElement!,{subtree:true,attributes:true,attributeFilter:['src','style','alt']});
+  new ResizeObserver(()=>{if(root.clientWidth&&!animation)void travel(destination(),0);}).observe(root);
+  reduced.addEventListener('change',()=>{if(reduced.matches){animation?.cancel();animation=undefined;delete root.dataset.moving;void travel(destination(),0);}});
+  const camera={select,enter,exit}; cameras.set(root,camera);
+  select(key,false);
+  return camera;
+}

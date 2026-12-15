@@ -1,9 +1,7 @@
 ---
-import ProductCase from '../../../studio/ProductCase.astro';
-import { productKeys } from '../../../studio/products';
-export function getStaticPaths() {
-  return productKeys.map(product => ({ params: { product }, props: { product } }));
-}
+import DeskPage from '../../../studio/DeskPage.astro';
+import { deskSlugs } from '../../../studio/desk-copy';
+export function getStaticPaths() { return deskSlugs.map(product => ({ params:{product}, props:{product} })); }
 const { product } = Astro.props;
 ---
-<ProductCase product={product} lang="ko" />
+<DeskPage slug={product} lang="ko" />

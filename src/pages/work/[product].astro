@@ -1,9 +1,9 @@
 ---
-import ProductCase from '../../studio/ProductCase.astro';
+import DeskPage from '../../studio/DeskPage.astro';
 import { productKeys } from '../../studio/products';
 export function getStaticPaths() {
   return productKeys.map(product => ({ params: { product }, props: { product } }));
 }
 const { product } = Astro.props;
 ---
-<ProductCase product={product} lang="en" />
+<DeskPage slug={product} lang="en" />

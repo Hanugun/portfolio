@@ -1,5 +1,9 @@
 // The scene stays static HTML/SVG. Only direct interaction and motion need JS.
 export {};
+import './desk';
+import { deskKey, roomKey, type DeskKey } from './desk-copy';
+import { openRecruiter } from './recruiter';
+import { cameraFor } from './room-camera';
 const world = document.querySelector<HTMLElement>('#world')!;
 const dialog = document.querySelector<HTMLDialogElement>('#drawer')!;
 const content = document.querySelector<HTMLElement>('#drawer-content')!;
@@ -17,6 +21,40 @@ let transition = 0;
 let shotRequest = 0;
 let paused = false;
 let pointerFrame = 0;
+const deskPortal = document.querySelector<HTMLDialogElement>('#desk-portal')!;
+const desk = deskPortal.querySelector<HTMLElement>('.desk-experience')!;
+
+async function openDesk(key: DeskKey, updateHistory: boolean, returnFocus?: HTMLElement | SVGElement, instant = false) {
+  const token = ++transition;
+  const wasOpen = deskPortal.open;
+  if (!wasOpen) previousFocus = returnFocus ?? document.activeElement as HTMLElement | SVGElement;
+  if (dialog.open) dialog.close();
+  veil.classList.remove('visible'); world.classList.remove('is-inspecting');
+  active = roomKey(key);
+  reflectSelection(); resetParallax();
+  desk.dispatchEvent(new CustomEvent('desk:open', { detail:{key} }));
+  if (updateHistory) history.replaceState(null, '', `#${roomKey(key)}`);
+  if (wasOpen) return;
+  deskPortal.showModal();
+  document.body.style.overflow = 'hidden';
+  await cameraFor(desk).enter(world.querySelector<SVGSVGElement>('#room')!,instant);
+  if (token === transition) desk.querySelector<HTMLButtonElement>('#step-back')!.focus({ preventScroll:true });
+}
+
+async function closeDesk(updateHistory = true) {
+  if (!deskPortal.open) return;
+  const token = ++transition;
+  if (desk.querySelector('dialog[open]')) return;
+  await cameraFor(desk).exit(world.querySelector<SVGSVGElement>('#room')!);
+  if (token !== transition) return;
+  deskPortal.close(); document.body.style.overflow = '';
+  active = null; reflectSelection();
+  if (updateHistory) history.replaceState(null, '', location.pathname + location.search);
+  if (previousFocus?.isConnected) previousFocus.focus({ preventScroll:true });
+}
+desk.addEventListener('desk:back', () => void closeDesk());
+desk.addEventListener('desk:selection', ((event: CustomEvent<{key: DeskKey}>) => { if (deskPortal.open) { active = roomKey(event.detail.key); reflectSelection(); } }) as EventListener);
+deskPortal.addEventListener('cancel', event => { if (event.target !== deskPortal) return; event.preventDefault(); void closeDesk(); });
 
 function animate(element: Element, keyframes: Keyframe[], duration: number, delay = 0) {
   if (reduced.matches) return Promise.resolve();
@@ -28,6 +66,11 @@ function reflectSelection() {
 }
 
 export async function openProject(key: string, updateHistory = true, returnFocus?: HTMLElement | SVGElement) {
+  if (!['bio','career','contact'].includes(key)) {
+    if (['orta','art','curizm','patron','mindsight','code','codehelper','film','history-of-esports','work'].includes(key)) await openDesk(deskKey(key), updateHistory, returnFocus);
+    return;
+  }
+  if (deskPortal.open) { deskPortal.close(); document.body.style.overflow = ''; }
   const section = key in aliases ? key : null;
   key = aliases[key] ?? key;
   const template = templates.get(key);
@@ -103,6 +146,7 @@ async function changeShot(button: HTMLButtonElement) {
 document.addEventListener('click', event => {
   const target = event.target as Element;
   const project = target.closest<HTMLElement | SVGElement>('[data-project]');
+  if (target.closest('.desk-experience')) return;
   if (project && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
     void openProject(project.dataset.project!);
@@ -191,8 +235,20 @@ syncMotion();
 
 function followHash() {
   const key = location.hash.slice(1);
-  if (templates.has(aliases[key] ?? key)) void openProject(key, false);
+  const recruiter = document.querySelector<HTMLDialogElement>('#recruiter-view')!;
+  if (key !== 'recruiter' && recruiter.open) recruiter.close();
+  if (key === 'recruiter') void (async () => {
+    await closeDesk(false);
+    await closeProject(false);
+    if (location.hash === '#recruiter') openRecruiter();
+  })();
+  else if (templates.has(aliases[key] ?? key) || ['orta','art','curizm','patron','mindsight','code','codehelper','film','history-of-esports','work'].includes(key)) void openProject(key, false);
+  else if (deskPortal.open) void closeDesk(false);
   else if (dialog.open) void closeProject(false);
 }
 window.addEventListener('hashchange', followHash);
-followHash();
+let returnFromDesk: string | null = null;
+try { returnFromDesk = sessionStorage.getItem('desk-return'); sessionStorage.removeItem('desk-return'); } catch {}
+if (returnFromDesk) {
+  void openDesk(deskKey(returnFromDesk), false, undefined, true).then(() => { requestAnimationFrame(() => void closeDesk()); });
+} else followHash();

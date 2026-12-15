@@ -927,6 +927,9 @@
 <path d="M760 671H996" stroke="#2a3444"/>
 <text x="765" y="686" font-size="8.3" fill="#70d0a8">✓  Case 1   [7, 4]        PASS</text>
 <text x="765" y="702" font-size="8.3" fill="#70d0a8">✓  Case 2   [-3]          PASS</text>
+<!-- The supplied original product screen occupies the existing monitor glass. -->
+<rect x="598" y="494" width="406" height="224" rx="2" fill="#0f141d"/>
+<image class="room-screen" x="598" y="494" width="406" height="224" href="__CODE_SCREEN__" preserveAspectRatio="xMidYMid meet"/>
 <ellipse cx="801" cy="730" rx="2" ry="2" fill="#b7c7a0" />
 <g class="engineering-note" transform="rotate(-2 950 739)">
 <rect x="902" y="725" width="99" height="31" rx="1" fill="#293d2e" opacity=".15" transform="translate(2 2)"/>
