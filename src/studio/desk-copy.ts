@@ -3,10 +3,11 @@ import type { Lang } from '../ink/content';
 
 export const deskKeys = ['orta', 'curizm', 'patron', 'mindsight', 'codehelper', 'film'] as const;
 export type DeskKey = typeof deskKeys[number];
+export type InspectionKey = DeskKey | 'bio';
 export const deskSlugs = ['orta', 'curizm', 'patron', 'mindsight', 'codehelper', 'history-of-esports', 'pattern-table', 'vsya-korea'];
 export const deskKey = (slug: string): DeskKey => ({ art: 'curizm', code: 'codehelper', 'history-of-esports': 'film', 'pattern-table': 'codehelper', 'vsya-korea': 'film', work: 'orta' }[slug] as DeskKey) ?? (deskKeys.includes(slug as DeskKey) ? slug as DeskKey : 'orta');
 export const deskPath = (key: DeskKey, lang: Lang) => `${lang === 'ko' ? '/ko' : ''}/work/${key === 'film' ? 'history-of-esports' : key}/`;
-export const roomKey = (key: DeskKey) => ({ curizm: 'art', codehelper: 'code' }[key] ?? key);
+export const roomKey = (key: InspectionKey) => ({ curizm: 'art', codehelper: 'code' }[key] ?? key);
 
 const korean: Record<DeskKey, Partial<typeof deskProjects.orta> & { receipt?: string }> = {
   orta: { label:'ORTA / 현장의 휴대폰', org:'개인 제품', role:'제품 엔지니어 · React / Fastify / PostgreSQL', caption:'실제 ORTA 화면 · 로컬 인터랙티브 데모', front:'와이파이가 끊겨도<br>매장은 멈출 수 없으니까.<br><u>언제나 로컬 우선.</u>', rear:'명령은 고유 키와 함께 휴대폰에서 기다립니다. 다시 연결하고 재시도해도 판매가 중복되지 않습니다.', detail:'타슈켄트의 매장 두 곳.<br>매장당 하루 150건 이상.<br>실제 현장에서 매일.', detailRear:'재고는 이동 기록으로, 부채는 판매와 결제로 계산합니다. 모든 숫자에는 근거가 남습니다.', annotation:'판매를 등록해 보세요.<br>인터넷은 끊겨 있어요.', small:'파란 Оформить 버튼을 눌러 보세요' },

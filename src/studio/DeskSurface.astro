@@ -11,6 +11,7 @@ import { productFor, productKeys } from './products';
 import './desk.css';
 import './timber-palette.css';
 import './room-inspection.css';
+import './walkthrough.css';
 interface Props { lang: Lang; initial?: DeskKey; embedded?: boolean; notes?: string }
 const { lang, initial = 'orta', embedded = false, notes } = Astro.props;
 const ko = lang === 'ko';
@@ -19,7 +20,7 @@ const ko = lang === 'ko';
   <RoomInspection lang={lang} initial={initial}/>
   <nav class="desk-utilities" aria-label={ko ? '작업실 탐색' : 'Workbench navigation'}>
     <a class="desk-language" href={deskPath(initial, ko ? 'en' : 'ko')} lang={ko ? 'en' : 'ko'}>{ko ? 'EN' : 'KO'}</a>
-    <a href={ko ? '/ko/#bio' : '/#bio'}>{ko ? '소개' : 'About me'}</a>
+    <a href={ko ? '/ko/#bio' : '/#bio'} data-desk-project={embedded?'bio':undefined}>{ko ? '소개' : 'About me'}</a>
     <a href={ko ? '/ko/#recruiter' : '/#recruiter'}>{ko ? '채용 담당자 보기' : 'Recruiter View'}</a>
   </nav>
   <dialog class="field-notes" aria-labelledby="notes-heading">

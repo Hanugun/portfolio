@@ -1,0 +1,22 @@
+---
+import {copy, links, type Lang} from '../ink/content';
+const {lang} = Astro.props as {lang:Lang};
+const ko=lang==='ko', c=copy[lang];
+---
+<article class="inspection-bio inspection-chrome" hidden aria-labelledby="about-greeting">
+  <p class="profile-eyebrow">{ko ? '작업실 안의 사람' : 'THE PERSON IN THE ROOM'}</p>
+  <h3 id="about-greeting">{ko ? '안녕하세요,\n레오니드입니다.' : 'Hi, I’m Leonid.'}</h3>
+  <p class="profile-lead">{ko ? '현실에서 쓰이는 시스템을 만듭니다.' : 'I build systems that work in the real world.'}</p>
+  <p>{c.hero.intro}</p>
+  <dl class="profile-facts">{c.hero.facts.slice(0,3).map(([name,value])=><div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+  <nav class="profile-links" aria-label={ko ? '이력서와 연락처' : 'Résumé and contact'}><a href={links.resume[lang]}>{ko ? '이력서 PDF' : 'Résumé PDF'} ↗</a><a href={`mailto:${links.email}`}>{ko ? '이메일' : 'Email'} ↗</a><a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/Hanugun" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+  <h4>{ko ? '이 방의 물건들이 제 경력입니다.' : 'The objects in this room are my track record.'}</h4>
+  <a class="profile-proof" href={ko?'/ko/work/orta/':'/work/orta/'} data-desk-project="orta"><b>Orta <span>↗</span></b><span>{ko ? '단독 엔지니어로 만든 오프라인 제품. 두 매장에서 매일 사용합니다.' : 'A product I built as the sole engineer. Two shops use it every day, including offline.'}</span></a>
+  <a class="profile-proof" href={ko?'/ko/work/curizm/':'/work/curizm/'} data-desk-project="curizm"><b>Curizm <span>↗</span></b><span>{ko ? '데이터 모델부터 AI 콘텐츠와 AWS 인프라까지, 서비스 전체를 연결했습니다.' : 'From the data model to AI content and AWS infrastructure: ownership across a platform.'}</span></a>
+  <a class="profile-proof" href={ko?'/ko/work/history-of-esports/':'/work/history-of-esports/'} data-desk-project="film"><b>History of Esports <span>↗</span></b><span>{ko ? 'AI가 작업하고 사람이 최종 책임지는 다큐멘터리 제작 스튜디오.' : 'A documentary workflow where agents do the work and a human owns the final cut.'}</span></a>
+  <h4 id="about-career">{ko ? '경력' : 'Career'}</h4>
+  <ol class="profile-career">{c.career.rows.map(row=><li><small>{row.when}</small><strong>{row.where}</strong><p>{row.role}</p><p>{row.note}</p></li>)}</ol>
+  <h4>{ko ? '학력' : 'Education'}</h4><p>{c.career.education}</p>
+  <h4>{ko ? '업무 도구' : 'Tools I work with'}</h4><dl class="profile-tools">{c.career.tools.map(([name,text])=><div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+  <h4 id="about-contact">{ko ? '함께 일하고 싶다면' : 'Let’s build something useful.'}</h4><p>{c.contact.line}</p><a class="profile-email" href={`mailto:${links.email}`}>{links.email} ↗</a>
+</article>

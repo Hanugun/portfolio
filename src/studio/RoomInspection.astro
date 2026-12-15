@@ -1,5 +1,7 @@
 ---
 import RoomArtwork from './RoomArtwork.astro';
+import ProjectWalkthrough from './ProjectWalkthrough.astro';
+import AboutInspection from './AboutInspection.astro';
 import { deskAssets } from './desk-markup';
 import { deskKeys, deskPath, projectsForDesk, type DeskKey } from './desk-copy';
 import type { Lang } from '../ink/content';
@@ -14,6 +16,8 @@ const say=(en:string,kr:string)=>ko?kr:en;
   <button id="step-back" class="inspection-back"><span aria-hidden="true">←</span><span id="back-text">{say('Step back to room','작업실로 돌아가기')}</span><kbd>ESC</kbd></button>
   <div class="inspection-title"><p><span id="project-number"></span><span id="project-org"></span></p><h2 id="project-name"></h2><p id="inspection-location"></p></div>
 </header>
+<ProjectWalkthrough lang={lang}/>
+<AboutInspection lang={lang}/>
 <aside class="inspection-journal inspection-chrome">
   <button id="receipt" class="journal-cover" aria-label={say('Open the complete engineering field notes','전체 엔지니어링 현장 노트 읽기')}>
     <span class="journal-rule" aria-hidden="true"></span><span>{say('FIELD NOTES','엔지니어링 노트')}</span><strong id="receipt-brand"></strong><span class="journal-open">{say('Pick up to read','집어 들고 읽기')} ↗</span>

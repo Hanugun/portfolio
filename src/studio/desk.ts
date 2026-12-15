@@ -1,8 +1,9 @@
 import { deskAssets } from './desk-markup';
 import { startNoteReplays } from './notes-replay';
-import { deskKey, deskKeys, deskPath, projectsForDesk, roomKey, type DeskKey } from './desk-copy';
+import { deskKey, deskKeys, deskPath, projectsForDesk, roomKey, type DeskKey, type InspectionKey } from './desk-copy';
 import type { Lang } from '../ink/content';
 import { createRoomCamera } from './room-camera';
+import { walkthroughs } from './project-walkthrough';
 
 // This is an explicitly local demonstration, never a live product connection.
 // A sale is appended once by command ID; reconnecting only acknowledges IDs.
@@ -12,13 +13,15 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   const ko = lang === 'ko';
   const embedded = root.dataset.embedded === 'true';
   const projects = projectsForDesk(lang);
+  const stories = walkthroughs(lang);
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
   const all = <T extends HTMLElement = HTMLElement>(selector: string) => [...root.querySelectorAll<T>(selector)];
   const say = (en: string, kr: string) => ko ? kr : en;
   const notes = root.querySelector<HTMLDialogElement>('.field-notes')!;
   const notesContent = root.querySelector<HTMLElement>('.notes-content')!;
   const storageKey = 'leo-desk-sales-v1';
-  let active: DeskKey = root.dataset.initial as DeskKey;
+  let active: InspectionKey = root.dataset.initial as DeskKey;
+  let chapter = 0;
   let online = false;
   let sales: Sale[] = [];
   let synced = new Set<string>();
@@ -119,12 +122,52 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   $('receipt').addEventListener('click', () => openNotes());
   $('receipt').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openNotes(); } });
   all('[data-notes-key]').forEach(b => b.addEventListener('click', () => openNotes(b.dataset.notesKey)));
+  all('[data-open-field-notes]').forEach(b => b.addEventListener('click', () => openNotes()));
+  function selectChapter(index: number, scroll = true) {
+    if (active === 'bio') return;
+    chapter = index;
+    const story = stories[active], step = story.steps[index];
+    for (const [id,value] of Object.entries({'story-purpose':story.purpose,'story-proof':story.proof,'story-ownership':story.ownership,'story-relevance':story.relevance,'story-stack':story.stack,'story-chapter-title':step.title,'story-chapter-body':step.body,'story-progress':`${String(index+1).padStart(2,'0')} / 04`})) $(id).textContent=value;
+    all('[data-story-step]').forEach(button => {
+      const selected=Number(button.dataset.storyStep)===index;
+      if(selected) button.setAttribute('aria-current','step'); else button.removeAttribute('aria-current');
+      button.setAttribute('aria-label',stories[active as DeskKey].steps[Number(button.dataset.storyStep)].title);
+    });
+    $('story-next').textContent = index===3?say('Back to start ↶','처음으로 ↶'):say('Next chapter →','다음 장 →');
+    if(step.screen) {
+      if(step.screen.startsWith('orta-')) showOrta(step.screen.slice(5));
+      else if(step.screen.startsWith('curizm-')) root.querySelector<HTMLButtonElement>(`[data-curizm="${curizm.indexOf(step.screen)}"]`)?.click();
+      else if(step.screen.startsWith('mind-')) root.querySelector<HTMLButtonElement>(`[data-mind="${mind.indexOf(step.screen)}"]`)?.click();
+      else if(step.screen.startsWith('patron-')) patron(step.screen==='patron-home'?0:1);
+    }
+    const reader=root.querySelector<HTMLElement>('.story-reading')!;
+    reader.scrollTop=scroll?root.querySelector<HTMLElement>('.story-chapter')!.offsetTop-reader.offsetTop:0;
+  }
+  all('[data-story-step]').forEach(button=>button.addEventListener('click',()=>selectChapter(Number(button.dataset.storyStep))));
+  $('story-next').addEventListener('click',()=>selectChapter((chapter+1)%4));
   ['note-one','note-two'].forEach(id => $(id).addEventListener('click', () => { const flipped = $(id).classList.toggle('flipped'); $(id).setAttribute('aria-pressed', String(flipped)); }));
-  function selectProject(key: DeskKey, updateHistory = false) {
+  function selectProject(key: InspectionKey, updateHistory = false) {
     active = key;
-    const p = projects[key];
+    root.querySelector<HTMLElement>('.inspection-story')!.hidden=key==='bio';
+    root.querySelector<HTMLElement>('.inspection-journal')!.hidden=key==='bio';
+    root.querySelector<HTMLElement>('.inspection-controls')!.hidden=key==='bio';
+    root.querySelector<HTMLElement>('.inspection-bio')!.hidden=key!=='bio';
+    root.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(el=>el.open=false);
     all('.project-object').forEach(el => { const selected = el.id === `object-${key}` || (key === 'film' && el.id === 'film-strip'); el.classList.toggle('active', selected); el.hidden = !selected; });
     all('[data-desk-project]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.deskProject === key)); if (b.dataset.deskProject === key) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+    if(key==='bio') {
+      $('project-number').textContent=say('THE PERSON','작업실의 주인');
+      $('project-org').textContent='SEOUL · KR';
+      $('project-name').textContent=ko?'레오니드 최':'Leonid Tsoy';
+      $('inspection-location').textContent=say('On the desk · the portrait','책상 위 · 사진 액자');
+      root.querySelector<HTMLElement>('.inspection-bio')!.scrollTop=0;
+      camera.select(key);
+      root.querySelector<HTMLAnchorElement>('.desk-language')!.href=ko?'/#bio':'/ko/#bio';
+      if(updateHistory) history.replaceState(null,'','#bio');
+      root.dispatchEvent(new CustomEvent('desk:selection',{detail:{key},bubbles:true}));
+      return;
+    }
+    const p = projects[key];
     for (const [id, value] of Object.entries({ 'project-number':`${p.n} / 06`, 'mat-label':`${p.n} / ${p.label}`, 'project-org':p.org, 'project-name':p.name, 'project-role':p.role, 'device-caption':p.caption, 'note-rear':p.rear, 'detail-rear':p.detailRear, 'annotation-small':p.small, 'receipt-brand':p.name })) $(id).textContent = value;
     for (const [id, value] of Object.entries({ 'note-front':p.front,'detail-front':p.detail,'annotation-text':p.annotation,'receipt-context':p.receipt ?? '' })) $(id).innerHTML = value;
     const locations: Record<DeskKey,[string,string]> = {orta:['On the desk · the shop phone','책상 위 · 매장의 휴대폰'],curizm:['On the wall · the audio-guide frame','벽 위 · 오디오 가이드 액자'],patron:['On the wall · the gallery display','벽 위 · 갤러리 디스플레이'],mindsight:['On the desk · a quiet check-in','책상 위 · 잠깐의 감정 기록'],codehelper:['At the desk · the local workstation','책상 앞 · 로컬 워크스테이션'],film:['On the shelf · the documentary','선반 위 · 다큐멘터리']};
@@ -136,6 +179,7 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
     $('receipt-sub').innerHTML = key === 'orta' ? say('TASHKENT · FIELD NOTES<br>DEMO REGISTER / NO. 01','타슈켄트 · 현장 노트<br>데모 장부 / NO. 01') : say(`LEO’S BUILD NOTES<br>PROJECT / NO. ${p.n}`, `LEO의 개발 노트<br>프로젝트 / NO. ${p.n}`);
     $('signal-sticker').innerHTML = `<strong>${say('TAKE A LOOK.','살펴보세요.')}</strong>${say('Made to be used.','직접 사용해 보세요.')}`;
     $('toast').classList.remove('show'); renderLedger();
+    selectChapter(0,false);
     camera.select(key);
     root.querySelector<HTMLAnchorElement>('.desk-language')!.href = deskPath(key, ko ? 'en' : 'ko');
     if (updateHistory) {
@@ -148,14 +192,15 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   root.addEventListener('click', event => {
     const link = (event.target as Element).closest<HTMLElement>('[data-desk-project]');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault(); event.stopPropagation(); selectProject(link.dataset.deskProject as DeskKey, true);
+    event.preventDefault(); event.stopPropagation(); selectProject(link.dataset.deskProject as InspectionKey, true);
   });
-  root.addEventListener('desk:open', ((event: CustomEvent<{key: DeskKey}>) => selectProject(event.detail.key)) as EventListener);
+  root.addEventListener('desk:open', ((event: CustomEvent<{key: InspectionKey}>) => selectProject(event.detail.key)) as EventListener);
   const decisions=root.querySelector<HTMLDetailsElement>('.decision-folder')!;
   const decisionToggle=decisions.querySelector<HTMLElement>('summary')!;
   decisions.addEventListener('toggle',()=>{
     root.querySelector<HTMLElement>('.inspection-console')!.inert=decisions.open;
     $('receipt').inert=decisions.open;
+    root.querySelector<HTMLElement>('.inspection-story')!.inert=decisions.open;
     decisionToggle.tabIndex=decisions.open?-1:0;
     if(decisions.open) $('close-decisions').focus();
   });

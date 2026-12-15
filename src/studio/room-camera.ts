@@ -1,28 +1,30 @@
-import type { DeskKey } from './desk-copy';
+import type { InspectionKey } from './desk-copy';
 
 // These are the actual objects' bounds in timber.svg's 1600 × 1000 room.
 // Only the camera moves: neither the object nor any surrounding furniture does.
-export const objectFrames: Record<DeskKey,{x:number;y:number;width:number;height:number}> = {
+export const objectFrames: Record<InspectionKey,{x:number;y:number;width:number;height:number}> = {
   orta:{x:324,y:554,width:124,height:246},
   curizm:{x:1281,y:124,width:232,height:220},
   patron:{x:1219,y:365,width:356,height:220},
   mindsight:{x:1209,y:668,width:88,height:146},
   codehelper:{x:586,y:482,width:430,height:320},
   film:{x:22,y:489,width:190,height:140},
+  bio:{x:58,y:638,width:124,height:164},
 };
 const cameras = new WeakMap<HTMLElement,ReturnType<typeof createRoomCamera>>();
 export const cameraFor = (root:HTMLElement) => cameras.get(root)!;
 export function createRoomCamera(root:HTMLElement) {
   const artwork=root.querySelector<HTMLElement>('.inspection-artwork')!;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let key=root.dataset.initial as DeskKey, animation:Animation|undefined;
+  let key=root.dataset.initial as InspectionKey, animation:Animation|undefined;
   const svg=()=>artwork.querySelector<SVGSVGElement>('svg')!;
   const matrix=(m:DOMMatrix)=>`matrix(${m.a},${m.b},${m.c},${m.d},${m.e},${m.f})`;
   function destination() {
     const b=objectFrames[key], w=root.clientWidth, h=root.clientHeight;
-    const top=h<550?85:w<701?185:210, bottom=h<550?145:w<701?255:230;
-    const stageHeight=Math.max(130,h-top-bottom), centerY=(top+h-bottom)/2;
-    const scale=Math.min(w*(w<701?.86:.64)/b.width,stageHeight/b.height);
+    const shortPortrait=h<550&&w<550;
+    const top=shortPortrait?125:h<550?85:w<701?150:210, bottom=shortPortrait?h-230:h<550?145:w<701?Math.max(470,h*.58):230;
+    const stageHeight=Math.max(100,h-top-bottom), centerY=(top+h-bottom)/2;
+    const scale=Math.min(w*(w<701?.82:w<1001?.32:.42)/b.width,stageHeight/b.height);
     return `matrix(${scale},0,0,${scale},${w/2-(b.x+b.width/2)*scale},${centerY-(b.y+b.height/2)*scale})`;
   }
   async function travel(to:string,duration:number,from?:string) {
@@ -44,15 +46,16 @@ export function createRoomCamera(root:HTMLElement) {
       const roomImage=root.dataset.embedded==='true'?document.querySelector('#world #room')?.querySelector<SVGImageElement>(selector):null;
       if(state) for(const target of [image,roomImage]) if(target) { target.setAttribute('href',state.src); target.style.opacity=state.style.opacity; }
     });
-    const stateId:Partial<Record<DeskKey,string>>={orta:'orta-screen',curizm:'curizm-screen',patron:'patron-screen',mindsight:'mind-screen'};
+    const stateId:Partial<Record<InspectionKey,string>>={orta:'orta-screen',curizm:'curizm-screen',patron:'patron-screen',mindsight:'mind-screen'};
     const state=root.querySelector<HTMLImageElement>(`#${stateId[key]}`);
     const ko=root.dataset.lang==='ko';
     root.querySelector('#screen-description')!.textContent=state
       ? (state.style.opacity==='0'?(ko?'Patron TV 전원이 꺼져 있습니다.':'Patron TV is switched off.'):state.alt)
+      : key==='bio'?(ko?'작업실 책상 위 액자 속 레오니드 최의 사진.':'Leonid Tsoy’s portrait, in its original frame on the studio desk.')
       : key==='codehelper'?(ko?'Python 편집기, 테스트, 힌트 비용이 있는 실제 CodeHelper 화면.':'Original CodeHelper screen with a Python editor, tests, and hint costs.')
       : (ko?'선반 위에 놓인 공개 다큐멘터리 The Story of TenZ의 표지.':'The Story of TenZ documentary artwork, standing on the room’s shelf.');
   }
-  function select(next:DeskKey,animate=true) {
+  function select(next:InspectionKey,animate=true) {
     key=next; root.dataset.project=next;
     if(root.clientWidth) void travel(destination(),animate?850:0);
     syncScreens();
