@@ -62,7 +62,7 @@
   .room-inspection .inspection-artwork{position:fixed}
   .inspection-heading{position:fixed;inset:12px 14px auto;z-index:6}
   .room-inspection>.desk-utilities{position:fixed;top:12px;right:14px;z-index:7}
-  .inspection-toast{position:fixed;bottom:16px}
+  .room-inspection .inspection-toast{position:fixed;top:auto;bottom:16px}
   .inspection-title{position:static;transform:none;margin:12px auto 0;max-width:90%;padding:6px 12px;min-width:0}
   .inspection-title h2{font-size:23px;margin:3px 0}.inspection-title>p:first-child,.inspection-title #inspection-location{display:none}
   .inspection-story{position:relative;inset:auto;width:min(650px,calc(100% - 24px));height:340px;margin:285px auto 0;min-width:0}
