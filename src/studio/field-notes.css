@@ -24,6 +24,7 @@
 .desk-experience .notes-content a{color:#355b42;text-decoration-thickness:1px;text-underline-offset:4px}
 .desk-experience .notes-content nav.next{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:20px;margin-top:28px;border-top:1px solid #d5cfbc}
 .desk-experience .notes-content nav.next a{display:inline-flex;align-items:center;min-height:44px}
+.desk-experience .notes-content .tone-edge{display:none}
 .desk-experience .notes-content :is(.case-hero,.case-top,.case-figures,.block-head){padding:0;display:block}
 .desk-experience .notes-content :is(.crumb,.notes-eyebrow,.eyebrow){font:10px/1.6 var(--sans);letter-spacing:1px;color:#717960;margin:0 0 18px}
 .desk-experience .notes-content .case-top .lead{font:24px/1.5 var(--serif);max-width:40ch;margin-bottom:28px;color:#4b6147}
