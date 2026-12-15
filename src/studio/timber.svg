@@ -18,7 +18,7 @@
 <filter id="shadow" x="-12%" y="-12%" width="130%" height="136%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#263529" flood-opacity=".17"/></filter>
 <clipPath id="window"><rect x="329" y="132" width="838" height="492"/></clipPath>
 <clipPath id="tv-screen"><rect x="1235" y="379" width="324" height="182" rx="2"/></clipPath>
-<clipPath id="orta-glass"><rect x="335" y="571" width="100" height="189.5" rx="3"/></clipPath>
+<clipPath id="orta-glass"><rect x="335" y="571" width="100" height="189.5" rx="14"/></clipPath>
 <clipPath id="mindsight-glass"><rect x="1226" y="675" width="54" height="117.8" rx="3"/></clipPath>
 <linearGradient id="studio-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6dc" stop-opacity=".26"/><stop offset=".44" stop-color="#fff6dc" stop-opacity=".03"/><stop offset=".45" stop-color="#fff6dc" stop-opacity=".09"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></linearGradient>
 </defs>
@@ -885,8 +885,8 @@
 <rect x="331" y="567" width="112" height="202" rx="9" fill="#34483b" opacity=".3"/>
 <rect x="329" y="565" width="112" height="202" rx="8" fill="#34443b" stroke="#99a58b" stroke-width="1.2"/>
 <image class="room-screen" x="335" y="571" width="100" height="189.5" href="__ORTA_SCREEN__" preserveAspectRatio="xMidYMid meet" clip-path="url(#orta-glass)"/>
-<rect class="screen-warmth" x="335" y="571" width="100" height="189.5" rx="3"/>
-<rect x="335" y="571" width="100" height="189.5" rx="3" fill="url(#studio-glass)" pointer-events="none"/>
+<rect class="screen-warmth" x="335" y="571" width="100" height="189.5" rx="14"/>
+<rect x="335" y="571" width="100" height="189.5" rx="14" fill="url(#studio-glass)" pointer-events="none"/>
 </a>
 <path d="M565 764H1050L1071 811H545Z" fill="var(--mat-edge)" stroke="#9caa7f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M574 769H1041L1058 806H559Z" fill="var(--mat)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />

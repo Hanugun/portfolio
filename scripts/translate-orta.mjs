@@ -4,31 +4,34 @@ import sharp from 'sharp';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { translations } from './orta-translations.mjs';
+import { translations, privacyLabels } from './orta-translations.mjs';
 
 const fontDir=join(tmpdir(),'portfolio-orta-fonts');
 await mkdir(fontDir,{recursive:true});
 const fonts={};
-for(const weight of ['Regular','Bold']) {
-  const file=join(fontDir,`WantedSans-${weight}.ttf`);
+// Neutral UI faces, including actual 600-weight text instead of making every
+// semibold source label bold. Pin both locale fonts to a reviewed revision.
+for(const [lang,name,path] of [['en','Noto Sans','notosans/NotoSans%5Bwdth,wght%5D.ttf'],['ko','Noto Sans KR','notosanskr/NotoSansKR%5Bwght%5D.ttf']]) {
+  const file=join(fontDir,`${name.replaceAll(' ','')}.ttf`);
   try { await readFile(file); } catch {
-    const url=`https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/ttf/WantedSans-${weight}.ttf`;
+    const url=`https://raw.githubusercontent.com/google/fonts/2984c575fdce412ee02b2baaba67672b9a9434d8/ofl/${path}`;
     const response=await fetch(url);
     if(!response.ok) throw new Error(`Font download: ${response.status}`);
     await writeFile(file,Buffer.from(await response.arrayBuffer()));
   }
-  fonts[weight]=file;
+  fonts[lang]={file,name};
 }
 const xml=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 let count=0;
 for(const [key,regions] of Object.entries(translations)) {
+  const edits=[...regions,...(privacyLabels[key]??[])];
   const input=`public/workflows/orta-${key}.webp`;
   const {data:source,info}=await sharp(input).removeAlpha().raw().toBuffer({resolveWithObject:true});
   const {width,height,channels}=info;
   const pixel=(x,y)=>[...source.subarray((y*width+x)*channels,(y*width+x)*channels+3)];
   for(const lang of ['en','ko']) {
     const patches=[];
-    for(const {box:[x,y,w,h],size,weight,align,color:override,background:fill,...copy} of regions) {
+    for(const {box:[x,y,w,h],size,weight,align,color:override,background:fill,surface,...copy} of edits) {
       if(x<1||y<0||x+w>=width||y+h>height) throw new Error(`${key}: invalid edit rectangle`);
       // Interpolate the existing background from either side of each text row.
       // This preserves the captured gradient/fade instead of painting a flat
@@ -56,29 +59,34 @@ for(const [key,regions] of Object.entries(translations)) {
       // Fit the real translated label inside its original control. Never clip
       // or stretch glyphs, and never resize/move the captured UI to make room.
       do {
-        rendered=await sharp({text:{text:`<span foreground="${color}">${xml(text)}</span>`,fontfile:fonts[weight>=600?'Bold':'Regular'],font:`Wanted Sans ${weight>=600?'Bold ':''}${fontSize}`,rgba:true,dpi:72,align:align==='right'?'right':align==='center'?'centre':'left',spacing:6}}).png().toBuffer({resolveWithObject:true});
+        rendered=await sharp({text:{text:`<span foreground="${color}" weight="${weight}">${xml(text)}</span>`,fontfile:fonts[lang].file,font:`${fonts[lang].name} ${fontSize}`,rgba:true,dpi:72,align:align==='right'?'right':align==='center'?'centre':'left',spacing:6}}).png().toBuffer({resolveWithObject:true});
         if(rendered.info.width<=w&&rendered.info.height<=h) break;
         fontSize--;
       } while(fontSize>=14);
       if(fontSize<14) throw new Error(`${key}/${lang}: label cannot fit: ${text}`);
       const left=align==='center'?Math.round((w-rendered.info.width)/2):align==='right'?w-rendered.info.width:0;
       const top=Math.floor((h-rendered.info.height)/2);
-      const patch=await sharp(pixels,{raw:{width:w,height:h,channels:3}}).composite([{input:rendered.data,left,top}]).png().toBuffer();
+      // This redaction reaches the existing rounded chip's edge. Keep that
+      // captured contour instead of extending a dark rectangle beyond it.
+      const base=surface==='shop-chip'
+        ? sharp(Buffer.from(`<svg width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}" xmlns="http://www.w3.org/2000/svg"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f4f5f7"/><rect x="55" y="237" width="275" height="87" rx="43.5" fill="#172033"/></svg>`))
+        : sharp(pixels,{raw:{width:w,height:h,channels:3}});
+      const patch=await base.composite([{input:rendered.data,left,top}]).png().toBuffer();
       patches.push({input:patch,left:x,top:y});
     }
     await mkdir(`public/workflows/${lang}`,{recursive:true});
     const output=`public/workflows/${lang}/orta-${key}.webp`;
     await sharp(input).composite(patches).webp({lossless:true}).toFile(output);
-    // Any changed pixel outside an explicitly translated label is a failure.
-    // In particular the phone, icons, privacy masks and numerical-only inputs
+    // Any changed pixel outside an explicit label or existing redaction fails.
+    // In particular the phone, icons and numerical-only inputs
     // remain the exact source pixels, not an approximate reconstruction.
     const result=await sharp(output).removeAlpha().raw().toBuffer();
     for(let yy=0;yy<height;yy++) for(let xx=0;xx<width;xx++) {
       const offset=(yy*width+xx)*3;
       if(source[offset]===result[offset]&&source[offset+1]===result[offset+1]&&source[offset+2]===result[offset+2]) continue;
-      if(!regions.some(({box:[x,y,w,h]})=>xx>=x&&xx<x+w&&yy>=y&&yy<y+h)) throw new Error(`${output}: unapproved pixel edit at ${xx},${yy}`);
+      if(!edits.some(({box:[x,y,w,h]})=>xx>=x&&xx<x+w&&yy>=y&&yy<y+h)) throw new Error(`${output}: unapproved pixel edit at ${xx},${yy}`);
     }
-    console.log(`${output}: ${regions.length} translated labels; all other pixels unchanged`);
+    console.log(`${output}: ${regions.length} translated labels, ${edits.length-regions.length} existing redactions restyled; all other pixels unchanged`);
     count++;
   }
 }
