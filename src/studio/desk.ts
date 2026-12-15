@@ -147,6 +147,7 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   $('story-next').addEventListener('click',()=>selectChapter((chapter+1)%4));
   ['note-one','note-two'].forEach(id => $(id).addEventListener('click', () => { const flipped = $(id).classList.toggle('flipped'); $(id).setAttribute('aria-pressed', String(flipped)); }));
   function selectProject(key: InspectionKey, updateHistory = false) {
+    root.scrollTop = 0;
     active = key;
     root.querySelector<HTMLElement>('.inspection-story')!.hidden=key==='bio';
     root.querySelector<HTMLElement>('.inspection-journal')!.hidden=key==='bio';
