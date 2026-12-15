@@ -106,7 +106,12 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
       const fromSurface=surface.contains(target);
       showWhole=false;render();
       if(viewer.open)viewer.querySelector<HTMLElement>('[data-workflow="close"]')?.focus({preventScroll:true});
-      else if(fromSurface)controls.querySelector<HTMLElement>(`[data-workflow-step="${current[active]}"]`)?.focus();
+      else if(fromSurface){
+        // A device action must keep its replacement capture in view, not jump
+        // down to the (potentially much longer) mobile chapter list.
+        const nextSurface=surface.querySelector<HTMLElement>('[data-workflow-step]')??surface.querySelector<HTMLElement>('[data-workflow="inspect"]');
+        nextSurface?.focus({preventScroll:true});
+      }
     }else if(action==='inspect')inspect();
     else if(action==='close')viewer.close();
     else if(action==='whole'){showWhole=!showWhole;renderViewer();viewer.querySelector<HTMLElement>('[data-workflow="whole"]')?.focus({preventScroll:true});}
