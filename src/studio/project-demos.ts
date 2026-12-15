@@ -77,6 +77,8 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
       if(guidePlaying) {const previous=Math.floor(guideTime/4);guideTime=Math.min(12,guideTime+delta);if(guideTime>=12){guidePlaying=false;stopVoice();render();}else if(Math.floor(guideTime/4)!==previous)voice();}
       if(slideshow&&tvOn) {slideTime+=delta;if(slideTime>=3){tvIndex=(tvIndex+1)%3;slideTime=0;}}
       if(filmPlaying) {filmTime+=delta;const duration=cuts.reduce((n,c)=>n+c.seconds,0);if(filmTime>=duration){filmTime=duration;filmPlaying=false;render();}}
+      const seek=controls.querySelector<HTMLInputElement>('[data-input="seek-guide"]');
+      if(seek&&!seek.matches(':active'))seek.value=String(guideTime);
       paint();
       if(!guidePlaying&&!slideshow&&!filmPlaying){window.clearInterval(timer);timer=0;}
     },100);
