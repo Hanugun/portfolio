@@ -1,6 +1,7 @@
 ---
 import RoomArtwork from './RoomArtwork.astro';
 import AboutInspection from './AboutInspection.astro';
+import CodeStudy from './CodeStudy.astro';
 import { deskAssets } from './desk-markup';
 import { ortaCapture } from './orta-captures';
 import { deskKeys, deskPath, projectsForDesk, type DeskKey } from './desk-copy';
@@ -38,6 +39,7 @@ const say=(en:string,kr:string)=>ko?kr:en;
   <div class="source-viewer-body"></div>
   <footer><p class="source-viewer-caption"></p><nav class="source-viewer-actions" aria-label={say('Workflow actions','제품 흐름 탐색')}></nav></footer>
 </dialog>
+<CodeStudy lang={lang}/>
 <AboutInspection lang={lang}/>
 <footer class="inspection-console inspection-chrome">
   <nav class="inspection-directory" aria-label={say('Explore the room','작업실 프로젝트')}><span>{say('IN THIS ROOM','이 방의 물건들')}</span>{deskKeys.map(key=><a href={deskPath(key,lang)} data-desk-project={key}><small>{projects[key].n}</small>{projects[key].name}</a>)}</nav>

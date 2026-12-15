@@ -50,6 +50,10 @@ English and Korean pages use `en/orta-*.webp` and `ko/orta-*.webp`, respectively
 
 `codehelper-problem.webp` is the intentionally selected original `problem.jpg` problem page, with its score and timer masked. All four detail-camera views use this one original. No personal history or additional run/result screenshots are published.
 
+The separate portfolio study sheet reads `src/studio/codehelper-bank.json`, the supplied sanitized export of 75 real built-in problems. Its only fields are id, title, difficulty, topic, tags, interview_weight, kind, description_md, constraints, examples and starter_code. Problem text and example values remain as supplied in English; controls are bilingual. This is a portfolio interaction, not a recreated product screen.
+
+`codehelper-picker.ts` ports the supplied picker formula: interview weight × mastery factor × topic factor × recent factor. Because no personal history is supplied to the public demo, all history factors are neutral. Sixteen-topic and difficulty filters apply before weighted selection; ids drawn this visit are excluded until the visitor resets the pool. Drafts and draw navigation live only in page memory. The scratchpad never executes or submits code, and no grading, AI help or personal practice results are simulated.
+
 ## Patron and documentaries
 
 Patron TV pairing/detail/playback/queue exports are original supplied TV-plan image objects 437, 426, 534 and 549; the phone player is Web/Mobile image object 572. TV and phone contain different sample artworks. Documentaries are the actual published TenZ, Sacy and Crashies videos, not invented editing footage.

@@ -121,10 +121,10 @@ export const workflows: Record<DeskKey, Workflow> = {
     ],
   },
   codehelper:{
-    title:['The actual local interview workspace.','실제 로컬 면접 연습 공간.'],
-    mission:['Look closer at the original problem, Python editor, test cases and the price of each kind of help.', '원본 문제·Python 편집기·테스트와 도움 종류별 비용을 자세히 살펴보세요.'],
+    title:['Your next interview question.','다음 면접 문제를 뽑아보세요.'],
+    mission:['Choose what to study, draw from the real built-in bank, and work through a question. The original app capture stays on the monitor.', '공부할 주제를 고르고 실제 내장 문제를 뽑아 풀어보세요. 모니터에는 앱 원본 캡처를 그대로 남겼습니다.'],
     ownership:['Product design, specification and API contract. Codex built the backend and Claude the frontend from my briefs.', '제품 설계·명세와 API 계약을 작성했습니다. 제 작업 지시서로 Codex가 백엔드, Claude가 프론트엔드를 구현했습니다.'],
-    source:['The intentionally selected original problem-page capture. Score and timer are redacted. Details magnify this screen; no personal history or live code execution.', '의도적으로 선택한 문제 페이지 원본 한 장입니다. 점수와 시간은 가렸습니다. 이 화면만 확대하며 개인 이력이나 실제 코드 실행은 보여주지 않습니다.'],
+    source:['The monitor is the original capture, with score and timer redacted. The separate portfolio study sheet uses 75 supplied built-in problems and the real weighted picker, without personal history. Prompts remain in English; no code execution, grading or AI responses are simulated.', '모니터는 점수·시간을 가린 원본 캡처입니다. 별도 포트폴리오 학습지는 제공된 내장 문제 75개와 실제 가중치 선택 로직을 사용하며 개인 이력은 포함하지 않습니다. 문제는 영어 원문이며 코드 실행·채점·AI 응답을 흉내 내지 않습니다.'],
     steps:[
       {id:'problem',label:['Read the problem','문제 읽기'],title:['Top K Frequent Elements.','Top K Frequent Elements.'],caption:['The real task asks for the k most frequent distinct integers. Its examples and Python starter are the original app.', '실제 문제는 가장 자주 등장하는 서로 다른 정수 k개를 구하는 것입니다. 예제와 Python 초기 코드는 원본 앱 그대로입니다.'],why:['Problems are validated by running reference and brute-force implementations before they reach the practice screen.', '문제를 연습 화면에 제공하기 전에 기준 풀이와 완전 탐색 풀이를 실행해 검증합니다.'],capture:code,focus:[0,15,41,83],next:'editor',hotspot:[1,16,38,79]},
       {id:'editor',label:['Inspect the editor','편집기 살펴보기'],title:['Python, in the real workspace.','실제 작업 공간의 Python.'],caption:['The Python starter is Solution.topKFrequent, with separate Run and Submit actions.', 'Python 초기 코드는 Solution.topKFrequent이며 Run과 Submit을 구분합니다.'],why:['The specification separates the problem, agreed tests and coding workspace so that acceptance criteria stay clear.', '문제·합의한 테스트·코딩 공간을 명세에서 분리해 통과 기준을 명확히 유지했습니다.'],capture:code,focus:[40,16,59,53],next:'tests',hotspot:[41,16,57,51]},
