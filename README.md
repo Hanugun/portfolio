@@ -6,14 +6,16 @@ The shared close-up lives at `/work/` and `/ko/work/`, with direct URLs for all 
 
 ## Original-screen workflows
 
-- Orta: wholesale order → daily sales → customer balance → incoming cargo. These supplied captures contain different sample records; navigation never pretends to execute a sale or join them into one fabricated transaction.
-- Curizm: original guide, subtitle and Curi designs from the supplied Figma. The Curi capture concerns a different artwork. No new narration or AI answer is generated.
+- Orta: the supplied phone-only sequence from empty order → product picker → one pack → two packs → checkout → partial payment → recorded completion, plus owner report, a separate customer ledger, cargo and goods receipt. Names and phone numbers are redacted in both walkthrough and field-note assets. The separate customer ledger is never joined to the sale, and the cargo sequence stops before confirmation.
+- Curizm: six direct Figma exports covering player → full transcript → captions on/off → Curi entry → captured answer. Source artwork and sample text differ between some frames; these differences are disclosed rather than edited or invented. No new narration or AI answer is generated.
 - Patron: original TV pairing code → gallery home → artwork detail → TV/phone playback → upcoming-artwork queue → collection. Added TV captures come directly from the supplied TV planning PDF (JPEG image objects 437, 426, 534 and 549); the additional phone player is Web/Mobile image object 572. Different sample artworks are explicitly identified rather than presented as synchronized playback.
-- Mindsight: original Insight, Jia conversation with its captured 9/10 counter, and post-activity mood reflection. The existing mood-wheel capture is not mislabeled as an initial check-in.
-- CodeHelper: only the original Top K Frequent Elements capture is currently supplied. Detail views magnify its problem, Python editor, tests and help prices. There are no invented test results or replacement JavaScript editor; additional real workflow captures require the locally running product.
+- Mindsight: eight direct Figma exports covering Insight, Jia waiting at 9/10, exhausted daily limit at 0/10, history, session completion, post-activity mood wheel, selected changes and a separate activity card. Original sample copy remains unchanged; these are not presented as one live session.
+- CodeHelper: intentionally limited to the original Top K Frequent Elements problem-page capture. Detail views magnify its problem, Python editor, tests and help prices. Score and timer are redacted in every published derivative; no personal history, additional execution states or replacement editor are shown.
 - History of Esports: original published TenZ, Sacy and Crashies documentaries in the native video player. No edit-plan animation is passed off as documentary footage.
 
-Source mapping and bilingual screen annotations live in `src/studio/project-workflows.ts`. Product interactions are captured walkthroughs, not live production accounts, payments or AI services.
+Source mapping and bilingual screen annotations live in `src/studio/project-workflows.ts`; the export index is `public/workflows/sources.md`. Each Figma capture links to its exact original node. Product interactions are captured walkthroughs, not live production accounts, payments or AI services.
+
+Public boundaries: use the Orta product name, never its private repository name, landing/APK addresses, identifying customer or shop details, or family-business context. Name Curizm without linking its production website. Never publish CodeHelper personal scores or history.
 
 ## Development
 

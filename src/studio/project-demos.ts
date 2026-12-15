@@ -50,6 +50,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     $('screen-description').textContent = text(shot.alt);
   }
   const image = (shot: Capture, extra = '') => `<img src="${esc(shot.image)}" alt="${esc(text(shot.alt))}" draggable="false" ${extra}>`;
+  const provenance = (shot: Capture) => shot.sourceUrl ? `<a href="${esc(shot.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(shot.source)} ↗</a>` : esc(shot.source);
   function nextButton() {
     if (active==='bio'||!step().next) return '';
     const next=workflows[active].steps.find(item=>item.id===step().next)!;
@@ -57,16 +58,17 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   }
   function render() {
     if (active==='bio') return;
-    const flow=workflows[active], item=step();
+    const flow=workflows[active], item=step(), design=item.capture.sourceUrl??flow.design;
     const focused=controls.contains(document.activeElement)?document.activeElement as HTMLElement:null;
     const focusedStep=focused?.closest<HTMLElement>('[data-workflow-step]')?.dataset.workflowStep;
     $('lab-title').textContent=text(flow.title); $('lab-mission').textContent=text(flow.mission);
     $('lab-ownership').textContent=text(flow.ownership); $('workflow-source').textContent=text(flow.source);
     $('lab-result-title').textContent=text(item.title); $('lab-result-detail').textContent=text(item.why);
     const steps=`<ol class="workflow-steps">${flow.steps.map((v,i)=>`<li><button type="button" data-workflow-step="${v.id}" aria-controls="product-output" ${v.id===current[active]?'aria-current="step"':''}><small>${String(i+1).padStart(2,'0')}</small><span>${esc(text(v.label))}</span></button></li>`).join('')}</ol>`;
-    controls.innerHTML=`${steps}<div class="workflow-caption"><small>${s('ON THE SCREEN','화면에서 볼 수 있는 것')}</small><p>${esc(text(item.caption))}</p></div>${item.companion?`<figure class="workflow-companion">${image(item.companion)}<figcaption>${s('The original phone screen','휴대폰 원본 화면')}</figcaption></figure>`:''}<button type="button" class="workflow-inspect" data-workflow="inspect">${item.video?s('Watch the real film','실제 영화 보기'):s('Inspect the original screen','원본 화면 크게 보기')} ↗</button>${nextButton()}${flow.design?`<a class="workflow-design" href="${flow.design}" target="_blank" rel="noopener">${s('Open the original Figma','원본 Figma 열기')} ↗</a>`:''}`;
+    controls.innerHTML=`${steps}<div class="workflow-caption"><small>${s('ON THE SCREEN','화면에서 볼 수 있는 것')}</small><p>${esc(text(item.caption))}</p></div>${item.companion?`<figure class="workflow-companion">${image(item.companion)}<figcaption>${s('The original phone screen','휴대폰 원본 화면')}</figcaption></figure>`:''}<button type="button" class="workflow-inspect" data-workflow="inspect">${item.video?s('Watch the real film','실제 영화 보기'):s('Inspect the original screen','원본 화면 크게 보기')} ↗</button>${nextButton()}${design?`<a class="workflow-design" href="${esc(design)}" target="_blank" rel="noopener noreferrer">${s('Open this frame in Figma','이 프레임을 Figma에서 열기')} ↗</a>`:''}`;
     const r=item.hotspot, a=item.advance;
-    surface.innerHTML=`<div class="workflow-original">${image(item.capture)}${r?`<button type="button" class="workflow-hotspot" data-workflow="inspect" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%" aria-label="${esc(s('Inspect original screen: ','원본 화면 자세히 보기: ')+text(item.label))}"><span aria-hidden="true">↗</span></button>`:`<button type="button" class="workflow-play" data-workflow="inspect" aria-label="${esc(s('Watch the actual film','실제 영화 보기'))}"><span aria-hidden="true">▶</span></button>`}${a?`<button type="button" class="workflow-hotspot" data-workflow-step="${item.next}" style="left:${a[0]}%;top:${a[1]}%;width:${a[2]}%;height:${a[3]}%" aria-label="${esc(s('Open the original upcoming-artwork queue','원본 이어지는 감상 목록 열기'))}"><span aria-hidden="true">→</span></button>`:''}</div>`;
+    const nextLabel=flow.steps.find(v=>v.id===item.next)?.label??item.label;
+    surface.innerHTML=`<div class="workflow-original">${image(item.capture)}${r?`<button type="button" class="workflow-hotspot" data-workflow="inspect" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%" aria-label="${esc(s('Inspect original screen: ','원본 화면 자세히 보기: ')+text(item.label))}"><span aria-hidden="true">↗</span></button>`:`<button type="button" class="workflow-play" data-workflow="inspect" aria-label="${esc(s('Watch the actual film','실제 영화 보기'))}"><span aria-hidden="true">▶</span></button>`}${a?`<button type="button" class="workflow-hotspot" data-workflow-step="${item.next}" style="left:${a[0]}%;top:${a[1]}%;width:${a[2]}%;height:${a[3]}%" aria-label="${esc(s('Next original screen: ','다음 원본 화면: ')+text(nextLabel))}"><span aria-hidden="true">→</span></button>`:''}</div>`;
     syncRoomCapture(); syncPosition();
     if(focusedStep) controls.querySelector<HTMLElement>(`[data-workflow-step="${focusedStep}"]`)?.focus();
     if(viewer.open)renderViewer();
@@ -77,9 +79,9 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     $('source-viewer-title').textContent=text(item.title);
     if(item.video)body.innerHTML=`<iframe class="workflow-film" title="${esc(text(item.title))}" src="https://www.youtube-nocookie.com/embed/${item.video}?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
     else{
-      const figure=(shot: Capture)=>`<figure class="source-capture ${shot.portrait?'is-portrait':''}">${image(shot)}<figcaption>${esc(shot.source)}</figcaption></figure>`;
+      const figure=(shot: Capture)=>`<figure class="source-capture ${shot.portrait?'is-portrait':''}">${image(shot)}<figcaption>${provenance(shot)}</figcaption></figure>`;
       const geometry=crop?cropGeometry(crop,1600,1025):null;
-      const detail=geometry?`<figure class="source-detail"><div style="aspect-ratio:${geometry.aspect}">${image(item.capture,`style="position:absolute;width:${geometry.width}%;max-width:none;left:${geometry.left}%;top:${geometry.top}%"`)}</div><figcaption>${esc(item.capture.source)}</figcaption></figure>`:figure(item.capture);
+      const detail=geometry?`<figure class="source-detail"><div style="aspect-ratio:${geometry.aspect}">${image(item.capture,`style="position:absolute;width:${geometry.width}%;max-width:none;left:${geometry.left}%;top:${geometry.top}%"`)}</div><figcaption>${provenance(item.capture)}</figcaption></figure>`:figure(item.capture);
       body.innerHTML=`<div class="source-captures ${item.companion?'is-paired':''}">${detail}${item.companion?figure(item.companion):''}</div>`;
     }
     viewer.querySelector<HTMLElement>('.source-viewer-caption')!.textContent=text(item.caption);
@@ -101,8 +103,10 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     if(!target||!root.contains(target))return;
     const next=target.dataset.workflowStep, action=target.dataset.workflow;
     if(next&&selection.select(active,next)){
+      const fromSurface=surface.contains(target);
       showWhole=false;render();
       if(viewer.open)viewer.querySelector<HTMLElement>('[data-workflow="close"]')?.focus({preventScroll:true});
+      else if(fromSurface)controls.querySelector<HTMLElement>(`[data-workflow-step="${current[active]}"]`)?.focus();
     }else if(action==='inspect')inspect();
     else if(action==='close')viewer.close();
     else if(action==='whole'){showWhole=!showWhole;renderViewer();viewer.querySelector<HTMLElement>('[data-workflow="whole"]')?.focus({preventScroll:true});}

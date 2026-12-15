@@ -1,0 +1,51 @@
+# Original workflow sources
+
+These are original product captures, not rebuilt interfaces. WebP files are lossless encodings of the exported or supplied pixels, except the explicitly redacted identifying fields in Orta and the CodeHelper score/timer. Orta phone captures are resized to 800px wide. Figma exports preserve the source node's configured export size.
+
+## Curizm
+
+Exported directly from [Curizm-Leo](https://www.figma.com/design/eucClkkNkW6affg7tGTd1V/Curizm-Leo), on 15 December 2026.
+
+| File | Original Figma node |
+| --- | --- |
+| curizm-player.webp | [2594:14344 — player](https://www.figma.com/design/eucClkkNkW6affg7tGTd1V/Curizm-Leo?node-id=2594-14344) |
+| curizm-transcript.webp | [2594:14373 — full transcript](https://www.figma.com/design/eucClkkNkW6affg7tGTd1V/Curizm-Leo?node-id=2594-14373) |
+| curizm-subtitles.webp | [2719:20990 — full-screen entry](https://www.figma.com/design/eucClkkNkW6affg7tGTd1V/Curizm-Leo?node-id=2719-20990) |
+| curizm-artwork.webp | [2719:15332 — captions disabled](https://www.figma.com/design/eucClkkNkW6affg7tGTd1V/Curizm-Leo?node-id=2719-15332) |
+| curizm-question.webp | [199:1753 — question entry](https://www.figma.com/design/eucClkkNkW6affg7tGTd1V/Curizm-Leo?node-id=199-1753) |
+| curizm-answer.webp | [1912:8701 — captured answer](https://www.figma.com/design/eucClkkNkW6affg7tGTd1V/Curizm-Leo?node-id=1912-8701) |
+
+The transcript, carriage player and Curi conversation contain different source artwork/text examples. Original sample copy is preserved. No prototype interactions were attached to the source page; the portfolio's navigation is a guided source-image walkthrough, not a live prototype, audio player or AI service.
+
+## Mindsight
+
+Exported directly from [Mindsight](https://www.figma.com/design/u47cPeRWA53S47kRl6DoCi/mindsight), on 15 December 2026.
+
+| File | Original Figma node |
+| --- | --- |
+| mindsight-insight.webp | [1:15496 — Insight](https://www.figma.com/design/u47cPeRWA53S47kRl6DoCi/mindsight?node-id=1-15496) |
+| mindsight-jia.webp | [1:20066 — reply pending](https://www.figma.com/design/u47cPeRWA53S47kRl6DoCi/mindsight?node-id=1-20066) |
+| mindsight-limit.webp | [1:20121 — daily limit](https://www.figma.com/design/u47cPeRWA53S47kRl6DoCi/mindsight?node-id=1-20121) |
+| mindsight-history.webp | [1:19914 — history](https://www.figma.com/design/u47cPeRWA53S47kRl6DoCi/mindsight?node-id=1-19914) |
+| mindsight-reflection.webp | [1:19002 — completed sessions](https://www.figma.com/design/u47cPeRWA53S47kRl6DoCi/mindsight?node-id=1-19002) |
+| mindsight-wheel.webp | [1:18887 — post-session mood](https://www.figma.com/design/u47cPeRWA53S47kRl6DoCi/mindsight?node-id=1-18887) |
+| mindsight-feeling.webp | [1:18781 — selected changes](https://www.figma.com/design/u47cPeRWA53S47kRl6DoCi/mindsight?node-id=1-18781) |
+| mindsight-journal.webp | [1:18373 — activity card](https://www.figma.com/design/u47cPeRWA53S47kRl6DoCi/mindsight?node-id=1-18373) |
+
+Conversation, reflection and activity-card examples are not represented as one session. Original placeholder replies, counters, dates and statistics are preserved, not newly generated. The wheel follows activity completion, not an initial check-in.
+
+## Orta
+
+Supplied sequential phone demo captures:
+
+`sale-0-empty.png` → `sale-1-picker.png` → `sale-2-line.png` → `sale-3-two-packs.png` → `sale-4-finalize.png` → `sale-5-part.png` → `sale-6-done.png`.
+
+The related report is `owner-report.png`. `app-customer.png` is a separate customer record, not this sale's customer. The purchasing sequence is `purchase-1-cargo.png` → `purchase-2-receive.png` and stops before receipt confirmation. Published derivatives use `orta-` prefixes and `.webp` extensions. Identifying names and phone numbers are covered with opaque masks; amounts and product controls are unchanged. The older field-note captures are redacted too, and their unredacted public derivatives are removed.
+
+## CodeHelper
+
+`codehelper-problem.webp` is the intentionally selected original `problem.jpg` problem page, with its score and timer masked. All four detail-camera views use this one original. No personal history or additional run/result screenshots are published.
+
+## Patron and documentaries
+
+Patron TV pairing/detail/playback/queue exports are original supplied TV-plan image objects 437, 426, 534 and 549; the phone player is Web/Mobile image object 572. TV and phone contain different sample artworks. Documentaries are the actual published TenZ, Sacy and Crashies videos, not invented editing footage.
