@@ -3,6 +3,7 @@ import { deskKey, deskPath, projectsForDesk, roomKey, type DeskKey, type Inspect
 import type { Lang } from '../ink/content';
 import { createRoomCamera } from './room-camera';
 import { createProjectDemos } from './project-demos';
+import { revealProfileSection } from './profile-navigation';
 
 document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   const lang = root.dataset.lang as Lang, ko = lang === 'ko';
@@ -49,12 +50,14 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
     if(!heading)return;
     if(matchMedia('(max-width:700px)').matches)notesIndex.querySelector('details')!.open=false;
     heading.tabIndex=-1;heading.focus({preventScroll:true});
-    heading.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    const inset=parseFloat(getComputedStyle(notes).scrollPaddingTop)||90;
+    notes.scrollTo({top:notes.scrollTop+heading.getBoundingClientRect().top-notes.getBoundingClientRect().top-inset,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   });
   notes.addEventListener('scroll',()=>{
-    const readingTop=notes.getBoundingClientRect().top+100;
+    const readingTop=notes.getBoundingClientRect().top+(parseFloat(getComputedStyle(notes).scrollPaddingTop)||90)+3;
     let current=0;
     noteHeadings.forEach((heading,i)=>{if(heading.getBoundingClientRect().top<=readingTop)current=i;});
+    if(notes.scrollTop+notes.clientHeight>=notes.scrollHeight-2)current=Math.max(0,noteHeadings.length-1);
     notesIndex.querySelectorAll<HTMLElement>('[data-notes-section]').forEach((button,i)=>button.setAttribute('aria-current',i===current?'location':'false'));
   },{passive:true});
   root.querySelector('[data-close-notes]')!.addEventListener('click', () => notes.close());
@@ -67,11 +70,7 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   root.querySelectorAll<HTMLElement>('[data-notes-key]').forEach(b => b.addEventListener('click', () => openNotes(b.dataset.notesKey)));
   root.querySelectorAll('[data-open-field-notes]').forEach(b => b.addEventListener('click', () => openNotes()));
   root.querySelectorAll<HTMLElement>('[data-profile-section]').forEach(button=>button.addEventListener('click',()=>{
-    const heading=root.querySelector<HTMLElement>(`#${button.dataset.profileSection}`);
-    if(!heading)return;
-    heading.tabIndex=-1;
-    heading.focus({preventScroll:true});
-    heading.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    revealProfileSection(root,button.dataset.profileSection!,true);
   }));
   ['note-one','note-two'].forEach(id => $(id).addEventListener('click', () => {
     const flipped = $(id).classList.toggle('flipped'); $(id).setAttribute('aria-pressed', String(flipped));

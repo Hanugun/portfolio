@@ -4,6 +4,7 @@ import './desk';
 import { deskKey, roomKey, type InspectionKey } from './desk-copy';
 import { openRecruiter } from './recruiter';
 import { cameraFor } from './room-camera';
+import { revealProfileSection } from './profile-navigation';
 const world = document.querySelector<HTMLElement>('#world')!;
 const lightButton = document.querySelector<HTMLButtonElement>('#light')!;
 const motionButton = document.querySelector<HTMLButtonElement>('#motion')!;
@@ -59,8 +60,7 @@ export async function openProject(key: string, updateHistory = true, returnFocus
   if (key === 'bio' || ['orta','art','curizm','patron','mindsight','code','codehelper','film','history-of-esports','work'].includes(key)) {
     await openDesk(key === 'bio' ? 'bio' : deskKey(key), updateHistory, returnFocus);
     if (section) {
-      const heading=desk.querySelector<HTMLElement>(`#about-${section}`);
-      heading?.scrollIntoView({block:'start'});
+      revealProfileSection(desk,`about-${section}`);
       if(updateHistory) history.replaceState(null,'',`#${section}`);
     }
   }

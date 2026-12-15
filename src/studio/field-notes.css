@@ -1,6 +1,6 @@
 /* A reading edition of the original case studies, not a reduced blog page
    laid over ruled paper. Scope resets to this reader; originals stay intact. */
-.desk-experience .field-notes{width:min(1120px,94vw);background:#f9f4e9;font:16px/1.85 var(--sans);scroll-padding-top:104px}
+.desk-experience .field-notes{width:min(1120px,94vw);background:#f9f4e9;font:16px/1.85 var(--sans);scroll-padding-top:90px}
 .desk-experience .notes-bar{padding:16px 28px;background:#f9f4e9f5;letter-spacing:.6px;backdrop-filter:blur(8px)}
 .notes-layout{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:start;min-height:50vh}
 .notes-index{position:sticky;top:90px;padding:24px 16px 24px 28px;max-height:calc(90dvh - 120px);overflow:auto;scrollbar-width:thin}
@@ -15,7 +15,7 @@
 .desk-experience .notes-content{min-width:0;padding:36px 42px 60px;background:none;border-left:1px solid #d7cfba;counter-reset:chapter;font:16px/1.85 var(--sans);color:#354336}
 .desk-experience .notes-content .wrap{width:100%;max-width:none;margin:0;padding:0}
 .desk-experience .notes-content :is(article,.legacy-notes,.product-notes){max-width:68ch;margin-inline:auto;min-width:0}
-.desk-experience .notes-content :is(h1,h2,h3){text-wrap:pretty;color:#293d2f;overflow-wrap:anywhere;scroll-margin-top:106px}
+.desk-experience .notes-content :is(h1,h2,h3){text-wrap:pretty;color:#293d2f;overflow-wrap:anywhere;scroll-margin-top:0}
 .desk-experience .notes-content h1{font:52px/1.12 var(--serif);text-transform:none;letter-spacing:-1px;margin:16px 0 24px}
 .desk-experience .notes-content .case-title::first-letter{color:inherit}
 .desk-experience .notes-content h2{font:32px/1.25 var(--serif);margin:0 0 20px;letter-spacing:-.3px}
@@ -76,6 +76,7 @@
 .desk-experience .notes-content .notes li::before{background:#e0e8d1;border:1px solid #8b9b6f;color:#3d5837}
 .desk-experience .notes-content .notes p{font-size:13px;line-height:1.8;margin:0}
 .desk-experience .notes-content .notes b{font-weight:400}
+.desk-experience .notes-content .replay-text b{display:block;font-size:16px;line-height:1.6;margin-bottom:8px}
 .desk-experience .notes-content table{font-size:13px;background:#f1eedf;margin:24px 0}
 .desk-experience .notes-content th{font-size:11px;color:#52684b}
 .desk-experience .notes-content :is(td,th){padding:14px;vertical-align:top}

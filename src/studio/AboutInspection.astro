@@ -7,8 +7,8 @@ const ko=lang==='ko', c=copy[lang];
   <header class="profile-introduction">
     <p class="profile-eyebrow">{ko ? '백엔드 엔지니어 · 대한민국' : 'BACKEND ENGINEER · SOUTH KOREA'}</p>
     <h3 id="about-greeting">{ko ? '레오니드 최입니다.' : 'I’m Leonid Tsoy.'}</h3>
-    <p class="profile-lead">{ko ? '아이디어를, 매일 쓰이는 시스템으로.' : 'From an idea to something people use.'}</p>
-    <p class="profile-summary">{ko ? '오프라인 매장부터 미술관 플랫폼까지. TypeScript와 Java로 백엔드와 데이터 모델을 설계하고, 인프라 구축과 배포까지 책임집니다.' : 'From offline shops to museum platforms, I build TypeScript and Java backends, design the data, and take the product through infrastructure and deployment.'}</p>
+    <p class="profile-lead">{ko ? '백엔드 설계부터, 실제 배포까지.' : 'Backends, from data model to deployment.'}</p>
+    <p class="profile-summary">{ko ? 'TypeScript·Java로 백엔드, 데이터 모델과 인프라를 만듭니다. 오프라인 매장부터 미술관 플랫폼까지, 실제로 쓰이는 제품을 책임집니다.' : 'I build TypeScript/Java backends, data models and infrastructure—from offline shops to museum platforms.'}</p>
     <ul class="profile-at-a-glance" aria-label={ko?'한눈에 보는 소개':'At a glance'}><li>{ko?'5년의 개발 경험':'5 years building products'}</li><li>{ko?'F–4 · 스폰서십 불필요':'F–4 · no sponsorship needed'}</li><li>RU / EN / KO</li></ul>
   </header>
   <nav class="profile-links" aria-label={ko ? '이력서와 연락처' : 'Résumé and contact'}><a href={links.resume[lang]}>{ko ? '이력서 PDF' : 'Résumé PDF'} ↗</a><a href={`mailto:${links.email}`}>{ko ? '이메일' : 'Email'} ↗</a><a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/Hanugun" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
