@@ -55,3 +55,37 @@
   .source-captures.is-paired{flex-direction:column;align-items:center}.source-captures.is-paired .source-capture.is-portrait{width:min(260px,100%)}.source-viewer>footer{padding:12px}.source-viewer-caption{font-size:11px}.source-viewer-actions>button{min-height:40px;flex:1}.source-viewer-actions{justify-content:stretch}
 }
 @media(prefers-reduced-motion:reduce){.room-inspection .product-surface{transition:none!important}}
+
+/* Contribution and a next action precede the optional archive of screens. */
+.project-lab h3{font-size:27px;line-height:1.15;margin-bottom:10px}
+#lab-mission{margin-bottom:13px}
+.lab-ownership{margin:13px 0;font-size:12px;line-height:1.7;border-left:2px solid #8b9e73;padding-left:11px}
+.lab-ownership>span{font-size:9px;letter-spacing:1px}
+.lab-evidence{font-size:11px;line-height:1.65;padding:10px 11px;background:#e4ead9;border:1px solid #c3ceb3;border-radius:3px;margin:14px 0;color:#425c3d}
+.lab-result{margin-top:16px;padding-top:14px}
+.lab-result>small{display:block;font:9px/1.6 var(--sans);letter-spacing:.7px;color:#6b765c;margin-bottom:9px}
+.lab-result strong{font-size:23px;line-height:1.25}
+.lab-result p{font-size:12px;line-height:1.75;color:#4d6247}
+.workflow-navigation{display:flex;align-items:stretch;gap:8px;margin-top:14px}
+.workflow-navigation .workflow-next{margin:0;flex:1}
+.room-inspection .workflow-previous{min-height:44px;border:1px solid #a9b49a;border-radius:3px;padding:9px;font:11px/1.5 var(--sans);background:transparent;color:#4b6044}
+.room-inspection .workflow-next,.room-inspection .workflow-inspect{min-height:44px}
+.workflow-chapters,.workflow-context,.lab-provenance{border-top:1px solid #c6c6ac;padding-top:12px;margin-top:15px}
+.workflow-chapters summary,.workflow-context summary,.lab-provenance summary{cursor:pointer;font-size:11px;line-height:1.6;min-height:32px;color:#4c6046}
+.workflow-chapters summary{display:flex;justify-content:space-between;align-items:center;gap:14px;list-style:none}
+.workflow-chapters summary::-webkit-details-marker{display:none}
+.workflow-chapters summary:before{content:'+';font-size:16px}
+.workflow-chapters[open] summary:before{content:'−'}
+.workflow-chapters summary span{margin-left:auto;font-size:10px;color:#6b765c}
+.workflow-chapters .workflow-steps{margin:10px 0 0}
+.workflow-chapters .workflow-steps button{min-height:44px}
+.workflow-context>p{font-size:11px;line-height:1.8;color:#667058}
+.workflow-context .workflow-caption{margin-bottom:10px}
+.lab-provenance .lab-disclosure{margin-top:5px;font-size:10px}
+.room-inspection :is(.workflow-next,.workflow-previous,.workflow-inspect,.workflow-steps button,.workflow-chapters summary,.workflow-context summary,.lab-provenance summary):focus-visible{outline:3px solid #9b6629;outline-offset:2px}
+@media(max-width:1099px) and (min-height:701px){
+  .room-inspection{overflow-y:auto;overflow-x:clip;overscroll-behavior:contain}
+  .room-inspection .inspection-artwork{height:100dvh;bottom:auto}
+  .room-inspection .project-lab{position:relative;inset:auto;width:min(580px,calc(100% - 24px));transform:none;margin:450px auto 12px;max-height:none;overflow:visible;background:#f8f1dff7}
+  .room-inspection .inspection-console{position:relative;inset:auto;margin:12px}
+}

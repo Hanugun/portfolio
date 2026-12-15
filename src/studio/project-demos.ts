@@ -1,7 +1,8 @@
 import type { DeskKey, InspectionKey } from './desk-copy';
 import { workflows, type Capture, type Copy, type Region } from './project-workflows';
 import { createWorkflowState, cropGeometry } from './workflow-state';
-import { createCodeStudy } from './code-study';
+import type { createCodeStudy } from './code-study';
+import { projectBriefs } from './project-briefs';
 
 const anchors: Record<DeskKey, number[]> = {
   orta:[335,571,100,189.5], curizm:[1302,141,82.5,180], patron:[1235,379,324,182],
@@ -20,8 +21,22 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   const viewer = root.querySelector<HTMLDialogElement>('.source-viewer')!;
   const body = viewer.querySelector<HTMLElement>('.source-viewer-body')!;
   const selection = createWorkflowState(workflows), current = selection.current;
-  const study = createCodeStudy(root, ko);
+  let study: ReturnType<typeof createCodeStudy> | undefined, openingStudy=false;
   let active: InspectionKey = 'orta', previousFocus: HTMLElement | null = null, showWhole = false, tracking = false;
+  // The real bank is useful on request, not in every visitor's initial bundle.
+  root.addEventListener('click',async event=>{
+    const button=(event.target as Element).closest<HTMLButtonElement>('[data-study-action="open"]');
+    if(!button||study||openingStudy)return;
+    openingStudy=true;button.disabled=true;button.setAttribute('aria-busy','true');
+    try {
+      const module=await import('./code-study');
+      study=module.createCodeStudy(root,ko);
+      if(active==='codehelper'&&button.isConnected&&button.getClientRects().length){button.disabled=false;button.focus({preventScroll:true});study.open();}
+    } catch {
+      const status=root.querySelector<HTMLElement>('.study-open-note');
+      if(status)status.textContent=s('Could not load the question bank. Check your connection and try again.','문제 목록을 불러오지 못했습니다. 연결을 확인한 뒤 다시 눌러 주세요.');
+    } finally {openingStudy=false;button.disabled=false;button.removeAttribute('aria-busy');}
+  });
   const step = () => workflows[active as DeskKey].steps.find(item => item.id === current[active as DeskKey])!;
 
   function syncPosition() {
@@ -57,30 +72,37 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   function nextButton() {
     if (active==='bio'||!step().next) return '';
     const next=workflows[active].steps.find(item=>item.id===step().next)!;
-    return `<button type="button" class="workflow-next" data-workflow-step="${next.id}" aria-controls="product-output">${s('Next','다음')}: ${esc(text(next.label))} <span aria-hidden="true">→</span></button>`;
+    return `<button type="button" class="workflow-next" data-workflow-control="next" data-workflow-step="${next.id}" aria-controls="product-output">${s('Next','다음')}: ${esc(text(next.label))} <span aria-hidden="true">→</span></button>`;
   }
   function render() {
     if (active==='bio') return;
-    const flow=workflows[active], item=step(), design=item.capture.sourceUrl??flow.design;
+    const flow=workflows[active], item=step(), brief=projectBriefs[active], design=item.capture.sourceUrl??flow.design;
+    const index=flow.steps.indexOf(item), previous=flow.steps[index-1];
+    const chaptersOpen=controls.querySelector<HTMLDetailsElement>('.workflow-chapters')?.open;
     const focused=controls.contains(document.activeElement)?document.activeElement as HTMLElement:null;
     const focusedStep=focused?.closest<HTMLElement>('[data-workflow-step]')?.dataset.workflowStep;
-    $('lab-title').textContent=text(flow.title); $('lab-mission').textContent=text(flow.mission);
+    const focusedControl=focused?.dataset.workflowControl;
+    $('lab-title').textContent=text(brief.headline); $('lab-mission').textContent=text(brief.purpose);
+    $('lab-evidence').textContent=text(brief.evidence);
     $('lab-ownership').textContent=text(flow.ownership); $('workflow-source').textContent=text(flow.source);
+    $('lab-step').textContent=`${s('SCREEN','화면')} ${String(index+1).padStart(2,'0')} / ${String(flow.steps.length).padStart(2,'0')} · ${s('ORIGINAL CAPTURE','원본 캡처')}`;
     $('lab-result-title').textContent=text(item.title); $('lab-result-detail').textContent=text(item.why);
     const steps=`<ol class="workflow-steps">${flow.steps.map((v,i)=>`<li><button type="button" data-workflow-step="${v.id}" aria-controls="product-output" ${v.id===current[active]?'aria-current="step"':''}><small>${String(i+1).padStart(2,'0')}</small><span>${esc(text(v.label))}</span></button></li>`).join('')}</ol>`;
     const studyControls=active==='codehelper'?`<button type='button' class='study-open' data-study-action='open'>${s('Draw a real question','실제 문제 뽑기')} <span aria-hidden='true'>↗</span></button><p class='study-open-note'>${s('75 built-in problems · 16 topics · no repeats this visit','내장 문제 75개 · 주제 16개 · 이번 방문에서 중복 없이')}</p><small class='study-original-label'>${s('OR EXPLORE THE ORIGINAL APP CAPTURE','또는 앱 원본 캡처 살펴보기')}</small>`:'';
-    controls.innerHTML=`${studyControls}${steps}<div class="workflow-caption"><small>${s('ON THE SCREEN','화면에서 볼 수 있는 것')}</small><p>${esc(text(item.caption))}</p></div>${item.companion?`<figure class="workflow-companion">${image(item.companion)}<figcaption>${s('The original phone screen','휴대폰 원본 화면')}</figcaption></figure>`:''}${nextButton()}<button type="button" class="workflow-inspect" data-workflow="inspect">${item.video?s('Watch the real film','실제 영화 보기'):s('View larger','크게 보기')} ↗</button>${design?`<a class="workflow-design" href="${esc(design)}" target="_blank" rel="noopener noreferrer">${s('Open this frame in Figma','이 프레임을 Figma에서 열기')} ↗</a>`:''}`;
-    const r=item.hotspot, a=item.advance;
+    const back=previous?`<button type="button" class="workflow-previous" data-workflow-control="previous" data-workflow-step="${previous.id}" aria-controls="product-output" aria-label="${esc(s('Previous screen: ','이전 화면: ')+text(previous.label))}">← ${s('Previous','이전')}</button>`:'';
+    controls.innerHTML=`${studyControls}<div class="workflow-navigation">${back}${nextButton()}</div><button type="button" class="workflow-inspect" data-workflow="inspect">${item.video?s('Watch the real film','실제 영화 보기'):s('View larger','크게 보기')} ↗</button>${item.companion?`<figure class="workflow-companion">${image(item.companion)}<figcaption>${s('The original phone screen','휴대폰 원본 화면')}</figcaption></figure>`:''}<details class="workflow-chapters" ${chaptersOpen?'open':''}><summary>${s('Jump to a screen','다른 화면으로 이동')} <span>${index+1} / ${flow.steps.length}</span></summary>${steps}</details><details class="workflow-context"><summary>${s('What to look for on this screen','이 화면에서 볼 수 있는 것')}</summary><div class="workflow-caption"><p>${esc(text(item.caption))}</p></div><p>${esc(text(flow.mission))}</p></details>${design?`<a class="workflow-design" href="${esc(design)}" target="_blank" rel="noopener noreferrer">${s('Open this frame in Figma','이 프레임을 Figma에서 열기')} ↗</a>`:''}`;
+    const a=item.advance;
     const linkButton = (target: string, region: Region) => {
       const destination=flow.steps.find(v=>v.id===target)!;
       return `<button type="button" class="workflow-hotspot" data-workflow-step="${esc(target)}" aria-controls="product-output" style="left:${region[0]}%;top:${region[1]}%;width:${region[2]}%;height:${region[3]}%" aria-label="${esc(s('Show screen: ','화면 보기: ')+text(destination.label))}"></button>`;
     };
     const screenControls=flow.screenLinks
       ? (flow.screenLinks[item.id]??[]).map(link=>linkButton(link.target,link.region)).join('')
-      : `${r?`<button type="button" class="workflow-hotspot" data-workflow="inspect" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%" aria-label="${esc(s('Inspect original screen: ','원본 화면 자세히 보기: ')+text(item.label))}"></button>`:`<button type="button" class="workflow-play" data-workflow="inspect" aria-label="${esc(s('Watch the actual film','실제 영화 보기'))}"><span aria-hidden="true">▶</span></button>`}${a?linkButton(item.next!,a):''}`;
+      : item.video?`<button type="button" class="workflow-play" data-workflow="inspect" aria-label="${esc(s('Watch the actual film','실제 영화 보기'))}"><span aria-hidden="true">▶</span></button>`:a?linkButton(item.next!,a):'';
     surface.innerHTML=`<div class="workflow-original">${image(item.capture)}${screenControls}</div>`;
     syncRoomCapture(); syncPosition();
-    if(focusedStep) controls.querySelector<HTMLElement>(`[data-workflow-step="${focusedStep}"]`)?.focus();
+    if(focusedControl) (controls.querySelector<HTMLElement>(`[data-workflow-control="${focusedControl}"]`)??controls.querySelector<HTMLElement>('[data-workflow-control="next"]'))?.focus({preventScroll:true});
+    else if(focusedStep) controls.querySelector<HTMLElement>(`.workflow-chapters [data-workflow-step="${focusedStep}"]`)?.focus({preventScroll:true});
     if(viewer.open)renderViewer();
   }
   function renderViewer() {
@@ -103,7 +125,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     previousFocus=document.activeElement as HTMLElement;showWhole=false;renderViewer();
     if(!viewer.open)viewer.showModal();
   }
-  function pause(){if(viewer.open)viewer.close();study.close();}
+  function pause(){if(viewer.open)viewer.close();study?.close();}
   viewer.addEventListener('close',()=>{body.replaceChildren();const target=previousFocus?.isConnected?previousFocus:active==='bio'?$('step-back'):controls.querySelector<HTMLElement>('[data-workflow="inspect"]');target?.focus({preventScroll:true});});
   viewer.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation();});
   viewer.addEventListener('click',e=>{if(e.target===viewer){const b=viewer.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)viewer.close();}});

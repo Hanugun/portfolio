@@ -24,11 +24,6 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
     previousNotesFocus = document.activeElement as HTMLElement;
     stopNoteReplays(); notesContent.replaceChildren(template.content.cloneNode(true));
     stopNoteReplays = startNoteReplays(notesContent);
-    if (ko && ['orta','film','codehelper','pattern-table','vsya-korea'].includes(key)) {
-      const notice = document.createElement('p'); notice.className = 'notes-language';
-      notice.textContent = '아래는 사실과 기술 세부 사항을 그대로 보존한 영어 원문입니다. 인터랙티브 데모와 설계 노트는 한국어로 제공됩니다.';
-      notesContent.prepend(notice);
-    }
     if (!notes.open) notes.showModal();
     notes.scrollTop = 0;
     noteHeadings=[...notesContent.querySelectorAll<HTMLElement>('h2')];
@@ -103,7 +98,12 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
         if(embedded) history.replaceState(null,'',`#${roomKey(key)}`);
         else history.pushState(null,'',deskPath(key,lang));
       }
-      if(!embedded) document.title=`${p.name} — ${say('At Leo’s desk','Leo의 작업대')}`;
+      if(!embedded) {
+        const slug=location.pathname.split('/').filter(Boolean).at(-1);
+        const archiveName=slug==='pattern-table'?'Pattern Table':slug==='vsya-korea'?'Vsya Korea':undefined;
+        if(archiveName)root.querySelector<HTMLAnchorElement>('.desk-language')!.href=`${ko?'/':'/ko/'}work/${slug}/`;
+        document.title=`${archiveName??p.name} — Leonid Tsoy`;
+      }
     }
     camera.select(key); demos.select(key);
     root.dispatchEvent(new CustomEvent('desk:selection',{detail:{key},bubbles:true}));
@@ -122,4 +122,5 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   if(!embedded) window.addEventListener('popstate',()=>{ if(notes.open) notes.close(); selectProject(deskKey(location.pathname.split('/').filter(Boolean).at(-1)??'orta')); });
   selectProject(active);
   if(root.dataset.initialNotes) openNotes(root.dataset.initialNotes);
+  else if(!embedded&&location.hash==='#notes')openNotes();
 });

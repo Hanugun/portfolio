@@ -12,14 +12,14 @@ const f = featuresCopy(lang);
 const projects = projectsFor(lang);
 // Short descriptions of documented work, not new performance or adoption claims.
 const summaries = ko ? [
-  { key: 'orta' as const, text: '두 도매 매장이 매일 사용하는 오프라인 우선 POS. 판매 대기열, 멱등성 처리, 동기화를 구현했습니다.' },
+  { key: 'orta' as const, text: '타슈켄트 의류 도매 매장 두 곳에서 매일 사용하는 오프라인 우선 POS. 판매 대기열, 멱등성 처리, 동기화를 구현했습니다.' },
   { key: 'art' as const, text: 'Curizm의 콘텐츠 API와 AI 작품 설명·내레이션·자막 생성 파이프라인을 구축했습니다.' },
   { key: 'patron' as const, text: 'TV와 휴대폰을 연결하는 디지털 아트 서비스. OAuth2 인증과 WebSocket 실시간 제어.' },
   { key: 'mindsight' as const, text: '사용량 제한과 콘텐츠 필터를 갖춘 AI 대화, Stripe 구독·단건 결제를 구현했습니다.' },
   { key: 'film' as const, text: '한 대의 PC에서 조사, 내레이션, 편집을 연결하는 다큐멘터리 파이프라인. 34가지 자동 검토.' },
   { key: 'code' as const, text: '로컬 AI 코딩 연습 도구. 두 독립 풀이가 테스트에서 일치한 생성 문제만 사용합니다.' },
 ] : [
-  { key: 'orta' as const, text: 'Offline-first POS used daily by two wholesale shops. Queued sales, idempotent writes and sync.' },
+  { key: 'orta' as const, text: 'Offline-first POS used daily by two wholesale clothing shops in Tashkent. Queued sales, idempotent writes and sync.' },
   { key: 'art' as const, text: 'Built Curizm’s content APIs and AI pipeline for artwork descriptions, narration and subtitles.' },
   { key: 'patron' as const, text: 'Digital art across TV and phone. OAuth2 authentication and real-time WebSocket display control.' },
   { key: 'mindsight' as const, text: 'Built AI conversations with per-user quotas and moderation, plus Stripe subscriptions and one-time payments.' },
@@ -29,7 +29,7 @@ const summaries = ko ? [
 ---
 <dialog class="recruiter-sheet" id="recruiter-view" aria-labelledby="recruiter-title">
   <header class="recruiter-bar">
-    <p><span class="sheet-mark" aria-hidden="true">LT</span>{ko ? '채용 담당자를 위한 요약' : 'THE SHORT VERSION'}<span class="sheet-edition">{ko ? '6개 프로젝트 / 서울' : '6 PROJECTS / SEOUL'}</span></p>
+    <p><span class="sheet-mark" aria-hidden="true">LT</span>{ko ? '채용 담당자를 위한 요약' : 'THE SHORT VERSION'}<span class="sheet-edition">{ko ? '주요 프로젝트 / 서울' : 'SELECTED WORK / SEOUL'}</span></p>
     <button id="recruiter-close" aria-label={ko ? '요약을 닫고 작업실로 돌아가기' : 'Close overview and return to the studio'} autofocus><span>{ko ? '작업실로' : 'Back to studio'}</span><kbd>Esc</kbd><span aria-hidden="true">×</span></button>
   </header>
   <div class="recruiter-paper">
@@ -53,6 +53,7 @@ const summaries = ko ? [
         <p class="recruiter-project-stack">{projects[key].stack.join(' · ')}</p>
       </a>)}
     </div>
+    <nav class="recruiter-more" aria-label={ko?'전체 프로젝트와 추가 사례':'All projects and additional case studies'}><a href={ko?'/ko/work/':'/work/'}>{ko?'전체 프로젝트':'All work'} ↗</a><a href={ko?'/ko/work/pattern-table/':'/work/pattern-table/'}>Pattern Table ↗</a><a href={ko?'/ko/work/vsya-korea/':'/work/vsya-korea/'}>Vsya Korea ↗</a><a href={`mailto:${links.email}`}>{ko?'이메일':'Email'} ↗</a></nav>
     <section class="recruiter-career" aria-label={ko ? '경력 요약' : 'Career at a glance'}>
       <h3>{ko ? '경력' : 'Experience'}</h3>
       <p>{c.career.rows.slice(0, 3).map((row, i) => <>{i > 0 && <span aria-hidden="true"> / </span>}<span>{row.where.split(',')[0]}</span></>)}</p>

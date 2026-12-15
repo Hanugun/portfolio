@@ -2,6 +2,8 @@
 import type { Lang } from '../ink/content';
 import DeskSurface from './DeskSurface.astro';
 import { deskKey, deskPath, projectsForDesk } from './desk-copy';
+import { projectBriefs } from './project-briefs';
+import SocialMeta from './SocialMeta.astro';
 interface Props { lang: Lang; slug?: string }
 const { lang, slug = 'orta' } = Astro.props;
 const initial = deskKey(slug);
@@ -9,15 +11,23 @@ const p = projectsForDesk(lang)[initial];
 const path = Astro.url.pathname;
 const other = lang === 'ko' ? path.replace(/^\/ko/, '') : `/ko${path}`;
 const archive = ['pattern-table','vsya-korea'].includes(slug) ? slug : undefined;
+const archiveName=archive==='pattern-table'?'Pattern Table':archive==='vsya-korea'?'Vsya Korea':undefined;
+const title=`${archiveName??p.name} — Leonid Tsoy`;
+const description=archive==='pattern-table'
+  ? (lang==='ko'?'패턴 60개·문제 481개로 배우는 코딩 면접 강좌. 교육 과정 설계, 브라우저 TypeScript 실행기와 오프라인 Android 앱.':'A coding interview course with 60 patterns and 481 tested problems. Curriculum design, an in-browser TypeScript runner and an offline Android app.')
+  : archive==='vsya-korea'
+    ? (lang==='ko'?'뉴스 게시물부터 완성된 영상까지: 교차 모델 팩트 체크, 로컬 생성과 다시 이어지는 게시를 갖춘 제작 파이프라인.':'A news-to-video production pipeline with cross-model fact checking, local generation and resumable publishing.')
+    : projectBriefs[initial].purpose[lang==='ko'?1:0]+' '+projectBriefs[initial].built[lang==='ko'?1:0];
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#765135" /><title>{archive ?? p.name} — {lang === 'ko' ? 'Leo의 작업대' : 'At Leo’s desk'}</title>
-    <meta name="description" content={p.rear} /><link rel="canonical" href={new URL(path, Astro.site)} />
+    <meta name="theme-color" content="#765135" /><title>{title}</title>
+    <meta name="description" content={description} /><link rel="canonical" href={new URL(path, Astro.site)} />
+    <SocialMeta title={title} description={description} path={path} lang={lang}/>
     <link rel="alternate" hreflang={lang} href={new URL(path, Astro.site)} /><link rel="alternate" hreflang={lang === 'ko' ? 'en' : 'ko'} href={new URL(other, Astro.site)} />
     <link rel="icon" href="/favicon.svg" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
   </head>
-  <body class="desk-page"><h1 class="desk-sr">{p.name} — Leonid Tsoy</h1><main><DeskSurface lang={lang} initial={initial} notes={archive} /></main></body>
+  <body class="desk-page"><h1 class="desk-sr">{archiveName??p.name} — Leonid Tsoy</h1><main><DeskSurface lang={lang} initial={initial} notes={archive} /></main></body>
 </html>

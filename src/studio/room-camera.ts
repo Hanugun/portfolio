@@ -55,7 +55,7 @@ export function createRoomCamera(root:HTMLElement) {
       const selector=`:scope .object[data-project="${project}"] > image`;
       const image=artwork.querySelector<SVGImageElement>(selector);
       const roomImage=root.dataset.embedded==='true'?document.querySelector('#world #room')?.querySelector<SVGImageElement>(selector):null;
-      if(state) for(const target of [image,roomImage]) if(target) { target.setAttribute('href',state.src); target.style.opacity=state.style.opacity; }
+      if(state?.hasAttribute('src')) for(const target of [image,roomImage]) if(target) { target.setAttribute('href',state.src); target.style.opacity=state.style.opacity; }
     });
     const stateId:Partial<Record<InspectionKey,string>>={orta:'orta-screen',curizm:'curizm-screen',patron:'patron-screen',mindsight:'mind-screen'};
     const state=root.querySelector<HTMLImageElement>(`#${stateId[key]}`);

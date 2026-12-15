@@ -2,6 +2,7 @@
 .recruiter-trigger svg { width:15px;height:15px; }
 .recruiter-trigger > span { margin-left:7px; }
 .recruiter-trigger:hover { background:#f6eacb; }
+.recruiter-more{display:flex;flex-wrap:wrap;gap:12px 24px;padding:20px 0;font-size:12px}.recruiter-more a{min-height:36px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
 .recruiter-sheet { --sheet-ink:#304738;--sheet-muted:#64715e;--sheet-line:#cccbb6;width:min(890px,calc(100% - 64px));max-width:none;max-height:calc(100dvh - 40px);margin:auto 24px auto auto;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #b8b99d;border-radius:5px;background:#f3efdf;color:var(--sheet-ink);box-shadow:-20px 15px 90px #1d302f45;font-family:DM,'Wanted Sans Variable',sans-serif; }
 .recruiter-sheet::backdrop { background:#1b302b47;backdrop-filter:blur(2px); }
 body:has(.recruiter-sheet[open]) { overflow:hidden; }

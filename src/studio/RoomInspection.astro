@@ -2,8 +2,6 @@
 import RoomArtwork from './RoomArtwork.astro';
 import AboutInspection from './AboutInspection.astro';
 import CodeStudy from './CodeStudy.astro';
-import { deskAssets } from './desk-markup';
-import { ortaCapture } from './orta-captures';
 import { deskKeys, deskPath, projectsForDesk, type DeskKey } from './desk-copy';
 import type { Lang } from '../ink/content';
 const {lang} = Astro.props as {lang:Lang; initial:DeskKey};
@@ -24,15 +22,16 @@ const say=(en:string,kr:string)=>ko?kr:en;
   <div class="lab-eyebrow"><span>{say('FOLLOW THE WORKFLOW','제품의 흐름')} <i></i></span><button data-workflow="restart">↶ {say('Start again','처음부터')}</button></div>
   <h3 id="lab-title"></h3>
   <p id="lab-mission"></p>
-  <div class="lab-controls"></div>
-  <div class="lab-result" role="status" aria-live="polite" aria-atomic="true"><strong id="lab-result-title"></strong><p id="lab-result-detail"></p></div>
   <p class="lab-ownership"><span>{say('MY PART','제가 한 일')}</span><b id="lab-ownership"></b></p>
-  <details class="lab-notes"><summary>{say('The engineering, if you’re curious','궁금하다면, 설계 노트')} ↗</summary><div class="decision-cards">
+  <p class="lab-evidence" id="lab-evidence"></p>
+  <div class="lab-result" role="status" aria-live="polite" aria-atomic="true"><small id="lab-step"></small><strong id="lab-result-title"></strong><p id="lab-result-detail"></p></div>
+  <div class="lab-controls"></div>
+  <details class="lab-notes"><summary>{say('Design decisions & trade-offs','설계 결정과 트레이드오프')} ↗</summary><div class="decision-cards">
     <button id="note-one" class="decision-page" aria-pressed="false"><small>{say('THE DECISION','설계 결정')}</small><span class="front" id="note-front"></span><span class="rear" id="note-rear"></span><em class="corner">{say('↶ Flip','↶ 뒤집기')}</em></button>
     <button id="note-two" class="decision-page" aria-pressed="false"><small>{say('IN PRACTICE','실제 현장에서')}</small><span class="front" id="detail-front"></span><span class="rear" id="detail-rear"></span><em class="corner">{say('↶ Flip','↶ 뒤집기')}</em></button>
   </div></details>
   <button class="lab-source" data-open-field-notes>{say('Complete engineering field notes','전체 엔지니어링 현장 노트')} ↗</button>
-  <p class="lab-disclosure" id="workflow-source"></p>
+  <details class="lab-provenance"><summary>{say('About the original sources','원본 자료 안내')}</summary><p class="lab-disclosure" id="workflow-source"></p></details>
 </aside>
 <dialog class="source-viewer" aria-labelledby="source-viewer-title">
   <header><div><small>{say('THE CAPTURE, UP CLOSE','캡처 화면, 더 가까이')}</small><h3 id="source-viewer-title"></h3></div><button data-workflow="close">{say('Put back','내려놓기')} <kbd>ESC</kbd></button></header>
@@ -45,5 +44,7 @@ const say=(en:string,kr:string)=>ko?kr:en;
   <nav class="inspection-directory" aria-label={say('Explore the room','작업실 프로젝트')}><span>{say('IN THIS ROOM','이 방의 물건들')}</span>{deskKeys.map(key=><a href={deskPath(key,lang)} data-desk-project={key}><small>{projects[key].n}</small>{projects[key].name}</a>)}</nav>
 </footer>
 <div hidden>
-  <img id="orta-screen" src={ortaCapture('sale-0-empty',lang)} alt="Orta"/><img id="curizm-screen" src={deskAssets['curizm-player']} alt="Curizm"/><img id="patron-screen" src={deskAssets['patron-home']} alt="Patron"/><img id="mind-screen" src={deskAssets['mind-mood']} alt="Mindsight"/>
+  <!-- State mirrors gain a source only after that product is selected. The
+       room already has optimized thumbnails; don't eagerly fetch originals. -->
+  <img id="orta-screen" alt="Orta" loading="lazy"/><img id="curizm-screen" alt="Curizm" loading="lazy"/><img id="patron-screen" alt="Patron" loading="lazy"/><img id="mind-screen" alt="Mindsight" loading="lazy"/>
 </div>
