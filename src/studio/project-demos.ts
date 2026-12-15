@@ -123,14 +123,14 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   function focusAfterAdvance(fromDevice:boolean,backward=false){
     if(viewer.open){viewer.querySelector<HTMLElement>('[data-workflow="close"]')?.focus({preventScroll:true});return;}
     if(backward){(controls.querySelector<HTMLElement>('[data-workflow-control="previous"]')??$('journey-progress').querySelector<HTMLElement>('[aria-current="step"]'))?.focus();return;}
-    const compact=root.clientWidth<1100;if(compact)root.scrollTo({top:0,behavior:'instant'});
+    const compact=(root.clientWidth<1100||root.clientHeight<=600);if(compact)root.scrollTo({top:0,behavior:'instant'});
     (compact||fromDevice?cue.querySelector<HTMLElement>('button'):controls.querySelector<HTMLElement>('[data-workflow-control="next"], [data-workflow="choices"]'))?.focus({preventScroll:true});
   }
   root.addEventListener('click',event=>{
     if(active==='bio')return;
     const target=(event.target as Element).closest<HTMLElement>('[data-workflow],[data-workflow-step],[data-journey]');if(!target||!root.contains(target))return;
     const next=target.dataset.workflowStep,action=target.dataset.workflow,task=target.dataset.journey;
-    if(task&&selection.choose(active,task)){render();$('journey-choices').querySelector<HTMLElement>(`[data-journey="${task}"]`)?.focus({preventScroll:true});if(root.clientWidth<1100)root.scrollTo({top:0,behavior:'instant'});}
+    if(task&&selection.choose(active,task)){render();$('journey-choices').querySelector<HTMLElement>(`[data-journey="${task}"]`)?.focus({preventScroll:true});if((root.clientWidth<1100||root.clientHeight<=600))root.scrollTo({top:0,behavior:'instant'});}
     else if(next&&selection.select(active,next)){const fromDevice=surface.contains(target)||cue.contains(target);showWhole=false;render();focusAfterAdvance(fromDevice,target.dataset.workflowControl==='previous');}
     else if(action==='inspect')inspect();
     else if(action==='source')inspect(workflows[active].steps.find(item=>item.id===target.dataset.sourceScreen)??null);
@@ -139,7 +139,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     else if(action==='restart'){selection.reset(active);render();focusAfterAdvance(false);}
     else if(action==='choices'){
       $('journey-choices').querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({preventScroll:true});
-      if(root.clientWidth<1100)$('lab-title').closest('aside')?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      if((root.clientWidth<1100||root.clientHeight<=600))$('lab-title').closest('aside')?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     }
   });
   root.closest('dialog')?.addEventListener('close',pause);

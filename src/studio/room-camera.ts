@@ -25,8 +25,9 @@ export function createRoomCamera(root:HTMLElement) {
       // Reserve a readable control card, not a chapter reader. The object's
       // centre is still the centre of the viewport; its room coordinates never
       // change. Compact layouts put controls below the object, not over it.
-      const desktop=w>=1100, top=desktop?(h<700?105:155):h<700?110:130;
-      const stage=desktop?Math.max(180,h-top-105):Math.min(w<701?300:330,h<700?210:330);
+      const desktop=w>=1100&&h>600, top=desktop?(h<700?105:155):h<700?110:130;
+      const stage=desktop?Math.max(140,h-top-185):h<700?Math.max(120,Math.min(190,h-210)):290;
+      // Budget the device cue as well as the navigation, in every layout.
       const scale=Math.min(w*(desktop?.42:.82)/b.width,stage/b.height);
       return `matrix(${scale},0,0,${scale},${w/2-(b.x+b.width/2)*scale},${top+stage/2-(b.y+b.height/2)*scale})`;
     }

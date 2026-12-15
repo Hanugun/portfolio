@@ -84,13 +84,13 @@
 .source-viewer>footer{padding:14px 22px;border-top:1px solid #bdbda1}.source-viewer-caption{font:12px/1.65 var(--sans);margin:0 0 12px;color:#53624a}.source-viewer-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.source-viewer .workflow-next{width:auto;margin:0;gap:20px;min-height:38px}
 .workflow-film{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;background:#000}
 
-@media(min-width:1100px){
+@media(min-width:1100px) and (min-height:601px){
  .room-inspection .inspection-title{margin-top:16px;padding:8px 24px}
  .room-inspection .inspection-title h2{font-size:32px}
  .room-inspection .inspection-console{bottom:24px}
  .room-inspection .inspection-directory{max-width:100%;justify-content:center;padding:13px 18px}
 }
-@media(max-width:1099px){
+@media(max-width:1099px),(max-height:600px){
  .room-inspection{overflow-y:auto;overflow-x:clip;overscroll-behavior:contain}
  .room-inspection .inspection-artwork{height:100dvh;bottom:auto}
  .room-inspection .project-lab,.room-inspection .journey-engineering{position:relative;inset:auto;width:min(580px,calc(100% - 24px));transform:none;max-height:none;overflow:visible;margin:12px auto;padding:18px 20px}
@@ -117,7 +117,7 @@
  .room-inspection .inspection-directory a{font-size:9px;padding:5px 7px;min-height:32px}
  .room-inspection .inspection-directory small{font-size:7px}
 }
-@media(max-height:700px) and (max-width:1099px){
+@media(max-height:700px) and (max-width:1099px),(max-height:600px){
  .room-inspection .project-lab{margin-top:380px}
  .room-inspection .inspection-title #inspection-location{display:none}
  .room-inspection .inspection-bio{position:relative;inset:auto;min-width:0;width:min(650px,calc(100% - 24px));height:380px;margin:345px auto 16px;padding:20px 22px}
