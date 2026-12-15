@@ -123,7 +123,7 @@
  .room-inspection .inspection-bio{position:relative;inset:auto;min-width:0;width:min(650px,calc(100% - 24px));height:380px;margin:345px auto 16px;padding:20px 22px}
  .room-inspection .inspection-bio h4{scroll-margin-top:12px}
 }
-@media(min-width:1100px) and (max-height:700px){
+@media(min-width:1100px) and (min-height:601px) and (max-height:700px){
  .room-inspection .project-lab,.room-inspection .journey-engineering{top:115px;bottom:85px;padding:15px}
  .room-inspection .inspection-heading{inset:12px 20px auto}
  .room-inspection .inspection-title{position:static;transform:none;margin:8px auto 0}
