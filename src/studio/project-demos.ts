@@ -105,6 +105,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     if(active==='bio')return;
     const focused=(document.activeElement as HTMLElement)?.closest<HTMLElement>('[data-demo]');
     const focusAction=focused?.dataset.demo;
+    const focusInput=(document.activeElement as HTMLElement)?.dataset.input;
     $('lab-title').textContent=meta[active][0];$('lab-mission').textContent=meta[active][1];$('lab-ownership').textContent=meta[active][2];
     $('lab-result-title').textContent=messages[active][0];$('lab-result-detail').textContent=messages[active][1];
     $('screen-description').textContent=`${meta[active][0]} ${messages[active].join(' ')}`;
@@ -150,7 +151,8 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
         <a class="lab-film-link" href="https://youtu.be/eQlKp99p5rg" target="_blank" rel="noopener">${s('Watch the actual film: The Story of TenZ','실제 영화 보기: The Story of TenZ')} ↗</a>`;
     }
     paint();syncPosition();
-    if(focusAction) controls.querySelector<HTMLButtonElement>(`[data-demo="${CSS.escape(focusAction)}"]:not(:disabled)`)?.focus({preventScroll:true});
+    if(focusAction) (controls.querySelector<HTMLButtonElement>(`[data-demo="${CSS.escape(focusAction)}"]:not(:disabled)`)??controls.querySelector<HTMLButtonElement>('[data-demo]:not(:disabled)'))?.focus({preventScroll:true});
+    else if(focusInput) controls.querySelector<HTMLElement>(`[data-input="${CSS.escape(focusInput)}"]`)?.focus({preventScroll:true});
   }
 
   function paint() {
