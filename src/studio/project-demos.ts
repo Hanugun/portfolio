@@ -130,8 +130,8 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     if(active==='bio')return;
     const target=(event.target as Element).closest<HTMLElement>('[data-workflow],[data-workflow-step],[data-journey]');if(!target||!root.contains(target))return;
     const next=target.dataset.workflowStep,action=target.dataset.workflow,task=target.dataset.journey;
-    if(task&&selection.choose(active,task)){render();$('journey-choices').querySelector<HTMLElement>(`[data-journey="${task}"]`)?.focus({preventScroll:true});if((root.clientWidth<1100||root.clientHeight<=600))root.scrollTo({top:0,behavior:'instant'});}
-    else if(next&&selection.select(active,next)){const fromDevice=surface.contains(target)||cue.contains(target);showWhole=false;render();focusAfterAdvance(fromDevice,target.dataset.workflowControl==='previous');}
+    if(task&&selection.choose(active,task)){render();if(root.clientWidth<1100||root.clientHeight<=600)focusAfterAdvance(true);else $('journey-choices').querySelector<HTMLElement>(`[data-journey="${task}"]`)?.focus({preventScroll:true});}
+    else if(next&&selection.select(active,next)){const fromDevice=surface.contains(target)||cue.contains(target),progress=target.closest('#journey-progress');showWhole=false;render();if(progress)$('journey-progress').querySelector<HTMLElement>('[aria-current="step"]')?.focus();else focusAfterAdvance(fromDevice,target.dataset.workflowControl==='previous');}
     else if(action==='inspect')inspect();
     else if(action==='source')inspect(workflows[active].steps.find(item=>item.id===target.dataset.sourceScreen)??null);
     else if(action==='close')viewer.close();
