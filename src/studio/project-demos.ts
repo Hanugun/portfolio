@@ -184,7 +184,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
       const labels: Record<string,string>={opening:s('01 · Introduce the player','01 · 선수 소개'),flash:s('UNPLANNED · 120 ms','계획에 없는 컷 · 120ms'),turn:s('02 · Raise the stakes','02 · 이야기의 전환'),ending:s('03 · Bring the story home','03 · 이야기 마무리')};
       surface.innerHTML=`<div class="film-app ${cut.planned?'':'stray-cut'}"><img src="${deskAssets.film}" alt=""/><header><span>${s('EDIT-PLAN PREVIEW','편집 계획 미리보기')}</span><b>${filmPlaying?'▶':'Ⅱ'} ${filmTime.toFixed(2)}s</b></header><div class="film-caption"><small>${cut.planned?'HISTORY OF ESPORTS':'⚠ '+s('NOT IN THE EDIT PLAN','편집 계획에 없음')}</small><h3>${labels[cut.id]}</h3></div><footer><div class="device-progress"><i style="width:${filmTime/duration*100}%"></i></div><span>${filmChecked?(bad.length?s('CHECK FAILED · stray cut','검사 실패 · 계획 밖 컷'):s('CHECK PASSED · every cut planned','검사 통과 · 모든 컷이 계획과 일치')):s('Find the cut that does not belong.','계획에 없는 컷을 찾아보세요.')}</span></footer></div>`;
     }
-    surface.querySelectorAll<HTMLElement>('.mind-app .device-main').forEach(el=>{el.tabIndex=0;el.setAttribute('role','region');el.setAttribute('aria-label',s('Mindsight display · scroll to read','Mindsight 화면 · 스크롤해서 읽기'));});
+    surface.querySelectorAll<HTMLElement>('.device-main').forEach(el=>{el.tabIndex=0;el.setAttribute('role','region');el.setAttribute('aria-label',s('Product display · scroll to read','제품 화면 · 스크롤해서 읽기'));});
   }
   function readInput(el: HTMLInputElement | HTMLSelectElement) {
     switch(el.dataset.input) {

@@ -46,9 +46,10 @@
 @media(prefers-reduced-motion:reduce){.room-inspection .product-surface,.device-progress i{transition:none!important}}
 @container(max-width:200px){.shop-app .device-main h3{display:none}.shop-app .device-main{padding:8px 9px}.shop-app header{padding:6px 9px}.shop-app>footer{padding:5px 9px}.shop-app .device-total{margin-top:9px}.shop-app .ledger-device{margin-top:6px}.shop-app .ledger-device>div:nth-last-child(n+3){display:none}.shop-app .ledger-device i{display:none}.shop-app .ledger-device>div{padding:4px 0}.shop-app .device-sync{padding:4px;margin-top:3px}}
 @media(max-height:700px) and (max-width:1099px){.room-inspection .inspection-bio{position:relative;inset:auto;min-width:0;width:min(650px,calc(100% - 24px));height:380px;margin:345px auto 16px;padding:20px 22px}.room-inspection .inspection-bio h4{scroll-margin-top:12px}}
-.surface-mindsight .mind-app .device-main{overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;scrollbar-width:thin;scrollbar-color:#b6a9ba transparent}
+.product-surface .device-main{overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;scrollbar-width:thin;scrollbar-color:#a8ad95 transparent}
 /* The fourth row is the visitor's case, not optional decoration. Fit all four
    results before the footer, even when the physical monitor is only 137px tall. */
 .room-inspection .product-surface{container-type:size}
 @container(max-width:350px){.code-app header{padding:5px 10px;font-size:10px;line-height:1.4}.code-app>footer{padding:4px 10px;font-size:9px;line-height:1.4}.code-panes>section{padding:6px 10px}.code-file{font-size:8px;line-height:1.4;padding-bottom:3px}.test-line{grid-template-columns:30px minmax(0,1fr) max-content;padding:3px 0;font-size:9.5px;line-height:1.35}.test-line>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.test-line code{font-size:9px}}
 @container(max-width:350px) and (max-height:155px){.code-app header{display:none}}
+@container(max-width:110px){.shop-app .device-lines .demo-row{display:grid;gap:0}.shop-app .device-lines .demo-row>b{text-align:left}.shop-app .device-total{font-size:clamp(10px,14cqw,21px)}.shop-app .ledger-device b{font-size:clamp(9px,11cqw,13px);overflow-wrap:anywhere}}
