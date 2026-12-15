@@ -34,7 +34,7 @@ const saleLine = count => [
   t(257,1134,56,26,'WHL','도매',22,700,'center'),
   {...t(212,1211,209,25,'Add product','상품 추가',28,600),color:'#fbfcfd'},
   t(88,1169,303,53,count===4?'980 000 UZS':'1 960 000 UZS',count===4?'980 000 UZS':'1 960 000 UZS',42,700),
-  t(478,1156,216,47,'Checkout','판매 완료',31,700,'center'),
+  t(478,1156,216,47,'Checkout','결제 진행',31,700,'center'),
 ];
 const checkout = [
   t(65,108,410,116,'Complete\nsale','판매\n완료',46,700),
