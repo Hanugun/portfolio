@@ -120,8 +120,9 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   viewer.addEventListener('close',()=>{body.replaceChildren();sourceOverride=null;const target=previousFocus?.isConnected?previousFocus:active==='bio'?$('step-back'):controls.querySelector<HTMLElement>('[data-workflow="inspect"]');target?.focus({preventScroll:true});});
   viewer.addEventListener('keydown',event=>{if(event.key==='Escape')event.stopPropagation();});
   viewer.addEventListener('click',event=>{if(event.target===viewer){const b=viewer.getBoundingClientRect();if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)viewer.close();}});
-  function focusAfterAdvance(fromDevice:boolean){
+  function focusAfterAdvance(fromDevice:boolean,backward=false){
     if(viewer.open){viewer.querySelector<HTMLElement>('[data-workflow="close"]')?.focus({preventScroll:true});return;}
+    if(backward){(controls.querySelector<HTMLElement>('[data-workflow-control="previous"]')??$('journey-progress').querySelector<HTMLElement>('[aria-current="step"]'))?.focus();return;}
     const compact=root.clientWidth<1100;if(compact)root.scrollTo({top:0,behavior:'instant'});
     (compact||fromDevice?cue.querySelector<HTMLElement>('button'):controls.querySelector<HTMLElement>('[data-workflow-control="next"], [data-workflow="choices"]'))?.focus({preventScroll:true});
   }
@@ -130,7 +131,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     const target=(event.target as Element).closest<HTMLElement>('[data-workflow],[data-workflow-step],[data-journey]');if(!target||!root.contains(target))return;
     const next=target.dataset.workflowStep,action=target.dataset.workflow,task=target.dataset.journey;
     if(task&&selection.choose(active,task)){render();$('journey-choices').querySelector<HTMLElement>(`[data-journey="${task}"]`)?.focus({preventScroll:true});if(root.clientWidth<1100)root.scrollTo({top:0,behavior:'instant'});}
-    else if(next&&selection.select(active,next)){const fromDevice=surface.contains(target)||cue.contains(target);showWhole=false;render();focusAfterAdvance(fromDevice);}
+    else if(next&&selection.select(active,next)){const fromDevice=surface.contains(target)||cue.contains(target);showWhole=false;render();focusAfterAdvance(fromDevice,target.dataset.workflowControl==='previous');}
     else if(action==='inspect')inspect();
     else if(action==='source')inspect(workflows[active].steps.find(item=>item.id===target.dataset.sourceScreen)??null);
     else if(action==='close')viewer.close();
