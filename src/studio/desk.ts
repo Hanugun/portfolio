@@ -103,6 +103,8 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
         const archiveName=slug==='pattern-table'?'Pattern Table':slug==='vsya-korea'?'Vsya Korea':undefined;
         if(archiveName)root.querySelector<HTMLAnchorElement>('.desk-language')!.href=`${ko?'/':'/ko/'}work/${slug}/`;
         document.title=`${archiveName??p.name} — Leonid Tsoy`;
+        const heading=document.querySelector<HTMLElement>('.desk-page > h1');
+        if(heading)heading.textContent=document.title;
       }
     }
     camera.select(key); demos.select(key);

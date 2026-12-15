@@ -1,6 +1,7 @@
 /* The product stays in its room object. Guidance sits outside the source UI. */
 .room-inspection .product-surface{position:absolute;z-index:2;overflow:hidden;pointer-events:auto;background:transparent;color:#263d37;font:14px/1.4 var(--sans)}
 .room-inspection .product-surface:focus-visible{outline:3px solid #bc8645;outline-offset:4px}
+.room-inspection .inspection-title{background:#f2ead5}
 .room-inspection[data-moving=true] .product-surface{opacity:0;pointer-events:none}
 .room-inspection:not([data-moving=true]) .product-surface{opacity:1;transition:opacity .18s}
 .room-inspection .project-lab,.room-inspection .journey-engineering{position:absolute;z-index:4;top:175px;bottom:110px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b6a47b transparent;background:#faf6ea;border:1px solid #b9aa8c;box-shadow:0 9px 32px #1d2c2426;padding:20px;color:#293e34}

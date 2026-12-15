@@ -86,7 +86,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     $('lab-result-detail').textContent=text(done?journey.result:stage.detail);root.dataset.journeyComplete=String(done);
     const back=previous?`<button type="button" class="workflow-previous" data-workflow-control="previous" data-workflow-step="${previous.screen}" aria-label="${esc(s('Back to ','이전 단계: ')+text(previous.label))}">←</button>`:'';
     const hint=stage.target?s('Use the marked screen control, or the button above.','화면에 표시된 버튼이나 위의 버튼을 눌러 보세요.'):active==='codehelper'?s('75 real problems · no personal data','실제 문제 75개 · 개인 데이터 없음'):item.video?s('Opens the published film in a real player.','실제 플레이어에서 공개 영화를 엽니다.'):next?s('Follow the supplied product screens.','실제 제품 화면으로 이어집니다.'):s('Choose another task above, or reset this one.','위에서 다른 체험을 고르거나 초기화할 수 있습니다.');
-    controls.innerHTML=`<div class="workflow-navigation">${back}${primaryButton()}</div><p class="journey-hint">${hint}</p>${active==='codehelper'?'<p class="study-open-note" role="status"></p>':''}<button type="button" class="workflow-inspect" data-workflow="inspect">${item.video?s('Open film player','영화 플레이어 열기'):s('View the original screen','원본 화면 크게 보기')} ↗</button>`;
+    controls.innerHTML=`<div class="workflow-navigation">${back}${next||active==='codehelper'||item.video?primaryButton():''}</div><p class="journey-hint">${hint}</p>${active==='codehelper'?'<p class="study-open-note" role="status"></p>':''}<button type="button" class="workflow-inspect" data-workflow="inspect">${item.video?s('Open film player','영화 플레이어 열기'):s('View the original screen','원본 화면 크게 보기')} ↗</button>`;
     cue.innerHTML=`<small>${esc(text(journey.label))} <span>${done?'✓':`${index+1} / ${journey.stages.length}`}</span></small>${primaryButton('journey-cue-action')}`;
     $('lab-mission').textContent=text(brief.purpose);$('lab-evidence').textContent=text(brief.evidence);$('lab-ownership').textContent=text(flow.ownership);$('workflow-source').textContent=text(flow.source);
     $('journey-built').textContent=text(journey.built);
@@ -124,7 +124,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     if(viewer.open){viewer.querySelector<HTMLElement>('[data-workflow="close"]')?.focus({preventScroll:true});return;}
     if(backward){(controls.querySelector<HTMLElement>('[data-workflow-control="previous"]')??$('journey-progress').querySelector<HTMLElement>('[aria-current="step"]'))?.focus();return;}
     const compact=(root.clientWidth<1100||root.clientHeight<=600);if(compact)root.scrollTo({top:0,behavior:'instant'});
-    (compact||fromDevice?cue.querySelector<HTMLElement>('button'):controls.querySelector<HTMLElement>('[data-workflow-control="next"], [data-workflow="choices"]'))?.focus({preventScroll:true});
+    (compact||fromDevice?cue.querySelector<HTMLElement>('button'):(controls.querySelector<HTMLElement>('[data-workflow-control="next"], [data-workflow="choices"]')??cue.querySelector<HTMLElement>('button')))?.focus({preventScroll:true});
   }
   root.addEventListener('click',event=>{
     if(active==='bio')return;
