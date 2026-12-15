@@ -25,7 +25,7 @@ const ko = lang === 'ko';
   <RoomInspection lang={lang} initial={initial}/>
   <nav class="desk-utilities" aria-label={ko ? '작업실 탐색' : 'Workbench navigation'}>
     <a class="desk-language" href={notes?`${ko?'/':'/ko/'}work/${notes}/`:deskPath(initial,ko?'en':'ko')} lang={ko ? 'en' : 'ko'}>{ko ? 'EN' : 'KO'}</a>
-    <a href={ko ? '/ko/#bio' : '/#bio'} data-desk-project={embedded?'bio':undefined}>{ko ? '소개' : 'About me'}</a>
+    <a class="desk-about" href={ko ? '/ko/#bio' : '/#bio'} data-desk-project={embedded?'bio':undefined}>{ko ? '소개' : 'About me'}</a>
     <a href={ko ? '/ko/work/' : '/work/'}>{ko ? '전체 프로젝트' : 'All work'}</a>
   </nav>
   <dialog class="field-notes" aria-labelledby="notes-heading">
