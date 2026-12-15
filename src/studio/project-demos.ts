@@ -12,6 +12,7 @@ const esc = (v: unknown) => String(v).replaceAll('&','&amp;').replaceAll('<','&l
 export function createProjectDemos(root: HTMLElement, ko: boolean) {
   const s = (en: string, kr: string) => ko ? kr : en;
   const text = (copy: Copy) => copy[ko ? 1 : 0];
+  const imageSrc = (shot: Capture) => ko && shot.imageKo ? shot.imageKo : shot.image;
   const $ = (id: string) => root.querySelector<HTMLElement>(`#${id}`)!;
   const controls = root.querySelector<HTMLElement>('.lab-controls')!;
   const surface = root.querySelector<HTMLElement>('.product-surface')!;
@@ -42,14 +43,14 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   function syncRoomCapture() {
     if (active === 'bio') return;
     const shot = step().capture, id = stateImages[active];
-    if (id) { const img=root.querySelector<HTMLImageElement>(`#${id}`)!; img.src=shot.image; img.alt=text(shot.alt); img.style.opacity='1'; }
+    if (id) { const img=root.querySelector<HTMLImageElement>(`#${id}`)!; img.src=imageSrc(shot); img.alt=text(shot.alt); img.style.opacity='1'; }
     const project = active === 'codehelper' ? 'code' : active === 'curizm' ? 'art' : active;
     for (const room of [root.querySelector('.inspection-artwork>svg'),root.dataset.embedded==='true'?document.querySelector('#world #room'):null]) {
-      room?.querySelector<SVGImageElement>(`.object[data-project="${project}"] > image`)?.setAttribute('href',shot.image);
+      room?.querySelector<SVGImageElement>(`.object[data-project="${project}"] > image`)?.setAttribute('href',imageSrc(shot));
     }
     $('screen-description').textContent = text(shot.alt);
   }
-  const image = (shot: Capture, extra = '') => `<img src="${esc(shot.image)}" alt="${esc(text(shot.alt))}" draggable="false" ${extra}>`;
+  const image = (shot: Capture, extra = '') => `<img src="${esc(imageSrc(shot))}" alt="${esc(text(shot.alt))}" draggable="false" ${extra}>`;
   const provenance = (shot: Capture) => shot.sourceUrl ? `<a href="${esc(shot.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(shot.source)} ↗</a>` : esc(shot.source);
   function nextButton() {
     if (active==='bio'||!step().next) return '';

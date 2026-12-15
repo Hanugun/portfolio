@@ -1,6 +1,6 @@
 # Original workflow sources
 
-These are original product captures, not rebuilt interfaces. WebP files are lossless encodings of the exported or supplied pixels, except the explicitly redacted identifying fields in Orta and the CodeHelper score/timer. Orta phone captures are resized to 800px wide. Figma exports preserve the source node's configured export size.
+These are supplied product captures, not rebuilt interfaces. WebP files are lossless encodings of the exported or supplied pixels, except Orta's translated text and identifying-field masks, and the CodeHelper score/timer masks. Orta phone captures are resized to 800px wide. Figma exports preserve the source node's configured export size.
 
 ## Curizm
 
@@ -41,6 +41,10 @@ Supplied sequential phone demo captures:
 `sale-0-empty.png` → `sale-1-picker.png` → `sale-2-line.png` → `sale-3-two-packs.png` → `sale-4-finalize.png` → `sale-5-part.png` → `sale-6-done.png`.
 
 The related report is `owner-report.png`. `app-customer.png` is a separate customer record, not this sale's customer. The purchasing sequence is `purchase-1-cargo.png` → `purchase-2-receive.png` and stops before receipt confirmation. Published derivatives use `orta-` prefixes and `.webp` extensions. Identifying names and phone numbers are covered with opaque masks; amounts and product controls are unchanged. The older field-note captures are redacted too, and their unredacted public derivatives are removed.
+
+English and Korean pages use `en/orta-*.webp` and `ko/orta-*.webp`, respectively, including room thumbnails, inspection views and field notes. These are **text translations of the supplied captures**, not screenshots of a localized application. Product/color/category labels and demo notes are translated as well as interface labels; dates, figures, product sizes, existing supplier text and privacy masks are preserved. `UZS` replaces the Russian currency label for the same Uzbek-som amounts, without conversion. Original redacted Russian captures remain at the unsuffixed paths for provenance.
+
+`node scripts/translate-orta.mjs` regenerates all 22 translated derivatives from those redacted sources using the reviewed text rectangles in `scripts/orta-translations.mjs`. It uses Sharp (already supplied by Astro) and pinned Wanted Sans v1.0.3 fonts. Only text rectangles are edited: the generator verifies that every pixel outside them is unchanged. No capture is generated from app code, and no Orta application code or downloadable résumé is modified.
 
 ## CodeHelper
 

@@ -1,5 +1,6 @@
 import type { DeskKey } from './desk-copy';
 import { deskAssets } from './desk-markup';
+import { ortaCapture } from './orta-captures';
 import phoneConnect from '../ink/assets/patron-mobile-connect.jpg?url';
 import phoneControl from '../ink/assets/patron-mobile-control.jpg?url';
 
@@ -7,6 +8,7 @@ export type Copy = readonly [string, string];
 export type Region = readonly [number, number, number, number];
 export interface Capture {
   image: string;
+  imageKo?: string;
   alt: Copy;
   source: string;
   sourceUrl?: string;
@@ -35,7 +37,10 @@ export interface Workflow {
   steps: WorkflowStep[];
 }
 const capture = (image: string, alt: Copy, source: string, portrait = true): Capture => ({ image, alt, source, portrait });
-const orta = (key: string, alt: Copy) => capture(`/workflows/orta-${key}.webp`, alt, `Original Orta phone demo · ${key}.png · identifying fields redacted`);
+const orta = (key: string, alt: Copy): Capture => ({
+  ...capture(ortaCapture(key,'en'), alt, `Orta phone demo · ${key}.png · translated text · identifying fields redacted`),
+  imageKo: ortaCapture(key,'ko'),
+});
 const figma = (project: 'curizm' | 'mindsight', key: string, node: string, alt: Copy): Capture => ({
   ...capture(`/workflows/${project}-${key}.webp`, alt, `${project === 'curizm' ? 'Curizm' : 'Mindsight'} Figma · node ${node}`),
   sourceUrl: `https://www.figma.com/design/${project === 'curizm' ? 'eucClkkNkW6affg7tGTd1V/Curizm-Leo' : 'u47cPeRWA53S47kRl6DoCi/mindsight'}?node-id=${node.replace(':', '-')}`,
@@ -45,15 +50,16 @@ const remote = capture(phoneControl, ['Original Patron phone remote connecting t
 const playing = capture('/workflows/patron-phone-playing.webp', ['Original Patron phone player for The Rocketeer, with pause, next and playback timeline.', '일시 정지·다음 작품과 재생 막대가 있는 The Rocketeer의 Patron 원본 휴대폰 플레이어.'], 'Supplied Patron Web/Mobile plan · image object 572');
 const code = capture(deskAssets.codehelper, ['Original CodeHelper problem, Python editor, test cases and help prices. Score and timer are redacted.', '문제·Python 편집기·테스트와 도움 비용이 보이는 CodeHelper 원본입니다. 점수와 시간은 가렸습니다.'], 'Original CodeHelper problem page · score and timer redacted', false);
 
-// Every product pixel comes from a supplied capture, supplied plan, or published
-// film. Regions only move the inspection camera; they never alter the source.
+// Every screen comes from a supplied capture, supplied plan, or published film.
+// Orta text is translated in place; layout, figures and redactions are preserved.
+// Inspection regions only move the camera; they never alter the source.
 // These are documented views, not invented before/after transaction screenshots.
 export const workflows: Record<DeskKey, Workflow> = {
   orta: {
     title: ['A shop, through the seller’s eyes.', '판매자의 눈으로 보는 매장.'],
     mission: ['Build the captured order from an empty sale to partial payment. Then inspect the day’s report, a separate customer ledger and incoming stock.', '빈 주문에서 부분 결제까지 실제 캡처 순서로 따라가 보세요. 이어서 당일 보고서·별도 고객 장부와 입고 화면을 살펴볼 수 있습니다.'],
     ownership: ['Built offline sales, inventory, customer debt and append-only accounting.', '오프라인 판매·재고·고객 부채와 추가 전용 회계를 개발했습니다.'],
-    source: ['Original phone-only demo captures. Names and phone numbers are redacted; amounts and controls are unchanged. This walkthrough does not execute sales.', '휴대폰 전용 데모의 원본 캡처입니다. 이름과 전화번호만 가렸으며 금액과 제어 요소는 원본 그대로입니다. 실제 판매를 실행하지는 않습니다.'],
+    source: ['Supplied phone demo captures with text translated into English for this portfolio. The original layout, amounts and privacy masks are preserved; UZS is the Uzbek som. The app itself is unchanged, and this walkthrough does not execute sales.', '제공받은 휴대폰 데모 캡처의 텍스트를 포트폴리오용으로 한국어 번역했습니다. 원래 배치·금액·개인정보 가림은 유지했습니다. UZS는 우즈베키스탄 숨입니다. 앱 자체는 변경하지 않았으며 실제 판매를 실행하지 않습니다.'],
     steps: [
       {id:'sale',label:['Start an empty sale','빈 주문에서 시작'],title:['A sale starts with the customer.','판매의 시작은 고객부터.'],caption:['The recorded sale starts in wholesale mode, with a customer selected, no existing debt and no products yet.', '기록된 주문은 도매 모드에서 시작합니다. 고객은 선택되어 있고 기존 부채와 상품은 아직 없습니다.'],why:['Customer, sale type and balance stay visible before adding stock or taking payment.', '상품을 넣거나 결제하기 전에 고객·판매 유형과 잔액을 확인할 수 있습니다.'],capture:orta('sale-0-empty',['Original empty wholesale sale; identifying customer fields redacted.', '고객 식별 정보를 가린 원본 빈 도매 주문.']),next:'picker',hotspot:[6,25,88,45],advance:[11,75,61,8]},
       {id:'picker',label:['Choose the product','상품 선택'],title:['Price, pack size and stock together.','가격·묶음 단위·재고를 한곳에.'],caption:['The original picker shows polo shirts at 245,000 UZS each, four per pack, with separate shop and warehouse quantities.', '원본 선택 화면에는 장당 245,000 UZS인 폴로 셔츠, 묶음당 4장과 매장·창고별 수량이 표시됩니다.'],why:['Sellers can pick a wholesale product without leaving the sale to check its price or availability.', '판매 화면을 벗어나지 않고 도매 상품의 가격과 재고를 확인해 선택합니다.'],capture:orta('sale-1-picker',['Original product picker with prices, pack sizes and two stock locations.', '가격·묶음 단위와 두 재고 위치가 있는 원본 상품 선택 화면.']),next:'line',hotspot:[8,34,84,27],advance:[8,20,84,13]},

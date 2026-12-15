@@ -3,17 +3,17 @@
 // Text follows build_portfolio.py and build_resume.py; screen notes describe what the demo screens show.
 import { Image } from 'astro:assets';
 
-import { copy } from './content';
-import shotSale from './assets/orta-sale.png';
-import shotToday from './assets/orta-today.png';
-import shotCustomer from './assets/orta-customer.png';
-import shotCargo from './assets/orta-cargo.png';
+import { copy, type Lang } from './content';
+import { ortaCapture } from '../studio/orta-captures';
 
 interface Props {
+  lang?: Lang;
   home?: string; // the home page this page belongs to
   other?: string; // the same page in the other language
 }
-const { home = '/mockups/ink/home', other = '/mockups/ink/ko' } = Astro.props;
+const { home = '/mockups/ink/home', other = '/mockups/ink/ko', lang = 'en' } = Astro.props;
+const [shotSale,shotToday,shotCustomer,shotCargo] = ['sale-3-two-packs','sale-6-done','app-customer','purchase-1-cargo'].map(key=>ortaCapture(key,lang));
+const label = (en:string,ko:string) => lang==='ko'?ko:en;
 const t = copy.en;
 
 const facts = [
@@ -52,9 +52,9 @@ const screens = [
       ['r', 90.5, 77.8],
     ],
     notes: [
-      ['Опт / Розница', 'Sale type: wholesale or retail.'],
-      ['Без долга', "The customer's debt shows before the sale is made. This one owes nothing."],
-      ['Оформить', 'Finalize. After this the sale never changes: a correction or a return becomes a new record.'],
+      [label('Wholesale / Retail','도매 / 소매'), 'Sale type: wholesale or retail.'],
+      [label('No debt','미수금 없음'), "The customer's debt shows before the sale is made. This one owes nothing."],
+      [label('Checkout','판매 완료'), 'Finalize. After this the sale never changes: a correction or a return becomes a new record.'],
     ],
   },
   {
@@ -67,9 +67,9 @@ const screens = [
       ['l', 10.6, 58.4],
     ],
     notes: [
-      ['Продано', 'Sold today: 3,960,000 sum in three sales.'],
-      ['Новый долг', 'New debt today. Nobody types this number in: it comes from the sales and the payments.'],
-      ['Долг, Наличные', 'Each sale shows how it was paid. Here 800,000 came in cash and 1,160,000 became debt.'],
+      [label('SOLD','판매액'), 'Sold today: 3,960,000 sum in three sales.'],
+      [label('New debt','신규 미수금'), 'New debt today. Nobody types this number in: it comes from the sales and the payments.'],
+      [label('Debt, Cash','미수금, 현금'), 'Each sale shows how it was paid. Here 800,000 came in cash and 1,160,000 became debt.'],
     ],
   },
   {
@@ -82,9 +82,9 @@ const screens = [
       ['l', 10.6, 68.25],
     ],
     notes: [
-      ['Текущий баланс', 'Current balance: this customer owes 600,000 sum.'],
-      ['Записать оплату', 'Record a payment. A payment is a new record. It never edits the sale.'],
-      ['Долг по продажам', 'The debt, sale by sale: 1,500,000 sold, 900,000 paid, 600,000 owed. Every balance can be traced this way.'],
+      [label('Current balance','현재 잔액'), 'Current balance: this customer owes 600,000 sum.'],
+      [label('Record payment','수금 기록'), 'Record a payment. A payment is a new record. It never edits the sale.'],
+      [label('Sales debt','판매 미수금'), 'The debt, sale by sale: 1,500,000 sold, 900,000 paid, 600,000 owed. Every balance can be traced this way.'],
     ],
   },
   {
@@ -97,9 +97,9 @@ const screens = [
       ['l', 11.2, 69.5],
     ],
     notes: [
-      ['1 карго в пути', 'One cargo shipment is in transit.'],
+      [label('1 cargo shipment in transit','운송 중인 화물 1건'), 'One cargo shipment is in transit.'],
       ['96 USD', 'Cargo is charged in US dollars. Supplier prices are in yuan or Kyrgyz som, with the exchange rate saved at the time.'],
-      ['Принять', 'Receive the goods when they arrive.'],
+      [label('Receive','입고'), 'Receive the goods when they arrive.'],
     ],
   },
 ];
@@ -293,13 +293,13 @@ const record = {
       <section class="block" aria-labelledby="screens-h">
         <div class="block-head">
           <h2 class="h-sub" id="screens-h">The app</h2>
-          <p>Real screens with demo data. The interface is in Russian and Uzbek, so the notes translate the parts that matter.</p>
+          <p lang={lang}>{label('Real demo captures, with text translated into English for this portfolio. Layout, amounts and privacy masks are preserved. The Orta app is unchanged.', '실제 데모 캡처의 텍스트를 포트폴리오용으로 한국어 번역했습니다. 배치·금액·개인정보 가림은 유지했으며 Orta 앱은 변경하지 않았습니다.')}</p>
         </div>
         <div class="shots">
           {screens.map((s) => (
             <figure class="shot">
               <div class="shot-img">
-                <Image src={s.img} alt={s.alt} widths={[320, 640]} sizes="320px" loading="lazy" />
+                <Image src={s.img} width={800} height={1516} alt={s.alt} loading="lazy" />
                 {s.pins.map(([side, x, y], i) => (
                   <span class:list={['pin', `pin-${side}`]} style={`--xn:${x};--y:${y}%`} aria-hidden="true">{i + 1}</span>
                 ))}
@@ -310,7 +310,7 @@ const record = {
                   {s.notes.map(([label, text]) => (
                     <li>
                       <p>
-                        <span lang="ru">{label}</span>
+                        <span lang={lang}>{label}</span>
                         <br />
                         <b>{text}</b>
                       </p>

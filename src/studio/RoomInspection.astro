@@ -2,6 +2,7 @@
 import RoomArtwork from './RoomArtwork.astro';
 import AboutInspection from './AboutInspection.astro';
 import { deskAssets } from './desk-markup';
+import { ortaCapture } from './orta-captures';
 import { deskKeys, deskPath, projectsForDesk, type DeskKey } from './desk-copy';
 import type { Lang } from '../ink/content';
 const {lang} = Astro.props as {lang:Lang; initial:DeskKey};
@@ -33,7 +34,7 @@ const say=(en:string,kr:string)=>ko?kr:en;
   <p class="lab-disclosure" id="workflow-source"></p>
 </aside>
 <dialog class="source-viewer" aria-labelledby="source-viewer-title">
-  <header><div><small>{say('THE ORIGINAL, UP CLOSE','원본 화면, 더 가까이')}</small><h3 id="source-viewer-title"></h3></div><button data-workflow="close">{say('Put back','내려놓기')} <kbd>ESC</kbd></button></header>
+  <header><div><small>{say('THE CAPTURE, UP CLOSE','캡처 화면, 더 가까이')}</small><h3 id="source-viewer-title"></h3></div><button data-workflow="close">{say('Put back','내려놓기')} <kbd>ESC</kbd></button></header>
   <div class="source-viewer-body"></div>
   <footer><p class="source-viewer-caption"></p><nav class="source-viewer-actions" aria-label={say('Workflow actions','제품 흐름 탐색')}></nav></footer>
 </dialog>
@@ -42,5 +43,5 @@ const say=(en:string,kr:string)=>ko?kr:en;
   <nav class="inspection-directory" aria-label={say('Explore the room','작업실 프로젝트')}><span>{say('IN THIS ROOM','이 방의 물건들')}</span>{deskKeys.map(key=><a href={deskPath(key,lang)} data-desk-project={key}><small>{projects[key].n}</small>{projects[key].name}</a>)}</nav>
 </footer>
 <div hidden>
-  <img id="orta-screen" src={deskAssets['orta-sale']} alt="Orta"/><img id="curizm-screen" src={deskAssets['curizm-player']} alt="Curizm"/><img id="patron-screen" src={deskAssets['patron-home']} alt="Patron"/><img id="mind-screen" src={deskAssets['mind-mood']} alt="Mindsight"/>
+  <img id="orta-screen" src={ortaCapture('sale-0-empty',lang)} alt="Orta"/><img id="curizm-screen" src={deskAssets['curizm-player']} alt="Curizm"/><img id="patron-screen" src={deskAssets['patron-home']} alt="Patron"/><img id="mind-screen" src={deskAssets['mind-mood']} alt="Mindsight"/>
 </div>

@@ -1,9 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import { copy, links, type Lang } from '../ink/content';
-import today from '../ink/assets/orta-today.png';
-import sale from '../ink/assets/orta-sale.png';
-import customer from '../ink/assets/orta-customer.png';
+import { ortaCapture } from './orta-captures';
 import codeShot from '../ink/assets/codehelper/problem.jpg';
 import portrait from '../ink/assets/portrait.jpg';
 import patronTV from '../ink/assets/patron-tv-home.jpg';
@@ -39,14 +37,11 @@ const [curizmThumbnail, mindsightThumbnail, filmThumbnail] = await Promise.all([
   getImage({ src: mindsightMood, width: 400, format: 'webp' }),
   getImage({ src: filmCover, width: 480, format: 'webp' }),
 ]);
-const [todayImg, saleImg, customerImg, codeImg, portraitImg] = await Promise.all([
-  getImage({ src: today, width: 640, format: 'webp' }),
-  getImage({ src: sale, width: 640, format: 'webp' }),
-  getImage({ src: customer, width: 640, format: 'webp' }),
+const saleImg = {src:ortaCapture('sale-3-two-packs',lang),attributes:{width:800,height:1516}};
+const [codeImg, portraitImg] = await Promise.all([
   getImage({ src: codeShot, width: 1200, format: 'webp' }),
   getImage({ src: portrait, width: 440, format: 'webp' }),
 ]);
-const screenshots = [todayImg, saleImg, customerImg];
 const projectPreviews = { orta: saleImg, art: curizmThumbnail, film: filmThumbnail, code: codeImg, mindsight: mindsightThumbnail, patron: patronThumbnail, bio: portraitImg };
 const escape = (s: string) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const sceneStrings: Record<string, string> = {

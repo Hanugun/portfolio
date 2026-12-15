@@ -81,7 +81,7 @@ const en = {
         'Today screen: sales, cash received and new debt',
         'Customer screen: balance and history',
       ],
-      screensNote: 'Real screens from the app, with demo data. The interface is in Russian and Uzbek.',
+      screensNote: 'Real demo captures with text translated into English. Layout, amounts and privacy masks are preserved.',
     },
     curizm: {
       name: 'Curizm',
@@ -260,7 +260,7 @@ const ko: typeof en = {
       cta: 'Orta 사례 보기',
       deckLabel: 'Orta 화면. 화면을 누르면 앞으로 나옵니다.',
       screens: ['판매 화면: 도매 주문 입력', '오늘 화면: 판매, 수금, 신규 미수금', '고객 화면: 잔액과 거래 내역'],
-      screensNote: '데모 데이터를 넣은 실제 앱 화면입니다. 인터페이스는 러시아어와 우즈베크어입니다.',
+      screensNote: '실제 데모 캡처의 텍스트를 한국어 번역했습니다. 배치·금액·개인정보 가림은 유지했습니다.',
     },
     curizm: {
       name: 'Curizm',

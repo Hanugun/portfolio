@@ -1,7 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import source from './timber.svg?raw';
-import sale from '../ink/assets/orta-sale.png';
+import { ortaCapture } from './orta-captures';
 import patron from '../ink/assets/patron-tv-home.jpg';
 import curizm from '../ink/assets/curizm-player.png';
 import mind from '../ink/assets/mindsight-mood-wheel.png';
@@ -13,8 +13,9 @@ import { featuresCopy } from './features-copy';
 import type { Lang } from '../ink/content';
 const { lang } = Astro.props as { lang: Lang };
 const p = projectsFor(lang), f = featuresCopy(lang);
-const [ortaImage, patronImage, curizmImage, mindImage, filmImage, portraitImage, codeImage] = await Promise.all([
-  getImage({src:sale,width:640,format:'webp'}), getImage({src:patron,width:540,format:'webp'}),
+const ortaImage = {src:ortaCapture('sale-3-two-packs',lang)};
+const [patronImage, curizmImage, mindImage, filmImage, portraitImage, codeImage] = await Promise.all([
+  getImage({src:patron,width:540,format:'webp'}),
   getImage({src:curizm,width:400,format:'webp'}), getImage({src:mind,width:400,format:'webp'}),
   getImage({src:film,width:480,format:'webp'}), getImage({src:portrait,width:440,format:'webp'}),
   getImage({src:code,width:1200,format:'webp'}),

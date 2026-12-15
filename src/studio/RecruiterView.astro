@@ -4,7 +4,7 @@ import { copy, links, type Lang } from '../ink/content';
 import { projectsFor, type ProjectKey } from './copy';
 import { featuresCopy } from './features-copy';
 
-interface Props { lang: Lang; previews: Record<ProjectKey, GetImageResult> }
+interface Props { lang: Lang; previews: Record<ProjectKey, Pick<GetImageResult,'src'>> }
 const { lang, previews } = Astro.props;
 const ko = lang === 'ko';
 const c = copy[lang];
