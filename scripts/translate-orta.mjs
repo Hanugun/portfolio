@@ -80,7 +80,7 @@ for(const [key,regions] of Object.entries(translations)) {
         // capture; its position and ink silhouette match the completion screen.
         const icon=await sharp('public/workflows/orta-sale-0-empty.webp').extract({left:125,top:1348,width:42,height:11}).removeAlpha().raw().toBuffer();
         const rgba=Buffer.alloc(42*11*4);
-        for(let i=0;i<42*11;i++) { rgba.set([23,32,51],i*4);rgba[i*4+3]=Math.round((255-icon[i*3])*255/(255-23)); }
+        for(let i=0;i<42*11;i++) { rgba.set([23,32,51],i*4);rgba[i*4+3]=Math.min(255,Math.round((255-icon[i*3])*255/(255-23))); }
         overlays.push({input:await sharp(rgba,{raw:{width:42,height:11,channels:4}}).png().toBuffer(),left:125-x,top:1348-y});
       }
       const patch=await base.composite([...overlays,{input:rendered.data,left,top}]).png().toBuffer();
