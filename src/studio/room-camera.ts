@@ -30,11 +30,13 @@ export function createRoomCamera(root:HTMLElement) {
       const scale=Math.min(w*(desktop?.42:.82)/b.width,stage/b.height);
       return `matrix(${scale},0,0,${scale},${w/2-(b.x+b.width/2)*scale},${top+stage/2-(b.y+b.height/2)*scale})`;
     }
-    const shortPortrait=w<701&&h<=700&&h>w;
-    const top=shortPortrait?145:h<550?85:w<701?150:210, bottom=shortPortrait?h-265:h<550?145:w<701?Math.max(470,h*.58):230;
-    const stageHeight=Math.max(100,h-top-bottom), centerY=(top+h-bottom)/2;
-    const scale=Math.min(w*(w<701?.82:w<1001?.32:.42)/b.width,stageHeight/b.height);
-    return `matrix(${scale},0,0,${scale},${w/2-(b.x+b.width/2)*scale},${centerY-(b.y+b.height/2)*scale})`;
+    // About is a text-first composition. Move the camera, not the portrait:
+    // the original frame stays on its desk, to the side of the central profile.
+    const mobile=w<=700, compact=h<=600;
+    const portraitWidth=mobile?(compact?66:92):Math.min(220,w*.15);
+    const scale=portraitWidth/b.width;
+    const centerX=w*(mobile?.2:.12), centerY=mobile?(compact?139:166):Math.max(155,h*.43);
+    return `matrix(${scale},0,0,${scale},${centerX-(b.x+b.width/2)*scale},${centerY-(b.y+b.height/2)*scale})`;
   }
   async function travel(to:string,duration:number,from?:string) {
     const scene=svg(), start=from??getComputedStyle(scene).transform;

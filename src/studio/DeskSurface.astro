@@ -13,6 +13,8 @@ import './timber-palette.css';
 import './room-inspection.css';
 import './walkthrough.css';
 import './project-demos.css';
+import './about-inspection.css';
+import './field-notes.css';
 interface Props { lang: Lang; initial?: DeskKey; embedded?: boolean; notes?: string }
 const { lang, initial = 'orta', embedded = false, notes } = Astro.props;
 const ko = lang === 'ko';
@@ -26,7 +28,10 @@ const ko = lang === 'ko';
   </nav>
   <dialog class="field-notes" aria-labelledby="notes-heading">
     <header class="notes-bar"><span id="notes-heading">{ko ? '엔지니어링 현장 노트' : 'Engineering field notes'}</span><button data-close-notes>{ko ? '내려놓기' : 'Put back'} <kbd>ESC</kbd></button></header>
-    <div class="notes-content"></div>
+    <div class="notes-layout">
+      <nav class="notes-index" aria-label={ko?'현장 노트 목차':'Field notes contents'} hidden><details open><summary>{ko?'이 노트의 내용':'IN THIS NOTE'}</summary><ol></ol></details></nav>
+      <div class="notes-content"></div>
+    </div>
     <footer class="notes-archive"><p>{ko ? '책상 서랍에서 더 찾아보기' : 'More from the desk drawer'}</p><button data-notes-key="pattern-table">Pattern Table ↗</button><button data-notes-key="vsya-korea">Vsya Korea ↗</button></footer>
   </dialog>
   <template data-field-notes="orta"><Orta home={ko ? '/ko/' : '/'} /></template>

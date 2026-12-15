@@ -11,6 +11,8 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   const say = (en: string, kr: string) => ko ? kr : en;
   const notes = root.querySelector<HTMLDialogElement>('.field-notes')!;
   const notesContent = root.querySelector<HTMLElement>('.notes-content')!;
+  const notesIndex = root.querySelector<HTMLElement>('.notes-index')!;
+  let noteHeadings:HTMLElement[]=[];
   let active: InspectionKey = root.dataset.initial as DeskKey;
   let previousNotesFocus: HTMLElement | null = null, stopNoteReplays = () => {};
   const camera = createRoomCamera(root), demos = createProjectDemos(root, ko);
@@ -28,7 +30,33 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
     }
     if (!notes.open) notes.showModal();
     notes.scrollTop = 0;
+    noteHeadings=[...notesContent.querySelectorAll<HTMLElement>('h2')];
+    notesIndex.hidden=noteHeadings.length===0;
+    notesIndex.querySelector('details')!.open=matchMedia('(min-width:701px)').matches;
+    const contents=notesIndex.querySelector('ol')!;
+    contents.replaceChildren(...noteHeadings.map((heading,i)=>{
+      const row=document.createElement('li'), button=document.createElement('button');
+      button.type='button';button.dataset.notesSection=String(i);
+      button.textContent=heading.textContent;
+      button.setAttribute('aria-current',i===0?'location':'false');
+      row.append(button);return row;
+    }));
   }
+  notesIndex.addEventListener('click',event=>{
+    const button=(event.target as Element).closest<HTMLElement>('[data-notes-section]');
+    if(!button)return;
+    const heading=noteHeadings[Number(button.dataset.notesSection)];
+    if(!heading)return;
+    if(matchMedia('(max-width:700px)').matches)notesIndex.querySelector('details')!.open=false;
+    heading.tabIndex=-1;heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  });
+  notes.addEventListener('scroll',()=>{
+    const readingTop=notes.getBoundingClientRect().top+100;
+    let current=0;
+    noteHeadings.forEach((heading,i)=>{if(heading.getBoundingClientRect().top<=readingTop)current=i;});
+    notesIndex.querySelectorAll<HTMLElement>('[data-notes-section]').forEach((button,i)=>button.setAttribute('aria-current',i===current?'location':'false'));
+  },{passive:true});
   root.querySelector('[data-close-notes]')!.addEventListener('click', () => notes.close());
   notes.addEventListener('close', () => { stopNoteReplays(); if (previousNotesFocus?.isConnected) previousNotesFocus.focus({preventScroll:true}); });
   notes.addEventListener('click', event => {
@@ -38,6 +66,13 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   });
   root.querySelectorAll<HTMLElement>('[data-notes-key]').forEach(b => b.addEventListener('click', () => openNotes(b.dataset.notesKey)));
   root.querySelectorAll('[data-open-field-notes]').forEach(b => b.addEventListener('click', () => openNotes()));
+  root.querySelectorAll<HTMLElement>('[data-profile-section]').forEach(button=>button.addEventListener('click',()=>{
+    const heading=root.querySelector<HTMLElement>(`#${button.dataset.profileSection}`);
+    if(!heading)return;
+    heading.tabIndex=-1;
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }));
   ['note-one','note-two'].forEach(id => $(id).addEventListener('click', () => {
     const flipped = $(id).classList.toggle('flipped'); $(id).setAttribute('aria-pressed', String(flipped));
   }));
