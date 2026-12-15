@@ -21,6 +21,15 @@ export function createRoomCamera(root:HTMLElement) {
   const matrix=(m:DOMMatrix)=>`matrix(${m.a},${m.b},${m.c},${m.d},${m.e},${m.f})`;
   function destination() {
     const b=objectFrames[key], w=root.clientWidth, h=root.clientHeight;
+    if(key!=='bio') {
+      // Reserve a readable control card, not a chapter reader. The object's
+      // centre is still the centre of the viewport; its room coordinates never
+      // change. Compact layouts put controls below the object, not over it.
+      const desktop=w>=1100, top=desktop?155:h<700?110:130;
+      const stage=desktop?Math.max(180,h-top-105):Math.min(w<701?300:330,h<700?210:330);
+      const scale=Math.min(w*(desktop?.42:.82)/b.width,stage/b.height);
+      return `matrix(${scale},0,0,${scale},${w/2-(b.x+b.width/2)*scale},${top+stage/2-(b.y+b.height/2)*scale})`;
+    }
     const shortPortrait=w<701&&h<=700&&h>w;
     const top=shortPortrait?145:h<550?85:w<701?150:210, bottom=shortPortrait?h-265:h<550?145:w<701?Math.max(470,h*.58):230;
     const stageHeight=Math.max(100,h-top-bottom), centerY=(top+h-bottom)/2;
