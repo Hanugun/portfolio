@@ -21,6 +21,17 @@ test('broken or ambiguous source navigation is rejected rather than silently sho
   assert.throws(()=>createWorkflowState({a:{steps:[{id:'same'},{id:'same'}]}}),/Invalid workflow/);
   assert.throws(()=>createWorkflowState({a:{steps:[]}}),/Invalid workflow/);
 });
+test('on-screen controls can return to supplied states but cannot link to missing or other-project captures', () => {
+  const phone={steps:[{id:'order'},{id:'checkout'}],screenLinks:{order:[{target:'checkout'}],checkout:[{target:'order'}]}};
+  const state=createWorkflowState({phone});
+  for (const target of ['checkout','order']) {
+    assert.equal(state.select('phone',target),true);
+    assert.equal(state.current.phone,target);
+  }
+  assert.throws(()=>createWorkflowState({phone:{...phone,screenLinks:{checkout:[{target:'missing'}]}}}),/Broken screen link/);
+  assert.throws(()=>createWorkflowState({phone:{...phone,screenLinks:{missing:[{target:'order'}]}}}),/Broken screen link/);
+  assert.throws(()=>createWorkflowState({phone:{...phone,screenLinks:{checkout:[{target:'art'}]}},tv:{steps:[{id:'art'}]}}),/Broken screen link/);
+});
 test('detail camera preserves the exact requested original pixels', () => {
   for (const r of [[0,15,41,83],[40,16,59,53],[40,67,59,32],[33,5,67,12]] as const) {
     const g=cropGeometry(r,1600,1025);

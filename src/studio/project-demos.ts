@@ -1,5 +1,5 @@
 import type { DeskKey, InspectionKey } from './desk-copy';
-import { workflows, type Capture, type Copy } from './project-workflows';
+import { workflows, type Capture, type Copy, type Region } from './project-workflows';
 import { createWorkflowState, cropGeometry } from './workflow-state';
 import { createCodeStudy } from './code-study';
 
@@ -69,10 +69,16 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     $('lab-result-title').textContent=text(item.title); $('lab-result-detail').textContent=text(item.why);
     const steps=`<ol class="workflow-steps">${flow.steps.map((v,i)=>`<li><button type="button" data-workflow-step="${v.id}" aria-controls="product-output" ${v.id===current[active]?'aria-current="step"':''}><small>${String(i+1).padStart(2,'0')}</small><span>${esc(text(v.label))}</span></button></li>`).join('')}</ol>`;
     const studyControls=active==='codehelper'?`<button type='button' class='study-open' data-study-action='open'>${s('Draw a real question','실제 문제 뽑기')} <span aria-hidden='true'>↗</span></button><p class='study-open-note'>${s('75 built-in problems · 16 topics · no repeats this visit','내장 문제 75개 · 주제 16개 · 이번 방문에서 중복 없이')}</p><small class='study-original-label'>${s('OR EXPLORE THE ORIGINAL APP CAPTURE','또는 앱 원본 캡처 살펴보기')}</small>`:'';
-    controls.innerHTML=`${studyControls}${steps}<div class="workflow-caption"><small>${s('ON THE SCREEN','화면에서 볼 수 있는 것')}</small><p>${esc(text(item.caption))}</p></div>${item.companion?`<figure class="workflow-companion">${image(item.companion)}<figcaption>${s('The original phone screen','휴대폰 원본 화면')}</figcaption></figure>`:''}<button type="button" class="workflow-inspect" data-workflow="inspect">${item.video?s('Watch the real film','실제 영화 보기'):s('Inspect the original screen','원본 화면 크게 보기')} ↗</button>${nextButton()}${design?`<a class="workflow-design" href="${esc(design)}" target="_blank" rel="noopener noreferrer">${s('Open this frame in Figma','이 프레임을 Figma에서 열기')} ↗</a>`:''}`;
+    controls.innerHTML=`${studyControls}${steps}<div class="workflow-caption"><small>${s('ON THE SCREEN','화면에서 볼 수 있는 것')}</small><p>${esc(text(item.caption))}</p></div>${item.companion?`<figure class="workflow-companion">${image(item.companion)}<figcaption>${s('The original phone screen','휴대폰 원본 화면')}</figcaption></figure>`:''}${nextButton()}<button type="button" class="workflow-inspect" data-workflow="inspect">${item.video?s('Watch the real film','실제 영화 보기'):s('View larger','크게 보기')} ↗</button>${design?`<a class="workflow-design" href="${esc(design)}" target="_blank" rel="noopener noreferrer">${s('Open this frame in Figma','이 프레임을 Figma에서 열기')} ↗</a>`:''}`;
     const r=item.hotspot, a=item.advance;
-    const nextLabel=flow.steps.find(v=>v.id===item.next)?.label??item.label;
-    surface.innerHTML=`<div class="workflow-original">${image(item.capture)}${r?`<button type="button" class="workflow-hotspot" data-workflow="inspect" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%" aria-label="${esc(s('Inspect original screen: ','원본 화면 자세히 보기: ')+text(item.label))}"></button>`:`<button type="button" class="workflow-play" data-workflow="inspect" aria-label="${esc(s('Watch the actual film','실제 영화 보기'))}"><span aria-hidden="true">▶</span></button>`}${a?`<button type="button" class="workflow-hotspot" data-workflow-step="${item.next}" style="left:${a[0]}%;top:${a[1]}%;width:${a[2]}%;height:${a[3]}%" aria-label="${esc(s('Next original screen: ','다음 원본 화면: ')+text(nextLabel))}"></button>`:''}</div>`;
+    const linkButton = (target: string, region: Region) => {
+      const destination=flow.steps.find(v=>v.id===target)!;
+      return `<button type="button" class="workflow-hotspot" data-workflow-step="${esc(target)}" aria-controls="product-output" style="left:${region[0]}%;top:${region[1]}%;width:${region[2]}%;height:${region[3]}%" aria-label="${esc(s('Show screen: ','화면 보기: ')+text(destination.label))}"></button>`;
+    };
+    const screenControls=flow.screenLinks
+      ? (flow.screenLinks[item.id]??[]).map(link=>linkButton(link.target,link.region)).join('')
+      : `${r?`<button type="button" class="workflow-hotspot" data-workflow="inspect" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%" aria-label="${esc(s('Inspect original screen: ','원본 화면 자세히 보기: ')+text(item.label))}"></button>`:`<button type="button" class="workflow-play" data-workflow="inspect" aria-label="${esc(s('Watch the actual film','실제 영화 보기'))}"><span aria-hidden="true">▶</span></button>`}${a?linkButton(item.next!,a):''}`;
+    surface.innerHTML=`<div class="workflow-original">${image(item.capture)}${screenControls}</div>`;
     syncRoomCapture(); syncPosition();
     if(focusedStep) controls.querySelector<HTMLElement>(`[data-workflow-step="${focusedStep}"]`)?.focus();
     if(viewer.open)renderViewer();

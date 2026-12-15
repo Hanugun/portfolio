@@ -34,6 +34,7 @@ export interface Workflow {
   ownership: Copy;
   source: Copy;
   design?: string;
+  screenLinks?: Record<string, readonly { target: string; region: Region }[]>;
   steps: WorkflowStep[];
 }
 const capture = (image: string, alt: Copy, source: string, portrait = true): Capture => ({ image, alt, source, portrait });
@@ -59,6 +60,22 @@ export const workflows: Record<DeskKey, Workflow> = {
     title: ['A shop, through the seller’s eyes.', '판매자의 눈으로 보는 매장.'],
     mission: ['Build the captured order from an empty sale to partial payment. Then inspect the day’s report, a separate customer ledger and incoming stock.', '빈 주문에서 부분 결제까지 실제 캡처 순서로 따라가 보세요. 이어서 당일 보고서·별도 고객 장부와 입고 화면을 살펴볼 수 있습니다.'],
     ownership: ['Built offline sales, inventory, customer debt and append-only accounting.', '오프라인 판매·재고·고객 부채와 추가 전용 회계를 개발했습니다.'],
+    // Only actual controls with a supplied destination capture are interactive.
+    // In particular, receiving stock has no captured success state: its close
+    // and Cancel controls work, but we never invent a confirmation result.
+    screenLinks: {
+      sale: [{target:'picker',region:[11,75,61,8]}],
+      picker: [{target:'line',region:[8,20,84,13]}, {target:'sale',region:[80,5,12,8]}],
+      line: [{target:'two-packs',region:[41,56,9,7]}, {target:'sale',region:[77,41,12,7]}],
+      'two-packs': [{target:'checkout',region:[55,74,35,9]}, {target:'line',region:[11,56,11,7]}, {target:'sale',region:[77,41,12,7]}],
+      checkout: [{target:'partial',region:[35,56,25,7]}, {target:'two-packs',region:[80,5,12,8]}],
+      partial: [{target:'today',region:[47,88,44,9]}, {target:'checkout',region:[13,56,24,7]}, {target:'two-packs',region:[80,5,12,8]}],
+      today: [{target:'customer',region:[74,88,18,9]}],
+      report: [{target:'today',region:[9,88,18,9]}, {target:'customer',region:[74,88,18,9]}],
+      customer: [{target:'today',region:[9,88,18,9]}, {target:'report',region:[80,3,12,7]}],
+      cargo: [{target:'receive',region:[11,64,27,9]}],
+      receive: [{target:'cargo',region:[80,5,12,8]}, {target:'cargo',region:[9,88,40,9]}],
+    },
     source: ['Supplied phone demo captures with text translated into English for this portfolio. The original layout, amounts and privacy masks are preserved; UZS is the Uzbek som. The app itself is unchanged, and this walkthrough does not execute sales.', '제공받은 휴대폰 데모 캡처의 텍스트를 포트폴리오용으로 한국어 번역했습니다. 원래 배치·금액·개인정보 가림은 유지했습니다. UZS는 우즈베키스탄 숨입니다. 앱 자체는 변경하지 않았으며 실제 판매를 실행하지 않습니다.'],
     steps: [
       {id:'sale',label:['Start an empty sale','빈 주문에서 시작'],title:['A sale starts with the customer.','판매의 시작은 고객부터.'],caption:['The recorded sale starts in wholesale mode, with a customer selected, no existing debt and no products yet.', '기록된 주문은 도매 모드에서 시작합니다. 고객은 선택되어 있고 기존 부채와 상품은 아직 없습니다.'],why:['Customer, sale type and balance stay visible before adding stock or taking payment.', '상품을 넣거나 결제하기 전에 고객·판매 유형과 잔액을 확인할 수 있습니다.'],capture:orta('sale-0-empty',['Original empty wholesale sale; identifying customer fields redacted.', '고객 식별 정보를 가린 원본 빈 도매 주문.']),next:'picker',hotspot:[6,25,88,45],advance:[11,75,61,8]},

@@ -1,4 +1,7 @@
-type Flow = { steps: readonly { id: string; next?: string }[] };
+type Flow = {
+  steps: readonly { id: string; next?: string }[];
+  screenLinks?: Record<string, readonly { target: string }[]>;
+};
 
 export function createWorkflowState<K extends string>(flows: Record<K, Flow>) {
   const keys = Object.keys(flows) as K[];
@@ -6,6 +9,9 @@ export function createWorkflowState<K extends string>(flows: Record<K, Flow>) {
     const ids = flows[key].steps.map(step => step.id);
     if (!ids.length || new Set(ids).size !== ids.length) throw new Error(`Invalid workflow: ${key}`);
     if (flows[key].steps.some(step => step.next && !ids.includes(step.next))) throw new Error(`Broken workflow link: ${key}`);
+    for (const [source,links] of Object.entries(flows[key].screenLinks??{})) {
+      if (!ids.includes(source)||links.some(link=>!ids.includes(link.target))) throw new Error(`Broken screen link: ${key}`);
+    }
   }
   const current = Object.fromEntries(keys.map(key => [key, flows[key].steps[0].id])) as Record<K, string>;
   return {

@@ -14,7 +14,7 @@
 .workflow-steps small{color:#717b60;font-size:9px}.workflow-steps [aria-current=step]{background:#dce3cf;border-color:#667c56;box-shadow:inset 3px 0 #49664c}.workflow-steps button:hover{background:#e8eadb}
 .workflow-caption{border-left:2px solid #97a77e;padding-left:12px;margin:10px 0 16px}.workflow-caption small{font-size:8px;letter-spacing:1.2px;color:#6c7559}.workflow-caption p{font-size:12px;line-height:1.7;margin:6px 0;color:#3b503b}
 .room-inspection .workflow-inspect,.room-inspection .workflow-next{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:42px;text-align:left;padding:10px 12px;border:1px solid #647851;border-radius:3px;background:#344f3b;color:#f6f2db;font:12px/1.5 var(--sans);margin-top:8px}
-.room-inspection .workflow-next{background:#e8eadb;color:#38543b}.workflow-design{display:inline-block;font-size:11px;color:#456044;padding:12px 0 2px}
+.room-inspection .workflow-inspect{background:transparent;color:#465741;border-color:#bcb89f}.workflow-design{display:inline-block;font-size:11px;color:#456044;padding:12px 0 2px}
 .workflow-companion{margin:14px auto 18px;width:150px;max-width:80%}.workflow-companion>img{display:block;width:100%;height:auto}.workflow-companion figcaption{font-size:9px;color:#68735b;margin-top:6px;text-align:center}
 .lab-result{border-top:1px solid #c6c6ac;padding-top:16px;margin-top:18px}.lab-result strong{display:block;font:21px/1.25 var(--serif);font-weight:400}.lab-result p{font-size:11px;line-height:1.8;color:#657058;margin:8px 0}
 .lab-ownership{margin:18px 0;font-size:11px;line-height:1.7}.lab-ownership>span{display:block;font-size:8px;letter-spacing:1.5px;margin-bottom:5px;color:#6e745c}.lab-ownership b{font-weight:400}
