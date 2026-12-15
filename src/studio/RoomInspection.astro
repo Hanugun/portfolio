@@ -15,11 +15,11 @@ const say=(en:string,kr:string)=>ko?kr:en;
   <button id="step-back" class="inspection-back"><span aria-hidden="true">←</span><span id="back-text">{say('Step back to room','작업실로 돌아가기')}</span><kbd>ESC</kbd></button>
   <div class="inspection-title"><p><span id="project-number"></span><span id="project-org"></span></p><h2 id="project-name"></h2><p id="inspection-location"></p></div>
 </header>
-<!-- The live output is outside the inert room artwork, so its actual answers
-     and per-case computed results remain available to assistive technology. -->
-<div id="product-output" class="product-surface" role="region" aria-label={say('Live product output','실시간 제품 결과')}></div>
+<!-- Original captures, never redrawn product UI. The separate layer lets the
+     visitor follow source-screen hotspots without making the room interactive. -->
+<div id="product-output" class="product-surface" role="region" aria-label={say('Original product screen','원본 제품 화면')}></div>
 <aside class="project-lab inspection-chrome" aria-labelledby="lab-title">
-  <div class="lab-eyebrow"><span>{say('YOUR TURN','직접 해보세요')} <i></i></span><button data-demo="reset">↶ {say('Start over','다시 시작')}</button></div>
+  <div class="lab-eyebrow"><span>{say('FOLLOW THE WORKFLOW','제품의 흐름')} <i></i></span><button data-workflow="restart">↶ {say('Start again','처음부터')}</button></div>
   <h3 id="lab-title"></h3>
   <p id="lab-mission"></p>
   <div class="lab-controls"></div>
@@ -29,9 +29,14 @@ const say=(en:string,kr:string)=>ko?kr:en;
     <button id="note-one" class="decision-page" aria-pressed="false"><small>{say('THE DECISION','설계 결정')}</small><span class="front" id="note-front"></span><span class="rear" id="note-rear"></span><em class="corner">{say('↶ Flip','↶ 뒤집기')}</em></button>
     <button id="note-two" class="decision-page" aria-pressed="false"><small>{say('IN PRACTICE','실제 현장에서')}</small><span class="front" id="detail-front"></span><span class="rear" id="detail-rear"></span><em class="corner">{say('↶ Flip','↶ 뒤집기')}</em></button>
   </div></details>
-  <button class="lab-source" data-open-field-notes>{say('Original screens & complete case study','원본 화면과 전체 사례 연구')} ↗</button>
-  <p class="lab-disclosure">{say('Interactive reconstruction. Sample data; no production services, AI calls or charges.','인터랙티브 재현입니다. 예시 데이터이며 실제 서비스·AI·결제에 연결되지 않습니다.')}</p>
+  <button class="lab-source" data-open-field-notes>{say('Complete engineering field notes','전체 엔지니어링 현장 노트')} ↗</button>
+  <p class="lab-disclosure" id="workflow-source"></p>
 </aside>
+<dialog class="source-viewer" aria-labelledby="source-viewer-title">
+  <header><div><small>{say('THE ORIGINAL, UP CLOSE','원본 화면, 더 가까이')}</small><h3 id="source-viewer-title"></h3></div><button data-workflow="close">{say('Put back','내려놓기')} <kbd>ESC</kbd></button></header>
+  <div class="source-viewer-body"></div>
+  <footer><p class="source-viewer-caption"></p><nav class="source-viewer-actions" aria-label={say('Workflow actions','제품 흐름 탐색')}></nav></footer>
+</dialog>
 <AboutInspection lang={lang}/>
 <footer class="inspection-console inspection-chrome">
   <nav class="inspection-directory" aria-label={say('Explore the room','작업실 프로젝트')}><span>{say('IN THIS ROOM','이 방의 물건들')}</span>{deskKeys.map(key=><a href={deskPath(key,lang)} data-desk-project={key}><small>{projects[key].n}</small>{projects[key].name}</a>)}</nav>
