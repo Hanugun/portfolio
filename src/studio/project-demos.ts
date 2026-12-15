@@ -68,7 +68,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     const r=item.hotspot, a=item.advance;
     surface.innerHTML=`<div class="workflow-original">${image(item.capture)}${r?`<button type="button" class="workflow-hotspot" data-workflow="inspect" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%" aria-label="${esc(s('Inspect original screen: ','원본 화면 자세히 보기: ')+text(item.label))}"><span aria-hidden="true">↗</span></button>`:`<button type="button" class="workflow-play" data-workflow="inspect" aria-label="${esc(s('Watch the actual film','실제 영화 보기'))}"><span aria-hidden="true">▶</span></button>`}${a?`<button type="button" class="workflow-hotspot" data-workflow-step="${item.next}" style="left:${a[0]}%;top:${a[1]}%;width:${a[2]}%;height:${a[3]}%" aria-label="${esc(s('Open the original upcoming-artwork queue','원본 이어지는 감상 목록 열기'))}"><span aria-hidden="true">→</span></button>`:''}</div>`;
     syncRoomCapture(); syncPosition();
-    if(focusedStep) controls.querySelector<HTMLElement>(`[data-workflow-step="${focusedStep}"]`)?.focus({preventScroll:true});
+    if(focusedStep) controls.querySelector<HTMLElement>(`[data-workflow-step="${focusedStep}"]`)?.focus();
     if(viewer.open)renderViewer();
   }
   function renderViewer() {
