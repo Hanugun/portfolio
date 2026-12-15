@@ -67,7 +67,8 @@ export const workflows: Record<DeskKey, Workflow> = {
       sale: [{target:'picker',region:[11,75,61,8]}],
       picker: [{target:'line',region:[8,20,84,13]}, {target:'sale',region:[80,5,12,8]}],
       line: [{target:'two-packs',region:[41,56,9,7]}, {target:'sale',region:[77,41,12,7]}],
-      'two-packs': [{target:'checkout',region:[55,74,35,9]}, {target:'line',region:[11,56,11,7]}, {target:'sale',region:[77,41,12,7]}],
+      // Minus removes one piece, not one pack; no seven-shirt capture exists.
+      'two-packs': [{target:'checkout',region:[55,74,35,9]}, {target:'sale',region:[77,41,12,7]}],
       checkout: [{target:'partial',region:[35,56,25,7]}, {target:'two-packs',region:[80,5,12,8]}],
       partial: [{target:'today',region:[47,88,44,9]}, {target:'checkout',region:[13,56,24,7]}, {target:'two-packs',region:[80,5,12,8]}],
       today: [{target:'customer',region:[74,88,18,9]}],
