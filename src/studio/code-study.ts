@@ -37,6 +37,7 @@ export function createCodeStudy(root: HTMLElement, ko: boolean) {
     if (!remaining) status(!selected.topics.length || !selected.difficulties.length
       ? s('Select at least one topic and difficulty to draw.', '주제와 난이도를 하나 이상 선택해 주세요.')
       : s('No undrawn matches. Change the filters or reset the draw pool.', '아직 뽑지 않은 문제가 없습니다. 조건을 바꾸거나 뽑기 목록을 초기화하세요.'));
+    return remaining;
   }
   function showQuestion(problem: StudyProblem) {
     current = problem;
@@ -45,11 +46,12 @@ export function createCodeStudy(root: HTMLElement, ko: boolean) {
     editor.disabled = false;
     editor.value = drafts.get(problem.id) ?? problem.starter_code;
     $<HTMLButtonElement>('[data-study-action="draw"]').firstChild!.textContent = s('Draw another question ', '다른 문제 뽑기 ');
-    updatePool();
+    const remaining = updatePool();
     $<HTMLButtonElement>('[data-study-action="previous"]').disabled = position <= 0;
     $<HTMLButtonElement>('[data-study-action="next"]').disabled = position >= drawn.length - 1;
     $('.study-position').textContent = `${position + 1} / ${drawn.length}`;
-    status(s(`Drawn: ${problem.title}. ${difficulty}.`, `뽑은 문제: ${problem.title}. ${difficulty}.`));
+    const poolMessage = remaining === 0 ? ` ${$('.study-status').textContent}` : '';
+    status(s(`Drawn: ${problem.title}. ${difficulty}.`, `뽑은 문제: ${problem.title}. ${difficulty}.`) + poolMessage);
   }
   function draw() {
     const problem = pickProblem(bank, filters(), excluded);
