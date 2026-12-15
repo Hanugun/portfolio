@@ -65,7 +65,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   function stopVoice() { if('speechSynthesis' in window) speechSynthesis.cancel(); }
   function voice() {
     stopVoice();
-    if('speechSynthesis' in window) { const text=narration().slice(Math.min(2,Math.floor(guideTime/4))).join(' '); const u=new SpeechSynthesisUtterance(text);u.lang=guideLang==='ko'?'ko-KR':'en-US';u.rate=.85;speechSynthesis.speak(u); }
+    if('speechSynthesis' in window) { const text=narration()[Math.min(2,Math.floor(guideTime/4))]; const u=new SpeechSynthesisUtterance(text);u.lang=guideLang==='ko'?'ko-KR':'en-US';u.rate=1.05;speechSynthesis.speak(u); }
   }
   function pause() { guidePlaying=false; filmPlaying=false; slideshow=false; stopVoice(); window.clearInterval(timer);timer=0; }
   function clock() {
@@ -73,7 +73,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     lastTick=performance.now(); timer=window.setInterval(()=>{
       if(!root.getClientRects().length || document.hidden) { pause();return; }
       const now=performance.now(), delta=(now-lastTick)/1000; lastTick=now;
-      if(guidePlaying) {guideTime=Math.min(12,guideTime+delta);if(guideTime>=12){guidePlaying=false;stopVoice();render();}}
+      if(guidePlaying) {const previous=Math.floor(guideTime/4);guideTime=Math.min(12,guideTime+delta);if(guideTime>=12){guidePlaying=false;stopVoice();render();}else if(Math.floor(guideTime/4)!==previous)voice();}
       if(slideshow&&tvOn) {slideTime+=delta;if(slideTime>=3){tvIndex=(tvIndex+1)%3;slideTime=0;}}
       if(filmPlaying) {filmTime+=delta;const duration=cuts.reduce((n,c)=>n+c.seconds,0);if(filmTime>=duration){filmTime=duration;filmPlaying=false;render();}}
       paint();
