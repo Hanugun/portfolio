@@ -163,6 +163,8 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   $('close-decisions').addEventListener('click',closeDecisions);
   document.addEventListener('keydown',event=>{
     if(event.key==='Escape'&&decisions.open&&root.getClientRects().length){
+      const focusedDialog=document.activeElement?.closest('dialog');
+      if(focusedDialog&&focusedDialog!==root.closest('dialog')) return;
       event.preventDefault();event.stopImmediatePropagation();closeDecisions();
     }
   },true);
