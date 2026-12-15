@@ -103,9 +103,11 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
 
   function render() {
     if(active==='bio')return;
-    const focused=(document.activeElement as HTMLElement)?.closest<HTMLElement>('[data-demo]');
-    const focusAction=focused?.dataset.demo;
-    const focusInput=(document.activeElement as HTMLElement)?.dataset.input;
+    // Restore only nodes we replace. Persistent chrome (especially Start over)
+    // must keep its own focus rather than falling through to a different action.
+    const activeControl=controls.contains(document.activeElement)?document.activeElement as HTMLElement:null;
+    const focusAction=activeControl?.closest<HTMLElement>('[data-demo]')?.dataset.demo;
+    const focusInput=activeControl?.dataset.input;
     $('lab-title').textContent=meta[active][0];$('lab-mission').textContent=meta[active][1];$('lab-ownership').textContent=meta[active][2];
     $('lab-result-title').textContent=messages[active][0];$('lab-result-detail').textContent=messages[active][1];
     $('screen-description').textContent=`${meta[active][0]} ${messages[active].join(' ')}`;
