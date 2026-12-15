@@ -113,9 +113,9 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJE
             <div class="presence-identity"><img src={portraitImg.src} width="40" height="40" alt="" /><h1><a class="presence-name" href={projects.bio.url} data-project="bio">{f.name}<span aria-hidden="true">↗</span></a></h1></div>
             <div class="seoul-clock"><span>{f.seoul}</span><time id="seoul-time" datetime={new Date().toISOString()} aria-label={f.seoulTime}>UTC+9</time></div>
           </div>
-          <p class="presence-role">{lang === 'ko' ? '백엔드 엔지니어 · 대한민국 서울' : 'Backend engineer · Seoul, South Korea'}</p>
-          <p class="entry-intro">{lang === 'ko' ? '인터넷이 끊겨도 이어지는 판매부터, 작품을 설명하는 AI 가이드까지. 실제로 쓰이는 제품의 백엔드를 만듭니다.' : 'I build the backends behind working products: offline retail, museum audio guides and connected screens.'}</p>
-          <p class="entry-proof">{lang === 'ko' ? '최근 작업: 타슈켄트 의류 도매 매장 두 곳에서 매일 사용하는 Orta.' : 'Most recently: Orta, used daily by two wholesale clothing shops in Tashkent.'}</p>
+          <p class="presence-role">{lang === 'ko' ? '백엔드 · 프로덕트 엔지니어 / 서울' : 'Backend & product engineer · Seoul'}</p>
+          <p class="entry-intro">{lang === 'ko' ? '판매·재고 시스템, 미술관 오디오 가이드와 연결된 디스플레이. 실제로 쓰이는 제품을 만듭니다.' : 'I build offline retail systems, museum audio guides and connected screens.'}</p>
+          <p class="entry-proof">{lang === 'ko' ? 'Orta는 타슈켄트 의류 도매 매장 두 곳에서 매일 쓰이고 있습니다.' : 'Orta now runs daily in two Tashkent wholesale clothing shops.'}</p>
           <p class="presence-stack">TypeScript / Node.js · Java / Spring Boot · PostgreSQL</p>
           <nav class="entry-actions" aria-label={lang === 'ko' ? '추천 프로젝트부터 보기' : 'Start exploring the work'}>
             <a class="entry-primary" href={lang === 'ko' ? '/ko/work/orta/' : '/work/orta/'} data-project="orta">{lang === 'ko' ? 'Orta부터 살펴보기' : 'Start with Orta'} <span aria-hidden="true">→</span></a>

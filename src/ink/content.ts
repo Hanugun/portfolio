@@ -207,7 +207,7 @@ const en = {
   contact: {
     heading: 'Contact',
     // NEW
-    line: 'Open to backend engineering roles. F‑4 visa, no sponsorship required.',
+    line: 'Open to backend or product engineering roles. F‑4 visa, no sponsorship required.',
     linkedin: 'LinkedIn',
     resume: 'Résumé (PDF)',
   },
@@ -386,7 +386,7 @@ const ko: typeof en = {
   contact: {
     heading: '연락처',
     // NEW
-    line: '백엔드 엔지니어 포지션을 찾고 있습니다. F‑4 비자, 별도 비자 스폰서십 불필요.',
+    line: '백엔드·프로덕트 엔지니어 포지션을 찾고 있습니다. F‑4 비자, 별도 비자 스폰서십 불필요.',
     linkedin: 'LinkedIn',
     resume: '이력서 (PDF)',
   },
