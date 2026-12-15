@@ -59,9 +59,8 @@ export async function openProject(key: string, updateHistory = true, returnFocus
   if (key === 'bio' || ['orta','art','curizm','patron','mindsight','code','codehelper','film','history-of-esports','work'].includes(key)) {
     await openDesk(key === 'bio' ? 'bio' : deskKey(key), updateHistory, returnFocus);
     if (section) {
-      const panel=desk.querySelector<HTMLElement>('.inspection-bio')!;
       const heading=desk.querySelector<HTMLElement>(`#about-${section}`);
-      if(heading) panel.scrollTop=heading.offsetTop-panel.offsetTop;
+      heading?.scrollIntoView({block:'start'});
       if(updateHistory) history.replaceState(null,'',`#${section}`);
     }
   }
