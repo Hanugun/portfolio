@@ -21,8 +21,8 @@ export function createRoomCamera(root:HTMLElement) {
   const matrix=(m:DOMMatrix)=>`matrix(${m.a},${m.b},${m.c},${m.d},${m.e},${m.f})`;
   function destination() {
     const b=objectFrames[key], w=root.clientWidth, h=root.clientHeight;
-    const shortPortrait=h<550&&w<550;
-    const top=shortPortrait?125:h<550?85:w<701?150:210, bottom=shortPortrait?h-230:h<550?145:w<701?Math.max(470,h*.58):230;
+    const shortPortrait=w<701&&h<=700&&h>w;
+    const top=shortPortrait?145:h<550?85:w<701?150:210, bottom=shortPortrait?h-265:h<550?145:w<701?Math.max(470,h*.58):230;
     const stageHeight=Math.max(100,h-top-bottom), centerY=(top+h-bottom)/2;
     const scale=Math.min(w*(w<701?.82:w<1001?.32:.42)/b.width,stageHeight/b.height);
     return `matrix(${scale},0,0,${scale},${w/2-(b.x+b.width/2)*scale},${centerY-(b.y+b.height/2)*scale})`;

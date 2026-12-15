@@ -55,3 +55,20 @@
   .inspection-title{position:static;transform:none;margin:13px auto 0;max-width:90%;padding:6px 12px}.inspection-title h2{font-size:23px}.inspection-title #inspection-location{display:none}
   .inspection-story{top:245px;bottom:135px;width:auto;left:12px;right:12px;min-width:0}.story-tab{display:none}.story-reading h3{font-size:18px}.story-pagination{padding:3px 8px}.inspection-journal{top:112px;left:12px;right:auto;width:86px}.inspection-bio{top:245px;bottom:85px;left:12px;right:12px;width:auto;min-width:0}
 }
+/* A short phone cannot fit a product, a readable story and every control in
+   one fixed viewport. Let the inspection scroll instead of shrinking the text. */
+@media(max-width:700px) and (max-height:700px) and (orientation:portrait){
+  .room-inspection{overflow-y:auto;overflow-x:clip;overscroll-behavior:contain}
+  .room-inspection .inspection-artwork{position:fixed}
+  .inspection-heading{position:fixed;inset:12px 14px auto}
+  .room-inspection>.desk-utilities{position:fixed;top:12px;right:14px}
+  .inspection-title{position:static;transform:none;margin:12px auto 0;max-width:90%;padding:6px 12px;min-width:0}
+  .inspection-title h2{font-size:23px;margin:3px 0}.inspection-title>p:first-child,.inspection-title #inspection-location{display:none}
+  .inspection-story{position:relative;inset:auto;width:auto;height:340px;margin:285px 12px 0;min-width:0}
+  .story-tab{display:flex}.story-reading{padding:14px 17px}.story-reading h3{font-size:21px}.story-pagination{padding:7px 10px}
+  .inspection-journal{position:relative;inset:auto;width:auto;margin:12px;display:flex;align-items:center;gap:10px}
+  .inspection-journal .journal-cover{width:auto}.inspection-journal .journal-open{display:inline}.inspection-journal .decision-folder{margin-left:auto}
+  .inspection-console{position:relative;inset:auto;margin:12px;gap:8px}
+  .inspection-bio{position:relative;inset:auto;width:auto;min-width:0;height:380px;margin:285px 12px 16px;padding:20px 22px}
+  .inspection-bio h4{scroll-margin-top:12px}
+}
