@@ -1,6 +1,6 @@
 ---
 import type { Lang } from '../ink/content';
-import { deskMarkup } from './desk-markup';
+import RoomInspection from './RoomInspection.astro';
 import { deskKeys, deskPath, type DeskKey } from './desk-copy';
 import Orta from '../ink/Orta.astro';
 import CodeHelper from '../ink/CodeHelper.astro';
@@ -8,15 +8,15 @@ import Film from '../ink/Studio.astro';
 import PatternTable from '../ink/PatternTable.astro';
 import VsyaKorea from '../ink/VsyaKorea.astro';
 import { productFor, productKeys } from './products';
-import './desk-base.css';
 import './desk.css';
+import './timber-palette.css';
+import './room-inspection.css';
 interface Props { lang: Lang; initial?: DeskKey; embedded?: boolean; notes?: string }
 const { lang, initial = 'orta', embedded = false, notes } = Astro.props;
 const ko = lang === 'ko';
-let markup = deskMarkup.replace(/<button class="tray-item" data-desk-project="([^"]+)"([^>]*)>/g, (_, key, attrs) => `<a class="tray-item" href="${deskPath(key, lang)}" data-desk-project="${key}"${attrs}>`).replace(/(<span class="name">[^<]+<\/span>)<\/button>/g, '$1</a>');
 ---
-<div class="desk-experience" data-lang={lang} data-initial={initial} data-embedded={embedded} data-initial-notes={notes}>
-  <div class="desk-canvas" set:html={markup} />
+<div class="desk-experience room-inspection" data-lang={lang} data-initial={initial} data-embedded={embedded} data-initial-notes={notes}>
+  <RoomInspection lang={lang} initial={initial}/>
   <nav class="desk-utilities" aria-label={ko ? '작업실 탐색' : 'Workbench navigation'}>
     <a class="desk-language" href={deskPath(initial, ko ? 'en' : 'ko')} lang={ko ? 'en' : 'ko'}>{ko ? 'EN' : 'KO'}</a>
     <a href={ko ? '/ko/#bio' : '/#bio'}>{ko ? '소개' : 'About me'}</a>

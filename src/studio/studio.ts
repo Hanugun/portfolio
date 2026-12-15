@@ -3,6 +3,7 @@ export {};
 import './desk';
 import { deskKey, roomKey, type DeskKey } from './desk-copy';
 import { openRecruiter } from './recruiter';
+import { cameraFor } from './room-camera';
 const world = document.querySelector<HTMLElement>('#world')!;
 const dialog = document.querySelector<HTMLDialogElement>('#drawer')!;
 const content = document.querySelector<HTMLElement>('#drawer-content')!;
@@ -22,7 +23,6 @@ let paused = false;
 let pointerFrame = 0;
 const deskPortal = document.querySelector<HTMLDialogElement>('#desk-portal')!;
 const desk = deskPortal.querySelector<HTMLElement>('.desk-experience')!;
-let cameraAnimation: Animation | undefined;
 
 async function openDesk(key: DeskKey, updateHistory: boolean, returnFocus?: HTMLElement | SVGElement, instant = false) {
   const token = ++transition;
@@ -35,18 +35,9 @@ async function openDesk(key: DeskKey, updateHistory: boolean, returnFocus?: HTML
   desk.dispatchEvent(new CustomEvent('desk:open', { detail:{key} }));
   if (updateHistory) history.replaceState(null, '', `#${roomKey(key)}`);
   if (wasOpen) return;
-  const object = world.querySelector(`[data-project="${roomKey(key)}"].object`);
-  const bounds = object?.getBoundingClientRect();
-  const room = world.getBoundingClientRect();
-  const origin = bounds ? `${bounds.left + bounds.width / 2 - room.left}px ${bounds.top + bounds.height / 2 - room.top}px` : '50% 65%';
-  world.style.transformOrigin = origin;
   deskPortal.showModal();
   document.body.style.overflow = 'hidden';
-  cameraAnimation?.cancel();
-  if (!reduced.matches && !instant) {
-    cameraAnimation = world.animate([{ transform:'scale(1)', filter:'blur(0)' }, { transform:'scale(2.7)', filter:'blur(3px)' }], { duration:850, easing:'cubic-bezier(.22,.7,.18,1)', fill:'forwards' });
-    await animate(deskPortal, [{ opacity:0, transform:'scale(.72)', filter:'blur(4px)' }, { opacity:1, transform:'scale(1)', filter:'blur(0)' }], 850);
-  }
+  await cameraFor(desk).enter(world.querySelector<SVGSVGElement>('#room')!,instant);
   if (token === transition) desk.querySelector<HTMLButtonElement>('#step-back')!.focus({ preventScroll:true });
 }
 
@@ -54,13 +45,9 @@ async function closeDesk(updateHistory = true) {
   if (!deskPortal.open) return;
   const token = ++transition;
   if (desk.querySelector('dialog[open]')) return;
-  if (!reduced.matches) {
-    cameraAnimation?.cancel();
-    cameraAnimation = world.animate([{ transform:'scale(2.7)', filter:'blur(3px)' }, { transform:'scale(1)', filter:'blur(0)' }], { duration:650, easing:'cubic-bezier(.22,.7,.18,1)', fill:'forwards' });
-    await animate(deskPortal, [{ opacity:1, transform:'scale(1)' }, { opacity:0, transform:'scale(.72)' }], 650);
-  }
+  await cameraFor(desk).exit(world.querySelector<SVGSVGElement>('#room')!);
   if (token !== transition) return;
-  deskPortal.close(); cameraAnimation?.cancel(); document.body.style.overflow = '';
+  deskPortal.close(); document.body.style.overflow = '';
   active = null; reflectSelection();
   if (updateHistory) history.replaceState(null, '', location.pathname + location.search);
   if (previousFocus?.isConnected) previousFocus.focus({ preventScroll:true });
@@ -83,7 +70,7 @@ export async function openProject(key: string, updateHistory = true, returnFocus
     if (['orta','art','curizm','patron','mindsight','code','codehelper','film','history-of-esports','work'].includes(key)) await openDesk(deskKey(key), updateHistory, returnFocus);
     return;
   }
-  if (deskPortal.open) { deskPortal.close(); cameraAnimation?.cancel(); document.body.style.overflow = ''; }
+  if (deskPortal.open) { deskPortal.close(); document.body.style.overflow = ''; }
   const section = key in aliases ? key : null;
   key = aliases[key] ?? key;
   const template = templates.get(key);

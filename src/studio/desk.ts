@@ -2,6 +2,7 @@ import { deskAssets } from './desk-markup';
 import { startNoteReplays } from './notes-replay';
 import { deskKey, deskKeys, deskPath, projectsForDesk, roomKey, type DeskKey } from './desk-copy';
 import type { Lang } from '../ink/content';
+import { createRoomCamera } from './room-camera';
 
 // This is an explicitly local demonstration, never a live product connection.
 // A sale is appended once by command ID; reconnecting only acknowledges IDs.
@@ -39,12 +40,7 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
     catch { return false; }
   }
   window.addEventListener('storage', event => { if (event.key === storageKey) { mergeSaved(); renderLedger(); } });
-  function fit() {
-    const scale = Math.min(root.clientWidth / 1440, root.clientHeight / 960);
-    $('desk').style.setProperty('--scale', String(scale));
-  }
-  new ResizeObserver(fit).observe(root);
-  fit();
+  const camera = createRoomCamera(root);
   function toast(title: string, description: string) {
     $('toast-title').textContent = title;
     $('toast-description').textContent = description;
@@ -131,13 +127,16 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
     all('[data-desk-project]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.deskProject === key)); if (b.dataset.deskProject === key) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
     for (const [id, value] of Object.entries({ 'project-number':`${p.n} / 06`, 'mat-label':`${p.n} / ${p.label}`, 'project-org':p.org, 'project-name':p.name, 'project-role':p.role, 'device-caption':p.caption, 'note-rear':p.rear, 'detail-rear':p.detailRear, 'annotation-small':p.small, 'receipt-brand':p.name })) $(id).textContent = value;
     for (const [id, value] of Object.entries({ 'note-front':p.front,'detail-front':p.detail,'annotation-text':p.annotation,'receipt-context':p.receipt ?? '' })) $(id).innerHTML = value;
-    $('project-name').style.fontSize = key === 'film' ? '29px' : '39px';
+    const locations: Record<DeskKey,[string,string]> = {orta:['On the desk · the shop phone','책상 위 · 매장의 휴대폰'],curizm:['On the wall · the audio-guide frame','벽 위 · 오디오 가이드 액자'],patron:['On the wall · the gallery display','벽 위 · 갤러리 디스플레이'],mindsight:['On the desk · a quiet check-in','책상 위 · 잠깐의 감정 기록'],codehelper:['At the desk · the local workstation','책상 앞 · 로컬 워크스테이션'],film:['On the shelf · the documentary','선반 위 · 다큐멘터리']};
+    $('inspection-location').textContent = say(...locations[key]);
+    root.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(el=>el.open=false);
     ['note-one','note-two'].forEach(id => { $(id).classList.remove('flipped'); $(id).setAttribute('aria-pressed','false'); });
     $('connect').hidden = key !== 'orta'; $('retry').hidden = key !== 'orta'; $('retry-result').hidden = key !== 'orta';
     $('receipt').classList.toggle('context', key !== 'orta');
     $('receipt-sub').innerHTML = key === 'orta' ? say('TASHKENT · FIELD NOTES<br>DEMO REGISTER / NO. 01','타슈켄트 · 현장 노트<br>데모 장부 / NO. 01') : say(`LEO’S BUILD NOTES<br>PROJECT / NO. ${p.n}`, `LEO의 개발 노트<br>프로젝트 / NO. ${p.n}`);
     $('signal-sticker').innerHTML = `<strong>${say('TAKE A LOOK.','살펴보세요.')}</strong>${say('Made to be used.','직접 사용해 보세요.')}`;
     $('toast').classList.remove('show'); renderLedger();
+    camera.select(key);
     root.querySelector<HTMLAnchorElement>('.desk-language')!.href = deskPath(key, ko ? 'en' : 'ko');
     if (updateHistory) {
       if (embedded) history.replaceState(null, '', `#${roomKey(key)}`);
@@ -161,7 +160,7 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   });
   if (!embedded) window.addEventListener('popstate', () => { if (notes.open) notes.close(); selectProject(deskKey(location.pathname.split('/').filter(Boolean).at(-1) ?? 'orta')); });
   // Real supplied screenshots are browsable; no cloud service is impersonated.
-  function showOrta(screen: string) { $('orta-screen').setAttribute('src', deskAssets[`orta-${screen}`]); $('object-orta').dataset.screen = screen; $('orta-screen').setAttribute('alt', say(`Original Orta ${screen} product screen`, `실제 Orta ${screen} 제품 화면`)); }
+  function showOrta(screen: string) { $('orta-screen').setAttribute('src', deskAssets[`orta-${screen}`]); $('object-orta').dataset.screen = screen; $('orta-screen').setAttribute('alt', say(`Original Orta ${screen} product screen`, `실제 Orta ${screen} 제품 화면`)); all('[data-orta]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.orta===screen))); }
   all('[data-orta]').forEach(b => b.addEventListener('click', () => showOrta(b.dataset.orta!)));
   const curizm = ['curizm-player','curizm-subtitles','curizm-curi'];
   all('[data-curizm]').forEach(b => b.addEventListener('click', () => { $('curizm-screen').setAttribute('src', deskAssets[curizm[Number(b.dataset.curizm)]]); all('[data-curizm]').forEach(other => other.setAttribute('aria-pressed', String(b === other))); }));
@@ -170,7 +169,7 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   $('tv-prev').addEventListener('click', () => patron(tvIndex - 1)); $('tv-next').addEventListener('click', () => patron(tvIndex + 1)); $('tv-home').addEventListener('click', () => patron(0));
   $('tv-power').addEventListener('click', () => { tvOn = !tvOn; $('patron-screen').style.opacity = tvOn ? '1' : '0'; $('tv-power').setAttribute('aria-pressed', String(tvOn)); });
   const mind = ['mind-mood','mind-chat','mind-insight'];
-  all('[data-mind]').forEach(b => b.addEventListener('click', () => $('mind-screen').setAttribute('src', deskAssets[mind[Number(b.dataset.mind)]])));
+  all('[data-mind]').forEach(b => b.addEventListener('click', () => { $('mind-screen').setAttribute('src', deskAssets[mind[Number(b.dataset.mind)]]); all('[data-mind]').forEach(other=>other.setAttribute('aria-pressed',String(b===other))); }));
   $('run-tests').addEventListener('click', () => { $('terminal-result').classList.add('visible'); $('terminal-result').textContent = say('✓ 3 / 3 illustrative checks passed. Demo output; no code executed.', '✓ 예시 검사 3 / 3 통과. 데모 출력이며 실제 코드 실행은 아닙니다.'); });
   let stage = 0;
   const stages = ko ? ['리서치','대본','내레이션','편집','사람의 검토'] : ['RESEARCH','SCRIPT','NARRATION','EDIT','HUMAN REVIEW'];
@@ -179,9 +178,6 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   if (ko) {
     const labels: Record<string,string> = { 'back-text':'작업실로 돌아가기', 'note-tag':'설계 결정 № 01','detail-tag':'실제 현장에서','retry':'↻ 마지막 판매 요청 재전송' };
     Object.entries(labels).forEach(([id,text]) => $(id).textContent = text);
-    root.querySelector('.tray-label')!.textContent = '제가 만든 것들. 하나 골라 보세요. ↓';
-    all('.receipt-foot').at(-1)!.textContent = '집어 들고 자세히 읽기 ↗';
-    root.querySelector('.receipt-title')!.textContent = '추가 전용 장부';
     $('receipt-stamp').textContent = '덮어쓰지 않는 기록';
     $('receipt').setAttribute('aria-label','전체 엔지니어링 현장 노트 읽기');
     $('note-one').setAttribute('aria-label','설계 결정 노트 뒤집기'); $('note-two').setAttribute('aria-label','프로젝트 상세 노트 뒤집기');
