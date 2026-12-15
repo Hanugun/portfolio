@@ -70,6 +70,7 @@
 .desk-experience .notes-content .shots{display:grid;gap:38px}
 .desk-experience .notes-content .shot{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:24px;align-items:start}
 .desk-experience .notes-content .shot .shot-img{order:0}
+.desk-experience .notes-content .shot-img{width:100%}
 .desk-experience .notes-content .shot-img::before{display:none}
 .desk-experience .notes-content .shot figcaption{margin:0}
 .desk-experience .notes-content .shot-img img{width:100%;height:auto}
