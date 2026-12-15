@@ -52,7 +52,7 @@ export const workflows: Record<DeskKey, Workflow> = {
   orta: {
     title: ['A shop, through the seller’s eyes.', '판매자의 눈으로 보는 매장.'],
     mission: ['Build the captured order from an empty sale to partial payment. Then inspect the day’s report, a separate customer ledger and incoming stock.', '빈 주문에서 부분 결제까지 실제 캡처 순서로 따라가 보세요. 이어서 당일 보고서·별도 고객 장부와 입고 화면을 살펴볼 수 있습니다.'],
-    ownership: ['Sole product engineer: offline sales, inventory, customer debt and append-only accounting.', '단독 제품 엔지니어로 오프라인 판매·재고·고객 부채와 추가 전용 회계를 개발했습니다.'],
+    ownership: ['Built offline sales, inventory, customer debt and append-only accounting.', '오프라인 판매·재고·고객 부채와 추가 전용 회계를 개발했습니다.'],
     source: ['Original phone-only demo captures. Names and phone numbers are redacted; amounts and controls are unchanged. This walkthrough does not execute sales.', '휴대폰 전용 데모의 원본 캡처입니다. 이름과 전화번호만 가렸으며 금액과 제어 요소는 원본 그대로입니다. 실제 판매를 실행하지는 않습니다.'],
     steps: [
       {id:'sale',label:['Start an empty sale','빈 주문에서 시작'],title:['A sale starts with the customer.','판매의 시작은 고객부터.'],caption:['The recorded sale starts in wholesale mode, with a customer selected, no existing debt and no products yet.', '기록된 주문은 도매 모드에서 시작합니다. 고객은 선택되어 있고 기존 부채와 상품은 아직 없습니다.'],why:['Customer, sale type and balance stay visible before adding stock or taking payment.', '상품을 넣거나 결제하기 전에 고객·판매 유형과 잔액을 확인할 수 있습니다.'],capture:orta('sale-0-empty',['Original empty wholesale sale; identifying customer fields redacted.', '고객 식별 정보를 가린 원본 빈 도매 주문.']),next:'picker',hotspot:[6,25,88,45],advance:[11,75,61,8]},

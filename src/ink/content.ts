@@ -86,9 +86,9 @@ const en = {
     curizm: {
       name: 'Curizm',
       kind: 'Multi-tenant art platform',
-      meta: 'Full-stack engineer at Mesis, December 2024 to October 2025. The only engineer in a four-person startup.',
+      meta: 'Full-stack engineer at Mesis, December 2024 to October 2025.',
       body: [
-        'An art platform with about 300 artists and 3,000 artworks. I owned the backend and infrastructure: the data model, APIs, authentication and role-based access.',
+        'An art platform with about 300 artists and 3,000 artworks. I built the data model, APIs, authentication and role-based access, and managed AWS infrastructure with Terraform.',
         'An admin starts an AI pipeline for an artwork. OpenAI writes a Korean description from the image, title and artist name, CLOVA narrates it, and OpenAI turns the audio into subtitles. Admins can review and edit the result.',
       ],
       stack: 'NestJS, Prisma, PostgreSQL, OpenAI, CLOVA, Toss Payments, AWS (RDS, S3, CloudFront), Terraform',
@@ -99,7 +99,7 @@ const en = {
         'Diagram of the Curizm pipeline: an artwork image, title and artist name become a Korean description, then narration, then subtitles, which an admin reviews and edits.',
     },
     nodamen: {
-      meta: 'Software engineer at Nodamen, July 2021 to August 2024. The only backend engineer, working with three frontend engineers and two designers.',
+      meta: 'Software engineer at Nodamen, July 2021 to August 2024.',
       patron: {
         name: 'Patron',
         kind: 'Digital art on display screens',
@@ -135,7 +135,7 @@ const en = {
         when: 'Mar 2026 to now',
         where: 'Orta',
         role: 'Product engineer',
-        note: 'Independent product development. In use in Tashkent, Uzbekistan.',
+        note: 'Shipped an offline-first Android app and PWA in three weeks, replacing paper records at two wholesale shops. Built offline sync, an append-only accounting ledger and signed OTA updates with rollback.',
       },
       {
         id: 'mesis',
@@ -143,7 +143,7 @@ const en = {
         when: 'Dec 2024 to Oct 2025',
         where: 'Mesis Inc., Seoul',
         role: 'Full-stack engineer',
-        note: 'The only engineer in a four-person startup. Built Curizm.',
+        note: 'Built Curizm’s data models, APIs, authentication and role-based access for about 300 artists and 3,000 artworks. Developed AI descriptions, narration and subtitles, integrated Toss Payments, and managed AWS infrastructure with Terraform.',
       },
       {
         id: 'nodamen',
@@ -151,7 +151,7 @@ const en = {
         when: 'Jul 2021 to Aug 2024',
         where: 'Nodamen, Seoul',
         role: 'Software engineer',
-        note: 'The only backend engineer, with three frontend engineers and two designers. Built Patron and Mindsight.',
+        note: 'Designed schemas, APIs and admin tools for Patron and Mindsight. Built real-time display playback control, Stripe subscriptions and payments, and an AI chat assistant with per-user quotas and moderation.',
       },
       {
         id: 'vectorsis',
@@ -265,9 +265,9 @@ const ko: typeof en = {
     curizm: {
       name: 'Curizm',
       kind: '멀티테넌트 아트 플랫폼',
-      meta: 'Mesis의 Full-Stack Engineer, 2024년 12월부터 2025년 10월. 4인 스타트업의 유일한 엔지니어.',
+      meta: 'Mesis의 Full-Stack Engineer, 2024년 12월부터 2025년 10월.',
       body: [
-        '작가 약 300명, 작품 3,000점 규모의 아트 플랫폼입니다. 백엔드와 인프라를 전담해 데이터 모델, API, 인증 및 역할 기반 접근 제어를 구축했습니다.',
+        '작가 약 300명, 작품 3,000점 규모의 아트 플랫폼입니다. 데이터 모델, API, 인증 및 역할 기반 접근 제어를 구축하고 Terraform으로 AWS 인프라를 관리했습니다.',
         '관리자가 작품별로 AI 파이프라인을 실행합니다. OpenAI가 작품 이미지, 제목, 작가명으로 한국어 작품 설명을 생성하고, CLOVA가 내레이션 음성을 만들고, OpenAI가 음성을 VTT 자막으로 변환합니다. 생성된 콘텐츠는 관리자가 검수·편집할 수 있습니다.',
       ],
       stack: 'NestJS, Prisma, PostgreSQL, OpenAI, CLOVA, 토스페이먼츠, AWS (RDS, S3, CloudFront), Terraform',
@@ -278,7 +278,7 @@ const ko: typeof en = {
         'Curizm 파이프라인 도식: 작품 이미지, 제목, 작가명이 한국어 작품 설명, 내레이션, 자막으로 이어지고, 관리자가 검수·편집합니다.',
     },
     nodamen: {
-      meta: 'Nodamen의 Software Engineer, 2021년 7월부터 2024년 8월. 유일한 백엔드 엔지니어로 프론트엔드 엔지니어 3명, 디자이너 2명과 협업.',
+      meta: 'Nodamen의 Software Engineer, 2021년 7월부터 2024년 8월.',
       patron: {
         name: 'Patron',
         kind: '디스플레이 화면으로 보는 디지털 아트',
@@ -314,7 +314,7 @@ const ko: typeof en = {
         when: '2026.03 - 현재',
         where: 'Orta',
         role: 'Product Engineer',
-        note: '개인 제품 개발. 우즈베키스탄 타슈켄트에서 운영 중.',
+        note: '오프라인 우선 Android 앱과 PWA를 3주 만에 출시해 의류 도매 매장 두 곳의 종이 장부를 대체했습니다. 오프라인 동기화, 추가 전용 회계 원장, 롤백 가능한 서명된 OTA 업데이트를 구축했습니다.',
       },
       {
         id: 'mesis',
@@ -322,7 +322,7 @@ const ko: typeof en = {
         when: '2024.12 - 2025.10',
         where: 'Mesis Inc., 서울',
         role: 'Full-Stack Engineer',
-        note: '4인 스타트업의 유일한 엔지니어. Curizm 개발.',
+        note: '작가 약 300명, 작품 3,000점 규모의 Curizm에서 데이터 모델, API, 인증 및 역할 기반 접근 제어를 구축했습니다. AI 작품 설명·내레이션·자막과 토스페이먼츠 결제를 구현하고 Terraform으로 AWS 인프라를 관리했습니다.',
       },
       {
         id: 'nodamen',
@@ -330,7 +330,7 @@ const ko: typeof en = {
         when: '2021.07 - 2024.08',
         where: 'Nodamen, 서울',
         role: 'Software Engineer',
-        note: '유일한 백엔드 엔지니어로 프론트엔드 엔지니어 3명, 디자이너 2명과 협업. Patron, Mindsight 개발.',
+        note: 'Patron과 Mindsight의 스키마, API, 관리자 도구를 설계했습니다. 디스플레이 실시간 재생 제어, Stripe 구독·결제, 사용자별 사용량 제한과 유해 콘텐츠 필터를 갖춘 AI 채팅 어시스턴트를 개발했습니다.',
       },
       {
         id: 'vectorsis',
