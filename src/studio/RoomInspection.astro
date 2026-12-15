@@ -18,20 +18,28 @@ const say=(en:string,kr:string)=>ko?kr:en;
 <!-- Original captures, never redrawn product UI. The separate layer lets the
      visitor follow source-screen hotspots without making the room interactive. -->
 <div id="product-output" class="product-surface" role="region" tabindex="-1" aria-label={say('Original product screen','원본 제품 화면')}></div>
+<div class="journey-cue inspection-chrome"></div>
 <aside class="project-lab inspection-chrome" aria-labelledby="lab-title">
-  <div class="lab-eyebrow"><span>{say('FOLLOW THE WORKFLOW','제품의 흐름')} <i></i></span><button data-workflow="restart">↶ {say('Start again','처음부터')}</button></div>
+  <div class="lab-eyebrow"><span>{say('PICK A TASK · TRY THE PRODUCT','할 일을 고르고 · 제품 체험')} <i></i></span><button data-workflow="restart">↶ {say('Reset','초기화')}</button></div>
+  <div id="journey-choices" class="journey-choices" role="group" aria-label={say('Choose a product task','제품 체험 선택')}></div>
   <h3 id="lab-title"></h3>
-  <p id="lab-mission"></p>
-  <p class="lab-ownership"><span>{say('MY PART','제가 한 일')}</span><b id="lab-ownership"></b></p>
-  <p class="lab-evidence" id="lab-evidence"></p>
+  <ol id="journey-progress" class="journey-progress" aria-label={say('Task progress','체험 진행 상황')}></ol>
   <div class="lab-result" role="status" aria-live="polite" aria-atomic="true"><small id="lab-step"></small><strong id="lab-result-title"></strong><p id="lab-result-detail"></p></div>
   <div class="lab-controls"></div>
+</aside>
+<aside class="journey-engineering inspection-chrome" aria-labelledby="journey-built-title">
+  <div class="lab-eyebrow"><span>{say('BEHIND THE EXPERIENCE','이 경험을 만든 일')}</span><span aria-hidden="true">↙</span></div>
+  <h3 id="journey-built-title">{say('What I built','제가 만든 것')}</h3>
+  <ol id="journey-pipeline" class="journey-pipeline" aria-label={say('Implementation flow · portfolio explanation','구현 흐름 · 포트폴리오 설명')}></ol>
+  <p id="journey-built"></p>
+  <div id="journey-companion"></div>
+  <details class="journey-overview"><summary>{say('The product & my contribution','제품 소개와 담당한 일')}</summary><p id="lab-mission"></p><p class="lab-ownership"><b id="lab-ownership"></b></p><p class="lab-evidence" id="lab-evidence"></p></details>
   <details class="lab-notes"><summary>{say('Design decisions & trade-offs','설계 결정과 트레이드오프')} ↗</summary><div class="decision-cards">
     <button id="note-one" class="decision-page" aria-pressed="false"><small>{say('THE DECISION','설계 결정')}</small><span class="front" id="note-front"></span><span class="rear" id="note-rear"></span><em class="corner">{say('↶ Flip','↶ 뒤집기')}</em></button>
     <button id="note-two" class="decision-page" aria-pressed="false"><small>{say('IN PRACTICE','실제 현장에서')}</small><span class="front" id="detail-front"></span><span class="rear" id="detail-rear"></span><em class="corner">{say('↶ Flip','↶ 뒤집기')}</em></button>
   </div></details>
   <button class="lab-source" data-open-field-notes>{say('Complete engineering field notes','전체 엔지니어링 현장 노트')} ↗</button>
-  <details class="lab-provenance"><summary>{say('About the original sources','원본 자료 안내')}</summary><p class="lab-disclosure" id="workflow-source"></p></details>
+  <details class="lab-provenance"><summary>{say('Original screens & source archive','원본 화면과 자료 모음')}</summary><p class="lab-disclosure" id="workflow-source"></p><div id="journey-archive"></div></details>
 </aside>
 <dialog class="source-viewer" aria-labelledby="source-viewer-title">
   <header><div><small>{say('THE CAPTURE, UP CLOSE','캡처 화면, 더 가까이')}</small><h3 id="source-viewer-title"></h3></div><button data-workflow="close">{say('Put back','내려놓기')} <kbd>ESC</kbd></button></header>
