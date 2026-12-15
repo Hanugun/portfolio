@@ -92,7 +92,7 @@
 }
 @media(max-width:1099px),(max-height:600px){
  .room-inspection{overflow-y:auto;overflow-x:clip;overscroll-behavior:contain}
- .room-inspection .inspection-artwork{height:100dvh;bottom:auto}
+ .room-inspection .inspection-artwork{position:absolute;height:100dvh;bottom:auto}
  .room-inspection .project-lab,.room-inspection .journey-engineering{position:relative;inset:auto;width:min(580px,calc(100% - 24px));transform:none;max-height:none;overflow:visible;margin:12px auto;padding:18px 20px}
  .room-inspection .project-lab{margin-top:485px}
  .project-lab h3{font-size:29px;margin:14px 0 10px}
