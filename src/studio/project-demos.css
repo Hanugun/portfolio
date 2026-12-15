@@ -23,7 +23,7 @@
 .workflow-original{position:relative;width:100%;height:100%;overflow:hidden}.workflow-original>img{display:block;width:100%;height:100%;object-fit:contain}
 .workflow-hotspot{position:absolute;cursor:zoom-in;border:0!important;background:transparent!important;padding:0!important;min-width:0;min-height:0}
 .workflow-hotspot[data-workflow-step]{cursor:pointer}
-.workflow-hotspot:focus-visible{outline:2px solid #2875b9;outline-offset:-3px}
+.room-inspection .workflow-hotspot:focus-visible{outline:2px solid #2875b9;outline-offset:-3px}
 .room-inspection[data-project=orta] .product-surface{border-radius:14% / 7.39%}
 .workflow-play{position:absolute;inset:0;border:0!important;background:#10201622!important;color:white;font-size:26px;cursor:pointer}.workflow-play>span{display:inline-grid;place-items:center;width:52px;height:52px;background:#172f25bd;border:1px solid #f0e6c2;border-radius:50%;box-shadow:0 4px 18px #0005}
 .source-viewer{position:fixed;inset:0;width:min(1050px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1px solid #968663;border-radius:5px;background:#f5f0df;color:#2c3b30;box-shadow:0 25px 100px #0c1e17aa;overflow:hidden}

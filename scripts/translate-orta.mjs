@@ -65,13 +65,25 @@ for(const [key,regions] of Object.entries(translations)) {
       } while(fontSize>=14);
       if(fontSize<14) throw new Error(`${key}/${lang}: label cannot fit: ${text}`);
       const left=align==='center'?Math.round((w-rendered.info.width)/2):align==='right'?w-rendered.info.width:0;
-      const top=Math.floor((h-rendered.info.height)/2);
+      const top=surface==='sales-footer'?5:Math.floor((h-rendered.info.height)/2);
       // This redaction reaches the existing rounded chip's edge. Keep that
       // captured contour instead of extending a dark rectangle beyond it.
       const base=surface==='shop-chip'
         ? sharp(Buffer.from(`<svg width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}" xmlns="http://www.w3.org/2000/svg"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f4f5f7"/><rect x="55" y="237" width="275" height="87" rx="43.5" fill="#172033"/></svg>`))
+        : surface==='sales-footer'
+        ? sharp(Buffer.from(`<svg width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}" xmlns="http://www.w3.org/2000/svg"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffffff"/><rect x="66" y="1316.5" width="161" height="146" rx="43" fill="#e8f2ff"/></svg>`))
         : sharp(pixels,{raw:{width:w,height:h,channels:3}});
-      const patch=await base.composite([{input:rendered.data,left,top}]).png().toBuffer();
+      const overlays=[];
+      if(surface==='sales-footer') {
+        // The old mask also covered the top of the native calendar icon. Reuse
+        // that same icon's pixels from the supplied, already-redacted sale
+        // capture; its position and ink silhouette match the completion screen.
+        const icon=await sharp('public/workflows/orta-sale-0-empty.webp').extract({left:125,top:1348,width:42,height:11}).removeAlpha().raw().toBuffer();
+        const rgba=Buffer.alloc(42*11*4);
+        for(let i=0;i<42*11;i++) { rgba.set([23,32,51],i*4);rgba[i*4+3]=Math.round((255-icon[i*3])*255/(255-23)); }
+        overlays.push({input:await sharp(rgba,{raw:{width:42,height:11,channels:4}}).png().toBuffer(),left:125-x,top:1348-y});
+      }
+      const patch=await base.composite([...overlays,{input:rendered.data,left,top}]).png().toBuffer();
       patches.push({input:patch,left:x,top:y});
     }
     await mkdir(`public/workflows/${lang}`,{recursive:true});

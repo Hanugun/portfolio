@@ -4,15 +4,16 @@
 const t = (x,y,w,h,en,ko,size=28,weight=400,align='left') => ({box:[x,y,w,h],en,ko,size,weight,align});
 // Already-opaque source redactions, not recovered business data. Replace the
 // heavy charcoal blocks with explicit, muted privacy labels on the same surface.
+// Include the downsampled mask's faint outer fringe, not only its solid center.
 const privateLabel = (x,y,w,h,align='left',color='#798293',background='#ffffff') => ({...t(x,y,w,h,'Hidden','비공개',25,400,align),color,background});
 export const privacyLabels = {
-  'sale-0-empty': [{...privateLabel(128,258,200,55,'center','#c9d0dc','#172033'),surface:'shop-chip'}, privateLabel(286,673,339,87,'right')],
-  'sale-2-line': [privateLabel(288,258,335,98,'right')],
-  'sale-3-two-packs': [privateLabel(288,258,335,98,'right')],
-  'sale-4-finalize': [privateLabel(472,288,239,53,'right')],
-  'sale-5-part': [privateLabel(472,288,239,53,'right')],
-  'sale-6-done': [privateLabel(80,773,360,55), privateLabel(80,1008,360,53), privateLabel(80,1285,360,71)],
-  'app-customer': [{...privateLabel(111,287,570,115,'left','#bac6d7'),background:undefined,en:'Private customer details',ko:'고객 개인정보 비공개',size:30}],
+  'sale-0-empty': [{...privateLabel(125,254,206,61,'center','#c9d0dc','#172033'),surface:'shop-chip'}, privateLabel(284,671,343,91,'right')],
+  'sale-2-line': [privateLabel(286,254,339,106,'right')],
+  'sale-3-two-packs': [privateLabel(286,254,339,106,'right')],
+  'sale-4-finalize': [privateLabel(468,284,247,61,'right','#798293','#f2f3f5')],
+  'sale-5-part': [privateLabel(468,284,247,61,'right','#798293','#f2f3f5')],
+  'sale-6-done': [privateLabel(78,769,364,61), privateLabel(78,1004,364,61), {...privateLabel(76,1281,368,78),surface:'sales-footer'}],
+  'app-customer': [{...privateLabel(108,284,576,121,'left','#bac6d7'),background:undefined,en:'Private customer details',ko:'고객 개인정보 비공개',size:30}],
 };
 const nav = [
   t(93,1400,108,29,'Today','오늘',22,600,'center'),
@@ -49,7 +50,7 @@ const saleLine = count => [
   t(478,1156,216,47,'Checkout','결제 진행',31,700,'center'),
 ];
 const checkout = [
-  t(65,108,410,116,'Complete\nsale','판매\n완료',46,700),
+  t(65,108,410,116,'Checkout','결제 진행',46,700),
   t(99,287,67,39,'Receipt','영수증',28,700),
   t(171,291,200,34,'8 items','상품 8개',26),
   t(99,352,330,41,'Polo shirt','폴로 셔츠',30,700),
