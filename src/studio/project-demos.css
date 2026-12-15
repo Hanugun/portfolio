@@ -57,6 +57,7 @@
   .shop-app .device-main{padding:6px 5px}.shop-app .device-main>small{font-size:6.5px;letter-spacing:.1px}
   .shop-app .device-lines{margin-top:4px;padding:3px 0}.shop-app .device-lines .demo-row{display:grid;gap:0}.shop-app .device-lines .demo-row>b{text-align:left}
   .shop-app .device-total{font-size:clamp(10px,14cqw,21px);margin-top:5px}
+  .shop-app .ledger-device>div{grid-template-columns:minmax(0,1fr);gap:2px}
   .shop-app .ledger-device b{font-size:10px;white-space:nowrap;overflow-wrap:normal}
   .shop-app>footer{padding:4px 5px}.shop-app>footer .demo-row{display:grid;gap:0;padding:1px 0;font-size:8px;line-height:1.2}
   .shop-app>footer .demo-row>b{justify-self:start;font-size:9px;white-space:nowrap}
