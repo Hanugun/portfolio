@@ -100,6 +100,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
       ? (flow.screenLinks[item.id]??[]).map(link=>linkButton(link.target,link.region)).join('')
       : item.video?`<button type="button" class="workflow-play" data-workflow="inspect" aria-label="${esc(s('Watch the actual film','실제 영화 보기'))}"><span aria-hidden="true">▶</span></button>`:a?linkButton(item.next!,a):'';
     surface.innerHTML=`<div class="workflow-original">${image(item.capture)}${screenControls}</div>`;
+    surface.setAttribute('aria-label',s('Original product screen: ','원본 제품 화면: ')+text(item.label));
     syncRoomCapture(); syncPosition();
     if(focusedControl) (controls.querySelector<HTMLElement>(`[data-workflow-control="${focusedControl}"]`)??controls.querySelector<HTMLElement>('[data-workflow-control="next"]'))?.focus({preventScroll:true});
     else if(focusedStep) controls.querySelector<HTMLElement>(`.workflow-chapters [data-workflow-step="${focusedStep}"]`)?.focus({preventScroll:true});
@@ -141,8 +142,8 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
       else if(fromSurface){
         // A device action must keep its replacement capture in view, not jump
         // down to the (potentially much longer) mobile chapter list.
-        const nextSurface=surface.querySelector<HTMLElement>('[data-workflow-step]')??surface.querySelector<HTMLElement>('[data-workflow="inspect"]');
-        nextSurface?.focus({preventScroll:true});
+        const nextSurface=surface.querySelector<HTMLElement>('[data-workflow-step]')??surface.querySelector<HTMLElement>('[data-workflow="inspect"]')??surface;
+        nextSurface.focus({preventScroll:true});
       }
     }else if(action==='inspect')inspect();
     else if(action==='close')viewer.close();
