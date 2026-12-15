@@ -18,10 +18,14 @@ const say=(en:string,kr:string)=>ko?kr:en;
   <button id="receipt" class="journal-cover" aria-label={say('Open the complete engineering field notes','전체 엔지니어링 현장 노트 읽기')}>
     <span class="journal-rule" aria-hidden="true"></span><span>{say('FIELD NOTES','엔지니어링 노트')}</span><strong id="receipt-brand"></strong><span class="journal-open">{say('Pick up to read','집어 들고 읽기')} ↗</span>
   </button>
-  <details class="decision-folder"><summary>{say('Design decisions','설계 결정')} <span>+</span></summary><div class="decision-pages">
+  <details class="decision-folder"><summary aria-controls="decision-pages">{say('Design decisions','설계 결정')} <span>+</span></summary></details>
+  <div class="decision-pages" id="decision-pages" role="region" aria-label={say('Design decisions','설계 결정')}>
+    <button id="close-decisions" class="decision-close">{say('Close notes','노트 닫기')} ×</button>
+    <div class="decision-cards">
     <button id="note-one" class="decision-page" aria-pressed="false"><small id="note-tag">{say('DECISION 01','설계 결정 01')}</small><span class="front" id="note-front"></span><span class="rear" id="note-rear"></span><em class="corner">{say('↶ Flip note','↶ 뒤집기')}</em></button>
     <button id="note-two" class="decision-page" aria-pressed="false"><small id="detail-tag">{say('IN PRACTICE','실제 현장에서')}</small><span class="front" id="detail-front"></span><span class="rear" id="detail-rear"></span><em class="corner">{say('↶ Flip note','↶ 뒤집기')}</em></button>
-  </div></details>
+    </div>
+  </div>
 </aside>
 <footer class="inspection-console inspection-chrome">
   <div class="inspection-controls">

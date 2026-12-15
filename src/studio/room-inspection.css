@@ -37,7 +37,10 @@
 .decision-folder summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:10px 13px;font-size:11px;list-style:none}
 .decision-folder summary::-webkit-details-marker,.ledger-folder summary::-webkit-details-marker{display:none}
 .decision-folder[open]>summary span{rotate:45deg}
-.decision-pages{position:absolute;left:192px;bottom:0;display:flex;gap:12px;padding:15px;background:#d3c49de8;backdrop-filter:blur(12px);border:1px solid #ad966770;border-radius:4px;box-shadow:2px 9px 25px #162a1c38}
+.decision-folder:not([open])+.decision-pages{display:none}
+.decision-pages{position:absolute;left:192px;bottom:0;display:flex;flex-direction:column;width:max-content;max-height:calc(100dvh - 40px);gap:10px;padding:15px;background:#d3c49df5;backdrop-filter:blur(12px);border:1px solid #ad966770;border-radius:4px;box-shadow:2px 9px 25px #162a1c38;pointer-events:auto}
+.decision-cards{display:flex;gap:12px;overflow:auto;min-height:0}
+.room-inspection .decision-close{flex-shrink:0;align-self:flex-end;padding:7px 12px;background:#f3ead4;border:1px solid #a18d65;border-radius:3px;min-height:34px;font-size:11px}
 .room-inspection .decision-page{position:relative;display:flex;flex-direction:column;gap:13px;width:220px;min-height:215px;text-align:left;padding:19px 18px 40px;background:#f3e3a8;box-shadow:1px 3px 7px #1c2a1b26;border:1px solid #a88f4c45;overflow-wrap:anywhere}
 .decision-page:nth-child(2){background:#e4d0b3}
 .decision-page small{font-size:8px;letter-spacing:1px;opacity:.65}
@@ -100,7 +103,7 @@
   .room-inspection .journal-cover{width:auto;padding:9px 12px 9px 16px;gap:0;transform:none;pointer-events:auto;box-shadow:1px 3px 8px #26381e22;border-radius:3px;font-size:10px;display:flex;align-items:center;gap:10px}
   .journal-cover>span:first-of-type{font-size:8px;letter-spacing:.3px}.journal-cover strong{display:none}.journal-cover .journal-open{border:0;padding:0;font-size:9px!important}.journal-rule{display:none}
   .decision-folder{margin:0 0 0 auto;pointer-events:auto}.decision-folder summary{font-size:9px;padding:10px}
-  .decision-pages{position:fixed;left:16px;right:16px;top:50%;bottom:auto;transform:translateY(-50%);max-height:calc(100dvh - 48px);overflow:auto;width:auto;gap:9px;padding:10px}.room-inspection .decision-page{width:50%;padding:14px 12px 35px;min-height:195px;gap:11px;flex-shrink:0}.decision-page .front{font-size:20px}.decision-page .rear{font-size:11px;line-height:1.6}.decision-page .corner{font-size:9px;right:10px}.decision-page small{font-size:7px}
+  .decision-pages{position:fixed;left:16px;right:16px;top:70px;bottom:16px;max-height:none;width:auto;padding:10px}.decision-cards{gap:9px;align-items:flex-start}.room-inspection .decision-page{width:0;min-width:0;flex:1;padding:14px 12px 35px;min-height:195px;gap:11px}.decision-page .front{font-size:20px}.decision-page .rear{font-size:11px;line-height:1.6}.decision-page .corner{font-size:9px;right:10px}.decision-page small{font-size:7px}
   .inspection-console{bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;gap:9px}
   .inspection-controls{width:100%;padding:10px 11px;border-radius:5px}.inspection-caption{font-size:8px;margin-bottom:8px;letter-spacing:.3px;min-height:12px}.room-inspection .project-object{gap:6px}
   .room-inspection .project-object>button,.room-inspection .screen-tabs button,.ledger-folder>summary{min-height:36px;padding:7px 10px;font-size:10px}.screen-tabs{padding-right:0;border:0}.room-inspection #object-orta .screen-tabs{width:100%;justify-content:center}.room-inspection .screen-tabs button{flex:1}.room-inspection .primary-action>span{font-size:8px;margin-left:5px}.room-inspection #connect{font-size:8px;padding-inline:8px}.ledger-folder>summary{font-size:9px;gap:4px}.ledger-folder>summary b{font-size:7px}

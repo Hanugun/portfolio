@@ -151,6 +151,10 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
     event.preventDefault(); event.stopPropagation(); selectProject(link.dataset.deskProject as DeskKey, true);
   });
   root.addEventListener('desk:open', ((event: CustomEvent<{key: DeskKey}>) => selectProject(event.detail.key)) as EventListener);
+  $('close-decisions').addEventListener('click', () => {
+    root.querySelector<HTMLDetailsElement>('.decision-folder')!.open=false;
+    root.querySelector<HTMLElement>('.decision-folder summary')!.focus();
+  });
   $('step-back').addEventListener('click', () => {
     if (embedded) root.dispatchEvent(new CustomEvent('desk:back', { bubbles:true }));
     else {
