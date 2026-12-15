@@ -108,7 +108,6 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     else if(action==='whole'){showWhole=!showWhole;renderViewer();viewer.querySelector<HTMLElement>('[data-workflow="whole"]')?.focus({preventScroll:true});}
     else if(action==='restart'){selection.reset(active);render();}
   });
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
   root.closest('dialog')?.addEventListener('close',pause);
   return {select(next: InspectionKey){if(next!==active)pause();active=next;if(active==='bio')surface.hidden=true;else render();},pause};
 }
