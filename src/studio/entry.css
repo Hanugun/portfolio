@@ -31,6 +31,10 @@ html:not(.js) .room-settings{display:none}
 /* The clear window area leaves the bookshelf and film object unobstructed. */
 @media(min-width:1101px){.recruiter-entry{margin-left:clamp(230px,24vw,380px)}.entry-actions{grid-template-columns:1fr 1fr;gap:8px}.entry-actions a{font-size:11px;padding-inline:9px}}
 @media(min-width:1101px) and (max-height:820px){.recruiter-entry{width:330px;padding:14px 16px}.recruiter-entry .presence-name{font-size:32px}.recruiter-entry .presence-role{font-size:11px;margin-top:7px}.recruiter-entry .entry-intro{font-size:12px;line-height:1.6;margin:12px 0 8px}.recruiter-entry .entry-proof{font-size:11px;line-height:1.6;margin-bottom:8px}.recruiter-entry .presence-stack{display:none}.entry-actions{margin:12px 0 9px}.entry-actions a{min-height:40px;padding:8px 9px}.recruiter-entry .presence-availability{padding-top:8px}.recruiter-entry .presence-availability p{font-size:10px;line-height:1.6}.recruiter-entry .presence-availability p:last-child{font-size:9px}}
+/* X-Ray uses the window for diagrams: retain identity, not the arrival pitch. */
+@media(min-width:1101px){.xray .recruiter-entry{margin-left:0;width:auto;padding:11px 14px;flex-shrink:0}.xray .recruiter-entry>:not(.presence-heading){display:none}.xray .recruiter-entry .presence-name{font-size:28px}.xray .recruiter-entry .presence-identity img{width:32px;height:32px}}
+@media(min-width:1251px){.timber-toolbar{flex-direction:row;align-items:flex-start}}
+@media(min-width:1101px) and (max-width:1250px){.room-settings{align-self:flex-start;transform:translateX(-40px)}}
 @media(max-width:1100px){.recruiter-entry{width:360px;flex-shrink:0}.timber-header{align-items:flex-start}}
 @media(max-width:760px){
   .timber-header{gap:12px}
