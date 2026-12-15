@@ -40,6 +40,13 @@ export function createRoomCamera(root:HTMLElement) {
       const image=artwork.querySelector<SVGImageElement>(`:scope .object[data-project="${project}"] > image`);
       if(state&&image) { image.setAttribute('href',state.src); image.style.opacity=state.style.opacity; }
     });
+    const stateId:Partial<Record<DeskKey,string>>={orta:'orta-screen',curizm:'curizm-screen',patron:'patron-screen',mindsight:'mind-screen'};
+    const state=root.querySelector<HTMLImageElement>(`#${stateId[key]}`);
+    const ko=root.dataset.lang==='ko';
+    root.querySelector('#screen-description')!.textContent=state
+      ? (state.style.opacity==='0'?(ko?'Patron TV 전원이 꺼져 있습니다.':'Patron TV is switched off.'):state.alt)
+      : key==='codehelper'?(ko?'Python 편집기, 테스트, 힌트 비용이 있는 실제 CodeHelper 화면.':'Original CodeHelper screen with a Python editor, tests, and hint costs.')
+      : (ko?'선반 위에 놓인 공개 다큐멘터리 The Story of TenZ의 표지.':'The Story of TenZ documentary artwork, standing on the room’s shelf.');
   }
   function select(next:DeskKey,animate=true) {
     key=next; root.dataset.project=next;
@@ -68,7 +75,7 @@ export function createRoomCamera(root:HTMLElement) {
     const end=source.getScreenCTM();
     if(end) await travel(matrix(end),800);
   }
-  new MutationObserver(syncScreens).observe(root.querySelector('#orta-screen')!.parentElement!,{subtree:true,attributes:true,attributeFilter:['src','style']});
+  new MutationObserver(syncScreens).observe(root.querySelector('#orta-screen')!.parentElement!,{subtree:true,attributes:true,attributeFilter:['src','style','alt']});
   new ResizeObserver(()=>{if(root.clientWidth&&!animation)void travel(destination(),0);}).observe(root);
   reduced.addEventListener('change',()=>{if(reduced.matches){animation?.cancel();animation=undefined;delete root.dataset.moving;void travel(destination(),0);}});
   const camera={select,enter,exit}; cameras.set(root,camera);

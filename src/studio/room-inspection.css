@@ -2,6 +2,7 @@
 @font-face{font-family:DeskInstrument;src:url('/fonts/instrument-serif-regular.ttf')}
 .room-inspection{--sans:DeskDM,'Wanted Sans Variable',Arial,sans-serif;--serif:DeskInstrument,'Wanted Sans Variable',Georgia,serif;--hand:var(--sans);--ink:#29382b;position:relative;height:100dvh;width:100%;overflow:clip;background:#d3c8ad;font:13px/1.5 var(--sans);color:var(--ink)}
 .room-inspection *{box-sizing:border-box}
+.inspection-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .room-inspection button{font:inherit;color:inherit;cursor:pointer;border:0}
 .room-inspection .inspection-artwork{position:absolute;inset:0;overflow:clip;pointer-events:none;background:var(--wall);isolation:isolate}
 .inspection-artwork>svg{position:absolute;left:0;top:0;width:1600px!important;height:1000px!important;max-width:none!important;overflow:visible;transform-origin:0 0;font-family:var(--sans);will-change:transform}

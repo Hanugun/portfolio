@@ -8,6 +8,7 @@ const ko=lang==='ko', projects=projectsForDesk(lang);
 const say=(en:string,kr:string)=>ko?kr:en;
 ---
 <RoomArtwork lang={lang}/>
+<p id="screen-description" class="inspection-sr" role="status" aria-live="polite"></p>
 <div class="inspection-vignette" aria-hidden="true"></div>
 <header class="inspection-heading inspection-chrome">
   <button id="step-back" class="inspection-back"><span aria-hidden="true">←</span><span id="back-text">{say('Step back to room','작업실로 돌아가기')}</span><kbd>ESC</kbd></button>
@@ -44,6 +45,6 @@ const say=(en:string,kr:string)=>ko?kr:en;
 <!-- Screen state is shared with the original image controls. The visible image
      stays fitted to the exact screen rectangle in the room SVG. -->
 <div hidden>
-  <img id="orta-screen" src={deskAssets['orta-sale']} alt=""/><img id="curizm-screen" src={deskAssets['curizm-player']} alt=""/><img id="patron-screen" src={deskAssets['patron-home']} alt=""/><img id="mind-screen" src={deskAssets['mind-mood']} alt=""/>
+  <img id="orta-screen" src={deskAssets['orta-sale']} alt={say('Original Orta sale screen with customer, products, and checkout total','고객, 상품, 결제 합계가 있는 실제 Orta 판매 화면')}/><img id="curizm-screen" src={deskAssets['curizm-player']} alt={say('Original Curizm artwork audio-guide player','실제 Curizm 작품 오디오 가이드 플레이어')}/><img id="patron-screen" src={deskAssets['patron-home']} alt={say('Original Patron TV home screen with featured artwork and collections','추천 작품과 컬렉션이 있는 실제 Patron TV 홈 화면')}/><img id="mind-screen" src={deskAssets['mind-mood']} alt={say('Original Mindsight two-axis mood wheel','실제 Mindsight 두 축 감정 휠')}/>
   <span id="mat-label"></span><span id="project-role"></span><span id="annotation-small"></span><span id="annotation-text"></span><span id="receipt-context"></span><span id="receipt-sub"></span><span id="signal-sticker"></span><span id="receipt-stamp"></span>
 </div>
