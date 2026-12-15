@@ -37,7 +37,7 @@ export function createRoomCamera(root:HTMLElement) {
     const map:Record<string,string>={'orta-screen':'orta','curizm-screen':'art','patron-screen':'patron','mind-screen':'mindsight'};
     Object.entries(map).forEach(([id,project])=>{
       const state=root.querySelector<HTMLImageElement>(`#${id}`);
-      const image=artwork.querySelector<SVGImageElement>(`[data-project="${project}"] image`);
+      const image=artwork.querySelector<SVGImageElement>(`:scope .object[data-project="${project}"] > image`);
       if(state&&image) { image.setAttribute('href',state.src); image.style.opacity=state.style.opacity; }
     });
   }
