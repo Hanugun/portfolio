@@ -21,7 +21,7 @@ html:not(.js) .mobile-vinyl-control{display:none}
   .utility-links>a,.recruiter-trigger,.command-trigger{min-height:44px}
   .utility-links>a{padding:7px;font-size:11px}
   .room-settings{align-self:stretch}
-  .room-settings>summary{min-height:44px;box-sizing:border-box;font-size:11px;background:transparent;border-color:var(--chrome-line);padding:9px 12px}
+  .room-settings>summary{min-height:44px;box-sizing:border-box;font-size:11px;background:var(--chrome);border-color:var(--chrome-line);padding:9px 12px}
   .room-settings .room-controls{width:100%;max-width:100%;box-sizing:border-box;gap:6px;justify-content:flex-start}
   .room-controls :is(button,.quiet-control){min-height:44px;font-size:11px}
   .mobile-room-invitation{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:19px 18px 10px;font:11px/1.5 DM,'Wanted Sans Variable',sans-serif;color:#334d3a}
