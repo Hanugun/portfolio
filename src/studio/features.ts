@@ -31,7 +31,7 @@ window.addEventListener('pagehide', () => window.clearTimeout(clockTimer));
 
 function setXray(enabled: boolean) {
   const focused = document.activeElement;
-  const focusWillHide = world.querySelector(enabled ? '.timber-art' : '.systems-overlay')?.contains(focused)
+  const focusWillHide = [...world.querySelectorAll(enabled ? '.timber-art' : '.systems-overlay')].some(scene => scene.contains(focused))
     || (!enabled && (world.querySelector('.mobile-systems')?.contains(focused)
       || focused === world.querySelector('.xray-mobile-prompt')));
   if (focusWillHide) settingsSummary.focus({ preventScroll: true });
