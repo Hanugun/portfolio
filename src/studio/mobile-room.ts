@@ -23,9 +23,12 @@ export function mobileRoom(source: string, lang: Lang) {
     if (!object) throw new Error(`Missing original room object: ${key}`);
     const bounds = [x, y, frame.width * scale, frame.height * scale].join(',');
     const labelY = key === 'bio' ? 1003 : y + frame.height * scale + 29;
+    // Let the browser size the label backing from its real glyphs, including
+    // Korean. Keep the phone's label right-aligned inside the room edge.
+    const labelX = key === 'mindsight' ? 500 : x - 7;
     const target = `<rect x="${frame.x}" y="${frame.y}" width="${Math.max(frame.width, 112 / scale)}" height="${Math.max(frame.height, 112 / scale)}" fill="transparent"/>`;
     return `<g transform="translate(${x} ${y}) scale(${scale}) translate(${-frame.x} ${-frame.y})">${object.replace('class="object"', `class="object" data-camera-frame="${bounds}"`).replace('</title>', `</title>${target}`)}</g>
-      <a class="mobile-room-link" data-project="${key}" href="${escape(projects[key].url)}" tabindex="-1" aria-label="${escape(projects[key].name)}"><rect x="${x - 7}" y="${labelY - 23}" width="${projects[key].name.length * 13 + 38}" height="36" rx="4"/><text class="mobile-room-label" x="${x}" y="${labelY}">${escape(projects[key].name)} <tspan>↗</tspan></text></a>`;
+      <a class="mobile-room-link" data-project="${key}" href="${escape(projects[key].url)}" tabindex="-1" aria-label="${escape(projects[key].name)}"><foreignObject class="mobile-room-caption" x="${labelX}" y="${labelY - 23}" width="${786 - labelX}" height="40"><div xmlns="http://www.w3.org/1999/xhtml"${key === 'mindsight' ? ' class="align-right"' : ''}><span class="mobile-room-label">${escape(projects[key].name)}<span aria-hidden="true">↗</span></span></div></foreignObject></a>`;
   }).join('');
   const scene = `<svg id="mobile-room" data-room-layout="mobile" viewBox="0 0 800 1040" xmlns="http://www.w3.org/2000/svg" aria-labelledby="mobile-room-title mobile-room-description">
     <title id="mobile-room-title">${lang === 'ko' ? '손안의 나무와 레코드 작업실' : 'A pocket-sized Timber & Vinyl studio'}</title>
