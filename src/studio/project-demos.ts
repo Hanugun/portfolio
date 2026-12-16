@@ -27,18 +27,22 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   const image=(shot:Capture,extra='')=>`<img src="${esc(imageSrc(shot))}" alt="${esc(text(shot.alt))}" draggable="false" ${extra}>`;
   const provenance=(shot:Capture)=>shot.sourceUrl?`<a href="${esc(shot.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(shot.source)} ↗</a>`:esc(shot.source);
 
-  // The genuine bank is lazy-loaded; the original account never participates.
-  root.addEventListener('click',async event=>{
-    const button=(event.target as Element).closest<HTMLButtonElement>('[data-study-action="open"]');
-    if(!button||study||openingStudy)return;
-    openingStudy=true;button.disabled=true;button.setAttribute('aria-busy','true');
+  // A real, public slice lives in the laptop, not in a second dialog.
+  async function prepareStudy(){
+    if(study){if(active==='codehelper'){study.open();root.dataset.studyReady='true';syncPosition();}return;}
+    if(openingStudy)return;
+    openingStudy=true;
     try {
       const module=await import('./code-study');study=module.createCodeStudy(root,ko);
-      if(active==='codehelper'&&button.isConnected&&button.getClientRects().length){button.disabled=false;button.focus({preventScroll:true});study.open();}
+      if(active==='codehelper'){study.open();root.dataset.studyReady='true';syncPosition();}
     } catch {
-      const status=root.querySelector<HTMLElement>('.study-open-note');
-      if(status)status.textContent=s('Could not load the question bank. Check your connection and try again.','문제 목록을 불러오지 못했습니다. 연결을 확인한 뒤 다시 눌러 주세요.');
-    } finally {openingStudy=false;button.disabled=false;button.removeAttribute('aria-busy');}
+      controls.textContent=s('The question bank could not load. Select CodeHelper again to retry.','문제를 불러오지 못했습니다. CodeHelper를 다시 선택해 주세요.');
+    } finally {openingStudy=false;}
+  }
+  root.addEventListener('click',async event=>{
+    const button=(event.target as Element).closest<HTMLButtonElement>('[data-study-action="open"]');
+    if(!button)return;
+    if(study)study.draw();else await prepareStudy();
   });
   function syncPosition(){
     if(active==='bio'){surface.hidden=true;cue.hidden=true;return;}
@@ -47,9 +51,11 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     const left=p.x-box.left+root.scrollLeft,top=p.y-box.top+root.scrollTop,width=w*matrix.a,height=h*matrix.d;
     surface.hidden=false;cue.hidden=false;
     Object.assign(surface.style,{left:`${left}px`,top:`${top}px`,width:`${width}px`,height:`${height}px`});
-    const cueWidth=Math.min(310,Math.max(240,width+40),root.clientWidth-24);
+    if(active==='codehelper')Object.assign(root.querySelector<HTMLElement>('.code-study')!.style,{left:`${left}px`,top:`${top}px`,width:`${width}px`,height:`${height}px`});
+    const cueWidth=Math.min(440,Math.max(350,width+40),root.clientWidth-24);
     const center=Math.max(cueWidth/2+12,Math.min(root.clientWidth-cueWidth/2-12,left+width/2));
     Object.assign(cue.style,{left:`${center}px`,top:`${top+height+12}px`,width:`${cueWidth}px`});
+    root.style.setProperty('--journey-content-top',`${top+height+12+cue.offsetHeight+24}px`);
   }
   function track(){
     if(tracking)return;tracking=true;
@@ -58,6 +64,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   new MutationObserver(track).observe(root,{attributes:true,attributeFilter:['data-moving','data-project']});
   new MutationObserver(()=>{syncRoomCapture();track();}).observe(root.querySelector('.inspection-artwork')!,{childList:true});
   new ResizeObserver(()=>{syncPosition();requestAnimationFrame(syncPosition);}).observe(root);
+  new ResizeObserver(syncPosition).observe(cue);
   window.addEventListener('resize',()=>requestAnimationFrame(syncPosition));
   function syncRoomCapture(){
     if(active==='bio')return;
@@ -71,24 +78,27 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     const {stage,next}=view();
     if(active==='codehelper')return `<button type="button" class="workflow-next study-open ${extra}" data-study-action="open">${esc(text(stage.action!))} <span aria-hidden="true">↗</span></button>`;
     if(step().video)return `<button type="button" class="workflow-next ${extra}" data-workflow="inspect">${s('Watch the real film','실제 영화 보기')} <span aria-hidden="true">▶</span></button>`;
-    if(!next)return `<button type="button" class="workflow-next journey-finish ${extra}" data-workflow="choices">${s('Explore another task','다른 체험 살펴보기')} <span aria-hidden="true">↗</span></button>`;
+    if(!next)return taskButton(extra);
     return `<button type="button" class="workflow-next ${extra}" data-workflow-control="next" data-workflow-step="${next.screen}" aria-controls="product-output">${esc(text(stage.action!))} <span aria-hidden="true">→</span></button>`;
+  }
+  function taskButton(extra=''){
+    const {following}=view();
+    return `<button type="button" class="workflow-next journey-finish ${extra}" data-workflow="${following?'choices':'restart'}">${following?esc(s('Next: ','다음: ')+text(following.label)):s('Start again','다시 시작')} <span aria-hidden="true">→</span></button>`;
   }
   function render(){
     if(active==='bio')return;
     const flow=workflows[active],item=step(),brief=projectBriefs[active],{journey,index,stage,previous,next}=view(),done=!next&&journey.stages.length>1;
     $('journey-choices').innerHTML=journeys[active].map(task=>`<button type="button" data-journey="${task.id}" aria-pressed="${task.id===journey.id}">${esc(text(task.label))}</button>`).join('');
     $('journey-choices').hidden=journeys[active].length===1;
-    $('lab-title').textContent=text(journey.goal);
+    $('lab-title').textContent=brief.name;$('lab-org').textContent=text(brief.org);$('lab-stack').textContent=brief.stack;
     $('journey-progress').innerHTML=journey.stages.length===1?'':journey.stages.map((point,i)=>`<li class="${i<index?'is-past':''}"><button type="button" data-workflow-step="${point.screen}" ${i===index?'aria-current="step"':''} aria-label="${esc(`${s('Step','단계')} ${i+1}: ${text(point.label)}`)}"><span>${i<index?'✓':i+1}</span></button></li>`).join('');
     $('lab-step').textContent=done?s('TASK COMPLETE','체험 완료'):journey.stages.length===1?s('TRY IT YOURSELF','직접 체험하기'):`${s('STEP','단계')} ${String(index+1).padStart(2,'0')} / ${String(journey.stages.length).padStart(2,'0')}`;
     $('lab-result-title').textContent=done?s('The result','이 흐름의 결과'):text(stage.label);
     $('lab-result-detail').textContent=text(done?journey.result:stage.detail);root.dataset.journeyComplete=String(done);
     const back=previous?`<button type="button" class="workflow-previous" data-workflow-control="previous" data-workflow-step="${previous.screen}" aria-label="${esc(s('Back to ','이전 단계: ')+text(previous.label))}">←</button>`:'';
     const hint=stage.target?s('Use the marked screen control, or the button above.','화면에 표시된 버튼이나 위의 버튼을 눌러 보세요.'):active==='codehelper'?s('75 real problems · no personal data','실제 문제 75개 · 개인 데이터 없음'):item.video?s('Opens the published film in a real player.','실제 플레이어에서 공개 영화를 엽니다.'):next?s('Follow the supplied product screens.','실제 제품 화면으로 이어집니다.'):s('Choose another task above, or reset this one.','위에서 다른 체험을 고르거나 초기화할 수 있습니다.');
-    controls.innerHTML=`<div class="workflow-navigation">${back}${next||active==='codehelper'||item.video?primaryButton():''}</div><p class="journey-hint">${hint}</p>${active==='codehelper'?'<p class="study-open-note" role="status"></p>':''}<button type="button" class="workflow-inspect" data-workflow="inspect">${item.video?s('Open film player','영화 플레이어 열기'):s('View the original screen','원본 화면 크게 보기')} ↗</button>`;
-    cue.innerHTML=`<small>${esc(text(journey.label))} <span>${done?'✓':`${index+1} / ${journey.stages.length}`}</span></small>${primaryButton('journey-cue-action')}`;
-    $('lab-mission').textContent=text(brief.purpose);$('lab-evidence').textContent=text(brief.evidence);$('lab-ownership').textContent=text(flow.ownership);$('workflow-source').textContent=text(flow.source);
+    controls.innerHTML=`<div class="workflow-navigation">${back}${primaryButton('journey-cue-action')}</div>${item.video?taskButton('journey-next-film'):''}<button type="button" class="workflow-inspect" data-workflow="inspect">${item.video?s('Open film player','영화 플레이어 열기'):s('Original screen','원본 화면 보기')} ↗</button>`;
+    $('lab-mission').textContent=text(brief.purpose);$('lab-evidence').textContent=text(brief.evidence);$('lab-ownership').textContent=text(brief.built);$('workflow-source').textContent=text(flow.source);
     $('journey-built').textContent=text(journey.built);
     $('journey-pipeline').innerHTML=journey.pipeline.map((part,i)=>`<li><small>${String(i+1).padStart(2,'0')}</small><span>${esc(text(part))}</span></li>`).join('');
     $('journey-companion').innerHTML=item.companion?`<figure class="workflow-companion">${image(item.companion)}<figcaption>${s('Phone companion · original capture','휴대폰 앱 · 원본 캡처')}</figcaption></figure>`:'';
@@ -101,6 +111,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     const links=flow.screenLinks?(flow.screenLinks[item.id]??[]).map(link=>linkButton(link.target,link.region,link.target===next?.screen)).join(''):stage.target&&next?linkButton(next.screen,stage.target,true):item.video?`<button type="button" class="workflow-play" data-workflow="inspect" aria-label="${s('Watch the real film','실제 영화 보기')}"><span aria-hidden="true">▶</span></button>`:'';
     surface.innerHTML=`<div class="workflow-original">${image(item.capture)}${links}</div>`;
     surface.setAttribute('aria-label',s('Product screen: ','제품 화면: ')+text(stage.label));syncRoomCapture();syncPosition();if(viewer.open)renderViewer();
+    if(active==='codehelper')void prepareStudy();
   }
   function renderViewer(){
     if(active==='bio')return;
@@ -124,7 +135,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     if(viewer.open){viewer.querySelector<HTMLElement>('[data-workflow="close"]')?.focus({preventScroll:true});return;}
     if(backward){(controls.querySelector<HTMLElement>('[data-workflow-control="previous"]')??$('journey-progress').querySelector<HTMLElement>('[aria-current="step"]'))?.focus();return;}
     const compact=(root.clientWidth<1100||root.clientHeight<=600);if(compact)root.scrollTo({top:0,behavior:'instant'});
-    (compact||fromDevice?cue.querySelector<HTMLElement>('button'):(controls.querySelector<HTMLElement>('[data-workflow-control="next"], [data-workflow="choices"]')??cue.querySelector<HTMLElement>('button')))?.focus({preventScroll:true});
+    (compact||fromDevice?cue.querySelector<HTMLElement>('.journey-cue-action'):(controls.querySelector<HTMLElement>('[data-workflow-control="next"], [data-workflow="choices"]')??cue.querySelector<HTMLElement>('.journey-cue-action')))?.focus({preventScroll:true});
   }
   root.addEventListener('click',event=>{
     if(active==='bio')return;
@@ -138,8 +149,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     else if(action==='whole'){showWhole=!showWhole;renderViewer();viewer.querySelector<HTMLElement>('[data-workflow="whole"]')?.focus({preventScroll:true});}
     else if(action==='restart'){selection.reset(active);render();focusAfterAdvance(false);}
     else if(action==='choices'){
-      $('journey-choices').querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({preventScroll:true});
-      if((root.clientWidth<1100||root.clientHeight<=600))$('lab-title').closest('aside')?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      if(selection.advanceTask(active)){showWhole=false;render();focusAfterAdvance(true);}
     }
   });
   root.closest('dialog')?.addEventListener('close',pause);

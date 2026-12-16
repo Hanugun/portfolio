@@ -14,6 +14,20 @@ test('finishing a sale does not jump to an unrelated stock task',()=>{
   assert.equal(state.view('shop').next,undefined);
   assert.equal(state.view('shop').journey.id,'sale');
 });
+test('the explicit completion action opens the next task at its beginning and wraps',()=>{
+  const state=createJourneyState(tasks,captures);
+  state.select('shop','receipt');state.choose('shop','sale');state.select('shop','paid');
+  assert.equal(state.view('shop').following?.id,'stock');
+  assert.equal(state.advanceTask('shop'),true);
+  assert.equal(state.view('shop').journey.id,'stock');
+  assert.equal(state.view('shop').stage.screen,'cargo');
+  assert.equal(state.advanceTask('shop'),true);
+  assert.equal(state.view('shop').journey.id,'sale');
+  assert.equal(state.view('shop').stage.screen,'empty');
+  assert.equal(state.view('reflection').following,undefined);
+  assert.equal(state.advanceTask('reflection'),false);
+  assert.equal(state.view('reflection').stage.screen,'mood');
+});
 test('tasks and projects retain independent progress and restart only the chosen task',()=>{
   const state=createJourneyState(tasks,captures);
   state.select('shop','paid');state.choose('shop','stock');state.select('shop','receipt');state.select('reflection','saved');

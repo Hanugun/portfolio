@@ -148,3 +148,42 @@
 @media(prefers-reduced-motion:reduce){.room-inspection .product-surface{transition:none!important}}
 
 html[lang=ko] .project-lab h3{word-break:keep-all;overflow-wrap:normal}
+
+/* One product dossier, not two full-height readers. All controls live at the device. */
+.project-context{position:absolute;z-index:4;left:24px;top:155px;bottom:110px;width:300px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;gap:14px;padding:0 3px 12px}
+.room-inspection .project-context :is(.project-lab,.journey-engineering){position:relative;inset:auto;width:100%;max-height:none;overflow:visible;padding:0;border:1px solid #b9bca7;border-radius:8px;background:#f9f5e8;box-shadow:0 5px 20px #162f2620;flex-shrink:0;margin:0}
+.project-summary{padding:22px 20px 18px;background:#294b3c;color:#fff9e8;border-radius:7px 7px 0 0}
+.project-summary>small{font:9px/1.5 var(--sans);letter-spacing:1px;color:#c9d7bf;text-transform:uppercase}
+.project-summary h3{font:34px/1.08 var(--serif);letter-spacing:-.6px;margin:12px 0}
+.project-summary #lab-mission{font:13px/1.65 var(--sans);color:#edf0df;margin:0}
+.project-lab .lab-evidence{margin:0;border-radius:0;background:#e3e9d9;color:#36533f;font:11px/1.6 var(--sans);padding:12px 20px;border-bottom:1px solid #cbd4bd}
+.project-contribution{padding:18px 20px}
+.project-contribution h4{font:10px/1.5 var(--sans);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin:0 0 8px;color:#64745c}
+.project-contribution #lab-ownership{font:13px/1.7 var(--sans);color:#2d4939;margin:0}
+#lab-stack{font:10px/1.7 var(--sans);color:#68775e;margin:12px 0 0}
+.project-lab .lab-result{margin:0 20px 20px;padding-top:16px;border-top:1px solid #ccd1bc}
+.project-lab .lab-result strong{font-size:22px}
+.project-lab .lab-result p{font-size:12px;line-height:1.75}
+.room-inspection[data-journey-complete=true] .lab-result{margin:0 12px 12px;padding:14px;border:1px solid #bacbaa}
+.room-inspection .project-context .journey-engineering{padding:18px 20px;background:#f0ebdc}
+.journey-engineering h3{font-size:23px;margin:10px 0 14px}
+.journey-engineering>p{font-size:12px;line-height:1.75}
+.room-inspection[data-project=bio] .project-context{display:none}
+.journey-cue{padding:10px 12px 0;z-index:5;border-radius:8px;background:#faf7ed;box-shadow:0 8px 26px #112e263b}
+.journey-cue .lab-eyebrow{font-size:9px;min-height:30px}
+.journey-cue .journey-choices{display:flex;flex-wrap:nowrap;gap:4px;margin:3px 0 6px}
+.journey-cue .journey-choices[hidden]{display:none}
+.room-inspection .journey-cue .journey-choices button{flex:1;min-width:0;min-height:38px;border-radius:4px;font-size:11px;padding:6px;line-height:1.35}
+.journey-cue .journey-progress{margin:0 0 6px}
+.room-inspection .journey-cue .journey-progress button{min-height:29px;font-size:10px}
+.journey-cue .journey-progress button span{width:22px;height:22px}
+.journey-cue .workflow-navigation{margin:0;gap:6px}
+.room-inspection .journey-cue .workflow-inspect{font-size:10px;min-height:32px;padding:6px 0;border:0;color:#6c745d}
+.room-inspection .journey-cue .journey-next-film{min-height:32px;font-size:11px;padding:5px 0;border:0;border-radius:0;color:#365a43;background:none}
+.room-inspection[data-project=codehelper][data-study-ready=true] .journey-cue{display:none}
+@media(max-width:1099px),(max-height:600px){
+ .project-context{position:relative;inset:auto;width:min(580px,calc(100% - 24px));overflow:visible;margin:var(--journey-content-top,620px) auto 14px;padding:0;gap:12px}
+ .room-inspection .project-context :is(.project-lab,.journey-engineering){margin:0;width:100%}
+ .room-inspection[data-project=codehelper][data-study-ready=true] .project-context{margin-top:14px}
+}
+@media(min-width:1100px) and (min-height:601px) and (max-height:700px){.project-context{top:110px;bottom:90px}}

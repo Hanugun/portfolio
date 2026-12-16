@@ -148,9 +148,9 @@ export const journeys: Record<DeskKey, readonly Journey[]> = {
     {
       id:'study', label:['Practise a question','문제 연습'], goal:['Stop choosing. Start solving.','고르는 대신, 바로 풀기.'],
       result:['Choose topics and difficulty, draw a real question, then work through its examples and starter code. No scores or private history are used.','주제·난이도를 고르고 실제 문제를 뽑아 예제와 초기 코드로 연습합니다. 점수나 개인 이력은 사용하지 않습니다.'],
-      built:['I designed the product, specification and API contract, then directed Codex and Claude’s implementation. The public study sheet runs the real weighted picker.','제품·명세·API 계약을 설계하고 Codex·Claude의 구현을 지시했습니다. 공개 학습지는 실제 가중치 선택 로직을 사용합니다.'],
-      pipeline:[['Topics + difficulty','주제 + 난이도'],['Weighted draw','가중치 추첨'],['Question + practice','문제 + 연습']],
-      stages:[stage('problem',['Practise','연습'],['Open the study sheet: filter 75 real problems, draw one without repeats this visit, and use the scratchpad to think it through.','학습지를 열어 실제 문제 75개를 필터링하고 중복 없이 뽑은 뒤, 메모장에서 풀이를 생각해 보세요.'],['Draw a real question','실제 문제 뽑기'])],
+      built:['I designed the product, specification and API contract, then directed Codex and Claude’s implementation. In the local app, generated problems must pass reference and brute-force checks; accepted solutions get a complexity review.','제품·명세·API 계약을 설계하고 Codex·Claude의 구현을 지시했습니다. 실제 앱에서는 AI 생성 문제를 기준 풀이와 완전 탐색 풀이로 검증하고, 정답 제출 후 복잡도를 검토합니다.'],
+      pipeline:[['Specification + contract','명세 + API 계약'],['Executable validation','코드 실행으로 검증'],['Local AI feedback','로컬 AI 피드백']],
+      stages:[stage('problem',['Practise','연습'],['Draw a weighted question directly in the workspace, inspect its examples and write from the real starter. The local app adds execution, hidden tests and progressive AI help; these are explained, not faked here.','작업 공간에서 가중치로 문제를 뽑고 예제·실제 초기 코드로 연습합니다. 로컬 앱의 코드 실행·숨겨진 테스트·단계별 AI 도움은 설명으로 소개하며 여기서 흉내 내지 않습니다.'],['Draw another question','다른 문제 뽑기'])],
     },
   ],
   film: ['tenz','sacy','crashies'].map((screen,index) => ({

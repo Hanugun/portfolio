@@ -20,10 +20,18 @@ export function createJourneyState<K extends string, T extends Task>(tasks: Reco
   function view(key: K) {
     const journey = tasks[key].find(task => task.id === selected[key])!;
     const index = positions[key][journey.id];
-    return { journey, index, stage: journey.stages[index], previous: journey.stages[index-1], next: journey.stages[index+1] };
+    const following = tasks[key].length > 1 ? tasks[key][(tasks[key].indexOf(journey) + 1) % tasks[key].length] : undefined;
+    return { journey, index, stage: journey.stages[index], previous: journey.stages[index-1], next: journey.stages[index+1], following };
   }
   return {
     view,
+    advanceTask(key: K) {
+      const following = view(key).following;
+      if (!following) return false;
+      selected[key] = following.id;
+      positions[key][following.id] = 0;
+      return true;
+    },
     choose(key: K, id: string) {
       if (!tasks[key].some(task => task.id === id)) return false;
       selected[key] = id;

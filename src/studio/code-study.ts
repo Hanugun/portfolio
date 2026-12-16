@@ -17,12 +17,12 @@ const json = (value: unknown) => esc(JSON.stringify(value, null, 2));
 
 export function createCodeStudy(root: HTMLElement, ko: boolean) {
   const s = (en: string, kr: string) => ko ? kr : en;
-  const dialog = root.querySelector<HTMLDialogElement>('.code-study')!;
+  const dialog = root.querySelector<HTMLElement>('.code-study')!;
   const $ = <T extends HTMLElement = HTMLElement>(selector: string) => dialog.querySelector<T>(selector)!;
   const excluded = new Set<string>(), drafts = new Map<string, string>();
   const drawn: StudyProblem[] = [];
   const editor = $<HTMLTextAreaElement>('textarea');
-  let current: StudyProblem | null = null, opener: HTMLElement | null = null, position = -1;
+  let current: StudyProblem | null = null, position = -1;
   $('.study-topic-options').innerHTML = Object.entries(topics).map(([id, label]) => `<label><input type="checkbox" name="topic" value="${id}" checked>${esc(label[ko?1:0])}</label>`).join('');
   const filters = () => ({
     topics: Array.from(dialog.querySelectorAll<HTMLInputElement>('input[name="topic"]:checked'), input => input.value),
@@ -45,7 +45,6 @@ export function createCodeStudy(root: HTMLElement, ko: boolean) {
     $('.study-question').innerHTML = `<div class="study-problem-meta"><span>${esc(topics[problem.topic][ko?1:0])}</span><span class="study-level">${difficulty}</span><span>${s('BUILT-IN QUESTION','내장 문제')}</span></div><h4 id="study-problem-title" lang="en">${esc(problem.title)}</h4><div class="study-prompt" lang="en"><p>${prose(problem.description_md)}</p></div><h5>${s('Constraints','제약 조건')}</h5><ul lang="en">${problem.constraints.map(value=>`<li>${prose(value)}</li>`).join('')}</ul><h5>${s('Examples from the bank','내장 예제')}</h5>${problem.examples.map((example,index)=>`<details class="study-example" ${index===0?'open':''}><summary>${s('Example','예제')} ${index+1}</summary><dl><dt>${s('Input','입력')}</dt><dd><pre>${json(example.inputs)}</pre></dd><dt>${s('Expected output · not a run result','기대 출력 · 실행 결과가 아님')}</dt><dd><pre>${json(example.expected)}</pre></dd></dl><p lang="en">${prose(example.explanation)}</p></details>`).join('')}`;
     editor.disabled = false;
     editor.value = drafts.get(problem.id) ?? problem.starter_code;
-    $<HTMLButtonElement>('[data-study-action="draw"]').firstChild!.textContent = s('Draw another question ', '다른 문제 뽑기 ');
     const remaining = updatePool();
     $<HTMLButtonElement>('[data-study-action="previous"]').disabled = position <= 0;
     $<HTMLButtonElement>('[data-study-action="next"]').disabled = position >= drawn.length - 1;
@@ -58,11 +57,11 @@ export function createCodeStudy(root: HTMLElement, ko: boolean) {
     if (!problem) { updatePool(); return; }
     excluded.add(problem.id); drawn.push(problem); position = drawn.length - 1;
     showQuestion(problem);
+    $('.study-body').scrollTop = 0;
   }
   function open() {
-    opener = document.activeElement as HTMLElement;
     if (!current) draw();
-    if (!dialog.open) dialog.showModal();
+    dialog.hidden = false;
   }
   editor.addEventListener('input', () => { if (current) drafts.set(current.id, editor.value); });
   $('.study-filters').addEventListener('submit', event => event.preventDefault());
@@ -75,7 +74,6 @@ export function createCodeStudy(root: HTMLElement, ko: boolean) {
     if (!target || !root.contains(target)) return;
     const action = target.dataset.studyAction;
     if (action === 'open') open();
-    else if (action === 'close') dialog.close();
     else if (action === 'draw') draw();
     else if (action === 'previous' && position > 0) showQuestion(drawn[--position]);
     else if (action === 'next' && position < drawn.length - 1) showQuestion(drawn[++position]);
@@ -93,11 +91,6 @@ export function createCodeStudy(root: HTMLElement, ko: boolean) {
       catch { status(s('Clipboard unavailable. Select and copy the scratchpad text manually.', '클립보드를 사용할 수 없습니다. 메모의 텍스트를 선택해 직접 복사해 주세요.')); }
     }
   });
-  dialog.addEventListener('keydown', event => { if (event.key === 'Escape') event.stopPropagation(); });
-  dialog.addEventListener('close', () => {
-    const target = opener?.isConnected ? opener : root.querySelector<HTMLElement>('[data-study-action="open"]') ?? root.querySelector<HTMLElement>('#step-back');
-    target?.focus({preventScroll:true});
-  });
   updatePool();
-  return { open, close() { if (dialog.open) dialog.close(); } };
+  return { open, draw, close() { dialog.hidden = true; } };
 }
