@@ -65,7 +65,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
       // than its responsive breakpoint; do not turn it into a cropped phone UI.
       const frame=native.querySelector<HTMLIFrameElement>('iframe')!;
       const desktop=root.clientWidth>=1100&&root.clientHeight>800;
-      const scale=desktop?Math.min(1,width/700):1;
+      const scale=desktop?Math.min(1,width/760):1;
       Object.assign(frame.style,{width:desktop?`${width/scale}px`:'100%',height:desktop?`${height/scale}px`:'100%',transform:`scale(${scale})`,transformOrigin:'top left'});
       root.style.setProperty('--native-content-top',`${top+height+32}px`);
       if((root.clientWidth<1100||root.clientHeight<=800)&&!native.hidden)cueTop=native.offsetTop+native.offsetHeight+12;
