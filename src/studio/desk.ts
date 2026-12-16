@@ -67,9 +67,6 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
   root.querySelectorAll<HTMLElement>('[data-profile-section]').forEach(button=>button.addEventListener('click',()=>{
     revealProfileSection(root,button.dataset.profileSection!,true);
   }));
-  ['note-one','note-two'].forEach(id => $(id).addEventListener('click', () => {
-    const flipped = $(id).classList.toggle('flipped'); $(id).setAttribute('aria-pressed', String(flipped));
-  }));
 
   function selectProject(key: InspectionKey, updateHistory = false) {
     root.scrollTop = 0; active = key;
@@ -90,9 +87,7 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
     } else {
       const p = projects[key];
       for (const [id, value] of Object.entries({'project-number':`${p.n} / 06`,'project-org':p.org,'project-name':p.name,'note-rear':p.rear,'detail-rear':p.detailRear})) $(id).textContent=value;
-      $('note-front').innerHTML=p.front; $('detail-front').innerHTML=p.detail;
       $('inspection-location').textContent=p.role;
-      ['note-one','note-two'].forEach(id => { $(id).classList.remove('flipped'); $(id).setAttribute('aria-pressed','false'); });
       root.querySelector<HTMLAnchorElement>('.desk-language')!.href=deskPath(key,ko?'en':'ko');
       if(updateHistory) {
         if(embedded) history.replaceState(null,'',`#${roomKey(key)}`);

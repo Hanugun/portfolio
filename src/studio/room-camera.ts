@@ -1,10 +1,12 @@
 import type { InspectionKey } from './desk-copy';
+import { inspectionLayout, isWideInspection } from './inspection-layout';
 
 // These are the actual objects' bounds in timber.svg's 1600 × 1000 room.
 // Only the camera moves: neither the object nor any surrounding furniture does.
 export const objectFrames: Record<InspectionKey,{x:number;y:number;width:number;height:number}> = {
   orta:{x:324,y:554,width:124,height:246},
-  curizm:{x:1281,y:124,width:232,height:220},
+  // Inspect the original player, not the decorative typography beside it.
+  curizm:{x:1295,y:134,width:96.5,height:194},
   patron:{x:1219,y:365,width:356,height:220},
   mindsight:{x:1209,y:668,width:88,height:146},
   codehelper:{x:586,y:482,width:430,height:248},
@@ -22,17 +24,11 @@ export function createRoomCamera(root:HTMLElement) {
   function destination() {
     const b=objectFrames[key], w=root.clientWidth, h=root.clientHeight;
     if(key!=='bio') {
-      // Reserve a readable control card, not a chapter reader. The object's
-      // centre is still the centre of the viewport; its room coordinates never
-      // change. Compact layouts put controls below the object, not over it.
-      const desktop=w>=1100&&h>800;
       const title=root.querySelector<HTMLElement>('.inspection-title')!;
       const titleBottom=title.getBoundingClientRect().bottom-root.getBoundingClientRect().top;
-      const top=desktop?Math.max(155,Math.ceil(titleBottom)+16):h<700?110:130;
-      const cue=root.querySelector<HTMLElement>('.journey-cue')!;
-      const stage=desktop?Math.max(100,h-top-cue.offsetHeight-160):h<700?Math.max(120,Math.min(190,h-300)):250;
-      const scale=Math.min(w*(desktop?.55:.82)/b.width,stage/b.height);
-      return `matrix(${scale},0,0,${scale},${w*.5-(b.x+b.width/2)*scale},${top+stage/2-(b.y+b.height/2)*scale})`;
+      const layout=inspectionLayout(w,h,titleBottom,key==='film',isWideInspection());
+      const scale=Math.min(layout.stageWidth/b.width,layout.stageHeight/b.height);
+      return `matrix(${scale},0,0,${scale},${layout.centerX-(b.x+b.width/2)*scale},${layout.top+layout.stageHeight/2-(b.y+b.height/2)*scale})`;
     }
     // About is a text-first composition. Move the camera, not the portrait:
     // the original frame stays on its desk, to the side of the central profile.
