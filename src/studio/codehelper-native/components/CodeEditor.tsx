@@ -104,9 +104,7 @@ function keepCursorOnBlankClicks(editor: monaco.editor.IStandaloneCodeEditor) {
     if (!saved || !plainClick || !isBlankArea(target)) return;
     keep = saved;
     editor.setSelections(saved);
-    // The native desktop editor focuses immediately. On phones, preserve the
-    // reading position instead of jumping past the newly selected problem.
-    if (matchMedia('(min-width: 650px)').matches) editor.focus();
+    editor.focus();
   });
 
   // While the button is held, moving the mouse makes the editor select from the end of the file.
@@ -149,7 +147,9 @@ export default function CodeEditor({ problemId, initialValue, onChange, onRun, o
     editor.addCommand(m.KeyMod.CtrlCmd | m.KeyCode.Quote, () => callbacks.current.onRun());
     editor.addCommand(m.KeyMod.CtrlCmd | m.KeyCode.Enter, () => callbacks.current.onSubmit());
     keepCursorOnBlankClicks(editor);
-    editor.focus();
+    // Preserve the problem's reading position on phones; mounting the editor
+    // must not jump past the description or summon a software keyboard.
+    if (matchMedia('(min-width: 650px)').matches) editor.focus();
     showMarker(errorLine, errorMessage);
   };
 
