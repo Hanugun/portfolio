@@ -96,7 +96,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     const shot=step().capture,id=stateImages[active];
     if(id){const img=root.querySelector<HTMLImageElement>(`#${id}`)!;img.src=imageSrc(shot);img.alt=text(shot.alt);img.style.opacity='1';}
     const project=active==='codehelper'?'code':active==='curizm'?'art':active;
-    for(const room of [root.querySelector('.inspection-artwork>svg'),root.dataset.embedded==='true'?document.querySelector('#world #room'):null])room?.querySelector<SVGImageElement>(`.object[data-project="${project}"] > image`)?.setAttribute('href',imageSrc(shot));
+    for(const room of [root.querySelector('.inspection-artwork>svg'),...(root.dataset.embedded==='true'?document.querySelectorAll('#world .timber-art'):[])])room?.querySelector<SVGImageElement>(`.object[data-project="${project}"] > image`)?.setAttribute('href',imageSrc(shot));
     $('screen-description').textContent=text(shot.alt);
   }
   function primaryButton(extra=''){
