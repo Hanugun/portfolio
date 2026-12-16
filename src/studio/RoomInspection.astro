@@ -30,28 +30,27 @@ const say=(en:string,kr:string)=>ko?kr:en;
   <div class="lab-controls"></div>
 </section>
 <details class="project-context inspection-chrome">
-<summary class="context-toggle">{say('About this project · My contribution & engineering','프로젝트 소개 · 제가 맡은 일과 구현 방식')} <span aria-hidden="true">+</span></summary>
+<summary class="context-toggle"><span><strong>{say('Project brief','프로젝트 요약')}</strong><small>{say('My role, decisions & sources','제가 맡은 일 · 설계 결정 · 원본 자료')}</small></span><span class="context-icon" aria-hidden="true">+</span></summary>
 <div class="context-body">
 <aside class="project-lab" aria-labelledby="lab-title">
   <header class="project-summary"><small id="lab-org"></small><h3 id="lab-title"></h3><p id="lab-mission"></p></header>
-  <p class="lab-evidence" id="lab-evidence"></p>
-  <section class="project-contribution"><h4>{say('My contribution','제가 맡은 일')}</h4><p id="lab-ownership"></p><p id="lab-stack"></p></section>
+  <div class="lab-evidence"><small>{say('In use / evidence','사용 현황 · 근거')}</small><p id="lab-evidence"></p></div>
+  <section class="project-contribution"><h4>{say('My contribution','제가 맡은 일')}</h4><ul id="lab-ownership"></ul><h4 class="stack-heading">{say('Built with','사용 기술')}</h4><ul id="lab-stack" aria-label={say('Technology stack','사용 기술')}></ul></section>
 </aside>
 <details class="journey-engineering">
-  <summary class="engineering-toggle">{say('How I built this','구현 방식 살펴보기')} <span aria-hidden="true">+</span></summary>
+  <summary class="engineering-toggle"><span>{say('Engineering notes','구현 노트')}<small>{say('The current workflow, explained','현재 체험 중인 흐름의 구현 방식')}</small></span> <span aria-hidden="true">+</span></summary>
   <div class="journey-engineering-body">
-  <div class="lab-eyebrow"><span>{say('BEHIND THE EXPERIENCE','이 경험을 만든 일')}</span><span aria-hidden="true">↙</span></div>
-  <h3 id="journey-built-title">{say('What I built','제가 만든 것')}</h3>
+  <h4 id="journey-built-title">{say('Under the hood','동작 구조')}</h4>
   <ol id="journey-pipeline" class="journey-pipeline" aria-label={say('Implementation flow · portfolio explanation','구현 흐름 · 포트폴리오 설명')}></ol>
   <p id="journey-built"></p>
-  <details class="lab-notes"><summary>{say('Design decisions & trade-offs','설계 결정과 트레이드오프')} ↗</summary><div class="decision-cards">
-    <button id="note-one" class="decision-page" aria-pressed="false"><small>{say('THE DECISION','설계 결정')}</small><span class="front" id="note-front"></span><span class="rear" id="note-rear"></span><em class="corner">{say('↶ Flip','↶ 뒤집기')}</em></button>
-    <button id="note-two" class="decision-page" aria-pressed="false"><small>{say('IN PRACTICE','실제 현장에서')}</small><span class="front" id="detail-front"></span><span class="rear" id="detail-rear"></span><em class="corner">{say('↶ Flip','↶ 뒤집기')}</em></button>
-  </div></details>
+  <div class="engineering-decisions">
+    <section><h4>{say('Design choice','설계 결정')}</h4><p id="note-rear"></p></section>
+    <section><h4>{say('In practice','실제 현장에서')}</h4><p id="detail-rear"></p></section>
+  </div>
   <button class="lab-source" data-open-field-notes>{say('Complete engineering field notes','전체 엔지니어링 현장 노트')} ↗</button>
-  <details class="lab-provenance"><summary>{say('Original screens & source archive','원본 화면과 자료 모음')}</summary><p class="lab-disclosure" id="workflow-source"></p><div id="journey-archive"></div></details>
   </div>
 </details>
+<details class="lab-provenance"><summary>{say('Original screens & sources','원본 화면과 출처')} <span aria-hidden="true">+</span></summary><div class="provenance-body"><p class="lab-disclosure" id="workflow-source"></p><div id="journey-archive"></div></div></details>
 </div>
 </details>
 <dialog class="source-viewer" aria-labelledby="source-viewer-title">

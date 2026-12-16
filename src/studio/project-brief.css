@@ -1,0 +1,96 @@
+/* Screen first. Reading expands in document flow, never over the product. */
+.room-inspection { overflow-x: hidden; overflow-y: auto; }
+.room-inspection .inspection-artwork { position: absolute; }
+.room-inspection .project-context {
+  position: relative; inset: auto; transform: none; z-index: 4;
+  width: min(940px, calc(100% - 40px));
+  margin: var(--journey-content-top, 780px) auto 24px; padding: 0;
+}
+.room-inspection .context-body {
+  position: static; max-height: none; overflow: visible; padding: 0;
+  margin-top: 10px; border: 0; border-radius: 0; background: none; box-shadow: none;
+  gap: 10px;
+}
+.context-toggle { padding: 14px 20px; min-height: 64px; }
+.context-toggle > span:first-child { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.context-toggle strong { font-size: 14px; font-weight: 600; }
+.context-toggle small { font-size: 12px; color: #62715a; }
+.project-context[open] > .context-toggle > span:first-child { rotate: none; }
+.context-icon { font: 24px/1 var(--sans); }
+.room-inspection .project-context .project-lab {
+  display: grid; grid-template-columns: 1fr 1fr; background: #faf7ed;
+  border: 1px solid #b9bca7; border-radius: 8px; box-shadow: none; overflow: hidden;
+}
+.room-inspection .project-summary {
+  grid-column: 1; padding: 26px 28px 20px;
+  background: #edf0e4; color: #2d4939; border-radius: 0;
+}
+.project-summary > small { color: #56684d; font-size: 10px; }
+.room-inspection .project-summary h3 { margin: 10px 0 12px; font-size: 30px; line-height: 1.13; text-wrap: pretty; }
+.room-inspection .project-summary #lab-mission { font-size: 14px; line-height: 1.65; color: #405540; }
+.room-inspection .project-lab .lab-evidence {
+  grid-column: 1; padding: 0 28px 24px; background: #edf0e4; border: 0; border-radius: 0;
+}
+.lab-evidence > small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .8px; color: #617357; }
+.lab-evidence > p { font-size: 13px; line-height: 1.6; color: #354e37; margin: 6px 0 0; }
+.room-inspection .project-contribution { padding: 26px 28px; border-left: 1px solid #d0d6c3; }
+.project-contribution h4, .journey-engineering-body h4 {
+  font: 600 11px/1.5 var(--sans); text-transform: uppercase; letter-spacing: .8px; margin: 0 0 12px; color: #596e50;
+}
+.room-inspection .project-contribution #lab-ownership { padding-left: 18px; margin: 0; font: 14px/1.6 var(--sans); color: #2e4836; }
+#lab-ownership li + li { margin-top: 9px; }
+.project-contribution .stack-heading { margin-top: 24px; }
+#lab-stack { display: flex; flex-wrap: wrap; list-style: none; gap: 6px; padding: 0; margin: 0; }
+#lab-stack li { font: 11px/1.5 var(--sans); padding: 4px 8px; background: #eeeee2; border: 1px solid #d4d7c4; border-radius: 4px; color: #465c40; }
+.room-inspection .project-context .journey-engineering,
+.project-context .lab-provenance { border: 1px solid #b9bca7; border-radius: 8px; background: #faf7ed; box-shadow: none; padding: 0; margin: 0; }
+.project-context :is(.engineering-toggle, .lab-provenance > summary) {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 56px; padding: 15px 22px; font: 14px/1.5 var(--sans); color: #35503b; cursor: pointer; list-style: none;
+}
+.project-context summary::-webkit-details-marker { display: none; }
+.engineering-toggle small { display: block; font-size: 11px; color: #68785e; margin-top: 3px; }
+.journey-engineering[open] > .engineering-toggle > span:first-child { rotate: none; }
+.lab-provenance[open] > summary { border-bottom: 1px solid #d0d6c3; }
+.lab-provenance[open] > summary > span { rotate: 45deg; }
+.room-inspection .journey-engineering-body, .provenance-body { padding: 22px; font: 14px/1.65 var(--sans); }
+.journey-engineering-body > p { max-width: 70ch; margin: 16px 0 22px; }
+.room-inspection .journey-pipeline { display: flex; border: 0; background: #edf0e4; border-radius: 5px; }
+.room-inspection .journey-pipeline li { display: block; flex: 1; min-width: 0; padding: 12px 14px; font-size: 12px; }
+.room-inspection .journey-pipeline small { display: block; font-size: 10px; margin-bottom: 4px; }
+.room-inspection .journey-pipeline li + li { border: 0; border-left: 1px solid #c9d0bb; }
+.room-inspection .journey-pipeline li::before { display: none; }
+.engineering-decisions { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid #d0d6c3; border-bottom: 1px solid #d0d6c3; }
+.engineering-decisions h4 { margin-bottom: 7px; }
+.engineering-decisions p { margin: 0; max-width: 48ch; }
+.room-inspection .lab-source { font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+.provenance-body .lab-disclosure { font-size: 13px; max-width: 72ch; margin: 0 0 16px; }
+.workflow-steps { grid-template-columns: 1fr 1fr; gap: 8px; }
+.room-inspection .workflow-steps button { font-size: 12px; padding: 10px 12px; }
+.room-inspection .inspection-console { position: relative; inset: auto; margin: 0 20px 20px; }
+.journey-cue .lab-result p { font-size: 13px; }
+.room-inspection .journey-cue .journey-choices button { min-height: 44px; font-size: 12px; }
+.room-inspection .journey-cue .workflow-inspect { min-height: 40px; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.room-inspection .journey-cue-action { min-height: 46px; font-size: 13px; }
+.context-toggle:focus-visible, .project-context summary:focus-visible { outline: 3px solid #a96c29; outline-offset: 3px; }
+@media(min-width:1100px) and (min-height:801px) {
+  .room-inspection[data-project=film] .film-production { display: block; }
+  .room-inspection[data-project=film] .lab-controls { display: block; }
+  .room-inspection[data-project=film] .journey-next-film { width: 100%; }
+  #journey-companion:not(:empty) { position: static; width: 74px; float: right; margin: 10px 0 10px 12px; }
+}
+@media(max-width:600px) {
+  .room-inspection .project-context { width: calc(100% - 24px); }
+  .context-toggle { padding: 14px 16px; }
+  .context-toggle > span:first-child { display: grid; gap: 3px; }
+  .room-inspection .project-context .project-lab { display: block; }
+  .room-inspection .project-summary { padding: 22px 20px 18px; }
+  .room-inspection .project-summary h3 { font-size: 28px; }
+  .room-inspection .project-lab .lab-evidence { padding: 0 20px 22px; }
+  .room-inspection .project-contribution { padding: 22px 20px; border-left: 0; border-top: 1px solid #d0d6c3; }
+  .room-inspection .journey-engineering-body, .provenance-body { padding: 18px; }
+  .engineering-decisions, .workflow-steps { grid-template-columns: 1fr; gap: 18px; }
+  .room-inspection .journey-pipeline { flex-direction: column; }
+  .room-inspection .journey-pipeline li + li { border-left: 0; border-top: 1px solid #c9d0bb; }
+  .room-inspection .inspection-console { margin: 0 12px 12px; }
+}
