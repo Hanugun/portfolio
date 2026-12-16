@@ -147,9 +147,8 @@ export default function CodeEditor({ problemId, initialValue, onChange, onRun, o
     editor.addCommand(m.KeyMod.CtrlCmd | m.KeyCode.Quote, () => callbacks.current.onRun());
     editor.addCommand(m.KeyMod.CtrlCmd | m.KeyCode.Enter, () => callbacks.current.onSubmit());
     keepCursorOnBlankClicks(editor);
-    // Preserve phone reading position and any focused navigation control.
-    // An editor remount must not steal focus from visit-only draw navigation.
-    if (matchMedia('(min-width: 650px)').matches && document.hasFocus() && document.activeElement===document.body) editor.focus();
+    // The public walkthrough preserves reading/navigation focus on every
+    // device. The visitor enters the editor explicitly by click or Tab.
     showMarker(errorLine, errorMessage);
   };
 
