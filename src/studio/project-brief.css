@@ -22,7 +22,7 @@
 [data-close-brief] span { font-size: 25px; line-height: 1; }
 [data-close-brief] kbd { font: 9px var(--sans); color: #617357; }
 .room-inspection .context-body {
-  position: static; display: grid; flex: 1; min-height: 0; align-content: start; grid-auto-rows: max-content;
+  position: static; display: grid; flex: 1; min-height: 0; max-height: none; align-content: start; grid-auto-rows: max-content;
   overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 20px;
   margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none; gap: 12px;
 }
@@ -86,6 +86,11 @@
 .room-inspection .journey-cue .workflow-inspect { min-height: 40px; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
 .room-inspection .journey-cue-action { min-height: 46px; font-size: 13px; }
 .context-toggle:focus-visible, .project-context :is(button, summary):focus-visible { outline: 3px solid #a96c29; outline-offset: 3px; }
+@media(max-width:1099px), (max-height:800px) {
+  /* The unfolded CodeHelper app already occupies document flow. Reserve only
+     its following controls, not the absolute room-stage offset a second time. */
+  .room-inspection[data-project=codehelper][data-study-ready=true] .inspection-console { margin-top: var(--native-after-controls, 220px); }
+}
 @media(min-width:1100px) and (min-height:801px) {
   .room-inspection .inspection-console { position: absolute; inset: auto 20px 20px; margin: 0; }
   .room-inspection[data-project=film] .film-production { display: block; }
