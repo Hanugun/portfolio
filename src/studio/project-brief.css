@@ -1,6 +1,9 @@
 /* Screen first. Reading expands in document flow, never over the product. */
 .room-inspection { overflow-x: hidden; overflow-y: auto; }
 .room-inspection .inspection-artwork { position: absolute; }
+/* A 4:3 original thumbnail is contained in the room's 16:9 screen. Mask the
+   older room artwork beneath its letterboxing instead of showing it twice. */
+.room-inspection[data-project=film] .product-surface { background: #101710; }
 .room-inspection .project-context {
   position: relative; inset: auto; transform: none; z-index: 4;
   width: min(940px, calc(100% - 40px));
