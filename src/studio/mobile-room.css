@@ -5,6 +5,7 @@
 .mobile-room-label tspan{font-size:19px;opacity:.6}
 .mobile-room-link rect{fill:var(--panel);fill-opacity:.96}
 .mobile-room-link{cursor:pointer}
+html:not(.js) .mobile-vinyl-control{display:none}
 @media(max-width:760px){
   .timber-header{display:flex;flex-direction:column;padding:16px 18px 0;gap:10px}
   .recruiter-entry{border:0;box-shadow:none;background:transparent;padding:0;width:100%}

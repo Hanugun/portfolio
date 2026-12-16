@@ -43,7 +43,7 @@ export function mobileRoom(source: string, lang: Lang) {
     <rect class="window-weather" x="267" y="48" width="261" height="302" fill="url(#window-rain)" pointer-events="none"/>
     <path d="M248 355H546V368H248ZM25 479H238V491H25ZM445 362H780V374H445Z" fill="var(--wood)"/>
     <path d="M44 491V515L65 491M220 491V515L199 491M463 374V396L483 374M762 374V396L742 374" fill="none" stroke="var(--hardware)" stroke-width="4"/>
-    <g class="turntable" data-vinyl role="button" tabindex="0" aria-label="${lang === 'ko' ? '레코드 재생' : 'Play the vinyl'}">
+    <g class="turntable mobile-vinyl-control" data-vinyl role="button" tabindex="0" aria-label="${lang === 'ko' ? '레코드 재생' : 'Play the vinyl'}">
       <rect x="283" y="399" width="147" height="80" rx="4" fill="var(--wood-dark)"/>
       <rect x="288" y="404" width="137" height="67" rx="3" fill="var(--wood)"/>
       <g class="vinyl-disc"><circle cx="340" cy="437" r="29" fill="#26392e"/><circle cx="340" cy="437" r="19" fill="none" stroke="#69715a"/><circle cx="340" cy="437" r="9" fill="#c49d62"/><path d="M339 411l8 8" stroke="#89927b"/></g>
