@@ -1,0 +1,75 @@
+/* The narrative is part of the inspection, not hidden behind the case-study book. */
+.inspection-story{position:absolute;z-index:4;left:28px;top:210px;bottom:235px;width:clamp(245px,24vw,330px);display:flex;flex-direction:column;background:#f5edd9f5;border:1px solid #b5a480;border-radius:3px 7px 7px 3px;box-shadow:3px 7px 26px #20341e2b;overflow:hidden}
+.story-tab{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-shrink:0;padding:12px 18px;background:#e7dbc0;border-bottom:1px solid #c8b895;font-size:8px;letter-spacing:1.5px;color:#695b3d}
+.story-reading{position:relative;overflow:auto;overscroll-behavior:contain;padding:18px 20px 22px;scrollbar-width:thin;scrollbar-color:#b7a67e transparent;flex:1;min-height:0}
+.story-reading h3{margin:0 0 13px;font:24px/1.14 var(--serif);font-weight:400;text-wrap:pretty}
+.story-reading h4{margin:22px 0 7px;font:10px/1.5 var(--sans);font-weight:700;letter-spacing:.3px;color:#516148}
+.story-reading p{font:12px/1.75 var(--sans);margin:0 0 12px;text-wrap:pretty}
+.story-reading .story-proof{padding:10px 0;border-block:1px solid #cabd9d;color:#466042;font-size:10px;font-weight:600;line-height:1.6}
+.story-reading .story-chapter{border-top:1px dashed #c8b996;margin-top:20px;padding-top:2px}
+.story-reading .story-stack{font-size:10px;color:#666b52;line-height:1.8;margin-top:18px}
+.room-inspection .story-source{display:block;text-align:left;background:transparent;border-bottom:1px solid #9e8a5e;padding:5px 0;font-size:11px;line-height:1.6}
+.story-pagination{display:flex;gap:5px;align-items:center;flex-shrink:0;padding:10px 12px;background:#ece1c8;border-top:1px solid #c8b895}
+.room-inspection .story-pagination button{font-size:10px;min-height:34px;min-width:29px;border-radius:3px;background:transparent}
+.room-inspection .story-pagination button[aria-current=step]{background:#3d5540;color:#f6edcf}
+.room-inspection .story-pagination #story-next{margin-left:auto;padding-inline:8px;border:1px solid #ae9b74;min-width:0;font-size:9px}
+.inspection-journal{left:auto;right:28px;bottom:235px;width:145px}
+.decision-pages{position:fixed;inset:75px 20px 25px;margin:auto;width:max-content;max-width:calc(100vw - 40px);height:max-content;max-height:calc(100dvh - 100px)}
+.inspection-bio{position:absolute;right:28px;top:195px;bottom:110px;z-index:4;width:clamp(290px,29vw,405px);padding:27px 29px 30px;background:#f5edd9f5;border:1px solid #b5a480;border-radius:3px 7px 7px 3px;box-shadow:3px 7px 26px #20341e2b;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b7a67e transparent}
+.profile-eyebrow{font-size:8px!important;letter-spacing:1.5px;color:#79694d}
+.inspection-bio h3{font:38px/1.12 var(--serif);margin:12px 0 16px;font-weight:400;white-space:pre-line}
+.inspection-bio .profile-lead{font:22px/1.3 var(--serif);color:#476145}
+.inspection-bio p{font-size:12px;line-height:1.8;margin:12px 0}
+.inspection-bio h4{font:23px/1.2 var(--serif);margin:29px 0 17px;font-weight:400}
+.profile-facts{border-block:1px solid #cbbb99;padding:8px 0;margin:20px 0}
+.profile-facts div{display:grid;grid-template-columns:75px 1fr;gap:10px;margin:8px 0;font-size:10px;line-height:1.6}
+.profile-facts dt{color:#7a6c51}.profile-facts dd{margin:0}
+.profile-links{display:flex;flex-wrap:wrap;gap:8px}
+.profile-links a{padding:8px 10px;border:1px solid #ac9b75;border-radius:3px;font-size:10px;background:#e9dec3;min-height:34px}
+.profile-proof{display:grid;gap:7px;border-top:1px solid #cbbb99;padding:13px 0;font-size:11px;line-height:1.7}
+.profile-proof b{display:flex;justify-content:space-between;font-size:13px}
+.profile-proof:hover b{color:#74814d}
+.profile-career{list-style:none;padding:0;margin:0;border-left:1px solid #baa983}
+.profile-career li{padding:0 0 18px 17px}.profile-career small,.profile-career strong{display:block}.profile-career small{font-size:9px;color:#7b7058;margin-bottom:5px}.profile-career strong{font-size:13px}.profile-career p{font-size:11px;margin:5px 0}
+.profile-tools{font-size:11px;line-height:1.7}.profile-tools dt{font-weight:700;margin-top:12px}.profile-tools dd{margin:4px 0 0}.profile-email{font-size:13px;text-decoration:underline!important;text-underline-offset:4px}
+.room-inspection[data-lang=ko]{--sans:'Wanted Sans Variable',DeskDM,Arial,sans-serif;--serif:'Wanted Sans Variable',DeskInstrument,Georgia,serif}
+.room-inspection[data-lang=ko] .story-reading h3{font-size:20px;line-height:1.4}.room-inspection[data-lang=ko] .inspection-bio h3{font-size:30px;line-height:1.3}
+@media(max-width:1000px) and (min-width:701px){.inspection-story{left:18px;width:235px;top:195px;bottom:215px}.story-reading{padding:13px 16px}.story-reading h3{font-size:21px}.inspection-journal{right:18px;width:115px}.journal-cover strong{font-size:18px}.inspection-bio{right:18px;width:29vw;min-width:255px;top:195px;padding:18px}}
+@media(max-width:700px) and (min-height:551px){
+  .inspection-story{top:max(290px,43dvh);bottom:262px;left:16px;right:16px;width:auto}
+  .story-tab{padding:8px 13px;font-size:7px}.story-reading{padding:12px 15px}.story-reading h3{font-size:21px;line-height:1.17;margin-bottom:9px}.story-reading p{font-size:12px;line-height:1.7}.story-reading .story-proof{font-size:9px;padding:7px 0}.story-reading h4{margin-top:17px}
+  .story-pagination{padding:6px 10px}.room-inspection .story-pagination button{min-height:29px}.room-inspection .story-pagination #story-next{font-size:9px}
+  .inspection-journal{bottom:217px;top:auto;left:16px;right:16px;width:auto;display:flex}.inspection-journal .journal-cover{padding:8px 10px 8px 14px}.decision-folder{margin-left:auto}
+  .inspection-bio{top:max(290px,43dvh);bottom:101px;left:16px;right:16px;width:auto;padding:19px 22px}.inspection-bio h3{font-size:30px}.inspection-bio .profile-lead{font-size:20px}
+  .decision-pages{inset:70px 16px 16px;width:auto;height:auto;max-height:none;margin:0}
+}
+@media(max-height:700px) and (min-height:551px) and (max-width:700px){.inspection-story{top:280px;bottom:225px}.inspection-journal{bottom:181px}.inspection-controls{padding-block:6px}.inspection-console{gap:5px}.inspection-caption{margin-bottom:3px}.room-inspection .project-object>button,.room-inspection .screen-tabs button,.ledger-folder>summary{min-height:30px}.inspection-directory a{min-height:26px}.inspection-bio{top:275px;bottom:92px}}
+@media(max-height:550px){
+  .inspection-heading{inset:10px 14px auto}.inspection-title{position:absolute;left:50%;top:0;transform:translateX(-50%);margin:0;padding:5px 13px;min-width:0;max-width:40%}.inspection-title h2{font-size:23px;margin:2px 0}.inspection-title>p:first-child{display:none}.inspection-title #inspection-location{font-size:8px}.room-inspection>.desk-utilities{top:10px;right:14px}.inspection-back kbd{display:none}
+  .inspection-story{top:80px;bottom:145px;left:14px;width:28vw;min-width:180px}.story-tab{padding:6px 10px;font-size:7px}.story-reading{padding:10px 12px}.story-reading h3{font-size:19px}.story-reading p{font-size:11px}.story-pagination{padding:5px}.room-inspection .story-pagination button{min-width:23px;min-height:26px;font-size:9px}.room-inspection .story-pagination #story-next{font-size:8px;padding-inline:5px}
+  .inspection-journal{right:14px;left:auto;top:83px;bottom:auto;width:130px;display:grid;gap:7px}.inspection-journal .journal-cover{font-size:8px;padding:7px 10px 7px 14px}.inspection-journal .journal-open{display:none}.decision-folder{margin:0}.decision-folder summary{padding:7px 10px}
+  .inspection-bio{top:80px;bottom:80px;right:14px;width:29vw;min-width:230px;padding:15px 18px}.inspection-bio h3{font-size:26px}.inspection-bio .profile-lead{font-size:18px}
+  .decision-pages{inset:70px 16px 16px;width:auto;height:auto;margin:0;max-height:none}
+}
+@media(max-width:549px) and (max-height:550px){
+  .inspection-title{position:static;transform:none;margin:13px auto 0;max-width:90%;padding:6px 12px}.inspection-title h2{font-size:23px}.inspection-title #inspection-location{display:none}
+  .inspection-story{top:245px;bottom:135px;width:auto;left:12px;right:12px;min-width:0}.story-tab{display:none}.story-reading h3{font-size:18px}.story-pagination{padding:3px 8px}.inspection-journal{top:112px;left:12px;right:auto;width:86px}.inspection-bio{top:245px;bottom:85px;left:12px;right:12px;width:auto;min-width:0}
+}
+/* A short viewport cannot fit a product, a readable story and every control in
+   one fixed viewport. Let the inspection scroll instead of shrinking the text. */
+@media(max-width:700px) and (max-height:700px) and (orientation:portrait), (max-height:550px){
+  .room-inspection{overflow-y:auto;overflow-x:clip;overscroll-behavior:contain}
+  .room-inspection .inspection-artwork{position:fixed}
+  .inspection-heading{position:fixed;inset:12px 14px auto;z-index:6}
+  .room-inspection>.desk-utilities{position:fixed;top:12px;right:14px;z-index:7}
+  .room-inspection .inspection-toast{position:fixed;top:auto;bottom:16px}
+  .inspection-title{position:static;transform:none;margin:12px auto 0;max-width:90%;padding:6px 12px;min-width:0}
+  .inspection-title h2{font-size:23px;margin:3px 0}.inspection-title>p:first-child,.inspection-title #inspection-location{display:none}
+  .inspection-story{position:relative;inset:auto;width:min(650px,calc(100% - 24px));height:340px;margin:285px auto 0;min-width:0}
+  .story-tab{display:flex}.story-reading{padding:14px 17px}.story-reading h3{font-size:21px}.story-pagination{padding:7px 10px}
+  .inspection-journal{position:relative;inset:auto;width:auto;margin:12px;display:flex;align-items:center;gap:10px}
+  .inspection-journal .journal-cover{width:auto}.inspection-journal .journal-open{display:inline}.inspection-journal .decision-folder{margin-left:auto}
+  .inspection-console{position:relative;inset:auto;margin:12px;gap:8px}
+  .inspection-bio{position:relative;inset:auto;width:min(650px,calc(100% - 24px));min-width:0;height:380px;margin:285px auto 16px;padding:20px 22px}
+  .inspection-bio h4{scroll-margin-top:12px}
+}

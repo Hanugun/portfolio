@@ -1,9 +1,11 @@
 ---
 import RoomArtwork from './RoomArtwork.astro';
-import { deskAssets } from './desk-markup';
+import AboutInspection from './AboutInspection.astro';
+import CodeStudy from './CodeStudy.astro';
+import FilmProduction from './FilmProduction.astro';
 import { deskKeys, deskPath, projectsForDesk, type DeskKey } from './desk-copy';
 import type { Lang } from '../ink/content';
-const {lang,initial} = Astro.props as {lang:Lang; initial:DeskKey};
+const {lang} = Astro.props as {lang:Lang; initial:DeskKey};
 const ko=lang==='ko', projects=projectsForDesk(lang);
 const say=(en:string,kr:string)=>ko?kr:en;
 ---
@@ -12,43 +14,57 @@ const say=(en:string,kr:string)=>ko?kr:en;
 <div class="inspection-vignette" aria-hidden="true"></div>
 <header class="inspection-heading inspection-chrome">
   <button id="step-back" class="inspection-back"><span aria-hidden="true">←</span><span id="back-text">{say('Step back to room','작업실로 돌아가기')}</span><kbd>ESC</kbd></button>
-  <div class="inspection-title"><p><span id="project-number"></span><span id="project-org"></span></p><h2 id="project-name"></h2><p id="inspection-location"></p></div>
+  <div class="inspection-title"><p><span id="project-number"></span><span id="project-org"></span></p><h2 id="project-name" tabindex="-1"></h2><p id="inspection-location"></p></div>
 </header>
-<aside class="inspection-journal inspection-chrome">
-  <button id="receipt" class="journal-cover" aria-label={say('Open the complete engineering field notes','전체 엔지니어링 현장 노트 읽기')}>
-    <span class="journal-rule" aria-hidden="true"></span><span>{say('FIELD NOTES','엔지니어링 노트')}</span><strong id="receipt-brand"></strong><span class="journal-open">{say('Pick up to read','집어 들고 읽기')} ↗</span>
-  </button>
-  <details class="decision-folder"><summary aria-controls="decision-pages">{say('Design decisions','설계 결정')} <span>+</span></summary></details>
-  <div class="decision-pages" id="decision-pages" role="region" aria-label={say('Design decisions','설계 결정')}>
-    <button id="close-decisions" class="decision-close">{say('Close notes','노트 닫기')} ×</button>
-    <div class="decision-cards">
-    <button id="note-one" class="decision-page" aria-pressed="false"><small id="note-tag">{say('DECISION 01','설계 결정 01')}</small><span class="front" id="note-front"></span><span class="rear" id="note-rear"></span><em class="corner">{say('↶ Flip note','↶ 뒤집기')}</em></button>
-    <button id="note-two" class="decision-page" aria-pressed="false"><small id="detail-tag">{say('IN PRACTICE','실제 현장에서')}</small><span class="front" id="detail-front"></span><span class="rear" id="detail-rear"></span><em class="corner">{say('↶ Flip note','↶ 뒤집기')}</em></button>
-    </div>
-  </div>
+<!-- Original captures, never redrawn product UI. The separate layer lets the
+     visitor follow source-screen hotspots without making the room interactive. -->
+<div id="product-output" class="product-surface" role="region" tabindex="-1" aria-label={say('Original product screen','원본 제품 화면')}></div>
+<CodeStudy lang={lang}/>
+<section class="journey-cue inspection-chrome" aria-label={say('Product controls','제품 체험 조작')}>
+  <div class="lab-eyebrow"><span id="lab-step"></span><button type="button" data-workflow="restart">↶ {say('Start over','처음부터')}</button></div>
+  <div id="journey-choices" class="journey-choices" role="group" aria-label={say('Choose a product task','제품 체험 선택')}></div>
+  <ol id="journey-progress" class="journey-progress" aria-label={say('Task progress','체험 진행 상황')}></ol>
+  <div id="journey-companion"></div>
+  <div class="lab-result" role="status" aria-live="polite" aria-atomic="true"><strong id="lab-result-title"></strong><p id="lab-result-detail"></p></div>
+  <FilmProduction lang={lang}/>
+  <div class="lab-controls"></div>
+</section>
+<details class="project-context inspection-chrome">
+<summary class="context-toggle">{say('About this project · My contribution & engineering','프로젝트 소개 · 제가 맡은 일과 구현 방식')} <span aria-hidden="true">+</span></summary>
+<div class="context-body">
+<aside class="project-lab" aria-labelledby="lab-title">
+  <header class="project-summary"><small id="lab-org"></small><h3 id="lab-title"></h3><p id="lab-mission"></p></header>
+  <p class="lab-evidence" id="lab-evidence"></p>
+  <section class="project-contribution"><h4>{say('My contribution','제가 맡은 일')}</h4><p id="lab-ownership"></p><p id="lab-stack"></p></section>
 </aside>
-<footer class="inspection-console inspection-chrome">
-  <div class="inspection-controls">
-    <p class="inspection-caption" id="device-caption"></p>
-    <section class="project-object" id="object-orta" aria-label="Orta">
-      <div class="screen-tabs"><button data-orta="today">{say('Today','오늘')}</button><button data-orta="sale">{say('Sale','판매')}</button><button data-orta="customer">{say('Customer','고객')}</button><button data-orta="cargo">{say('Goods & cargo','상품 · 입고')}</button></div>
-      <button id="connect" aria-pressed="false"><i></i><span id="connection-label">{say('OFFLINE','오프라인')}</span></button>
-      <button id="checkout" class="primary-action">{say('Ring a sale','판매 등록')} <span>+ 1,960,000 UZS</span></button>
-      <details class="ledger-folder"><summary>{say('Ledger','장부')} <b id="record-count"></b> ↗</summary><div class="ledger-paper"><h3>{say('APPEND-ONLY LEDGER','추가 전용 장부')}</h3><p class="ledger-row">0001 SALE <b>+ 1,960,000</b></p><p class="ledger-row">0002 SALE <b>+ 1,960,000</b></p><p class="ledger-row">0003 SALE <b>+ 1,960,000</b></p><div id="new-entries"></div><p id="receipt-foot"></p><button id="retry">{say('↻ Replay last sale request','↻ 마지막 판매 요청 재전송')}</button><p id="retry-result" aria-live="polite"></p></div></details>
-    </section>
-    <section class="project-object" id="object-curizm" hidden><button data-curizm="0" aria-pressed="true">{say('Audio guide','가이드')}</button><button data-curizm="1" aria-pressed="false">{say('Subtitles','자막')}</button><button data-curizm="2" aria-pressed="false">{say('Ask Curi','CURI 질문')}</button></section>
-    <section class="project-object patron-controls" id="object-patron" hidden><span class="remote-label">{say('GALLERY REMOTE','갤러리 리모컨')}</span><button id="tv-power" aria-label={say('Toggle TV power','TV 전원')} aria-pressed="true">⏻</button><button id="tv-prev" aria-label={say('Previous artwork','이전 작품')}>←</button><button id="tv-home">{say('Home','홈')}</button><button id="tv-next" aria-label={say('Next artwork','다음 작품')}>→</button></section>
-    <section class="project-object" id="object-mindsight" hidden><button data-mind="0">{say('Mood','감정')}</button><button data-mind="1">Jia</button><button data-mind="2">{say('Insight','인사이트')}</button></section>
-    <section class="project-object" id="object-codehelper" hidden><button id="run-tests" class="primary-action">▶ {say('Run example checks','예시 검사 실행')}</button><output id="terminal-result" aria-live="polite"></output></section>
-    <section class="project-object" id="object-film" hidden><span id="film-take">TAKE 01 / RESEARCH</span><button id="clap" aria-label={say('Next production stage','다음 제작 단계')}>▰</button><button id="film-step">{say('Next production stage','다음 제작 단계')} →</button></section>
-    <p id="film-strip" class="project-object" hidden></p>
+<details class="journey-engineering">
+  <summary class="engineering-toggle">{say('How I built this','구현 방식 살펴보기')} <span aria-hidden="true">+</span></summary>
+  <div class="journey-engineering-body">
+  <div class="lab-eyebrow"><span>{say('BEHIND THE EXPERIENCE','이 경험을 만든 일')}</span><span aria-hidden="true">↙</span></div>
+  <h3 id="journey-built-title">{say('What I built','제가 만든 것')}</h3>
+  <ol id="journey-pipeline" class="journey-pipeline" aria-label={say('Implementation flow · portfolio explanation','구현 흐름 · 포트폴리오 설명')}></ol>
+  <p id="journey-built"></p>
+  <details class="lab-notes"><summary>{say('Design decisions & trade-offs','설계 결정과 트레이드오프')} ↗</summary><div class="decision-cards">
+    <button id="note-one" class="decision-page" aria-pressed="false"><small>{say('THE DECISION','설계 결정')}</small><span class="front" id="note-front"></span><span class="rear" id="note-rear"></span><em class="corner">{say('↶ Flip','↶ 뒤집기')}</em></button>
+    <button id="note-two" class="decision-page" aria-pressed="false"><small>{say('IN PRACTICE','실제 현장에서')}</small><span class="front" id="detail-front"></span><span class="rear" id="detail-rear"></span><em class="corner">{say('↶ Flip','↶ 뒤집기')}</em></button>
+  </div></details>
+  <button class="lab-source" data-open-field-notes>{say('Complete engineering field notes','전체 엔지니어링 현장 노트')} ↗</button>
+  <details class="lab-provenance"><summary>{say('Original screens & source archive','원본 화면과 자료 모음')}</summary><p class="lab-disclosure" id="workflow-source"></p><div id="journey-archive"></div></details>
   </div>
+</details>
+</div>
+</details>
+<dialog class="source-viewer" aria-labelledby="source-viewer-title">
+  <header><div><small>{say('THE CAPTURE, UP CLOSE','캡처 화면, 더 가까이')}</small><h3 id="source-viewer-title"></h3></div><button data-workflow="close">{say('Put back','내려놓기')} <kbd>ESC</kbd></button></header>
+  <div class="source-viewer-body"></div>
+  <footer><p class="source-viewer-caption"></p><nav class="source-viewer-actions" aria-label={say('Workflow actions','제품 흐름 탐색')}></nav></footer>
+</dialog>
+<AboutInspection lang={lang}/>
+<footer class="inspection-console inspection-chrome">
   <nav class="inspection-directory" aria-label={say('Explore the room','작업실 프로젝트')}><span>{say('IN THIS ROOM','이 방의 물건들')}</span>{deskKeys.map(key=><a href={deskPath(key,lang)} data-desk-project={key}><small>{projects[key].n}</small>{projects[key].name}</a>)}</nav>
 </footer>
-<div id="toast" class="inspection-toast" role="status"><strong id="toast-title"></strong><span id="toast-description"></span></div>
-<!-- Screen state is shared with the original image controls. The visible image
-     stays fitted to the exact screen rectangle in the room SVG. -->
 <div hidden>
-  <img id="orta-screen" src={deskAssets['orta-sale']} alt={say('Original Orta sale screen with customer, products, and checkout total','고객, 상품, 결제 합계가 있는 실제 Orta 판매 화면')}/><img id="curizm-screen" src={deskAssets['curizm-player']} alt={say('Original Curizm artwork audio-guide player','실제 Curizm 작품 오디오 가이드 플레이어')}/><img id="patron-screen" src={deskAssets['patron-home']} alt={say('Original Patron TV home screen with featured artwork and collections','추천 작품과 컬렉션이 있는 실제 Patron TV 홈 화면')}/><img id="mind-screen" src={deskAssets['mind-mood']} alt={say('Original Mindsight two-axis mood wheel','실제 Mindsight 두 축 감정 휠')}/>
-  <span id="mat-label"></span><span id="project-role"></span><span id="annotation-small"></span><span id="annotation-text"></span><span id="receipt-context"></span><span id="receipt-sub"></span><span id="signal-sticker"></span><span id="receipt-stamp"></span>
+  <!-- State mirrors gain a source only after that product is selected. The
+       room already has optimized thumbnails; don't eagerly fetch originals. -->
+  <img id="orta-screen" alt="Orta" loading="lazy"/><img id="curizm-screen" alt="Curizm" loading="lazy"/><img id="patron-screen" alt="Patron" loading="lazy"/><img id="mind-screen" alt="Mindsight" loading="lazy"/>
 </div>

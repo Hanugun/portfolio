@@ -1,0 +1,8 @@
+---
+import type { Lang } from '../ink/content';
+const {lang}=Astro.props as {lang:Lang};
+const s=(en:string,ko:string)=>lang==='ko'?ko:en;
+---
+<section class="code-study inspection-chrome" aria-label={s('CodeHelper · real frontend walkthrough','CodeHelper · 실제 프론트엔드 체험')} hidden>
+  <iframe class="codehelper-native-frame" title={s('CodeHelper: choose topics, then draw a random problem','CodeHelper: 주제를 고르고 무작위 문제 뽑기')} data-native-src={`/codehelper-preview/?lang=${lang}`} allow="clipboard-write"></iframe>
+</section>

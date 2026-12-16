@@ -2,9 +2,22 @@
 
 A bilingual portfolio for backend engineer Leonid Tsoy. Built with Astro and TypeScript, with English at `/` and Korean at `/ko/`.
 
-The shared interactive Desk Close-Up lives at `/work/` and `/ko/work/`, with direct URLs for all six objects in both languages. Room objects zoom into the same surface. Pick up each receipt to read the complete engineering field notes; the older independent-project write-ups retain their original English text, explicitly labeled on Korean pages. Pattern Table and Vsya Korea remain accessible in the field-notes drawer and at their original URLs.
+The shared close-up lives at `/work/` and `/ko/work/`, with direct URLs for all six objects in both languages. The camera zooms into each object's actual place in the room. Workflows use the original product captures, not re-created application UI or generated artwork. Marked areas open a readable source-image viewer. Full engineering write-ups remain in the field-notes sheet; the older English originals are explicitly labeled on Korean pages. Pattern Table and Vsya Korea retain their original URLs.
 
-Desk interactions are local demonstrations, not live product connections. Orta demo commands and acknowledgement IDs stay in browser storage; retrying the same command never appends a second sale. Curizm, Patron and Mindsight browse supplied product screens; CodeHelper and the film slate show labeled illustrative output.
+## Original-screen workflows
+
+- Orta: the supplied phone-only sequence from empty order → product picker → one pack → two packs → checkout → partial payment → recorded completion, plus owner report, a separate customer ledger, cargo and goods receipt. Screenshot text is translated into English/Korean for the matching portfolio route; captured layout, figures and privacy masks remain intact. The app itself is unchanged. The separate customer ledger is never joined to the sale, and the cargo sequence stops before confirmation.
+- Curizm: six direct Figma exports covering player → full transcript → captions on/off → Curi entry → captured answer. Source artwork and sample text differ between some frames; these differences are disclosed rather than edited or invented. No new narration or AI answer is generated.
+- Patron: original TV pairing code → gallery home → artwork detail → TV/phone playback → upcoming-artwork queue → collection. Added TV captures come directly from the supplied TV planning PDF (JPEG image objects 437, 426, 534 and 549); the additional phone player is Web/Mobile image object 572. Different sample artworks are explicitly identified rather than presented as synchronized playback.
+- Mindsight: eight direct Figma exports covering Insight, Jia waiting at 9/10, exhausted daily limit at 0/10, history, session completion, post-activity mood wheel, selected changes and a separate activity card. Original sample copy remains unchanged; these are not presented as one live session.
+- CodeHelper: a labelled public slice runs directly in the laptop, not in a modal; compact layouts unfold it into the page for readable text. It draws from the supplied 75-problem bank using the real interview weights, 16 topic filters and difficulty filters. It excludes questions already drawn this visit and provides original prompts, constraints, examples and a session-only Python scratchpad. Previous/next draws preserve drafts. The original Top K Frequent Elements capture remains in the source archive with score and timer masked. The local app's execution, hidden tests and progressive AI help are explained, never simulated. EN/KO controls retain original English problem text.
+- History of Esports: original published TenZ, Sacy and Crashies documentaries in the native video player. No edit-plan animation is passed off as documentary footage.
+
+Source mapping and bilingual screen annotations live in `src/studio/project-workflows.ts`; the export index is `public/workflows/sources.md`. Each Figma capture links to its exact original node. Product interactions are captured walkthroughs, not live production accounts, payments or AI services.
+
+Task selection, progress, Back/Next and restart live beside the device, not in the project dossier. The dossier explains the product, Leonid's contribution and source evidence. Completing a task opens a named next task only when clicked, at its first stage; the last task wraps to the first. Directly selecting a task still restores its remembered place.
+
+Public boundaries: use the Orta product name, never its private repository name, landing/APK addresses, identifying customer or shop details, or family-business context. Name Curizm without linking its production website. Never publish CodeHelper personal scores or history.
 
 ## Development
 
@@ -23,3 +36,11 @@ npm run preview
 ```
 
 The static build is written to `dist/`.
+
+## Workflow checks
+
+```bash
+npm test
+```
+
+Node's built-in TypeScript support checks per-object state isolation, source-image crop geometry, the CodeHelper bank's public-only fields, weighted picker boundaries, topic/difficulty filtering, no-repeat exhaustion and the supplied history-weight formula with neutral defaults. UI verification is separate.

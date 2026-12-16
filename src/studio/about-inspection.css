@@ -1,0 +1,56 @@
+/* The original portrait is at the side; the person and their work lead. */
+.room-inspection[data-project=bio] .inspection-title{visibility:hidden}
+.room-inspection[data-project=bio] .inspection-bio{position:absolute;inset:108px auto 108px 50%;transform:translateX(-50%);width:min(840px,58vw);min-width:0;height:auto;margin:0;padding:34px 42px 42px;background:#f8f2e4;border-color:#c2b494;box-shadow:0 12px 45px #18291c26;scroll-padding-top:30px}
+.room-inspection[data-project=bio] .inspection-bio h3{font:clamp(36px,3.3vw,52px)/1.12 var(--serif);letter-spacing:-.8px;margin:10px 0 16px;white-space:normal;text-wrap:balance}
+.room-inspection[data-project=bio] .profile-eyebrow{font-size:10px!important;letter-spacing:1.3px;margin:0;color:#6b725c}
+.room-inspection[data-project=bio] .inspection-bio .profile-lead{font:clamp(23px,2vw,29px)/1.35 var(--serif);color:#456047;margin:0 0 16px;text-wrap:pretty}
+.room-inspection[data-project=bio] .inspection-bio p{font-size:15px;line-height:1.8}
+.room-inspection[data-project=bio] .profile-summary{max-width:62ch;margin:0 0 18px}
+.profile-at-a-glance{list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0;padding:0;font-size:11px;color:#52634b}
+.profile-at-a-glance li+li{border-left:1px solid #ccc5ab;padding-left:16px}
+.room-inspection[data-project=bio] .profile-links{gap:8px;margin:18px 0 26px}
+.room-inspection[data-project=bio] .profile-links a{font-size:12px;min-height:40px;padding:9px 13px;background:#f0ead8;border-color:#c1b594}
+.profile-chapters{display:flex;flex-wrap:wrap;gap:18px;border-block:1px solid #c8c1a7;padding:13px 0}
+.room-inspection .profile-chapters button{padding:2px 0;background:none;font-size:12px;color:#52634b;text-underline-offset:5px}
+.room-inspection .profile-chapters button:hover,.room-inspection .profile-chapters button:focus-visible{text-decoration:underline}
+.room-inspection[data-project=bio] .inspection-bio h4{font:26px/1.3 var(--serif);margin:32px 0 18px;scroll-margin-top:30px}
+.profile-projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.room-inspection[data-project=bio] .profile-proof{display:flex;flex-direction:column;gap:9px;border-top:2px solid #849370;padding:14px 0 0;font-size:12px;line-height:1.7}
+.profile-proof small{font-size:8px;letter-spacing:1px;color:#6b755e}
+.room-inspection[data-project=bio] .profile-proof b{font-size:16px;line-height:1.35;gap:8px}
+.room-inspection[data-project=bio] .profile-career{margin-top:22px}
+.room-inspection[data-project=bio] .profile-career li{padding:0 0 27px 22px}
+.room-inspection[data-project=bio] .profile-career strong{font-size:16px}
+.room-inspection[data-project=bio] .profile-career small{font-size:11px}
+.room-inspection[data-project=bio] .profile-career p{font-size:14px;margin:6px 0}
+.room-inspection[data-project=bio] .profile-tools{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;font-size:14px;line-height:1.8}
+.room-inspection[data-project=bio] .profile-tools dt{font-size:12px;letter-spacing:.2px;margin:0 0 5px}
+.room-inspection[data-project=bio] .profile-email{font-size:17px}
+.room-inspection[data-project=bio][data-lang=ko] .inspection-bio{word-break:keep-all;overflow-wrap:anywhere}
+.room-inspection[data-project=bio][data-lang=ko] .inspection-bio h3{font-size:clamp(29px,3vw,40px);letter-spacing:-1px;line-height:1.4}
+.room-inspection[data-project=bio][data-lang=ko] .inspection-bio .profile-lead{font-size:23px;line-height:1.5}
+@media(min-width:701px) and (max-width:1099px){
+  .room-inspection[data-project=bio] .inspection-bio{top:92px;bottom:92px;padding:26px}
+  .profile-projects{grid-template-columns:1fr;gap:16px}
+}
+@media(min-width:701px) and (max-height:700px){
+  .room-inspection[data-project=bio]{overflow-y:auto;overflow-x:clip}
+  .room-inspection[data-project=bio] .inspection-heading,.room-inspection[data-project=bio]>.desk-utilities{position:fixed}
+  .room-inspection[data-project=bio] .inspection-bio{position:relative;inset:auto;transform:none;height:auto;margin:82px auto 20px;padding:25px 30px;overflow:visible}
+  .room-inspection[data-project=bio] .inspection-console{position:relative;inset:auto;margin:14px}
+}
+@media(max-width:700px){
+  .room-inspection[data-project=bio]{overflow-y:auto;overflow-x:clip}
+  .room-inspection[data-project=bio] .inspection-heading,.room-inspection[data-project=bio]>.desk-utilities{position:fixed}
+  .room-inspection[data-project=bio] .inspection-bio{position:relative;inset:auto;transform:none;width:calc(100% - 28px);height:auto;max-height:none;margin:246px auto 16px;padding:26px 23px 32px;overflow:visible}
+  .room-inspection[data-project=bio] .inspection-bio h3{font-size:36px}
+  .room-inspection[data-project=bio] .profile-lead{font-size:24px}
+  .room-inspection[data-project=bio] .inspection-bio p{font-size:15px;line-height:1.8}
+  .profile-at-a-glance{gap:8px;font-size:11px}.profile-at-a-glance li+li{padding-left:0;border:0}
+  .profile-at-a-glance li{background:#ece8d6;padding:5px 8px!important}
+  .room-inspection[data-project=bio] .profile-links{margin-bottom:22px;gap:7px}.room-inspection[data-project=bio] .profile-links a{padding:9px 10px}
+  .profile-chapters{gap:12px 16px}.profile-projects{grid-template-columns:1fr;gap:20px}
+  .room-inspection[data-project=bio] .profile-tools{grid-template-columns:1fr}
+  .room-inspection[data-project=bio] .inspection-console{position:relative;inset:auto;margin:14px}
+}
+@media(max-width:700px) and (max-height:600px){.room-inspection[data-project=bio] .inspection-bio{margin-top:196px}}

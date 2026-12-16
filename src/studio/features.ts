@@ -4,6 +4,8 @@ import { openRecruiter } from './recruiter';
 
 const world = document.querySelector<HTMLElement>('#world')!;
 const xrayButton = document.querySelector<HTMLButtonElement>('#xray-toggle')!;
+const roomSettings = xrayButton.closest<HTMLDetailsElement>('.room-settings')!;
+const settingsSummary = roomSettings.querySelector<HTMLElement>('summary')!;
 const palette = document.querySelector<HTMLDialogElement>('#command-palette')!;
 const input = document.querySelector<HTMLInputElement>('#command-input')!;
 const options = [...palette.querySelectorAll<HTMLButtonElement>('[data-command]')];
@@ -32,7 +34,7 @@ function setXray(enabled: boolean) {
   const focusWillHide = world.querySelector(enabled ? '.timber-art' : '.systems-overlay')?.contains(focused)
     || (!enabled && (world.querySelector('.mobile-systems')?.contains(focused)
       || focused === world.querySelector('.xray-mobile-prompt')));
-  if (focusWillHide) xrayButton.focus({ preventScroll: true });
+  if (focusWillHide) settingsSummary.focus({ preventScroll: true });
   world.classList.toggle('xray', enabled);
   xrayButton.setAttribute('aria-pressed', String(enabled));
   world.querySelector('.systems-overlay')!.setAttribute('aria-hidden', String(!enabled));
@@ -42,7 +44,14 @@ function setXray(enabled: boolean) {
   world.querySelector<HTMLElement>('.mobile-systems')!.hidden = !enabled;
   try { localStorage.setItem('studio-xray', String(enabled)); } catch { /* Optional storage. */ }
 }
-function toggleXray() { setXray(!world.classList.contains('xray')); }
+function toggleXray() {
+  setXray(!world.classList.contains('xray'));
+  if (roomSettings.open) {
+    const focusWillHide = roomSettings.contains(document.activeElement);
+    roomSettings.open = false;
+    if (focusWillHide) settingsSummary.focus({ preventScroll: true });
+  }
+}
 xrayButton.addEventListener('click', toggleXray);
 try { setXray(localStorage.getItem('studio-xray') === 'true'); } catch { setXray(false); }
 

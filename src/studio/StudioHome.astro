@@ -1,9 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import { copy, links, type Lang } from '../ink/content';
-import today from '../ink/assets/orta-today.png';
-import sale from '../ink/assets/orta-sale.png';
-import customer from '../ink/assets/orta-customer.png';
+import { ortaCapture } from './orta-captures';
 import codeShot from '../ink/assets/codehelper/problem.jpg';
 import portrait from '../ink/assets/portrait.jpg';
 import patronTV from '../ink/assets/patron-tv-home.jpg';
@@ -14,15 +12,16 @@ import sceneSource from './timber.svg?raw';
 import { featuresCopy, systemsFor } from './features-copy';
 import CommandPalette from './CommandPalette.astro';
 import { studioCopy, projectsFor, projectKeys, catalogueFor } from './copy';
-import AboutStory from './AboutStory.astro';
 import RecruiterView from './RecruiterView.astro';
 import DeskSurface from './DeskSurface.astro';
+import SocialMeta from './SocialMeta.astro';
 import './studio.css';
 import './motion.css';
 import './timber-palette.css';
 import './timber.css';
 import './atmosphere.css';
 import './recruiter.css';
+import './entry.css';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -40,14 +39,11 @@ const [curizmThumbnail, mindsightThumbnail, filmThumbnail] = await Promise.all([
   getImage({ src: mindsightMood, width: 400, format: 'webp' }),
   getImage({ src: filmCover, width: 480, format: 'webp' }),
 ]);
-const [todayImg, saleImg, customerImg, codeImg, portraitImg] = await Promise.all([
-  getImage({ src: today, width: 640, format: 'webp' }),
-  getImage({ src: sale, width: 640, format: 'webp' }),
-  getImage({ src: customer, width: 640, format: 'webp' }),
+const saleImg = {src:ortaCapture('sale-3-two-packs',lang),attributes:{width:800,height:1516}};
+const [codeImg, portraitImg] = await Promise.all([
   getImage({ src: codeShot, width: 1200, format: 'webp' }),
   getImage({ src: portrait, width: 440, format: 'webp' }),
 ]);
-const screenshots = [todayImg, saleImg, customerImg];
 const projectPreviews = { orta: saleImg, art: curizmThumbnail, film: filmThumbnail, code: codeImg, mindsight: mindsightThumbnail, patron: patronThumbnail, bio: portraitImg };
 const escape = (s: string) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const sceneStrings: Record<string, string> = {
@@ -98,6 +94,7 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJE
     <script is:inline>document.documentElement.classList.add("js");</script>
     <title>{t.title}</title>
     <meta name="description" content={t.description} />
+    <SocialMeta title={t.title} description={t.description} path={home} lang={lang}/>
     <link rel="canonical" href={new URL(home, Astro.site)} />
     <link rel="alternate" hreflang="en" href={new URL('/', Astro.site)} />
     <link rel="alternate" hreflang="ko" href={new URL('/ko/', Astro.site)} />
@@ -110,17 +107,22 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJE
     <a class="studio-skip" href="#project-index">{t.skip}</a>
     <div class="room-camera-frame">
     <main class="world timber-world" id="world" data-lang={lang} data-play-vinyl={f.playVinyl} data-stop-vinyl={f.stopVinyl} data-vinyl-on={f.vinylOn} data-vinyl-off={f.vinylOff} data-audio-error={f.audioError} data-audio-playing={f.audioPlaying} data-audio-stopped={f.audioStopped} data-lamp-on={f.lampOn} data-lamp-off={f.lampOff} data-rain-on={f.rainOn} data-rain-off={f.rainOff}>
-      <h1 class="sr-only">Leonid Tsoy — {f.role}</h1>
       <header class="timber-header">
-        <aside class="presence-card" aria-label={f.presenceLabel}>
+        <section class="presence-card recruiter-entry" aria-label={f.presenceLabel}>
           <div class="presence-heading">
-            <div class="presence-identity"><img src={portraitImg.src} width="32" height="32" alt="" /><a class="presence-name" href={projects.bio.url} data-project="bio">{f.name}<span aria-hidden="true">↗</span></a></div>
+            <div class="presence-identity"><img src={portraitImg.src} width="40" height="40" alt="" /><h1><a class="presence-name" href={projects.bio.url} data-project="bio">{f.name}<span aria-hidden="true">↗</span></a></h1></div>
             <div class="seoul-clock"><span>{f.seoul}</span><time id="seoul-time" datetime={new Date().toISOString()} aria-label={f.seoulTime}>UTC+9</time></div>
           </div>
-          <p class="presence-role">{f.presenceRole}</p>
-          <p class="presence-stack">{projects.bio.stack.slice(0, 3).join(' · ')}</p>
+          <p class="presence-role">{lang === 'ko' ? '백엔드 · 프로덕트 엔지니어 / 서울' : 'Backend & product engineer · Seoul'}</p>
+          <p class="entry-intro">{lang === 'ko' ? '판매·재고 시스템, 미술관 오디오 가이드와 연결된 디스플레이. 실제로 쓰이는 제품을 만듭니다.' : 'I build offline retail systems, museum audio guides and connected screens.'}</p>
+          <p class="entry-proof">{lang === 'ko' ? 'Orta는 타슈켄트 의류 도매 매장 두 곳에서 매일 쓰이고 있습니다.' : 'Orta now runs daily in two Tashkent wholesale clothing shops.'}</p>
+          <p class="presence-stack">TypeScript / Node.js · Java / Spring Boot · PostgreSQL</p>
+          <nav class="entry-actions" aria-label={lang === 'ko' ? '추천 프로젝트부터 보기' : 'Start exploring the work'}>
+            <a class="entry-primary" href={lang === 'ko' ? '/ko/work/orta/' : '/work/orta/'} data-project="orta">{lang === 'ko' ? 'Orta부터 살펴보기' : 'Start with Orta'} <span aria-hidden="true">→</span></a>
+            <a href={lang === 'ko' ? '/ko/work/' : '/work/'}>{lang === 'ko' ? '프로젝트 한눈에 보기' : 'Browse all work'} <span aria-hidden="true">↗</span></a>
+          </nav>
           <div class="presence-availability"><p><span aria-hidden="true"></span>{t.available}</p><p>{c.hero.facts[1][1]}</p></div>
-        </aside>
+        </section>
         <div class="timber-toolbar">
           <div class="utility-links">
             <button class="recruiter-trigger js-only" id="recruiter-trigger" aria-haspopup="dialog" aria-controls="recruiter-view"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 2.5h7l3 3V16H4zM10.5 2.5V6H14M6.5 9h5M6.5 12h5" /></svg>{f.recruiter}<span aria-hidden="true">↗</span></button>
@@ -128,8 +130,10 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJE
             <a class="timber-language" href={other} lang={lang === 'en' ? 'ko' : 'en'} hreflang={lang === 'en' ? 'ko' : 'en'}>{lang === 'en' ? 'KO' : 'EN'}</a>
             <a href={links.resume[lang]}>{f.resume} ↗</a>
             <a class="desktop-link" href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a class="desktop-link" href={`mailto:${links.email}`}>{f.contact} ↗</a>
+            <a href={`mailto:${links.email}`}>{f.contact} ↗</a>
           </div>
+          <details class="room-settings">
+          <summary>{lang === 'ko' ? '작업실 설정' : 'Room settings'} <span aria-hidden="true">⌄</span></summary>
           <div class="room-controls js-only">
             <div class="light-options" role="group" aria-label={lang === 'ko' ? '작업실 조명' : 'Room lighting'}>
               <button id="light-day" aria-pressed="true" aria-label={f.dayAction}><span aria-hidden="true">☼</span>{f.daylight}</button>
@@ -140,6 +144,7 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJE
             <button class="quiet-control" id="xray-toggle" aria-label={f.blueprints} aria-pressed="false" aria-keyshortcuts="X"><svg class="control-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3h12v12H3ZM3 7h12M7 3v12M11 3v12M3 11h12" stroke-width=".8" /></svg>{f.xrayShort}<kbd>X</kbd></button>
             <button class="quiet-control vinyl-control" data-vinyl aria-label={f.playVinyl} aria-pressed="false"><span class="record-icon" aria-hidden="true">◉</span><span data-vinyl-label>{f.vinylOff}</span></button>
           </div>
+          </details>
         </div>
       </header>
       <a class="xray-mobile-prompt" href="#mobile-systems-title" aria-controls="mobile-systems">{lang === 'ko' ? '시스템 설계 노트 보기 ↓' : 'Explore the architecture notes ↓'}</a>
@@ -163,17 +168,11 @@ const scene = sceneSource.replace('__SYSTEMS__', systemDiagram).replace('__PROJE
       <p class="sr-only" id="vinyl-status" aria-live="polite">{f.audioStopped}</p>
     </main>
     </div>
-    <div class="veil" id="veil" aria-hidden="true"></div>
-    <dialog class="drawer" id="drawer" aria-labelledby="project-title">
-      <header class="drawer-bar"><span class="drawer-label" id="drawer-label"></span><button class="close" id="close" aria-label={t.close} autofocus>{t.back}<kbd>ESC</kbd><span class="cross" aria-hidden="true">×</span></button></header>
-      <div class="drawer-content" id="drawer-content"></div>
-    </dialog>
     <dialog class="desk-portal" id="desk-portal" aria-label={lang === 'ko' ? '프로젝트 작업대' : 'Project workbench'}><DeskSurface lang={lang} embedded /></dialog>
 
     <CommandPalette lang={lang} />
     <RecruiterView lang={lang} previews={projectPreviews} />
 
-    <template data-panel="bio" data-label={`${projects.bio.n} / ${projects.bio.object}`}><AboutStory lang={lang} portrait={portraitImg} film={filmThumbnail} /></template>
     <noscript><section id="work" class="catalogue no-script"><h2>{t.allWork}</h2><p>{t.noScript}</p>{catalogue.map(item => <article><h3>{item.name}</h3><p>{item.text}</p>{'href' in item && item.href && <a href={item.href}>{t.open} ↗</a>}</article>)}<h2>{projects.bio.title}</h2><p>{projects.bio.body}</p><p><a href={links.resume[lang]}>{c.contact.resume} ↗</a> · <a href={links.linkedin}>LinkedIn ↗</a> · <a href={`mailto:${links.email}`}>{links.email}</a></p></section></noscript>
     <script>import './studio'; import './features'; import './atmosphere'; import './recruiter';</script>
   </body>

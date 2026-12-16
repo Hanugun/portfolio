@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from './Layout.astro';
 import { copy, type Lang } from './content';
 import { projects, projectCopy, projectPath, workPath } from './projects';
-import ortaShot from './assets/orta-sale.png';
+import { ortaCapture } from '../studio/orta-captures';
 import patternShot from './assets/pattern-table/map.jpg';
 import codeShot from './assets/codehelper/problem.jpg';
 
@@ -14,7 +14,7 @@ const p = projectCopy[lang];
 const home = lang === 'ko' ? '/ko/' : '/';
 const other = workPath(lang === 'ko' ? 'en' : 'ko');
 const screenshots = {
-  orta: { image: ortaShot, alt: { en: 'Orta sales screen with demo data', ko: '데모 데이터가 표시된 Orta 판매 화면' } },
+  orta: { image: ortaCapture('sale-3-two-packs',lang), alt: { en: 'English-translated Orta sales capture with demo data', ko: '데모 데이터가 표시된 한국어 번역 Orta 판매 캡처' } },
   'pattern-table': { image: patternShot, alt: { en: 'Pattern Table course map', ko: 'Pattern Table 학습 지도' } },
   codehelper: { image: codeShot, alt: { en: 'CodeHelper coding problem and editor', ko: 'CodeHelper 코딩 문제와 편집기' } },
 };
@@ -57,7 +57,7 @@ const screenshots = {
               </div>
               {shot ? (
                 <figure class:list={['project-picture', { 'project-phone': project.id === 'orta' }]}>
-                  <Image src={shot.image} alt={shot.alt[lang]} widths={[400, 720]} sizes="(max-width: 819px) 90vw, 38vw" loading="lazy" />
+                  <Image src={shot.image} width={project.id==='orta'?800:undefined} height={project.id==='orta'?1516:undefined} alt={shot.alt[lang]} widths={[400, 720]} sizes="(max-width: 819px) 90vw, 38vw" loading="lazy" />
                 </figure>
               ) : (
                 <div class="project-type" aria-hidden="true">
