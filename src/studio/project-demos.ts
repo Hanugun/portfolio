@@ -134,8 +134,10 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   function focusAfterAdvance(fromDevice:boolean,backward=false){
     if(viewer.open){viewer.querySelector<HTMLElement>('[data-workflow="close"]')?.focus({preventScroll:true});return;}
     if(backward){(controls.querySelector<HTMLElement>('[data-workflow-control="previous"]')??$('journey-progress').querySelector<HTMLElement>('[aria-current="step"]'))?.focus();return;}
-    const compact=(root.clientWidth<1100||root.clientHeight<=600);if(compact)root.scrollTo({top:0,behavior:'instant'});
-    (compact||fromDevice?cue.querySelector<HTMLElement>('.journey-cue-action'):(controls.querySelector<HTMLElement>('[data-workflow-control="next"], [data-workflow="choices"]')??cue.querySelector<HTMLElement>('.journey-cue-action')))?.focus({preventScroll:true});
+    const compact=(root.clientWidth<1100||root.clientHeight<=600);
+    const target=compact||fromDevice?cue.querySelector<HTMLElement>('.journey-cue-action'):(controls.querySelector<HTMLElement>('[data-workflow-control="next"], [data-workflow="choices"]')??cue.querySelector<HTMLElement>('.journey-cue-action'));
+    target?.focus({preventScroll:true});
+    if(compact)target?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
   }
   root.addEventListener('click',event=>{
     if(active==='bio')return;
