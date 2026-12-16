@@ -20,7 +20,9 @@ export function createRoomCamera(root:HTMLElement) {
   const svg=()=>artwork.querySelector<SVGSVGElement>('svg')!;
   const matrix=(m:DOMMatrix)=>`matrix(${m.a},${m.b},${m.c},${m.d},${m.e},${m.f})`;
   function destination() {
-    const b=objectFrames[key], w=root.clientWidth, h=root.clientHeight;
+    const roomProject:Record<InspectionKey,string>={orta:'orta',curizm:'art',patron:'patron',mindsight:'mindsight',codehelper:'code',film:'film',bio:'bio'};
+    const frame=svg().querySelector<SVGElement>(`.object[data-project="${roomProject[key]}"]`)?.dataset.cameraFrame?.split(',').map(Number);
+    const b=frame?{x:frame[0],y:frame[1],width:frame[2],height:frame[3]}:objectFrames[key], w=root.clientWidth, h=root.clientHeight;
     if(key!=='bio') {
       // Reserve a readable control card, not a chapter reader. The object's
       // centre is still the centre of the viewport; its room coordinates never
@@ -58,8 +60,8 @@ export function createRoomCamera(root:HTMLElement) {
       const state=root.querySelector<HTMLImageElement>(`#${id}`);
       const selector=`:scope .object[data-project="${project}"] > image`;
       const image=artwork.querySelector<SVGImageElement>(selector);
-      const roomImage=root.dataset.embedded==='true'?document.querySelector('#world #room')?.querySelector<SVGImageElement>(selector):null;
-      if(state?.hasAttribute('src')) for(const target of [image,roomImage]) if(target) { target.setAttribute('href',state.src); target.style.opacity=state.style.opacity; }
+      const roomImages=root.dataset.embedded==='true'?[...document.querySelectorAll<SVGImageElement>(`#world ${selector.replace(':scope ','')}`)]:[];
+      if(state?.hasAttribute('src')) for(const target of [image,...roomImages]) if(target) { target.setAttribute('href',state.src); target.style.opacity=state.style.opacity; }
     });
     const stateId:Partial<Record<InspectionKey,string>>={orta:'orta-screen',curizm:'curizm-screen',patron:'patron-screen',mindsight:'mind-screen'};
     const state=root.querySelector<HTMLImageElement>(`#${stateId[key]}`);
@@ -98,6 +100,7 @@ export function createRoomCamera(root:HTMLElement) {
     if(!animation){void travel(destination(),0);root.dispatchEvent(new Event('camera:layout'));}
   }
   async function exit(source:SVGSVGElement) {
+    if(source.dataset.roomLayout!==svg().dataset.roomLayout)return;
     const end=source.getScreenCTM();
     if(end) await travel(matrix(end),800);
   }
