@@ -56,8 +56,12 @@ export function mobileRoom(source: string, lang: Lang) {
     <path d="M3 831H797V849H3ZM36 849H57V1040H36ZM743 849H764V1040H743Z" fill="url(#timber)"/>
     <path d="M375 715v54l-44 12h165l-44-12v-54" fill="var(--monitor-stand)"/>
     <path d="M231 790H595L613 817H215Z" fill="var(--mat)" stroke="var(--mat-edge)"/>
-    <path d="M590 514l58-95 71 22" fill="none" stroke="var(--lamp-dark)" stroke-width="9"/>
-    <path d="M691 421l41 12 22 40-94-25Z" fill="var(--lamp)"/>
+    <g class="desk-lamp" data-lamp tabindex="-1" aria-pressed="true" aria-label="${lang === 'ko' ? '조명 끄기' : 'Turn the lamp off'}">
+      <title>${lang === 'ko' ? '조명 끄기' : 'Turn the lamp off'}</title>
+      <rect class="lamp-hit-area" x="580" y="409" width="180" height="106" rx="8" fill="transparent"/>
+      <path d="M590 514l58-95 71 22" fill="none" stroke="var(--lamp-dark)" stroke-width="9"/>
+      <path class="lamp-shade" d="M691 421l41 12 22 40-94-25Z" fill="var(--lamp)"/>
+    </g>
     <ellipse class="lamp-light" cx="690" cy="581" rx="104" ry="142" fill="url(#lamplight)" pointer-events="none"/>
     <rect x="471" y="1009" width="306" height="12" fill="var(--wood)"/>
     ${objects}

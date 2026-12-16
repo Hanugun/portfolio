@@ -2,9 +2,11 @@
 const world = document.querySelector<HTMLElement>('#world')!;
 const lampTargets = [...world.querySelectorAll<HTMLElement | SVGElement>('[data-lamp]')];
 const rainButton = world.querySelector<HTMLButtonElement>('#rain-toggle')!;
-const lampObject = world.querySelector<SVGElement>('.desk-lamp')!;
-lampObject.setAttribute('role', 'button');
-lampObject.setAttribute('tabindex', world.classList.contains('xray') ? '-1' : '0');
+const lampObjects = [...world.querySelectorAll<SVGElement>('.desk-lamp')];
+lampObjects.forEach(object => {
+  object.setAttribute('role', 'button');
+  object.setAttribute('tabindex', world.classList.contains('xray') ? '-1' : '0');
+});
 
 function remember(key: string, value: boolean) {
   try { localStorage.setItem(key, String(value)); } catch { /* Atmosphere works without storage. */ }
@@ -30,11 +32,11 @@ export function setRain(enabled: boolean) {
 }
 
 lampTargets.forEach(target => target.addEventListener('click', () => setLamp(world.classList.contains('lamp-off'))));
-lampObject.addEventListener('keydown', event => {
+lampObjects.forEach(object => object.addEventListener('keydown', event => {
   if (event.key !== 'Enter' && event.key !== ' ') return;
   event.preventDefault();
   if (!event.repeat) setLamp(world.classList.contains('lamp-off'));
-});
+}));
 rainButton.addEventListener('click', () => setRain(!world.classList.contains('is-raining')));
 
 // Read before writing so the two preferences cannot overwrite one another.
