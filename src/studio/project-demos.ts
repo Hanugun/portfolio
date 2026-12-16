@@ -148,7 +148,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     if(viewer.open){viewer.querySelector<HTMLElement>('[data-workflow="close"]')?.focus({preventScroll:true});return;}
     if(backward){(controls.querySelector<HTMLElement>('[data-workflow-control="previous"]')??$('journey-progress').querySelector<HTMLElement>('[aria-current="step"]'))?.focus();return;}
     const compact=(root.clientWidth<1100||root.clientHeight<=800);
-    const target=compact||fromDevice?cue.querySelector<HTMLElement>('.journey-cue-action'):(controls.querySelector<HTMLElement>('[data-workflow-control="next"], [data-workflow="choices"]')??cue.querySelector<HTMLElement>('.journey-cue-action'));
+    const target=compact&&active==='film'?surface.querySelector<HTMLElement>('.workflow-play'):compact||fromDevice?cue.querySelector<HTMLElement>('.journey-cue-action'):(controls.querySelector<HTMLElement>('[data-workflow-control="next"], [data-workflow="choices"]')??cue.querySelector<HTMLElement>('.journey-cue-action'));
     target?.focus({preventScroll:true});
     if(compact)target?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
   }
