@@ -1,6 +1,6 @@
 // The real ProblemPage's header, panes, Description and Monaco editor. The
 // public adapter omits attempts, personal scores, answers and hidden tests.
-import { lazy, Suspense, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { CodeEditorHandle } from './components/CodeEditor';
 import { Stars } from './components/Badges';
 import { ArrowRightIcon, BracketsIcon, BulbIcon, EyeIcon, PlayIcon, QuestionIcon, ResetIcon, SubmitIcon } from './components/Icons';
@@ -12,6 +12,12 @@ const CodeEditor=lazy(()=>import('./components/CodeEditor'));
 
 export default function ProblemPage({problem,onNext}:{problem:StudyProblem;onNext:()=>void}){
   const editor=useRef<CodeEditorHandle>(null);
+  const title=useRef<HTMLHeadingElement>(null);
+  useEffect(()=>{
+    // Drawing replaces its button: continue at the question, not the editor.
+    // Persistent visit navigation and parent-frame controls keep their focus.
+    if(document.hasFocus()&&document.activeElement===document.body) title.current?.focus({preventScroll:true});
+  },[]);
   const [notice,setNotice]=useState('');
   const explain=(kind:'clarify'|'syntax'|'approach'|'solution'|'run'|'submit')=>setNotice({
     clarify:s('Clarify is free: ask the local AI to clarify the problem before choosing an approach. The model runs in the local app; no reply is generated here.','문제 명확화 질문은 무료입니다. 풀이 방향을 정하기 전 로컬 AI에 질문할 수 있습니다. 모델은 실제 로컬 앱에서만 실행되며 이곳에서는 답변을 생성하지 않습니다.'),
@@ -22,7 +28,7 @@ export default function ProblemPage({problem,onNext}:{problem:StudyProblem;onNex
     submit:s('The local app checks hidden tests and reviews complexity after an accepted solution. No hidden tests, submission results or personal scores are included here.','실제 앱은 숨겨진 테스트를 검사하고 정답의 복잡도를 검토합니다. 이곳에는 숨겨진 테스트·제출 결과·개인 점수가 포함되지 않습니다.'),
   }[kind]);
   return <div className="problem-page">
-    <header className="problem-header"><div className="ph-title"><h1 lang="en">{problem.title}</h1><div className="ph-meta"><span className={`badge diff-${problem.difficulty}`}>{difficultyLabel(problem.difficulty)}</span><span className="badge topic">{topicLabel(TOPICS.find(topic=>topic.id===problem.topic)!)}</span><Stars value={problem.interview_weight}/></div></div>
+    <header className="problem-header"><div className="ph-title"><h1 ref={title} tabIndex={-1} lang="en">{problem.title}</h1><div className="ph-meta"><span className={`badge diff-${problem.difficulty}`}>{difficultyLabel(problem.difficulty)}</span><span className="badge topic">{topicLabel(TOPICS.find(topic=>topic.id===problem.topic)!)}</span><Stars value={problem.interview_weight}/></div></div>
       <div className="ph-side"><div className="ph-actions">
         <button type="button" className="btn help-btn clarify" onClick={()=>explain('clarify')}><QuestionIcon size={15}/>{s('Clarify','문제 질문')}<span className="cost">{s('free','무료')}</span></button>
         <button type="button" className="btn help-btn syntax" onClick={()=>explain('syntax')}><BracketsIcon size={15}/>{s('Syntax help','문법 도움')}<span className="cost">−5</span></button>
