@@ -23,6 +23,7 @@ const say=(en:string,kr:string)=>ko?kr:en;
   <div class="lab-eyebrow"><span id="lab-step"></span><button type="button" data-workflow="restart">↶ {say('Start over','처음부터')}</button></div>
   <div id="journey-choices" class="journey-choices" role="group" aria-label={say('Choose a product task','제품 체험 선택')}></div>
   <ol id="journey-progress" class="journey-progress" aria-label={say('Task progress','체험 진행 상황')}></ol>
+  <div id="journey-companion"></div>
   <div class="lab-controls"></div>
 </section>
 <div class="project-context inspection-chrome">
@@ -32,19 +33,21 @@ const say=(en:string,kr:string)=>ko?kr:en;
   <section class="project-contribution"><h4>{say('My contribution','제가 맡은 일')}</h4><p id="lab-ownership"></p><p id="lab-stack"></p></section>
   <div class="lab-result" role="status" aria-live="polite" aria-atomic="true"><small>{say('WHAT YOU’RE SEEING','지금 보고 있는 흐름')}</small><strong id="lab-result-title"></strong><p id="lab-result-detail"></p></div>
 </aside>
-<aside class="journey-engineering" aria-labelledby="journey-built-title">
+<details class="journey-engineering">
+  <summary class="engineering-toggle">{say('How I built this','구현 방식 살펴보기')} <span aria-hidden="true">+</span></summary>
+  <div class="journey-engineering-body">
   <div class="lab-eyebrow"><span>{say('BEHIND THE EXPERIENCE','이 경험을 만든 일')}</span><span aria-hidden="true">↙</span></div>
   <h3 id="journey-built-title">{say('What I built','제가 만든 것')}</h3>
   <ol id="journey-pipeline" class="journey-pipeline" aria-label={say('Implementation flow · portfolio explanation','구현 흐름 · 포트폴리오 설명')}></ol>
   <p id="journey-built"></p>
-  <div id="journey-companion"></div>
   <details class="lab-notes"><summary>{say('Design decisions & trade-offs','설계 결정과 트레이드오프')} ↗</summary><div class="decision-cards">
     <button id="note-one" class="decision-page" aria-pressed="false"><small>{say('THE DECISION','설계 결정')}</small><span class="front" id="note-front"></span><span class="rear" id="note-rear"></span><em class="corner">{say('↶ Flip','↶ 뒤집기')}</em></button>
     <button id="note-two" class="decision-page" aria-pressed="false"><small>{say('IN PRACTICE','실제 현장에서')}</small><span class="front" id="detail-front"></span><span class="rear" id="detail-rear"></span><em class="corner">{say('↶ Flip','↶ 뒤집기')}</em></button>
   </div></details>
   <button class="lab-source" data-open-field-notes>{say('Complete engineering field notes','전체 엔지니어링 현장 노트')} ↗</button>
   <details class="lab-provenance"><summary>{say('Original screens & source archive','원본 화면과 자료 모음')}</summary><p class="lab-disclosure" id="workflow-source"></p><div id="journey-archive"></div></details>
-</aside>
+  </div>
+</details>
 </div>
 <dialog class="source-viewer" aria-labelledby="source-viewer-title">
   <header><div><small>{say('THE CAPTURE, UP CLOSE','캡처 화면, 더 가까이')}</small><h3 id="source-viewer-title"></h3></div><button data-workflow="close">{say('Put back','내려놓기')} <kbd>ESC</kbd></button></header>

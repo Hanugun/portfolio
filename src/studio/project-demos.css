@@ -85,13 +85,13 @@
 .source-viewer>footer{padding:14px 22px;border-top:1px solid #bdbda1}.source-viewer-caption{font:12px/1.65 var(--sans);margin:0 0 12px;color:#53624a}.source-viewer-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.source-viewer .workflow-next{width:auto;margin:0;gap:20px;min-height:38px}
 .workflow-film{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;background:#000}
 
-@media(min-width:1100px) and (min-height:601px){
+@media(min-width:1100px) and (min-height:801px){
  .room-inspection .inspection-title{margin-top:16px;padding:8px 24px}
  .room-inspection .inspection-title h2{font-size:32px}
  .room-inspection .inspection-console{bottom:24px}
  .room-inspection .inspection-directory{max-width:100%;justify-content:center;padding:13px 18px}
 }
-@media(max-width:1099px),(max-height:600px){
+@media(max-width:1099px),(max-height:800px){
  .room-inspection{overflow-y:auto;overflow-x:clip;overscroll-behavior:contain}
  .room-inspection .inspection-artwork{position:absolute;height:100dvh;bottom:auto}
  .room-inspection .project-lab,.room-inspection .journey-engineering{position:relative;inset:auto;width:min(580px,calc(100% - 24px));transform:none;max-height:none;overflow:visible;margin:12px auto;padding:18px 20px}
@@ -118,13 +118,13 @@
  .room-inspection .inspection-directory a{font-size:9px;padding:5px 7px;min-height:32px}
  .room-inspection .inspection-directory small{font-size:7px}
 }
-@media(max-height:700px) and (max-width:1099px),(max-height:600px){
+@media(max-height:700px) and (max-width:1099px),(max-height:800px){
  .room-inspection .project-lab{margin-top:380px}
  .room-inspection .inspection-title #inspection-location{display:none}
  .room-inspection .inspection-bio{position:relative;inset:auto;min-width:0;width:min(650px,calc(100% - 24px));height:380px;margin:345px auto 16px;padding:20px 22px}
  .room-inspection .inspection-bio h4{scroll-margin-top:12px}
 }
-@media(min-width:1100px) and (min-height:601px) and (max-height:700px){
+@media(min-width:1100px) and (min-height:801px) and (max-height:900px){
  .room-inspection .project-lab,.room-inspection .journey-engineering{top:115px;bottom:85px;padding:15px}
  .room-inspection .inspection-heading{inset:12px 20px auto}
  .room-inspection .inspection-title{position:static;transform:none;margin:8px auto 0}
@@ -181,9 +181,26 @@ html[lang=ko] .project-lab h3{word-break:keep-all;overflow-wrap:normal}
 .room-inspection .journey-cue .workflow-inspect{font-size:10px;min-height:32px;padding:6px 0;border:0;color:#6c745d}
 .room-inspection .journey-cue .journey-next-film{min-height:32px;font-size:11px;padding:5px 0;border:0;border-radius:0;color:#365a43;background:none}
 .room-inspection[data-project=codehelper][data-study-ready=true] .journey-cue{display:none}
-@media(max-width:1099px),(max-height:600px){
+@media(max-width:1099px),(max-height:800px){
  .project-context{position:relative;inset:auto;width:min(580px,calc(100% - 24px));overflow:visible;margin:var(--journey-content-top,620px) auto 14px;padding:0;gap:12px}
  .room-inspection .project-context :is(.project-lab,.journey-engineering){margin:0;width:100%}
  .room-inspection[data-project=codehelper][data-study-ready=true] .project-context{margin-top:14px}
 }
-@media(min-width:1100px) and (min-height:601px) and (max-height:700px){.project-context{top:110px;bottom:90px}}
+@media(min-width:1100px) and (min-height:801px) and (max-height:900px){.project-context{top:110px;bottom:90px}}
+.room-inspection .project-context .journey-engineering{padding:0}
+.journey-engineering>.engineering-toggle{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;min-height:46px;font:12px/1.5 var(--sans);color:#38533e}
+.journey-engineering[open]>.engineering-toggle{border-bottom:1px solid #cdcbb8}
+.journey-engineering[open]>.engineering-toggle>span{rotate:45deg}
+.journey-engineering-body{padding:16px 20px;font:12px/1.75 var(--sans);color:#4c604b}
+.project-summary{padding:18px}
+.project-summary #lab-mission{font-size:12px}
+.project-contribution{padding:16px 18px}
+.project-contribution #lab-ownership{font-size:12px}
+#journey-companion:not(:empty){position:absolute;left:calc(100% + 12px);bottom:0;width:85px}
+#journey-companion .workflow-companion{margin:0}
+#journey-companion .workflow-companion>img{height:auto;width:100%}
+#journey-companion .workflow-companion figcaption{font-size:8px;background:#f6f0df;padding:4px;border-radius:3px}
+@media(max-width:1099px),(max-height:800px){
+ .journey-cue:has(#journey-companion:not(:empty)){padding-right:108px;min-height:195px}
+ #journey-companion:not(:empty){left:auto;right:12px;top:42px;bottom:auto;width:80px}
+}

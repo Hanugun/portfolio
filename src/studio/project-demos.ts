@@ -134,7 +134,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   function focusAfterAdvance(fromDevice:boolean,backward=false){
     if(viewer.open){viewer.querySelector<HTMLElement>('[data-workflow="close"]')?.focus({preventScroll:true});return;}
     if(backward){(controls.querySelector<HTMLElement>('[data-workflow-control="previous"]')??$('journey-progress').querySelector<HTMLElement>('[aria-current="step"]'))?.focus();return;}
-    const compact=(root.clientWidth<1100||root.clientHeight<=600);
+    const compact=(root.clientWidth<1100||root.clientHeight<=800);
     const target=compact||fromDevice?cue.querySelector<HTMLElement>('.journey-cue-action'):(controls.querySelector<HTMLElement>('[data-workflow-control="next"], [data-workflow="choices"]')??cue.querySelector<HTMLElement>('.journey-cue-action'));
     target?.focus({preventScroll:true});
     if(compact)target?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
@@ -143,7 +143,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     if(active==='bio')return;
     const target=(event.target as Element).closest<HTMLElement>('[data-workflow],[data-workflow-step],[data-journey]');if(!target||!root.contains(target))return;
     const next=target.dataset.workflowStep,action=target.dataset.workflow,task=target.dataset.journey;
-    if(task&&selection.choose(active,task)){render();if(root.clientWidth<1100||root.clientHeight<=600)focusAfterAdvance(true);else $('journey-choices').querySelector<HTMLElement>(`[data-journey="${task}"]`)?.focus({preventScroll:true});}
+    if(task&&selection.choose(active,task)){render();if(root.clientWidth<1100||root.clientHeight<=800)focusAfterAdvance(true);else $('journey-choices').querySelector<HTMLElement>(`[data-journey="${task}"]`)?.focus({preventScroll:true});}
     else if(next&&selection.select(active,next)){const fromDevice=surface.contains(target)||cue.contains(target),progress=target.closest('#journey-progress');showWhole=false;render();if(progress)$('journey-progress').querySelector<HTMLElement>('[aria-current="step"]')?.focus();else focusAfterAdvance(fromDevice,target.dataset.workflowControl==='previous');}
     else if(action==='inspect')inspect();
     else if(action==='source')inspect(workflows[active].steps.find(item=>item.id===target.dataset.sourceScreen)??null);

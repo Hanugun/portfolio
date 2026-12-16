@@ -53,8 +53,8 @@
 .study-native p{font-size:10px;color:#8fa7bd}
 .code-study .study-method{border-color:#34465a;color:#a8bdd0;font-size:11px;margin-top:16px}
 .code-study .study-method p{line-height:1.8}
-@media(min-width:1100px) and (min-height:601px){.code-study .study-workspace{display:grid}}
-@media(max-width:1099px),(max-height:600px){
+@media(min-width:1100px) and (min-height:801px){.code-study .study-workspace{display:grid}}
+@media(max-width:1099px),(max-height:800px){
  .room-inspection .code-study{position:relative;inset:auto!important;width:min(700px,calc(100% - 24px))!important;height:auto!important;max-height:none;margin:145px auto 14px;border:1px solid #425568;border-radius:8px;z-index:5}
  .code-study .study-body{overflow:visible;padding:14px}
  .code-study .study-header{padding:14px;align-items:center}
