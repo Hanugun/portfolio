@@ -18,6 +18,7 @@ let paused = false;
 let pointerFrame = 0;
 const deskPortal = document.querySelector<HTMLDialogElement>('#desk-portal')!;
 const desk = deskPortal.querySelector<HTMLElement>('.desk-experience')!;
+const roomScene = () => world.querySelector<SVGSVGElement>(matchMedia('(max-width:760px)').matches ? '#mobile-room' : '#room')!;
 
 async function openDesk(key: InspectionKey, updateHistory: boolean, returnFocus?: HTMLElement | SVGElement, instant = false) {
   const token = ++transition;
@@ -31,7 +32,7 @@ async function openDesk(key: InspectionKey, updateHistory: boolean, returnFocus?
   if (wasOpen) return;
   deskPortal.showModal();
   document.body.style.overflow = 'hidden';
-  await cameraFor(desk).enter(world.querySelector<SVGSVGElement>('#room')!,instant);
+  await cameraFor(desk).enter(roomScene(),instant);
   if (token === transition) desk.querySelector<HTMLButtonElement>('#step-back')!.focus({ preventScroll:true });
 }
 
@@ -39,7 +40,7 @@ async function closeDesk(updateHistory = true) {
   if (!deskPortal.open) return;
   const token = ++transition;
   if (desk.querySelector('dialog[open]')) return;
-  await cameraFor(desk).exit(world.querySelector<SVGSVGElement>('#room')!);
+  await cameraFor(desk).exit(roomScene());
   if (token !== transition) return;
   deskPortal.close(); document.body.style.overflow = '';
   active = null; reflectSelection();
