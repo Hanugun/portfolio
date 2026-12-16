@@ -114,6 +114,7 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root => {
     const link = (event.target as Element).closest<HTMLElement>('[data-desk-project]');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault(); event.stopPropagation(); selectProject(link.dataset.deskProject as InspectionKey,true);
+    $('project-name').focus({preventScroll:true});
   });
   root.addEventListener('desk:open', ((event: CustomEvent<{key: InspectionKey}>) => selectProject(event.detail.key)) as EventListener);
   $('step-back').addEventListener('click', () => {

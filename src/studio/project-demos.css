@@ -192,6 +192,7 @@ html[lang=ko] .project-lab h3{word-break:keep-all;overflow-wrap:normal}
 .journey-engineering[open]>.engineering-toggle{border-bottom:1px solid #cdcbb8}
 .journey-engineering[open]>.engineering-toggle>span{rotate:45deg}
 .journey-engineering-body{padding:16px 20px;font:12px/1.75 var(--sans);color:#4c604b}
+#project-name:focus-visible{outline:2px solid #38533e;outline-offset:6px;border-radius:2px}
 .project-summary{padding:18px}
 .project-summary #lab-mission{font-size:12px}
 .project-contribution{padding:16px 18px}

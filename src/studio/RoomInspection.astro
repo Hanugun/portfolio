@@ -13,7 +13,7 @@ const say=(en:string,kr:string)=>ko?kr:en;
 <div class="inspection-vignette" aria-hidden="true"></div>
 <header class="inspection-heading inspection-chrome">
   <button id="step-back" class="inspection-back"><span aria-hidden="true">←</span><span id="back-text">{say('Step back to room','작업실로 돌아가기')}</span><kbd>ESC</kbd></button>
-  <div class="inspection-title"><p><span id="project-number"></span><span id="project-org"></span></p><h2 id="project-name"></h2><p id="inspection-location"></p></div>
+  <div class="inspection-title"><p><span id="project-number"></span><span id="project-org"></span></p><h2 id="project-name" tabindex="-1"></h2><p id="inspection-location"></p></div>
 </header>
 <!-- Original captures, never redrawn product UI. The separate layer lets the
      visitor follow source-screen hotspots without making the room interactive. -->
