@@ -1,8 +1,12 @@
 export function createCodeStudy(root:HTMLElement,_ko:boolean){
   const surface=root.querySelector<HTMLElement>('.code-study')!;
   const frame=surface.querySelector<HTMLIFrameElement>('iframe')!;
-  function open(){surface.hidden=false;if(!frame.hasAttribute('src'))frame.src=frame.dataset.nativeSrc!;}
   const action=(value:string)=>frame.contentWindow?.postMessage({type:'codehelper-native-action',action:value},location.origin);
+  function open(){
+    surface.hidden=false;
+    if(!frame.hasAttribute('src'))frame.src=frame.dataset.nativeSrc!;
+    else action('state'); // Rebuilt room controls need the existing session state.
+  }
   window.addEventListener('message',event=>{
     if(event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.type!=='codehelper-native-state')return;
     if(Number.isFinite(event.data.height)&&event.data.height>0)surface.style.setProperty('--native-height',`${Math.min(12000,event.data.height)}px`);
