@@ -52,7 +52,9 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   });
   function syncPosition(){
     if(active==='bio'){surface.hidden=true;cue.hidden=true;return;}
-    const matrix=root.querySelector<SVGSVGElement>('.inspection-artwork>svg')?.getScreenCTM();if(!matrix)return;
+    // Include the portrait room's furniture placement, not just the camera.
+    const project=active==='codehelper'?'code':active==='curizm'?'art':active;
+    const matrix=root.querySelector<SVGGraphicsElement>(`.inspection-artwork .object[data-project="${project}"]`)?.getScreenCTM();if(!matrix)return;
     const [x,y,w,h]=anchors[active], p=new DOMPoint(x,y).matrixTransform(matrix), box=root.getBoundingClientRect();
     const left=p.x-box.left+root.scrollLeft,top=p.y-box.top+root.scrollTop,width=w*matrix.a,height=h*matrix.d;
     surface.hidden=false;cue.hidden=false;

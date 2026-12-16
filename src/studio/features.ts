@@ -38,7 +38,7 @@ function setXray(enabled: boolean) {
   world.classList.toggle('xray', enabled);
   xrayButton.setAttribute('aria-pressed', String(enabled));
   world.querySelector('.systems-overlay')!.setAttribute('aria-hidden', String(!enabled));
-  world.querySelector('.timber-art')!.setAttribute('aria-hidden', String(enabled));
+  world.querySelectorAll('.timber-art').forEach(art => art.setAttribute('aria-hidden', String(enabled)));
   world.querySelectorAll<SVGElement>('.timber-art .object,.timber-art [data-vinyl],.timber-art [data-lamp]').forEach(el => el.setAttribute('tabindex', enabled ? '-1' : '0'));
   world.querySelectorAll<SVGElement>('.system-card').forEach(el => el.setAttribute('tabindex', enabled ? '0' : '-1'));
   world.querySelector<HTMLElement>('.mobile-systems')!.hidden = !enabled;
