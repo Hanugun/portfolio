@@ -147,9 +147,9 @@ export default function CodeEditor({ problemId, initialValue, onChange, onRun, o
     editor.addCommand(m.KeyMod.CtrlCmd | m.KeyCode.Quote, () => callbacks.current.onRun());
     editor.addCommand(m.KeyMod.CtrlCmd | m.KeyCode.Enter, () => callbacks.current.onSubmit());
     keepCursorOnBlankClicks(editor);
-    // Preserve the problem's reading position on phones; mounting the editor
-    // must not jump past the description or summon a software keyboard.
-    if (matchMedia('(min-width: 650px)').matches) editor.focus();
+    // Preserve phone reading position and any focused navigation control.
+    // An editor remount must not steal focus from visit-only draw navigation.
+    if (matchMedia('(min-width: 650px)').matches && document.hasFocus() && document.activeElement===document.body) editor.focus();
     showMarker(errorLine, errorMessage);
   };
 
