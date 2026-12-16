@@ -58,7 +58,7 @@ export function mobileRoom(source: string, lang: Lang) {
     <path d="M231 790H595L613 817H215Z" fill="var(--mat)" stroke="var(--mat-edge)"/>
     <g class="desk-lamp" data-lamp tabindex="-1" aria-pressed="true" aria-label="${lang === 'ko' ? '조명 끄기' : 'Turn the lamp off'}">
       <title>${lang === 'ko' ? '조명 끄기' : 'Turn the lamp off'}</title>
-      <rect class="lamp-hit-area" x="580" y="409" width="180" height="106" rx="8" fill="transparent"/>
+      <rect class="lamp-hit-area" x="580" y="409" width="180" height="114" rx="8" fill="transparent"/>
       <path d="M590 514l58-95 71 22" fill="none" stroke="var(--lamp-dark)" stroke-width="9"/>
       <path class="lamp-shade" d="M691 421l41 12 22 40-94-25Z" fill="var(--lamp)"/>
     </g>

@@ -108,6 +108,7 @@ export const studioCopy = { en, ko };
 export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
   const c = copy[lang];
   const korean = lang === 'ko';
+  const workPath = korean ? '/ko/work/' : '/work/';
   return {
     orta: {
       n: '01', name: 'Orta', object: korean ? '카운터 POS 단말기' : 'THE COUNTERTOP POS',
@@ -115,7 +116,7 @@ export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
       intro: korean ? '좋은 소프트웨어는 일상을 따라갑니다. 인터넷이 끊겨도요.' : 'Good software should keep up with real life. Even when the internet doesn’t.',
       body: c.work.orta.body,
       facts: korean ? [['2개 매장', '매일 사용하는 도매 의류 매장'], ['150+', '매장당 하루 평균 판매 건수']] : [['2 shops', 'using it every day'], ['150+', 'sales per shop, per day']],
-      stack: ['React', 'Capacitor', 'Fastify', 'PostgreSQL'], url: '/work/orta/',
+      stack: ['React', 'Capacitor', 'Fastify', 'PostgreSQL'], url: `${workPath}orta/`,
       link: korean ? 'Orta 사례 연구 읽기' : 'Explore the case study', caption: korean ? '실제 Orta 화면 · 데모 데이터' : 'Real Orta screens · demo data',
     },
     art: {
@@ -133,8 +134,8 @@ export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
       intro: korean ? '한 대의 PC에서 돌아가는 영화 스튜디오.' : 'A film studio. On one PC.',
       body: korean ? 'AI 에이전트 팀이 프로 e스포츠 선수의 다큐멘터리를 조사하고, 내레이션을 만들고, 편집하고, 검토합니다. 대부분의 작업은 로컬 모델이 처리합니다. 저는 이야기를 고르고 규칙을 정한 뒤 완성된 영화를 봅니다.' : 'A team of AI agents researches, narrates, edits and checks documentaries about pro esports players. Local models do most of the work. I choose the story, set the rules and review the finished film.',
       facts: korean ? [['34가지', '자동 검토 항목'], ['PC 1대', '로컬 스튜디오의 기반']] : [['34', 'automated review checks'], ['1 PC', 'for the whole local studio']],
-      stack: ['Claude Code', 'Ollama', 'FFmpeg', 'Whisper'], url: '/work/history-of-esports/',
-      link: korean ? '스튜디오 살펴보기 (영어)' : 'Step inside the studio', caption: korean ? '공개된 영화와 제작 과정' : 'Public films and the process behind them',
+      stack: ['Claude Code', 'Ollama', 'FFmpeg', 'Whisper'], url: `${workPath}history-of-esports/`,
+      link: korean ? '스튜디오 살펴보기' : 'Step inside the studio', caption: korean ? '공개된 영화와 제작 과정' : 'Public films and the process behind them',
     },
     code: {
       n: '04', name: 'CodeHelper', object: korean ? '컴퓨터와 키보드' : 'THE COMPUTER & KEYBOARD',
@@ -142,8 +143,8 @@ export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
       intro: korean ? '언제 도와주지 않아야 하는지 아는 AI 면접관.' : 'An AI interviewer that knows when not to help.',
       body: korean ? '제 PC에서만 실행되는 코딩 연습 도구입니다. 도움에는 비용이 있고, 힌트는 단계별로 나옵니다. AI가 만든 문제는 서로 독립적인 두 풀이가 모든 테스트에서 일치해야만 남습니다.' : 'Coding practice on my own PC. Help has a cost, hints arrive in steps, and a generated problem is kept only when two independent solutions agree on every test.',
       facts: korean ? [['75개', '기본 연습 문제'], ['0', '계정이나 클라우드 서비스']] : [['75', 'built-in practice problems'], ['0', 'accounts or cloud services']],
-      stack: ['FastAPI', 'React', 'Monaco', 'Ollama'], url: '/work/codehelper/',
-      link: korean ? '사례 연구 읽기 (영어)' : 'Open the case study', caption: korean ? '실제 CodeHelper 문제 화면' : 'A real CodeHelper problem screen',
+      stack: ['FastAPI', 'React', 'Monaco', 'Ollama'], url: `${workPath}codehelper/`,
+      link: korean ? '사례 연구 읽기' : 'Open the case study', caption: korean ? '실제 CodeHelper 문제 화면' : 'A real CodeHelper problem screen',
     },
     mindsight: {
       n: '05', name: 'Mindsight', object: korean ? '감정 기록 앱' : 'THE MOOD CHECK-IN APP',
