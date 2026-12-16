@@ -21,6 +21,10 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   const $=(id:string)=>root.querySelector<HTMLElement>(`#${id}`)!;
   const controls=root.querySelector<HTMLElement>('.lab-controls')!, surface=root.querySelector<HTMLElement>('.product-surface')!;
   const cue=root.querySelector<HTMLElement>('.journey-cue')!, viewer=root.querySelector<HTMLDialogElement>('.source-viewer')!;
+  const context=root.querySelector<HTMLDetailsElement>('.project-context')!;
+  context.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&context.open){event.preventDefault();event.stopPropagation();context.open=false;context.querySelector('summary')!.focus({preventScroll:true});}
+  });
   const body=viewer.querySelector<HTMLElement>('.source-viewer-body')!, selection=createJourneyState(journeys,workflows);
   let active:InspectionKey='orta', previousFocus:HTMLElement|null=null, showWhole=false, tracking=false;
   let sourceOverride:WorkflowStep|null=null, study:ReturnType<typeof createCodeStudy>|undefined, openingStudy=false;
@@ -57,6 +61,12 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     if(active==='codehelper'){
       const native=root.querySelector<HTMLElement>('.code-study')!;
       Object.assign(native.style,{left:`${left}px`,top:`${top}px`,width:`${width}px`,height:`${height}px`});
+      // Keep the real desktop app layout when a fitted monitor is narrower
+      // than its responsive breakpoint; do not turn it into a cropped phone UI.
+      const frame=native.querySelector<HTMLIFrameElement>('iframe')!;
+      const desktop=root.clientWidth>=1100&&root.clientHeight>800;
+      const scale=desktop?Math.min(1,width/700):1;
+      Object.assign(frame.style,{width:desktop?`${width/scale}px`:'100%',height:desktop?`${height/scale}px`:'100%',transform:`scale(${scale})`,transformOrigin:'top left'});
       root.style.setProperty('--native-content-top',`${top+height+32}px`);
       if((root.clientWidth<1100||root.clientHeight<=800)&&!native.hidden)cueTop=native.offsetTop+native.offsetHeight+12;
     }
@@ -75,6 +85,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   new ResizeObserver(()=>{syncPosition();requestAnimationFrame(syncPosition);}).observe(root);
   new ResizeObserver(syncPosition).observe(cue);
   root.addEventListener('native-resize',syncPosition);
+  root.addEventListener('camera:layout',syncPosition);
   window.addEventListener('resize',()=>requestAnimationFrame(syncPosition));
   function syncRoomCapture(){
     if(active==='bio')return;

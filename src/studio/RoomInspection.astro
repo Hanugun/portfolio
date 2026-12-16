@@ -29,7 +29,9 @@ const say=(en:string,kr:string)=>ko?kr:en;
   <FilmProduction lang={lang}/>
   <div class="lab-controls"></div>
 </section>
-<div class="project-context inspection-chrome">
+<details class="project-context inspection-chrome">
+<summary class="context-toggle">{say('About this project · My contribution & engineering','프로젝트 소개 · 제가 맡은 일과 구현 방식')} <span aria-hidden="true">+</span></summary>
+<div class="context-body">
 <aside class="project-lab" aria-labelledby="lab-title">
   <header class="project-summary"><small id="lab-org"></small><h3 id="lab-title"></h3><p id="lab-mission"></p></header>
   <p class="lab-evidence" id="lab-evidence"></p>
@@ -51,6 +53,7 @@ const say=(en:string,kr:string)=>ko?kr:en;
   </div>
 </details>
 </div>
+</details>
 <dialog class="source-viewer" aria-labelledby="source-viewer-title">
   <header><div><small>{say('THE CAPTURE, UP CLOSE','캡처 화면, 더 가까이')}</small><h3 id="source-viewer-title"></h3></div><button data-workflow="close">{say('Put back','내려놓기')} <kbd>ESC</kbd></button></header>
   <div class="source-viewer-body"></div>

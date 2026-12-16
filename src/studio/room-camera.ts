@@ -7,7 +7,7 @@ export const objectFrames: Record<InspectionKey,{x:number;y:number;width:number;
   curizm:{x:1281,y:124,width:232,height:220},
   patron:{x:1219,y:365,width:356,height:220},
   mindsight:{x:1209,y:668,width:88,height:146},
-  codehelper:{x:586,y:482,width:430,height:320},
+  codehelper:{x:586,y:482,width:430,height:248},
   film:{x:22,y:489,width:190,height:140},
   bio:{x:58,y:638,width:124,height:164},
 };
@@ -26,11 +26,10 @@ export function createRoomCamera(root:HTMLElement) {
       // centre is still the centre of the viewport; its room coordinates never
       // change. Compact layouts put controls below the object, not over it.
       const desktop=w>=1100&&h>800, top=desktop?155:h<700?110:130;
-      const stage=desktop?Math.max(140,h-top-310):h<700?Math.max(120,Math.min(190,h-300)):250;
-      // Budget the device cue as well as the navigation, in every layout.
-      const availableStage=key==='codehelper'&&desktop?h-top-80:stage;
-      const scale=Math.min(w*(desktop?(key==='codehelper'?.62:.55):.82)/b.width,availableStage/b.height);
-      return `matrix(${scale},0,0,${scale},${w*.5-(b.x+b.width/2)*scale},${top+availableStage/2-(b.y+b.height/2)*scale})`;
+      const cue=root.querySelector<HTMLElement>('.journey-cue')!;
+      const stage=desktop?Math.max(100,h-top-cue.offsetHeight-160):h<700?Math.max(120,Math.min(190,h-300)):250;
+      const scale=Math.min(w*(desktop?.55:.82)/b.width,stage/b.height);
+      return `matrix(${scale},0,0,${scale},${w*.5-(b.x+b.width/2)*scale},${top+stage/2-(b.y+b.height/2)*scale})`;
     }
     // About is a text-first composition. Move the camera, not the portrait:
     // the original frame stays on its desk, to the side of the central profile.
@@ -70,7 +69,10 @@ export function createRoomCamera(root:HTMLElement) {
   }
   function select(next:InspectionKey,animate=true) {
     key=next; root.dataset.project=next;
-    if(root.clientWidth) void travel(destination(),animate?850:0);
+    if(root.clientWidth) void travel(destination(),animate?850:0).then(()=>{
+      // Task controls may change size while the camera is travelling.
+      if(key===next&&!animation){void travel(destination(),0);root.dispatchEvent(new Event('camera:layout'));}
+    });
     syncScreens();
   }
   async function enter(source:SVGSVGElement,instant=false) {
@@ -90,13 +92,16 @@ export function createRoomCamera(root:HTMLElement) {
     for(const name of ['evening','lamp-off','is-raining','vinyl-playing']) artwork.classList.toggle(name,world.classList.contains(name));
     syncScreens();
     await travel(destination(),instant?0:1050,start?matrix(start):undefined);
+    if(!animation){void travel(destination(),0);root.dispatchEvent(new Event('camera:layout'));}
   }
   async function exit(source:SVGSVGElement) {
     const end=source.getScreenCTM();
     if(end) await travel(matrix(end),800);
   }
   new MutationObserver(syncScreens).observe(root.querySelector('#orta-screen')!.parentElement!,{subtree:true,attributes:true,attributeFilter:['src','style','alt']});
-  new ResizeObserver(()=>{if(root.clientWidth&&!animation)void travel(destination(),0);}).observe(root);
+  const layout=new ResizeObserver(()=>{if(root.clientWidth&&!animation){void travel(destination(),0);root.dispatchEvent(new Event('camera:layout'));}});
+  layout.observe(root);
+  layout.observe(root.querySelector('.journey-cue')!);
   reduced.addEventListener('change',()=>{if(reduced.matches){animation?.cancel();animation=undefined;delete root.dataset.moving;void travel(destination(),0);}});
   const camera={select,enter,exit}; cameras.set(root,camera);
   select(key,false);
