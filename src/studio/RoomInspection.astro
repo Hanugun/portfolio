@@ -14,7 +14,7 @@ const say=(en:string,kr:string)=>ko?kr:en;
 <div class="inspection-vignette" aria-hidden="true"></div>
 <header class="inspection-heading inspection-chrome">
   <button id="step-back" class="inspection-back"><span aria-hidden="true">←</span><span id="back-text">{say('Step back to room','작업실로 돌아가기')}</span><kbd>ESC</kbd></button>
-  <div class="inspection-title"><p><span id="project-number"></span><span id="project-org"></span></p><h2 id="project-name" tabindex="-1"></h2><p id="inspection-location"></p></div>
+  <div class="inspection-title"><p><span id="project-number"></span><span id="project-org"></span></p><h2 id="project-name" tabindex="-1"></h2><p id="inspection-location"></p><button type="button" class="context-toggle" aria-haspopup="dialog" aria-controls="project-brief" data-open-brief>{say('Project brief','프로젝트 요약')} <span aria-hidden="true">↗</span></button></div>
 </header>
 <!-- Original captures, never redrawn product UI. The separate layer lets the
      visitor follow source-screen hotspots without making the room interactive. -->
@@ -29,8 +29,8 @@ const say=(en:string,kr:string)=>ko?kr:en;
   <FilmProduction lang={lang}/>
   <div class="lab-controls"></div>
 </section>
-<details class="project-context inspection-chrome">
-<summary class="context-toggle"><span><strong>{say('Project brief','프로젝트 요약')}</strong><small>{say('My role, decisions & sources','제가 맡은 일 · 설계 결정 · 원본 자료')}</small></span><span class="context-icon" aria-hidden="true">+</span></summary>
+<dialog id="project-brief" class="project-context" aria-labelledby="brief-project" aria-describedby="brief-label">
+<header class="context-heading"><div><small id="brief-label">{say('PROJECT BRIEF','프로젝트 요약')}</small><h2 id="brief-project"></h2></div><button type="button" data-close-brief aria-label={say('Close project brief','프로젝트 요약 닫기')}><span aria-hidden="true">×</span><kbd>ESC</kbd></button></header>
 <div class="context-body">
 <aside class="project-lab" aria-labelledby="lab-title">
   <header class="project-summary"><small id="lab-org"></small><h3 id="lab-title"></h3><p id="lab-mission"></p></header>
@@ -52,7 +52,7 @@ const say=(en:string,kr:string)=>ko?kr:en;
 </details>
 <details class="lab-provenance"><summary>{say('Original screens & sources','원본 화면과 출처')} <span aria-hidden="true">+</span></summary><div class="provenance-body"><p class="lab-disclosure" id="workflow-source"></p><div id="journey-archive"></div></div></details>
 </div>
-</details>
+</dialog>
 <dialog class="source-viewer" aria-labelledby="source-viewer-title">
   <header><div><small>{say('THE CAPTURE, UP CLOSE','캡처 화면, 더 가까이')}</small><h3 id="source-viewer-title"></h3></div><button data-workflow="close">{say('Put back','내려놓기')} <kbd>ESC</kbd></button></header>
   <div class="source-viewer-body"></div>

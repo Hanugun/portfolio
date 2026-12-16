@@ -185,7 +185,6 @@ html[lang=ko] .project-lab h3{word-break:keep-all;overflow-wrap:normal}
 @media(max-width:1099px),(max-height:800px){
  .project-context{position:relative;inset:auto;width:min(580px,calc(100% - 24px));overflow:visible;margin:var(--journey-content-top,620px) auto 14px;padding:0;gap:12px}
  .room-inspection .project-context :is(.project-lab,.journey-engineering){margin:0;width:100%}
- .room-inspection[data-project=codehelper][data-study-ready=true] .project-context{margin-top:var(--native-after-controls,220px)}
 }
 @media(min-width:1100px) and (min-height:801px) and (max-height:900px){.project-context{top:110px;bottom:90px}}
 .room-inspection .project-context .journey-engineering{padding:0}
