@@ -1,5 +1,6 @@
 /* Original app CSS above; these bounded adaptations handle the public embed,
    not a replacement visual design. No private account UI is rendered. */
+html[lang=ko]{--font-ui:'Wanted Sans Variable','Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,sans-serif}
 .public-preview .brand{padding:0;border:0;background:none;cursor:pointer}
 .topnav button,.private-history{padding:6px 11px;border:0;border-radius:7px;color:var(--text-2);background:none;font:inherit;white-space:nowrap}
 .topnav button{cursor:pointer}
