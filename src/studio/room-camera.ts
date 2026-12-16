@@ -1,5 +1,5 @@
 import type { InspectionKey } from './desk-copy';
-import { inspectionLayout } from './inspection-layout';
+import { inspectionLayout, isWideInspection } from './inspection-layout';
 
 // These are the actual objects' bounds in timber.svg's 1600 × 1000 room.
 // Only the camera moves: neither the object nor any surrounding furniture does.
@@ -25,7 +25,7 @@ export function createRoomCamera(root:HTMLElement) {
     if(key!=='bio') {
       const title=root.querySelector<HTMLElement>('.inspection-title')!;
       const titleBottom=title.getBoundingClientRect().bottom-root.getBoundingClientRect().top;
-      const layout=inspectionLayout(w,h,titleBottom,key==='film');
+      const layout=inspectionLayout(w,h,titleBottom,key==='film',isWideInspection());
       const scale=Math.min(layout.stageWidth/b.width,layout.stageHeight/b.height);
       return `matrix(${scale},0,0,${scale},${layout.centerX-(b.x+b.width/2)*scale},${layout.top+layout.stageHeight/2-(b.y+b.height/2)*scale})`;
     }

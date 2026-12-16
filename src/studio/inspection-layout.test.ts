@@ -26,3 +26,13 @@ test('compact screens retain a readable product stage rather than fitting contro
     assert.ok(layout.top > 110);
   }
 });
+
+test('opening a brief cannot change columns when its scrollbar narrows the workbench', () => {
+  // CSS still matches a 1100px viewport even when the scrollable root is 1085px.
+  const before = inspectionLayout(1100, 900, 132, false, true);
+  const after = inspectionLayout(1085, 900, 132, false, true);
+  assert.equal(after.wide, before.wide);
+  assert.equal(after.controlsWidth, before.controlsWidth);
+  assert.equal(after.top, before.top);
+  assert.ok(after.centerX + after.stageWidth / 2 < 1085 - 24 - after.controlsWidth);
+});

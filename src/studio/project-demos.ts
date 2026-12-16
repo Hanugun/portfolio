@@ -6,7 +6,7 @@ import { createJourneyState } from './journey-state';
 import type { createCodeStudy } from './code-study';
 import { projectBriefs } from './project-briefs';
 import { setupFilmProduction } from './film-production';
-import { inspectionLayout } from './inspection-layout';
+import { inspectionLayout, isWideInspection } from './inspection-layout';
 
 const anchors: Record<DeskKey, number[]> = {
   orta:[335,571,100,189.5], curizm:[1302,141,82.5,180], patron:[1235,379,324,182],
@@ -59,7 +59,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     surface.hidden=false;cue.hidden=false;
     Object.assign(surface.style,{left:`${left}px`,top:`${top}px`,width:`${width}px`,height:`${height}px`});
     const titleBottom=root.querySelector<HTMLElement>('.inspection-title')!.getBoundingClientRect().bottom-box.top;
-    const layout=inspectionLayout(root.clientWidth,root.clientHeight,titleBottom,active==='film');
+    const layout=inspectionLayout(root.clientWidth,root.clientHeight,titleBottom,active==='film',isWideInspection());
     let cueTop=layout.wide?layout.top:top+height+24;
     if(active==='codehelper'){
       const native=root.querySelector<HTMLElement>('.code-study')!;
@@ -67,11 +67,11 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
       // Keep the real desktop app layout when a fitted monitor is narrower
       // than its responsive breakpoint; do not turn it into a cropped phone UI.
       const frame=native.querySelector<HTMLIFrameElement>('iframe')!;
-      const desktop=root.clientWidth>=1100&&root.clientHeight>800;
+      const desktop=isWideInspection();
       const scale=desktop?Math.min(1,width/760):1;
       Object.assign(frame.style,{width:desktop?`${width/scale}px`:'100%',height:desktop?`${height/scale}px`:'100%',transform:`scale(${scale})`,transformOrigin:'top left'});
       root.style.setProperty('--native-content-top',`${top+height+32}px`);
-      if((root.clientWidth<1100||root.clientHeight<=800)&&!native.hidden)cueTop=native.offsetTop+native.offsetHeight+12;
+      if(!desktop&&!native.hidden)cueTop=native.offsetTop+native.offsetHeight+12;
     }
     // Production chapters need a reading width independent of the small TV.
     // Tying their width to the fitted TV made them taller as the TV shrank.
@@ -166,7 +166,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   function focusAfterAdvance(fromDevice:boolean,backward=false){
     if(viewer.open){viewer.querySelector<HTMLElement>('[data-workflow="close"]')?.focus({preventScroll:true});return;}
     if(backward){(controls.querySelector<HTMLElement>('[data-workflow-control="previous"]')??$('journey-progress').querySelector<HTMLElement>('[aria-current="step"]'))?.focus();return;}
-    const compact=(root.clientWidth<1100||root.clientHeight<=800);
+    const compact=!isWideInspection();
     const target=compact&&active==='film'?surface.querySelector<HTMLElement>('.workflow-play'):compact||fromDevice?cue.querySelector<HTMLElement>('.journey-cue-action'):(controls.querySelector<HTMLElement>('[data-workflow-control="next"], [data-workflow="choices"]')??cue.querySelector<HTMLElement>('.journey-cue-action'));
     target?.focus({preventScroll:true});
     if(compact)target?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
@@ -175,7 +175,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     if(active==='bio')return;
     const target=(event.target as Element).closest<HTMLElement>('[data-workflow],[data-workflow-step],[data-journey]');if(!target||!root.contains(target))return;
     const next=target.dataset.workflowStep,action=target.dataset.workflow,task=target.dataset.journey;
-    if(task&&selection.choose(active,task)){render();if(root.clientWidth<1100||root.clientHeight<=800)focusAfterAdvance(true);else $('journey-choices').querySelector<HTMLElement>(`[data-journey="${task}"]`)?.focus({preventScroll:true});}
+    if(task&&selection.choose(active,task)){render();if(!isWideInspection())focusAfterAdvance(true);else $('journey-choices').querySelector<HTMLElement>(`[data-journey="${task}"]`)?.focus({preventScroll:true});}
     else if(next&&selection.select(active,next)){const fromDevice=surface.contains(target)||cue.contains(target),progress=target.closest('#journey-progress');showWhole=false;render();if(progress)$('journey-progress').querySelector<HTMLElement>('[aria-current="step"]')?.focus();else focusAfterAdvance(fromDevice,target.dataset.workflowControl==='previous');}
     else if(action==='inspect')inspect();
     else if(action==='source')inspect(workflows[active].steps.find(item=>item.id===target.dataset.sourceScreen)??null);

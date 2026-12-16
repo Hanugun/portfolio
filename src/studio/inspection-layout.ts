@@ -1,6 +1,7 @@
 // Camera and controls share one layout contract, so neither can cover the other.
-export function inspectionLayout(width: number, height: number, titleBottom: number, film = false) {
-  const wide = width >= 1100 && height > 800;
+export const isWideInspection = () => matchMedia('(min-width:1100px) and (min-height:801px)').matches;
+
+export function inspectionLayout(width: number, height: number, titleBottom: number, film = false, wide = width >= 1100 && height > 800) {
   const controlsWidth = wide ? (film ? 400 : 340) : Math.min(film ? 720 : 440, width - 32);
   const stageWidth = wide ? width - controlsWidth - 96 : width - 40;
   const top = Math.max(wide ? 150 : 130, titleBottom + 24);
