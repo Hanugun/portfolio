@@ -201,6 +201,6 @@ html[lang=ko] .project-lab h3{word-break:keep-all;overflow-wrap:normal}
 #journey-companion .workflow-companion>img{height:auto;width:100%}
 #journey-companion .workflow-companion figcaption{font-size:8px;background:#f6f0df;padding:4px;border-radius:3px}
 @media(max-width:1099px),(max-height:800px){
- .journey-cue:has(#journey-companion:not(:empty)){padding-right:108px;min-height:195px}
+ .journey-cue:has(#journey-companion:not(:empty)){padding-right:108px;min-height:260px}
  #journey-companion:not(:empty){left:auto;right:12px;top:42px;bottom:auto;width:80px}
 }
