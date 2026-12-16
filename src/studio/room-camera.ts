@@ -30,7 +30,7 @@ export function createRoomCamera(root:HTMLElement) {
       // Budget the device cue as well as the navigation, in every layout.
       const availableStage=key==='codehelper'&&desktop?h-top-155:stage;
       const scale=Math.min(w*(desktop?.55:.82)/b.width,availableStage/b.height);
-      return `matrix(${scale},0,0,${scale},${w*(desktop?.64:.5)-(b.x+b.width/2)*scale},${top+availableStage/2-(b.y+b.height/2)*scale})`;
+      return `matrix(${scale},0,0,${scale},${w*.5-(b.x+b.width/2)*scale},${top+availableStage/2-(b.y+b.height/2)*scale})`;
     }
     // About is a text-first composition. Move the camera, not the portrait:
     // the original frame stays on its desk, to the side of the central profile.

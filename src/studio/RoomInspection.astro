@@ -2,6 +2,7 @@
 import RoomArtwork from './RoomArtwork.astro';
 import AboutInspection from './AboutInspection.astro';
 import CodeStudy from './CodeStudy.astro';
+import FilmProduction from './FilmProduction.astro';
 import { deskKeys, deskPath, projectsForDesk, type DeskKey } from './desk-copy';
 import type { Lang } from '../ink/content';
 const {lang} = Astro.props as {lang:Lang; initial:DeskKey};
@@ -24,6 +25,8 @@ const say=(en:string,kr:string)=>ko?kr:en;
   <div id="journey-choices" class="journey-choices" role="group" aria-label={say('Choose a product task','제품 체험 선택')}></div>
   <ol id="journey-progress" class="journey-progress" aria-label={say('Task progress','체험 진행 상황')}></ol>
   <div id="journey-companion"></div>
+  <div class="lab-result" role="status" aria-live="polite" aria-atomic="true"><strong id="lab-result-title"></strong><p id="lab-result-detail"></p></div>
+  <FilmProduction lang={lang}/>
   <div class="lab-controls"></div>
 </section>
 <div class="project-context inspection-chrome">
@@ -31,7 +34,6 @@ const say=(en:string,kr:string)=>ko?kr:en;
   <header class="project-summary"><small id="lab-org"></small><h3 id="lab-title"></h3><p id="lab-mission"></p></header>
   <p class="lab-evidence" id="lab-evidence"></p>
   <section class="project-contribution"><h4>{say('My contribution','제가 맡은 일')}</h4><p id="lab-ownership"></p><p id="lab-stack"></p></section>
-  <div class="lab-result" role="status" aria-live="polite" aria-atomic="true"><small>{say('WHAT YOU’RE SEEING','지금 보고 있는 흐름')}</small><strong id="lab-result-title"></strong><p id="lab-result-detail"></p></div>
 </aside>
 <details class="journey-engineering">
   <summary class="engineering-toggle">{say('How I built this','구현 방식 살펴보기')} <span aria-hidden="true">+</span></summary>

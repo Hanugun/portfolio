@@ -53,11 +53,11 @@ export const projectBriefs: Record<DeskKey, ProjectBrief> = {
   },
   codehelper: {
     name: 'CodeHelper', org: ['Personal project', '개인 프로젝트'],
-    headline: ['Draw a question. Think before asking for help.', '문제를 뽑고, 도움 전에 생각하기.'],
-    purpose: ['A local coding-interview practice tool with weighted question selection and deliberate hint costs.', '문제에 가중치를 두어 뽑고, 힌트 비용으로 스스로 생각하도록 돕는 로컬 코딩 면접 연습 도구입니다.'],
+    headline: ['Choose topics. Draw a random question. Start solving.', '주제를 고르고, 무작위 문제로 연습하기.'],
+    purpose: ['Choose the topics you want to practise, then draw a random interview question. A local coding tool with weighted selection and deliberate hint costs.', '연습할 주제를 고르고 무작위 면접 문제를 뽑습니다. 가중치 선택과 힌트 비용으로 스스로 생각하도록 돕는 로컬 코딩 도구입니다.'],
     built: ['Product specifications and API contracts; directed Codex and Claude through backend and frontend implementation.', '제품 명세와 API 계약을 작성하고 Codex·Claude의 백엔드·프론트엔드 구현을 지휘했습니다.'],
-    evidence: ['Try the genuine weighted picker with 75 built-in problems across 16 topics.', '실제 가중치 선택 로직으로 주제 16개의 내장 문제 75개를 뽑아볼 수 있습니다.'],
-    action: ['Draw a real interview question', '실제 면접 문제 뽑아보기'],
+    evidence: ['Choose from 16 topics and 3 difficulties, then draw from the real 75-problem bank in my actual frontend.', '실제 프론트엔드에서 주제 16개·난이도 3개를 고르고 내장 문제 75개 중 하나를 뽑아보세요.'],
+    action: ['Choose topics → draw a random question', '주제 선택 → 무작위 문제 뽑기'],
     stack: 'React · FastAPI · SQLite · Local AI',
   },
   film: {
@@ -65,8 +65,8 @@ export const projectBriefs: Record<DeskKey, ProjectBrief> = {
     headline: ['An AI production pipeline. Published films.', 'AI 제작 파이프라인, 공개된 다큐멘터리.'],
     purpose: ['An agent-driven documentary studio that researches, narrates and edits player stories on one PC.', '한 대의 PC에서 에이전트가 선수 이야기를 조사하고 내레이션·편집을 진행하는 다큐멘터리 제작 시스템입니다.'],
     built: ['Production rules and agent workflows; choose each story, direct production and review the finished film.', '제작 규칙과 에이전트 워크플로를 설계하고, 이야기를 골라 제작을 지휘하며 완성본을 검토합니다.'],
-    evidence: ['Watch published documentaries on TenZ, Sacy and Crashies.', 'TenZ·Sacy·Crashies에 관해 공개된 실제 다큐멘터리를 감상할 수 있습니다.'],
-    action: ['Watch the finished documentaries', '완성된 다큐멘터리 보기'],
+    evidence: ['Explore the five-stage filmmaking process alongside the published TenZ, Sacy and Crashies documentaries.', '리서치부터 공개까지 5단계 제작 과정을 살펴보고 TenZ·Sacy·Crashies의 실제 다큐멘터리를 감상하세요.'],
+    action: ['Explore the filmmaking process and finished films', '제작 과정과 완성된 영화 살펴보기'],
     stack: 'AI agents · Python · FFmpeg · Local models',
   },
 };

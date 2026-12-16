@@ -180,11 +180,11 @@ html[lang=ko] .project-lab h3{word-break:keep-all;overflow-wrap:normal}
 .journey-cue .workflow-navigation{margin:0;gap:6px}
 .room-inspection .journey-cue .workflow-inspect{font-size:10px;min-height:32px;padding:6px 0;border:0;color:#6c745d}
 .room-inspection .journey-cue .journey-next-film{min-height:32px;font-size:11px;padding:5px 0;border:0;border-radius:0;color:#365a43;background:none}
-.room-inspection[data-project=codehelper][data-study-ready=true] .journey-cue{display:none}
+.room-inspection[data-project=codehelper][data-study-ready=true] .journey-cue{display:block}
 @media(max-width:1099px),(max-height:800px){
  .project-context{position:relative;inset:auto;width:min(580px,calc(100% - 24px));overflow:visible;margin:var(--journey-content-top,620px) auto 14px;padding:0;gap:12px}
  .room-inspection .project-context :is(.project-lab,.journey-engineering){margin:0;width:100%}
- .room-inspection[data-project=codehelper][data-study-ready=true] .project-context{margin-top:14px}
+ .room-inspection[data-project=codehelper][data-study-ready=true] .project-context{margin-top:var(--native-after-controls,220px)}
 }
 @media(min-width:1100px) and (min-height:801px) and (max-height:900px){.project-context{top:110px;bottom:90px}}
 .room-inspection .project-context .journey-engineering{padding:0}
@@ -204,4 +204,46 @@ html[lang=ko] .project-lab h3{word-break:keep-all;overflow-wrap:normal}
 @media(max-width:1099px),(max-height:800px){
  .journey-cue:has(#journey-companion:not(:empty)){padding-right:108px;min-height:260px}
  #journey-companion:not(:empty){left:auto;right:12px;top:42px;bottom:auto;width:80px}
+}
+
+/* A centered room object and its controls, then an open reading surface below.
+   No viewport-pinned sidebar, independent scroller or off-canvas dossier. */
+.room-inspection{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+.room-inspection .inspection-artwork{height:100dvh;overflow:hidden}
+.room-inspection .project-context{position:relative;inset:auto;width:min(940px,calc(100% - 40px));overflow:visible;margin:var(--journey-content-top,700px) auto 24px;padding:0;gap:14px}
+.room-inspection .project-context .project-lab{display:grid;grid-template-columns:1fr 1fr;border-radius:8px;overflow:hidden}
+.room-inspection .project-summary{grid-column:1;padding:22px 24px;border-radius:7px 0 0 0}
+.room-inspection .project-summary h3{font-size:28px;margin:8px 0}
+.room-inspection .project-lab .lab-evidence{grid-column:1;padding:12px 24px;border-bottom:0;border-radius:0 0 0 7px}
+.room-inspection .project-contribution{grid-column:2;grid-row:1 / 3;padding:24px}
+.room-inspection .project-contribution #lab-ownership{font-size:14px}
+.room-inspection .inspection-console{position:relative;inset:auto;margin:0 20px 20px}
+.room-inspection[data-project=bio] .inspection-console{position:absolute;left:20px;right:20px;bottom:14px;margin:0}
+.journey-cue .lab-result{margin:10px 0;padding:0 0 0 10px;border:0;border-left:2px solid #c7cbb6;background:none}
+.journey-cue .lab-result strong{font:19px/1.2 var(--serif);color:#2b493a}
+.journey-cue .lab-result p{font:12px/1.6 var(--sans);margin:5px 0 0;color:#4f5e4c}
+.room-inspection[data-project=film] .journey-cue .lab-result{display:none}
+.room-inspection .journey-engineering-body{max-width:none}
+.room-inspection .film-production{border-top:1px solid #d9d9c6;margin:12px 0;padding-top:12px}
+.film-production header small{font:9px/1.5 var(--sans);letter-spacing:1px;color:#5c705a}
+.film-production h3{font:26px/1.15 var(--serif);margin:4px 0 7px}
+.film-production header p{font:12px/1.6 var(--sans);color:#52624e;margin:0 0 12px}
+.film-production-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.room-inspection .film-production-tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;min-height:66px;padding:8px;border:1px solid #c7ccb9;border-radius:4px;background:#eeeee2;color:#435740;text-align:left;font:11px/1.3 var(--sans)}
+.film-production-tabs button>span{font-size:9px;opacity:.7}
+.room-inspection .film-production-tabs button[aria-selected=true]{background:#365b45;color:#fffbea;border-color:#365b45}
+.film-stage-panel{padding:14px 2px 4px}
+.film-stage-panel h4{font:20px/1.2 var(--serif);margin:0 0 7px}
+.film-stage-panel p{font:12px/1.6 var(--sans);color:#415740;margin:6px 0}
+.film-stage-check{border-left:2px solid #c6ad70;padding-left:10px}
+.film-stage-check strong{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.6px}
+.film-stage-panel>small{font:9px/1.5 var(--sans);color:#65775f}
+@media(max-width:600px){
+ .room-inspection .project-context{width:calc(100% - 24px)}
+ .room-inspection .project-context .project-lab{display:block}
+ .room-inspection .project-summary{border-radius:7px 7px 0 0;padding:18px}
+ .room-inspection .project-lab .lab-evidence{border-radius:0;padding:12px 18px}
+ .room-inspection .project-contribution{padding:18px}
+ .room-inspection .inspection-console{margin:0 12px 12px}
+ .room-inspection .film-production-tabs button{font-size:9px;padding:6px;min-height:70px}
 }

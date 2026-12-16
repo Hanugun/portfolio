@@ -5,6 +5,7 @@ import { journeys } from './project-journeys';
 import { createJourneyState } from './journey-state';
 import type { createCodeStudy } from './code-study';
 import { projectBriefs } from './project-briefs';
+import { setupFilmProduction } from './film-production';
 
 const anchors: Record<DeskKey, number[]> = {
   orta:[335,571,100,189.5], curizm:[1302,141,82.5,180], patron:[1235,379,324,182],
@@ -14,6 +15,7 @@ const stateImages: Partial<Record<DeskKey,string>> = {orta:'orta-screen',curizm:
 const esc = (v: unknown) => String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 
 export function createProjectDemos(root: HTMLElement, ko: boolean) {
+  setupFilmProduction(root);
   const s=(en:string,kr:string)=>ko?kr:en, text=(copy:Copy)=>copy[ko?1:0];
   const imageSrc=(shot:Capture)=>ko&&shot.imageKo?shot.imageKo:shot.image;
   const $=(id:string)=>root.querySelector<HTMLElement>(`#${id}`)!;
@@ -51,11 +53,18 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     const left=p.x-box.left+root.scrollLeft,top=p.y-box.top+root.scrollTop,width=w*matrix.a,height=h*matrix.d;
     surface.hidden=false;cue.hidden=false;
     Object.assign(surface.style,{left:`${left}px`,top:`${top}px`,width:`${width}px`,height:`${height}px`});
-    if(active==='codehelper')Object.assign(root.querySelector<HTMLElement>('.code-study')!.style,{left:`${left}px`,top:`${top}px`,width:`${width}px`,height:`${height}px`});
-    const cueWidth=Math.min(440,Math.max(350,width+40),root.clientWidth-24);
+    let cueTop=top+height+12;
+    if(active==='codehelper'){
+      const native=root.querySelector<HTMLElement>('.code-study')!;
+      Object.assign(native.style,{left:`${left}px`,top:`${top}px`,width:`${width}px`,height:`${height}px`});
+      root.style.setProperty('--native-content-top',`${top+height+32}px`);
+      if((root.clientWidth<1100||root.clientHeight<=800)&&!native.hidden)cueTop=native.offsetTop+native.offsetHeight+12;
+    }
+    const cueWidth=Math.min(active==='film'?720:active==='codehelper'?600:440,Math.max(350,width+40),root.clientWidth-24);
     const center=Math.max(cueWidth/2+12,Math.min(root.clientWidth-cueWidth/2-12,left+width/2));
-    Object.assign(cue.style,{left:`${center}px`,top:`${top+height+12}px`,width:`${cueWidth}px`});
-    root.style.setProperty('--journey-content-top',`${top+height+12+cue.offsetHeight+24}px`);
+    Object.assign(cue.style,{left:`${center}px`,top:`${cueTop}px`,width:`${cueWidth}px`});
+    root.style.setProperty('--journey-content-top',`${cueTop+cue.offsetHeight+24}px`);
+    root.style.setProperty('--native-after-controls',`${cue.offsetHeight+36}px`);
   }
   function track(){
     if(tracking)return;tracking=true;
@@ -65,6 +74,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   new MutationObserver(()=>{syncRoomCapture();track();}).observe(root.querySelector('.inspection-artwork')!,{childList:true});
   new ResizeObserver(()=>{syncPosition();requestAnimationFrame(syncPosition);}).observe(root);
   new ResizeObserver(syncPosition).observe(cue);
+  root.addEventListener('native-resize',syncPosition);
   window.addEventListener('resize',()=>requestAnimationFrame(syncPosition));
   function syncRoomCapture(){
     if(active==='bio')return;
@@ -88,9 +98,11 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   function render(){
     if(active==='bio')return;
     const flow=workflows[active],item=step(),brief=projectBriefs[active],{journey,index,stage,previous,next}=view(),done=!next&&journey.stages.length>1;
+    root.querySelector<HTMLElement>('.film-production')!.hidden=active!=='film';
     $('journey-choices').innerHTML=journeys[active].map(task=>`<button type="button" data-journey="${task.id}" aria-pressed="${task.id===journey.id}">${esc(text(task.label))}</button>`).join('');
     $('journey-choices').hidden=journeys[active].length===1;
     $('lab-title').textContent=brief.name;$('lab-org').textContent=text(brief.org);$('lab-stack').textContent=brief.stack;
+    if(active==='codehelper')$('inspection-location').textContent=s('Choose topics → draw a random question','주제 선택 → 무작위 문제 뽑기');
     $('journey-progress').innerHTML=journey.stages.length===1?'':journey.stages.map((point,i)=>`<li class="${i<index?'is-past':''}"><button type="button" data-workflow-step="${point.screen}" ${i===index?'aria-current="step"':''} aria-label="${esc(`${s('Step','단계')} ${i+1}: ${text(point.label)}`)}"><span>${i<index?'✓':i+1}</span></button></li>`).join('');
     $('lab-step').textContent=done?s('TASK COMPLETE','체험 완료'):journey.stages.length===1?s('TRY IT YOURSELF','직접 체험하기'):`${s('STEP','단계')} ${String(index+1).padStart(2,'0')} / ${String(journey.stages.length).padStart(2,'0')}`;
     $('lab-result-title').textContent=done?s('The result','이 흐름의 결과'):text(stage.label);
@@ -98,6 +110,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     const back=previous?`<button type="button" class="workflow-previous" data-workflow-control="previous" data-workflow-step="${previous.screen}" aria-label="${esc(s('Back to ','이전 단계: ')+text(previous.label))}">←</button>`:'';
     const hint=stage.target?s('Use the marked screen control, or the button above.','화면에 표시된 버튼이나 위의 버튼을 눌러 보세요.'):active==='codehelper'?s('75 real problems · no personal data','실제 문제 75개 · 개인 데이터 없음'):item.video?s('Opens the published film in a real player.','실제 플레이어에서 공개 영화를 엽니다.'):next?s('Follow the supplied product screens.','실제 제품 화면으로 이어집니다.'):s('Choose another task above, or reset this one.','위에서 다른 체험을 고르거나 초기화할 수 있습니다.');
     controls.innerHTML=`<div class="workflow-navigation">${back}${primaryButton('journey-cue-action')}</div>${item.video?taskButton('journey-next-film'):''}<button type="button" class="workflow-inspect" data-workflow="inspect">${item.video?s('Open film player','영화 플레이어 열기'):s('Original screen','원본 화면 보기')} ↗</button>`;
+    if(active==='codehelper')controls.innerHTML=`<p class="native-disclosure">${s('The supplied CodeHelper frontend, connected only to the public problem bank. No personal history, scores, solutions or hidden tests. Execution and local AI stay in the desktop app.','제공받은 실제 CodeHelper 프론트엔드와 공개 문제만 연결했습니다. 개인 이력·점수·풀이·숨겨진 테스트는 포함하지 않습니다. 실행과 로컬 AI는 실제 데스크톱 앱의 기능입니다.')}</p><p class="native-draw-status" role="status" aria-live="polite"></p><nav class="native-session-controls" aria-label="${s('Draws in this visit only','이번 방문에서 뽑은 문제만')}"><button type="button" data-native-action="home">${s('Choose topics','주제 선택')}</button><button type="button" data-native-action="previous" disabled>← ${s('Previous draw','이전 문제')}</button><button type="button" data-native-action="next" disabled>${s('Next draw','다음 문제')} →</button></nav><a class="native-original-link" href="/codehelper-preview/?lang=${ko?'ko':'en'}" target="_blank" rel="noopener noreferrer">${s('Open this frontend full size','전체 크기로 프론트엔드 열기')} ↗</a> · <button type="button" class="workflow-inspect" data-workflow="inspect">${s('Original app capture','앱 원본 캡처')} ↗</button>`;
     $('lab-mission').textContent=text(brief.purpose);$('lab-evidence').textContent=text(brief.evidence);$('lab-ownership').textContent=text(brief.built);$('workflow-source').textContent=text(flow.source);
     $('journey-built').textContent=text(journey.built);
     $('journey-pipeline').innerHTML=journey.pipeline.map((part,i)=>`<li><small>${String(i+1).padStart(2,'0')}</small><span>${esc(text(part))}</span></li>`).join('');
