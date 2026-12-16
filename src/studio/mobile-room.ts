@@ -25,7 +25,7 @@ export function mobileRoom(source: string, lang: Lang) {
     const labelY = key === 'bio' ? 1003 : y + frame.height * scale + 29;
     const target = `<rect x="${frame.x}" y="${frame.y}" width="${Math.max(frame.width, 112 / scale)}" height="${Math.max(frame.height, 112 / scale)}" fill="transparent"/>`;
     return `<g transform="translate(${x} ${y}) scale(${scale}) translate(${-frame.x} ${-frame.y})">${object.replace('class="object"', `class="object" data-camera-frame="${bounds}"`).replace('</title>', `</title>${target}`)}</g>
-      <text class="mobile-room-label" x="${x}" y="${labelY}" aria-hidden="true">${escape(projects[key].name)} <tspan>↗</tspan></text>`;
+      <a class="mobile-room-link" data-project="${key}" href="${escape(projects[key].url)}" tabindex="-1" aria-label="${escape(projects[key].name)}"><rect x="${x - 7}" y="${labelY - 23}" width="${projects[key].name.length * 13 + 38}" height="36" rx="4"/><text class="mobile-room-label" x="${x}" y="${labelY}">${escape(projects[key].name)} <tspan>↗</tspan></text></a>`;
   }).join('');
   const scene = `<svg id="mobile-room" data-room-layout="mobile" viewBox="0 0 800 1040" xmlns="http://www.w3.org/2000/svg" aria-labelledby="mobile-room-title mobile-room-description">
     <title id="mobile-room-title">${lang === 'ko' ? '손안의 나무와 레코드 작업실' : 'A pocket-sized Timber & Vinyl studio'}</title>
