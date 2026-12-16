@@ -70,7 +70,9 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
       root.style.setProperty('--native-content-top',`${top+height+32}px`);
       if((root.clientWidth<1100||root.clientHeight<=800)&&!native.hidden)cueTop=native.offsetTop+native.offsetHeight+12;
     }
-    const cueWidth=Math.min(active==='film'?720:active==='codehelper'?600:440,Math.max(350,width+40),root.clientWidth-24);
+    // Production chapters need a reading width independent of the small TV.
+    // Tying their width to the fitted TV made them taller as the TV shrank.
+    const cueWidth=active==='film'?Math.min(720,root.clientWidth-24):Math.min(active==='codehelper'?600:440,Math.max(350,width+40),root.clientWidth-24);
     const center=Math.max(cueWidth/2+12,Math.min(root.clientWidth-cueWidth/2-12,left+width/2));
     Object.assign(cue.style,{left:`${center}px`,top:`${cueTop}px`,width:`${cueWidth}px`});
     root.style.setProperty('--journey-content-top',`${cueTop+cue.offsetHeight+24}px`);

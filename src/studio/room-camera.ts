@@ -25,7 +25,10 @@ export function createRoomCamera(root:HTMLElement) {
       // Reserve a readable control card, not a chapter reader. The object's
       // centre is still the centre of the viewport; its room coordinates never
       // change. Compact layouts put controls below the object, not over it.
-      const desktop=w>=1100&&h>800, top=desktop?155:h<700?110:130;
+      const desktop=w>=1100&&h>800;
+      const title=root.querySelector<HTMLElement>('.inspection-title')!;
+      const titleBottom=title.getBoundingClientRect().bottom-root.getBoundingClientRect().top;
+      const top=desktop?Math.max(155,Math.ceil(titleBottom)+16):h<700?110:130;
       const cue=root.querySelector<HTMLElement>('.journey-cue')!;
       const stage=desktop?Math.max(100,h-top-cue.offsetHeight-160):h<700?Math.max(120,Math.min(190,h-300)):250;
       const scale=Math.min(w*(desktop?.55:.82)/b.width,stage/b.height);
@@ -102,6 +105,7 @@ export function createRoomCamera(root:HTMLElement) {
   const layout=new ResizeObserver(()=>{if(root.clientWidth&&!animation){void travel(destination(),0);root.dispatchEvent(new Event('camera:layout'));}});
   layout.observe(root);
   layout.observe(root.querySelector('.journey-cue')!);
+  layout.observe(root.querySelector('.inspection-title')!);
   reduced.addEventListener('change',()=>{if(reduced.matches){animation?.cancel();animation=undefined;delete root.dataset.moving;void travel(destination(),0);}});
   const camera={select,enter,exit}; cameras.set(root,camera);
   select(key,false);
