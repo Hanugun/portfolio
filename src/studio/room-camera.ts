@@ -5,7 +5,8 @@ import { inspectionLayout, isWideInspection } from './inspection-layout';
 // Only the camera moves: neither the object nor any surrounding furniture does.
 export const objectFrames: Record<InspectionKey,{x:number;y:number;width:number;height:number}> = {
   orta:{x:324,y:554,width:124,height:246},
-  curizm:{x:1281,y:124,width:232,height:220},
+  // Inspect the original player, not the decorative typography beside it.
+  curizm:{x:1295,y:134,width:96.5,height:194},
   patron:{x:1219,y:365,width:356,height:220},
   mindsight:{x:1209,y:668,width:88,height:146},
   codehelper:{x:586,y:482,width:430,height:248},
