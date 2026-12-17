@@ -1,0 +1,84 @@
+---
+import { getImage } from 'astro:assets';
+import { copy, links, type Lang } from '../ink/content';
+import { deskPath, type DeskKey } from './desk-copy';
+import { projectBriefs } from './project-briefs';
+import SocialMeta from './SocialMeta.astro';
+import { ortaCapture } from './orta-captures';
+import curizm from '../ink/assets/curizm-player.png';
+import patron from '../ink/assets/patron-tv-home.jpg';
+import mindsight from '../ink/assets/mindsight-mood-wheel.png';
+import codehelper from '../ink/assets/codehelper/problem.jpg';
+import film from '../ink/assets/film-tenz.jpg';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ko = lang === 'ko', home = ko ? '/ko/' : '/';
+const say = (en: string, kr: string) => ko ? kr : en;
+const text = (value: readonly [string, string]) => value[ko ? 1 : 0];
+const thumbnails = Object.fromEntries(await Promise.all(Object.entries({curizm,patron,mindsight,codehelper,film}).map(async ([key,src]) => [key,await getImage({src,width:760,format:'webp'})])));
+thumbnails.orta = {src:ortaCapture('sale-3-two-packs',lang),attributes:{width:800,height:1516}};
+const groups: DeskKey[][] = [['orta','curizm','patron'],['mindsight','codehelper','film']];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{say('Selected work — Leonid Tsoy, backend engineer','프로젝트 — 백엔드 엔지니어 레오니드 최')}</title>
+    <meta name="description" content={copy[lang].description} /><meta name="theme-color" content="#f3efdf" />
+    <SocialMeta title={say('Selected work — Leonid Tsoy, backend engineer','프로젝트 — 백엔드 엔지니어 레오니드 최')} description={copy[lang].description} path={`${home}work/`} lang={lang}/>
+    <link rel="canonical" href={new URL(`${home}work/`,Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL('/work/',Astro.site)} /><link rel="alternate" hreflang="ko" href={new URL('/ko/work/',Astro.site)} />
+    <link rel="icon" href="/favicon.svg" /><link rel="preload" href="/fonts/instrument-serif-regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/fonts/wanted-sans.css" />
+  </head>
+  <body>
+    <a class="skip" href="#selected-work">{say('Skip to projects','프로젝트로 바로가기')}</a>
+    <header class="masthead">
+      <a class="identity" href={home}><span aria-hidden="true">LT</span><span>Leonid Tsoy<small>{say('BACKEND & PRODUCT ENGINEER / SEOUL','백엔드 · 프로덕트 엔지니어 / 서울')}</small></span></a>
+      <nav aria-label={say('Main navigation','주요 탐색')}><a href={`${home}#bio`}>{say('About','소개')}</a><a href={links.resume[lang]} target="_blank" rel="noopener noreferrer">{say('Résumé','이력서')} ↗</a><a href={`mailto:${links.email}`}>{say('Contact','연락처')} ↗</a><a href={ko ? '/work/' : '/ko/work/'} lang={ko ? 'en' : 'ko'}>{ko ? 'English' : '한국어'}</a></nav>
+    </header>
+    <main>
+      <section class="introduction">
+        <div><p class="eyebrow">{say('SELECTED WORK / LEONID TSOY','레오니드 최 / 프로젝트')}</p><h1>{say('Built for real use.','실제로 쓰이는 제품을 만듭니다.')}</h1><p class="lead">{say('Start with Orta for offline systems, Curizm for AI pipelines, or Patron for real-time services.','오프라인 시스템은 Orta, AI 파이프라인은 Curizm, 실시간 서비스는 Patron부터 살펴보세요.')}</p></div>
+        <aside><span class="availability">{say('Open to backend or product engineering roles','백엔드·프로덕트 엔지니어 포지션을 찾고 있습니다')}</span><p>TypeScript / Node.js<br />Java / Spring Boot<br />PostgreSQL · AWS</p><small>{say('F–4 visa · No sponsorship required','F–4 비자 · 별도 스폰서십 불필요')}</small><a href={home}>{say('Or explore my interactive room','인터랙티브 작업실 둘러보기')} ↗</a></aside>
+      </section>
+      {groups.map((keys,group) => <section id={group === 0 ? 'selected-work' : 'more-work'} class="work-group" aria-labelledby={`group-${group}`}>
+        <div class="section-heading"><h2 id={`group-${group}`}>{group === 0 ? say('Start here','이 프로젝트부터 살펴보세요') : say('More products & experiments','더 많은 제품과 실험')}</h2><span>{group === 0 ? say('PRODUCTION SYSTEMS','실무 시스템') : say('AI, PRODUCT & AUTOMATION','AI · 제품 · 자동화')}</span></div>
+        <div class:list={['projects',group === 1 && 'secondary-projects']}>
+          {keys.map((key,i) => { const p = projectBriefs[key], shot = thumbnails[key]; return <article class:list={['project',group === 0 && i === 0 && 'featured']} id={key}>
+            <a class:list={['project-image', ['orta','curizm','mindsight'].includes(key) && 'portrait']} href={deskPath(key,lang)} aria-label={`${p.name}: ${text(p.action)}`}><img src={shot.src} width={shot.attributes.width} height={shot.attributes.height} alt={say(`Original ${p.name} ${key === 'film' ? 'documentary cover' : 'product capture'}`,`${p.name} ${key === 'film' ? '다큐멘터리 원본 표지' : '제품 원본 화면'}`)} loading={group === 0 && i === 0 ? 'eager' : 'lazy'} /><span>{key === 'codehelper' ? say('WORKING STUDY DEMO + ORIGINAL CAPTURE','학습 데모 + 앱 원본 캡처') : key === 'film' ? say('PUBLISHED DOCUMENTARIES','공개된 다큐멘터리') : say('ORIGINAL-SCREEN WALKTHROUGH','원본 화면으로 보는 제품 흐름')}</span></a>
+            <div class="project-copy"><p class="project-org">{text(p.org)}{group === 0 && i === 0 && <b>{say('RECOMMENDED FIRST','먼저 추천')}</b>}</p><h3><a href={deskPath(key,lang)}>{p.name} <span aria-hidden="true">↗</span></a></h3><p class="evidence">{text(p.evidence)}</p><p class="headline">{text(p.headline)}</p><p class="purpose">{text(p.purpose)}</p><div class="contribution"><small>{say('WHAT I BUILT','제가 한 일')}</small><p>{text(p.built)}</p></div><p class="stack">{p.stack}</p><a class="project-action" href={deskPath(key,lang)}>{text(p.action)} <span aria-hidden="true">→</span></a></div>
+          </article>; })}
+        </div>
+      </section>)}
+      <section class="work-group" aria-labelledby="additional-title"><div class="section-heading"><h2 id="additional-title">{say('Also built','이런 작업도 했습니다')}</h2><span>{say('MORE CASE STUDIES','더 많은 사례')}</span></div><div class="archive-links"><article><h3>Pattern Table</h3><p>{say('A browser-based coding course: 60 patterns, 481 tested problems and an instrumented TypeScript runner. I designed the curriculum and learning flow.','브라우저에서 실행되는 코딩 강좌입니다. 패턴 60개·테스트가 있는 문제 481개와 계측 가능한 TypeScript 실행기를 갖췄으며, 교육 과정과 학습 흐름을 설계했습니다.')}</p><a href={`${home}work/pattern-table/`}>{say('Read the case study','사례 연구 읽기')} →</a><a href={links.patternTable} target="_blank" rel="noopener noreferrer">{say('Try the live course','실제 강좌 사용해 보기')} ↗</a></article><article><h3>Vsya Korea</h3><p>{say('A news-to-video production pipeline: Telegram intake, cross-model fact checks, local generation and resumable publishing. I designed the pipeline and its operating rules.','Telegram 뉴스 수집부터 교차 모델 팩트 체크·로컬 생성·중단 후 이어지는 게시까지 잇는 영상 제작 파이프라인과 운영 규칙을 설계했습니다.')}</p><a href={`${home}work/vsya-korea/`}>{say('Read the case study','사례 연구 읽기')} →</a></article></div></section>
+      <section class="background"><div><p class="eyebrow">{say('BEYOND THE PROJECTS','프로젝트 너머의 이야기')}</p><h2>{say('The background behind the work.','이 작업들로 이어진 경험.')}</h2><p>{say('Experience at Mesis, Nodamen and Vectorsis, plus independent products. See the full career and technical background, or take the résumé with you.','Mesis·Nodamen·Vectorsis에서의 경험과 개인 제품 개발을 이어왔습니다. 전체 경력과 기술 배경을 살펴보거나 이력서로 확인해 보세요.')}</p></div><nav><a href={`${home}#career`}>{say('Experience & background','경력과 배경')} →</a><a href={links.resume[lang]} target="_blank" rel="noopener noreferrer">{say('Open résumé (PDF)','이력서 열기 (PDF)')} ↗</a></nav></section>
+    </main>
+    <footer><div><p class="eyebrow">{say('LET’S TALK','연락해 주세요')}</p><h2>{say('Have a role in mind?','함께 일할 기회가 있나요?')}</h2><a class="email" href={`mailto:${links.email}`}>{links.email} ↗</a></div><nav aria-label={say('Contact and profiles','연락처와 프로필')}><a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/Hanugun" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={home}>{say('Back to the room','작업실로 돌아가기')} ↗</a></nav></footer>
+  </body>
+</html>
+<style>
+  @font-face{font-family:Instrument;src:url('/fonts/instrument-serif-regular.ttf') format('truetype');font-display:swap}
+  :global(html){scroll-behavior:smooth;background:#f3efdf;color:#304738;font-family:'Wanted Sans Variable',Arial,sans-serif}
+  :global(*){box-sizing:border-box} :global(body){margin:0} :global(a){color:inherit;text-decoration:none} :global(a:focus-visible){outline:3px solid #a76b2b;outline-offset:5px;border-radius:2px}
+  .skip{position:absolute;left:20px;top:-80px;z-index:2;background:#304738;color:#fff;padding:12px}.skip:focus{top:10px}
+  .masthead,main,footer{width:min(1120px,calc(100% - 64px));margin:auto}.masthead{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:110px;border-bottom:1px solid #c8ccb9}
+  .identity{display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600}.identity>span:first-child{display:grid;place-items:center;width:42px;height:42px;border:1px solid #9ca58c;font:24px Instrument,serif}.identity small{display:block;font-size:9px;letter-spacing:1px;margin-top:5px;color:#68745f;font-weight:400}
+  nav{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.masthead nav{font-size:12px}.masthead nav a{padding:10px 0}.masthead a:hover,footer a:hover,.background a:hover{text-decoration:underline;text-underline-offset:5px}
+  .introduction{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:70px;padding:65px 0 55px;align-items:center}.eyebrow{font-size:10px;letter-spacing:1.5px;color:#68745f;margin:0 0 18px}
+  h1{font:76px/1.05 Instrument,Georgia,serif;letter-spacing:-2px;margin:0 0 22px;text-wrap:balance}.lead{font-size:16px;line-height:1.85;max-width:660px;margin:0}.introduction aside{border-left:1px solid #bfc5ad;padding-left:26px}.availability{display:flex;align-items:center;gap:8px;font-size:12px}.availability:before{content:'';width:6px;height:6px;border-radius:100%;background:#618459;flex-shrink:0}.introduction aside p{font-size:13px;line-height:1.9}.introduction aside small{font-size:10px;color:#68745f;line-height:1.7}.introduction aside a{display:block;font-size:11px;text-decoration:underline;text-underline-offset:4px;line-height:1.8;margin-top:16px}
+  .work-group{margin-bottom:46px;scroll-margin-top:20px}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #aeb99f;padding-bottom:15px;margin-bottom:22px}.section-heading h2{font-size:15px;font-weight:500;margin:0}.section-heading>span{font-size:9px;letter-spacing:1.2px;color:#738064}
+  .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.project{border:1px solid #c6ccb7;background:#f9f6eb;border-radius:5px;overflow:hidden;display:flex;flex-direction:column;min-width:0;scroll-margin-top:20px}.project.featured{grid-column:1/-1;display:grid;grid-template-columns:.75fr 1.25fr}.project-image{background:#e2e6d9;display:grid;place-items:center;position:relative;min-height:240px;height:250px;overflow:hidden;padding:24px 26px 46px}.project-image img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transition:transform .25s}.project-image:hover img{transform:scale(1.025)}.project-image.portrait img{height:100%}.project-image>span{position:absolute;bottom:15px;left:14px;right:14px;text-align:center;font-size:8px;letter-spacing:.7px;color:#66745b;line-height:1.7}.featured .project-image{height:100%;min-height:420px}.featured .project-image img{height:330px;width:auto}.project-copy{padding:25px 28px;display:flex;flex-direction:column;flex:1}.project-org{font-size:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#68745f;margin:0 0 15px}.project-org b{font-size:8px;letter-spacing:.7px;color:#526d43;font-weight:500}
+  h3{font:38px/1.1 Instrument,Georgia,serif;margin:0 0 11px}h3 a{display:flex;gap:15px;justify-content:space-between;align-items:center}h3 span{font:18px Arial,sans-serif;color:#7f8b70}.headline{font-size:16px;line-height:1.5;margin:0 0 10px;font-weight:500;text-wrap:balance}.purpose{font-size:13px;line-height:1.8;margin:0 0 20px;color:#5a6a52}.contribution{border-left:2px solid #a9b891;padding-left:14px;margin-bottom:16px}.contribution small{font-size:8px;letter-spacing:1px;color:#6c795e}.contribution p{font-size:13px;line-height:1.8;margin:6px 0 0}.evidence{font-size:12px;line-height:1.8;background:#e9eedf;padding:10px 12px;margin:0 0 14px;border-radius:3px}.stack{font-size:10px;color:#78826b;line-height:1.8;margin:0 0 20px}.project-action{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid #ccd1bf;min-height:44px;padding-top:14px;font-size:12px}.project-action:hover{color:#7d541f}
+  .secondary-projects{grid-template-columns:repeat(3,minmax(0,1fr))}.secondary-projects .project-copy{padding:22px}.secondary-projects .project-image{height:210px;min-height:0}.secondary-projects h3{font-size:31px}.secondary-projects .headline{font-size:14px}.secondary-projects .purpose,.secondary-projects .contribution p{font-size:12px}.secondary-projects .project-action{font-size:11px}
+  .archive-links{display:grid;grid-template-columns:1fr 1fr;gap:24px}.archive-links article{border:1px solid #c6ccb7;border-radius:4px;padding:25px}.archive-links h3{font-size:30px}.archive-links p{font-size:13px;line-height:1.9;color:#5a6a52}.archive-links a{display:inline-flex;align-items:center;min-height:44px;font-size:12px;margin-right:24px;text-decoration:underline;text-underline-offset:5px}
+  @media(max-width:650px){.archive-links{grid-template-columns:1fr;gap:16px}.archive-links article{padding:22px}}
+  .background{padding:36px 0 50px;border-top:1px solid #aeb99f;display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center}.background h2,footer h2{font:38px/1.15 Instrument,Georgia,serif;font-weight:400;margin:0 0 16px}.background p:not(.eyebrow){font-size:13px;line-height:1.9;max-width:660px}.background nav{align-items:stretch;flex-direction:column;gap:16px;font-size:12px}
+  footer{padding:35px 0 50px;border-top:1px solid #aeb99f;display:flex;justify-content:space-between;align-items:end;gap:30px}.email{font-size:21px;overflow-wrap:anywhere}footer nav{font-size:12px;gap:20px}.email:hover{text-decoration:underline;text-underline-offset:5px}
+  :global(html[lang=ko]) h1{font-family:'Wanted Sans Variable',sans-serif;font-size:50px;line-height:1.25;letter-spacing:-2px}:global(html[lang=ko]) :is(.background h2,footer h2){font-family:'Wanted Sans Variable',sans-serif;font-size:28px;line-height:1.5;letter-spacing:-1px}
+  @media(max-width:900px){.introduction{gap:35px;grid-template-columns:minmax(0,1fr) 220px}h1{font-size:62px}.secondary-projects{grid-template-columns:1fr}.secondary-projects .project{display:grid;grid-template-columns:.65fr 1fr}.secondary-projects .project-image{height:100%;min-height:260px}.secondary-projects .project-image img{max-height:250px}}
+  @media(max-width:650px){.masthead,main,footer{width:calc(100% - 36px)}.masthead{align-items:start;flex-direction:column;gap:16px;padding:22px 0 14px;min-height:0}.masthead nav{width:100%;justify-content:space-between;gap:10px;font-size:11px}.identity{font-size:15px}.identity small{font-size:8px}.introduction{display:block;padding:38px 0}h1{font-size:56px;letter-spacing:-1px}.lead{font-size:14px;line-height:1.85}.introduction aside{margin-top:25px;padding:17px 0 0;border-left:0;border-top:1px solid #c6ccb7}.introduction aside p{display:block}.introduction aside small{display:block;margin-top:8px}.introduction aside a{margin-top:8px}.section-heading>span{font-size:7px;letter-spacing:.6px}.section-heading h2{font-size:13px}.projects{grid-template-columns:1fr;gap:20px}.project.featured,.secondary-projects .project{display:flex}.featured .project-image{min-height:0;height:285px}.featured .project-image img{height:230px}.project-copy{padding:22px}.project-image,.secondary-projects .project-image{height:230px;min-height:0}.secondary-projects .project-image img{max-height:100%}.background{display:block;padding:30px 0}.background h2,footer h2{font-size:32px}.background nav{align-items:start;gap:10px;margin-top:22px}.background nav a{padding:5px 0}footer{display:block;padding-top:30px}footer nav{margin-top:24px;gap:20px}.email{font-size:19px}:global(html[lang=ko]) h1{font-size:36px;line-height:1.35}:global(html[lang=ko]) :is(.background h2,footer h2){font-size:25px}}
+  :global(html[lang=ko]) h1{word-break:keep-all;overflow-wrap:normal}
+  @media(max-width:650px){.introduction{padding:28px 0}.introduction aside{margin-top:18px}.project{display:flex;flex-direction:column}.project-copy{order:-1}}
+  @media(prefers-reduced-motion:reduce){:global(html){scroll-behavior:auto}.project-image img{transition:none}.project-image:hover img{transform:none}}
+</style>

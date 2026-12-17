@@ -1,0 +1,3799 @@
+{
+  "count": 75,
+  "problems": [
+    {
+      "id": "contains-duplicate",
+      "title": "Contains Duplicate",
+      "difficulty": "easy",
+      "topic": "arrays-hashing",
+      "tags": [
+        "arrays-hashing"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "A log stores integer identifiers in arrival order. Return whether any identifier occurs more than once. Empty and single-entry logs contain no duplicate.",
+      "constraints": [
+        "There are 0 to 160,000 entries.",
+        "Each identifier is an integer from -2,000,000 to 2,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "nums": [
+              8,
+              3,
+              5,
+              8
+            ]
+          },
+          "expected": true,
+          "explanation": "Identifier 8 occurs twice."
+        },
+        {
+          "inputs": {
+            "nums": [
+              -4,
+              0,
+              7
+            ]
+          },
+          "expected": false,
+          "explanation": "All three identifiers differ."
+        }
+      ],
+      "starter_code": "class Solution:\n    def containsDuplicate(self, nums: List[int]) -> bool:\n        pass\n"
+    },
+    {
+      "id": "group-anagrams",
+      "title": "Group Anagrams",
+      "difficulty": "medium",
+      "topic": "arrays-hashing",
+      "tags": [
+        "arrays-hashing"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Group a collection of lowercase words so that words are together exactly when they can be rearranged into one another. Preserve repeated words as repeated entries. Groups and words within a group may be returned in any order; empty words form a group too.",
+      "constraints": [
+        "There are 0 to 80,000 words, each with at most 30 lowercase English letters."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "strs": [
+              "arc",
+              "blue",
+              "car",
+              "lube",
+              "arc"
+            ]
+          },
+          "expected": [
+            [
+              "arc",
+              "car",
+              "arc"
+            ],
+            [
+              "blue",
+              "lube"
+            ]
+          ],
+          "explanation": "arc, car and arc share one inventory; blue and lube share another."
+        },
+        {
+          "inputs": {
+            "strs": [
+              "",
+              "xy",
+              "yx",
+              ""
+            ]
+          },
+          "expected": [
+            [
+              "",
+              ""
+            ],
+            [
+              "xy",
+              "yx"
+            ]
+          ],
+          "explanation": "Empty words remain present, and xy can be rearranged into yx."
+        }
+      ],
+      "starter_code": "class Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        pass\n"
+    },
+    {
+      "id": "longest-consecutive-sequence",
+      "title": "Longest Consecutive Sequence",
+      "difficulty": "medium",
+      "topic": "arrays-hashing",
+      "tags": [
+        "arrays-hashing"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Find how many distinct integers belong to the longest run of consecutive values in nums. Array positions need not be adjacent and duplicates do not extend a run. Return zero for an empty array. Use expected linear time.",
+      "constraints": [
+        "There are 0 to 150,000 entries.",
+        "Values are integers between -2,000,000 and 2,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "nums": [
+              14,
+              8,
+              11,
+              10,
+              9,
+              8
+            ]
+          },
+          "expected": 4,
+          "explanation": "8, 9, 10 and 11 form the longest run."
+        },
+        {
+          "inputs": {
+            "nums": [
+              -2,
+              0,
+              -1,
+              7
+            ]
+          },
+          "expected": 3,
+          "explanation": "The run -2, -1, 0 has length three."
+        }
+      ],
+      "starter_code": "class Solution:\n    def longestConsecutive(self, nums: List[int]) -> int:\n        pass\n"
+    },
+    {
+      "id": "product-of-array-except-self",
+      "title": "Product of Array Except Self",
+      "difficulty": "medium",
+      "topic": "arrays-hashing",
+      "tags": [
+        "arrays-hashing"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "For every index, compute the product of all entries except the entry at that index. Return the products as an array in index order. Division is not allowed. Aim for linear time and constant working space apart from the returned array.",
+      "constraints": [
+        "The array contains 2 to 120,000 integers, each between -12 and 12.",
+        "Every prefix and suffix product fits in a signed 64-bit integer."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "nums": [
+              2,
+              5,
+              3
+            ]
+          },
+          "expected": [
+            15,
+            6,
+            10
+          ],
+          "explanation": "For index 1, the other entries multiply to 2 × 3."
+        },
+        {
+          "inputs": {
+            "nums": [
+              4,
+              0,
+              -2
+            ]
+          },
+          "expected": [
+            0,
+            -8,
+            0
+          ],
+          "explanation": "Only the position containing zero can have a nonzero result."
+        }
+      ],
+      "starter_code": "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        pass\n"
+    },
+    {
+      "id": "top-k-frequent-elements",
+      "title": "Top K Frequent Elements",
+      "difficulty": "medium",
+      "topic": "arrays-hashing",
+      "tags": [
+        "arrays-hashing"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Return the k distinct integers that occur most often in nums. Their output order does not matter. The selected set is unambiguous: if any values are left out, every selected value has a higher frequency than every excluded value.",
+      "constraints": [
+        "There are 1 to 150,000 entries, with integer values from -1,000,000 to 1,000,000.",
+        "k is between 1 and the number of distinct values; no frequency tie crosses the selection boundary."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "nums": [
+              7,
+              4,
+              7,
+              9,
+              4,
+              7,
+              2
+            ],
+            "k": 2
+          },
+          "expected": [
+            7,
+            4
+          ],
+          "explanation": "7 appears three times and 4 twice; the others appear once."
+        },
+        {
+          "inputs": {
+            "nums": [
+              -3,
+              8,
+              -3
+            ],
+            "k": 1
+          },
+          "expected": [
+            -3
+          ],
+          "explanation": "-3 is the most common value."
+        }
+      ],
+      "starter_code": "class Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        pass\n"
+    },
+    {
+      "id": "two-sum",
+      "title": "Two Sum",
+      "difficulty": "easy",
+      "topic": "arrays-hashing",
+      "tags": [
+        "arrays-hashing"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "A budget checker needs two different entries whose amounts add to `target`. Return their zero-based indices in any order. At least one pair exists; if several work, any pair is acceptable. An entry cannot be used twice.",
+      "constraints": [
+        "There are 2 to 120,002 entries.",
+        "Each entry and target is an integer between -2,000,000 and 2,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "nums": [
+              4,
+              12,
+              9,
+              1
+            ],
+            "target": 13
+          },
+          "expected": [
+            0,
+            2
+          ],
+          "explanation": "Entries 0 and 2 contain 4 and 9."
+        },
+        {
+          "inputs": {
+            "nums": [
+              6,
+              6,
+              2
+            ],
+            "target": 12
+          },
+          "expected": [
+            0,
+            1
+          ],
+          "explanation": "Equal amounts at different indices can form a pair."
+        }
+      ],
+      "starter_code": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        pass\n"
+    },
+    {
+      "id": "valid-anagram",
+      "title": "Valid Anagram",
+      "difficulty": "easy",
+      "topic": "arrays-hashing",
+      "tags": [
+        "arrays-hashing"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Two letter inventories are anagrams when rearranging one produces the other without adding or discarding letters. Return whether strings s and t have the same count of every letter.",
+      "constraints": [
+        "Both strings contain only lowercase English letters.",
+        "Each string has 0 to 240,000 characters."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "s": "below",
+            "t": "elbow"
+          },
+          "expected": true,
+          "explanation": "Both strings use the same five letters once."
+        },
+        {
+          "inputs": {
+            "s": "peel",
+            "t": "leap"
+          },
+          "expected": false,
+          "explanation": "The letter counts differ for a and e."
+        }
+      ],
+      "starter_code": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        pass\n"
+    },
+    {
+      "id": "combination-sum",
+      "title": "Combination Sum",
+      "difficulty": "medium",
+      "topic": "backtracking",
+      "tags": [
+        "backtracking"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Using distinct positive candidate values, return every multiset that totals target. Each candidate may be reused any number of times. Return each combination once; orders within and between combinations are irrelevant. A target of zero has one combination: the empty selection.",
+      "constraints": [
+        "There are 1 to 10 distinct candidates, each between 1 and 30.",
+        "target is between 0 and 60; inputs have at most 10,000 valid combinations."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "candidates": [
+              3,
+              5,
+              8
+            ],
+            "target": 11
+          },
+          "expected": [
+            [
+              3,
+              3,
+              5
+            ],
+            [
+              3,
+              8
+            ]
+          ],
+          "explanation": "Three and eight work, as do two threes and a five."
+        },
+        {
+          "inputs": {
+            "candidates": [
+              4,
+              6
+            ],
+            "target": 5
+          },
+          "expected": [],
+          "explanation": "Even candidate values cannot total five."
+        }
+      ],
+      "starter_code": "class Solution:\n    def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:\n        pass\n"
+    },
+    {
+      "id": "n-queens",
+      "title": "N-Queens",
+      "difficulty": "hard",
+      "topic": "backtracking",
+      "tags": [
+        "backtracking"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Place n queens on an n-by-n board so that no two share a row, column or diagonal. Return every valid board once, using Q for a queen and . for an empty square. Boards may appear in any order; each board's rows must stay in top-to-bottom order. Return [] when no arrangement exists.",
+      "constraints": [
+        "n is an integer from 1 to 10."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "n": 1
+          },
+          "expected": [
+            [
+              "Q"
+            ]
+          ],
+          "explanation": "The sole square is a safe placement."
+        },
+        {
+          "inputs": {
+            "n": 2
+          },
+          "expected": [],
+          "explanation": "Two rows cannot both receive queens without a column or diagonal conflict."
+        }
+      ],
+      "starter_code": "class Solution:\n    def solveNQueens(self, n: int) -> List[List[str]]:\n        pass\n"
+    },
+    {
+      "id": "permutations",
+      "title": "Permutations",
+      "difficulty": "medium",
+      "topic": "backtracking",
+      "tags": [
+        "backtracking"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Return every ordering of an array's distinct integers. Every output ordering must use every input entry exactly once, with no duplicate orderings. The outer result may be in any order, but positions inside each permutation matter. The empty array has one ordering: [].",
+      "constraints": [
+        "There are 0 to 8 distinct integers, each from -30 to 30."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "nums": [
+              4,
+              7
+            ]
+          },
+          "expected": [
+            [
+              4,
+              7
+            ],
+            [
+              7,
+              4
+            ]
+          ],
+          "explanation": "Each of the two values can come first."
+        },
+        {
+          "inputs": {
+            "nums": []
+          },
+          "expected": [
+            []
+          ],
+          "explanation": "There is one way to order no entries."
+        }
+      ],
+      "starter_code": "class Solution:\n    def permute(self, nums: List[int]) -> List[List[int]]:\n        pass\n"
+    },
+    {
+      "id": "subsets",
+      "title": "Subsets",
+      "difficulty": "medium",
+      "topic": "backtracking",
+      "tags": [
+        "backtracking"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Return all selections that can be made from an array of distinct integers, including selecting nothing and selecting everything. Each original element may appear at most once in a selection. The order of selections and the order of numbers inside each selection do not matter, but no selection may be repeated.",
+      "constraints": [
+        "The array has 0 to 14 distinct integers.",
+        "Values range from -30 to 30."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "nums": [
+              4,
+              9
+            ]
+          },
+          "expected": [
+            [],
+            [
+              4
+            ],
+            [
+              9
+            ],
+            [
+              4,
+              9
+            ]
+          ],
+          "explanation": "Each of the two numbers has an independent include/exclude choice."
+        },
+        {
+          "inputs": {
+            "nums": []
+          },
+          "expected": [
+            []
+          ],
+          "explanation": "The empty selection is the only possibility."
+        }
+      ],
+      "starter_code": "class Solution:\n    def subsets(self, nums: List[int]) -> List[List[int]]:\n        pass\n"
+    },
+    {
+      "id": "word-search",
+      "title": "Word Search",
+      "difficulty": "medium",
+      "topic": "backtracking",
+      "tags": [
+        "backtracking"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Return whether word can be traced on a rectangular letter board by moving between side-sharing cells. Each cell may be used at most once in a trace; diagonal steps are disallowed. Other cells may contain letters that are not used.",
+      "constraints": [
+        "The board has 0 to 20 rows and columns, with lowercase English letters.",
+        "word contains 1 to 20 lowercase letters."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "board": [
+              [
+                "r",
+                "o",
+                "s",
+                "e"
+              ],
+              [
+                "a",
+                "u",
+                "n",
+                "t"
+              ]
+            ],
+            "word": "rose"
+          },
+          "expected": true,
+          "explanation": "The top row spells rose using four distinct cells."
+        },
+        {
+          "inputs": {
+            "board": [
+              [
+                "a",
+                "b"
+              ],
+              [
+                "c",
+                "d"
+              ]
+            ],
+            "word": "aba"
+          },
+          "expected": false,
+          "explanation": "The only a would have to be visited twice."
+        }
+      ],
+      "starter_code": "class Solution:\n    def exist(self, board: List[List[str]], word: str) -> bool:\n        pass\n"
+    },
+    {
+      "id": "binary-search",
+      "title": "Binary Search",
+      "difficulty": "easy",
+      "topic": "binary-search",
+      "tags": [
+        "binary-search"
+      ],
+      "interview_weight": 4,
+      "kind": "function",
+      "description_md": "Find target in a strictly increasing integer array. Return its zero-based index, or -1 when it is absent. Halve the remaining search range rather than scanning the entries.",
+      "constraints": [
+        "There are 0 to 240,000 distinct sorted integers.",
+        "Values and target are between -2,000,000 and 2,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "nums": [
+              -8,
+              -2,
+              3,
+              10,
+              14
+            ],
+            "target": 10
+          },
+          "expected": 3,
+          "explanation": "10 occupies index 3."
+        },
+        {
+          "inputs": {
+            "nums": [
+              1,
+              6,
+              12
+            ],
+            "target": 8
+          },
+          "expected": -1,
+          "explanation": "The gap between 6 and 12 contains no entry equal to 8."
+        }
+      ],
+      "starter_code": "class Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        pass\n"
+    },
+    {
+      "id": "find-minimum-in-rotated-sorted-array",
+      "title": "Find Minimum in Rotated Sorted Array",
+      "difficulty": "medium",
+      "topic": "binary-search",
+      "tags": [
+        "binary-search"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "A nonempty strictly increasing array was rotated by moving a prefix to its end, possibly moving no elements. Find its smallest value without first restoring sorted order. Use logarithmic search time.",
+      "constraints": [
+        "There are 1 to 240,000 distinct integers, each between -2,000,000 and 2,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "nums": [
+              8,
+              11,
+              2,
+              4,
+              6
+            ]
+          },
+          "expected": 2,
+          "explanation": "2 begins the lower-valued piece."
+        },
+        {
+          "inputs": {
+            "nums": [
+              -5,
+              -1,
+              9
+            ]
+          },
+          "expected": -5,
+          "explanation": "An unrotated array's first value is already smallest."
+        }
+      ],
+      "starter_code": "class Solution:\n    def findMin(self, nums: List[int]) -> int:\n        pass\n"
+    },
+    {
+      "id": "koko-eating-bananas",
+      "title": "Koko Eating Bananas",
+      "difficulty": "medium",
+      "topic": "binary-search",
+      "tags": [
+        "binary-search"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Koko has several banana piles and h hours. She chooses an integer speed k for the whole job. During one hour she works on one pile and eats up to k bananas from it; finishing a pile early does not let her start another in that hour. Return the smallest speed that finishes all piles on time.",
+      "constraints": [
+        "There are 1 to 50,000 piles, each containing 1 to 2,000,000,000 bananas.",
+        "h is an integer between the number of piles and 1,000,000,000,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "piles": [
+              5,
+              8,
+              12
+            ],
+            "h": 7
+          },
+          "expected": 4,
+          "explanation": "At speed 4 the piles need 2, 2 and 3 hours; speed 3 needs nine."
+        },
+        {
+          "inputs": {
+            "piles": [
+              9,
+              2,
+              7
+            ],
+            "h": 3
+          },
+          "expected": 9,
+          "explanation": "With one hour per pile, the speed must handle the largest pile."
+        }
+      ],
+      "starter_code": "class Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:\n        pass\n"
+    },
+    {
+      "id": "search-in-rotated-sorted-array",
+      "title": "Search in Rotated Sorted Array",
+      "difficulty": "medium",
+      "topic": "binary-search",
+      "tags": [
+        "binary-search"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "An increasing sequence of distinct integers has been cut at some position and the two pieces swapped. Locate `target` in the resulting array, returning its zero-based index or -1 if absent. Use O(log n) search time.",
+      "constraints": [
+        "The array contains 0 to 200,001 distinct integers.",
+        "All values and target lie between -2,000,000 and 2,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "nums": [
+              15,
+              19,
+              2,
+              6,
+              10
+            ],
+            "target": 6
+          },
+          "expected": 3,
+          "explanation": "The requested value is at index 3."
+        },
+        {
+          "inputs": {
+            "nums": [
+              8,
+              11,
+              3,
+              5
+            ],
+            "target": 7
+          },
+          "expected": -1,
+          "explanation": "7 is not in either increasing piece."
+        }
+      ],
+      "starter_code": "class Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        pass\n"
+    },
+    {
+      "id": "counting-bits",
+      "title": "Counting Bits",
+      "difficulty": "easy",
+      "topic": "bit-manipulation",
+      "tags": [
+        "bit-manipulation"
+      ],
+      "interview_weight": 4,
+      "kind": "function",
+      "description_md": "For each integer from zero through n inclusive, count the 1 bits in its ordinary base-two representation. Return those counts in numeric order, so position i describes integer i. Build the whole table in linear time.",
+      "constraints": [
+        "n is an integer from 0 to 200,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "n": 6
+          },
+          "expected": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            2,
+            2
+          ],
+          "explanation": "For instance, 6 is binary 110 and contains two 1 bits."
+        },
+        {
+          "inputs": {
+            "n": 0
+          },
+          "expected": [
+            0
+          ],
+          "explanation": "Zero contains no 1 bits, and the inclusive range still has one entry."
+        }
+      ],
+      "starter_code": "class Solution:\n    def countBits(self, n: int) -> List[int]:\n        pass\n"
+    },
+    {
+      "id": "single-number",
+      "title": "Single Number",
+      "difficulty": "easy",
+      "topic": "bit-manipulation",
+      "tags": [
+        "bit-manipulation"
+      ],
+      "interview_weight": 4,
+      "kind": "function",
+      "description_md": "One integer in a nonempty array appears exactly once; every other distinct integer appears exactly twice. Find the unpaired integer using linear time and constant extra space.",
+      "constraints": [
+        "The array has an odd length from 1 to 150,001.",
+        "Values are integers from -1,000,000 to 1,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "nums": [
+              12,
+              4,
+              12
+            ]
+          },
+          "expected": 4,
+          "explanation": "The two 12s cancel, leaving 4."
+        },
+        {
+          "inputs": {
+            "nums": [
+              -6,
+              9,
+              9,
+              2,
+              2
+            ]
+          },
+          "expected": -6,
+          "explanation": "The unpaired value may be negative."
+        }
+      ],
+      "starter_code": "class Solution:\n    def singleNumber(self, nums: List[int]) -> int:\n        pass\n"
+    },
+    {
+      "id": "climbing-stairs",
+      "title": "Climbing Stairs",
+      "difficulty": "easy",
+      "topic": "dynamic-programming",
+      "tags": [
+        "dynamic-programming"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "A staircase has n steps. Each move climbs either one or two steps. Count the different ordered move sequences that reach exactly the top. For n = 0, the empty sequence is one valid way.",
+      "constraints": [
+        "n is an integer from 0 to 90; return the exact integer count."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "n": 4
+          },
+          "expected": 5,
+          "explanation": "The sequences are 1111, 112, 121, 211 and 22."
+        },
+        {
+          "inputs": {
+            "n": 0
+          },
+          "expected": 1,
+          "explanation": "Choosing no moves reaches the top of a zero-step staircase."
+        }
+      ],
+      "starter_code": "class Solution:\n    def climbStairs(self, n: int) -> int:\n        pass\n"
+    },
+    {
+      "id": "coin-change",
+      "title": "Coin Change",
+      "difficulty": "medium",
+      "topic": "dynamic-programming",
+      "tags": [
+        "dynamic-programming"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "You have unlimited copies of each coin denomination. Find the fewest coins whose values total exactly `amount`, or -1 when it cannot be done. Paying zero requires zero coins. Denominations may be supplied in any order.",
+      "constraints": [
+        "There are 1 to 20 distinct positive denominations, each at most 1,000.",
+        "amount is an integer from 0 to 18,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "coins": [
+              1,
+              4,
+              6
+            ],
+            "amount": 8
+          },
+          "expected": 2,
+          "explanation": "Two coins of value 4 beat using a 6 and two 1s."
+        },
+        {
+          "inputs": {
+            "coins": [
+              4,
+              7
+            ],
+            "amount": 5
+          },
+          "expected": -1,
+          "explanation": "Neither denomination can build exactly 5."
+        }
+      ],
+      "starter_code": "class Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n        pass\n"
+    },
+    {
+      "id": "decode-ways",
+      "title": "Decode Ways",
+      "difficulty": "medium",
+      "topic": "dynamic-programming",
+      "tags": [
+        "dynamic-programming"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Digits encode letters by assigning 1 to A, 2 to B, and so on through 26 to Z. Count the ways to split s into valid one- or two-digit letter codes. A code cannot begin with zero, and zero alone is invalid. Return zero for an empty message.",
+      "constraints": [
+        "s contains 0 to 3,000 decimal digits.",
+        "Return the exact count; Python integers can hold large answers."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "s": "1212"
+          },
+          "expected": 5,
+          "explanation": "The valid splits are 1|2|1|2, 12|1|2, 1|2|12, 12|12 and 1|21|2."
+        },
+        {
+          "inputs": {
+            "s": "100"
+          },
+          "expected": 0,
+          "explanation": "After using 10, the remaining zero cannot encode a letter."
+        }
+      ],
+      "starter_code": "class Solution:\n    def numDecodings(self, s: str) -> int:\n        pass\n"
+    },
+    {
+      "id": "edit-distance",
+      "title": "Edit Distance",
+      "difficulty": "hard",
+      "topic": "dynamic-programming",
+      "tags": [
+        "dynamic-programming"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Find the fewest single-character operations needed to turn word1 into word2. An operation inserts a character, deletes a character, or replaces one character with another. Each operation costs one; keeping an equal character costs nothing.",
+      "constraints": [
+        "Each word contains 0 to 1,000 lowercase English letters."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "word1": "stone",
+            "word2": "tones"
+          },
+          "expected": 2,
+          "explanation": "Delete the initial s, then append s at the end."
+        },
+        {
+          "inputs": {
+            "word1": "map",
+            "word2": "mop"
+          },
+          "expected": 1,
+          "explanation": "Replacing a with o is sufficient."
+        }
+      ],
+      "starter_code": "class Solution:\n    def minDistance(self, word1: str, word2: str) -> int:\n        pass\n"
+    },
+    {
+      "id": "house-robber",
+      "title": "House Robber",
+      "difficulty": "medium",
+      "topic": "dynamic-programming",
+      "tags": [
+        "dynamic-programming"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Houses along a straight street hold the amounts in nums. Choose houses to maximize the total taken without choosing two neighboring houses. You may choose none, and the first and last houses are not neighbors unless they are adjacent in the array.",
+      "constraints": [
+        "There are 0 to 150,000 houses; every amount is an integer from 0 to 1,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "nums": [
+              4,
+              1,
+              7,
+              3
+            ]
+          },
+          "expected": 11,
+          "explanation": "Choosing the houses with 4 and 7 yields 11 without adjacency."
+        },
+        {
+          "inputs": {
+            "nums": [
+              6,
+              10
+            ]
+          },
+          "expected": 10,
+          "explanation": "Only one of the two neighboring houses can be chosen."
+        }
+      ],
+      "starter_code": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n        pass\n"
+    },
+    {
+      "id": "longest-common-subsequence",
+      "title": "Longest Common Subsequence",
+      "difficulty": "medium",
+      "topic": "dynamic-programming",
+      "tags": [
+        "dynamic-programming"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Return the greatest length of a sequence that appears in both text1 and text2 after possibly deleting characters. Kept characters must remain in order, but need not be consecutive. A shared empty sequence has length zero.",
+      "constraints": [
+        "Each string contains 0 to 1,200 lowercase English letters."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "text1": "frost",
+            "text2": "forest"
+          },
+          "expected": 4,
+          "explanation": "f, r, s, t occur in order in both strings."
+        },
+        {
+          "inputs": {
+            "text1": "abc",
+            "text2": "zzz"
+          },
+          "expected": 0,
+          "explanation": "No character is shared."
+        }
+      ],
+      "starter_code": "class Solution:\n    def longestCommonSubsequence(self, text1: str, text2: str) -> int:\n        pass\n"
+    },
+    {
+      "id": "longest-increasing-subsequence",
+      "title": "Longest Increasing Subsequence",
+      "difficulty": "medium",
+      "topic": "dynamic-programming",
+      "tags": [
+        "dynamic-programming"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Return the greatest length of a strictly increasing subsequence of nums. A subsequence keeps the original relative order but may skip entries. Equal values cannot extend it. Aim for O(n log n) time.",
+      "constraints": [
+        "There are 0 to 160,000 integers between -1,000,000 and 1,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "nums": [
+              6,
+              2,
+              5,
+              3,
+              7,
+              4,
+              9
+            ]
+          },
+          "expected": 4,
+          "explanation": "For example, 2, 3, 4, 9 is an increasing subsequence of length four."
+        },
+        {
+          "inputs": {
+            "nums": [
+              8,
+              8,
+              8
+            ]
+          },
+          "expected": 1,
+          "explanation": "Repeated equal values do not increase a strict subsequence."
+        }
+      ],
+      "starter_code": "class Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:\n        pass\n"
+    },
+    {
+      "id": "unique-paths",
+      "title": "Unique Paths",
+      "difficulty": "medium",
+      "topic": "dynamic-programming",
+      "tags": [
+        "dynamic-programming"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "A robot starts in the upper-left cell of an m-row, n-column empty grid. It can move one cell right or down. Count the different routes that finish in the lower-right cell, including a single empty route when the grid has just one cell.",
+      "constraints": [
+        "m and n are integers from 1 to 60; return the exact integer count."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "m": 3,
+            "n": 4
+          },
+          "expected": 10,
+          "explanation": "Each route orders two down moves and three right moves."
+        },
+        {
+          "inputs": {
+            "m": 1,
+            "n": 5
+          },
+          "expected": 1,
+          "explanation": "There is only the straight route across the row."
+        }
+      ],
+      "starter_code": "class Solution:\n    def uniquePaths(self, m: int, n: int) -> int:\n        pass\n"
+    },
+    {
+      "id": "word-break",
+      "title": "Word Break",
+      "difficulty": "medium",
+      "topic": "dynamic-programming",
+      "tags": [
+        "dynamic-programming"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Decide whether all of s can be split into consecutive dictionary words with no gaps. Words may be reused, but characters cannot be reordered. An empty string can be split using no words.",
+      "constraints": [
+        "s contains 0 to 20,000 lowercase English letters.",
+        "wordDict contains 0 to 2,000 distinct nonempty lowercase words, each at most 32 letters."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "s": "sunflowerbed",
+            "wordDict": [
+              "sun",
+              "flower",
+              "bed",
+              "flow"
+            ]
+          },
+          "expected": true,
+          "explanation": "sun | flower | bed covers the entire string."
+        },
+        {
+          "inputs": {
+            "s": "sunflowers",
+            "wordDict": [
+              "sun",
+              "flower"
+            ]
+          },
+          "expected": false,
+          "explanation": "The final s cannot be covered."
+        }
+      ],
+      "starter_code": "class Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> bool:\n        pass\n"
+    },
+    {
+      "id": "course-schedule",
+      "title": "Course Schedule",
+      "difficulty": "medium",
+      "topic": "graphs",
+      "tags": [
+        "graphs"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Courses are numbered 0 through numCourses - 1. A pair [course, before] means before must be completed before course. Return whether all courses can be completed in some order. Self-dependencies and directed cycles make this impossible; a repeated prerequisite pair adds no new requirement.",
+      "constraints": [
+        "numCourses is between 0 and 50,000.",
+        "There are at most 200,000 pairs, and every course number is valid."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "numCourses": 4,
+            "prerequisites": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          "expected": true,
+          "explanation": "Courses 0 and 1 can precede 2, followed by 3."
+        },
+        {
+          "inputs": {
+            "numCourses": 3,
+            "prerequisites": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "expected": false,
+          "explanation": "Each course waits for another course in the same cycle."
+        }
+      ],
+      "starter_code": "class Solution:\n    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:\n        pass\n"
+    },
+    {
+      "id": "max-area-of-island",
+      "title": "Max Area of Island",
+      "difficulty": "medium",
+      "topic": "graphs",
+      "tags": [
+        "graphs"
+      ],
+      "interview_weight": 4,
+      "kind": "function",
+      "description_md": "A map uses integer 1 for land and 0 for water. An island is a group of land cells connected through shared sides, and its area is its number of cells. Return the largest island area, or zero when the map has no land. You may mark the input while exploring.",
+      "constraints": [
+        "The rectangular grid has 0 to 250 rows and columns.",
+        "Every cell is the integer 0 or 1."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "grid": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ]
+            ]
+          },
+          "expected": 3,
+          "explanation": "The upper-left island has three cells; the lower singletons are separate."
+        },
+        {
+          "inputs": {
+            "grid": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "expected": 0,
+          "explanation": "There is no land."
+        }
+      ],
+      "starter_code": "class Solution:\n    def maxAreaOfIsland(self, grid: List[List[int]]) -> int:\n        pass\n"
+    },
+    {
+      "id": "number-of-connected-components-in-an-undirected-graph",
+      "title": "Number of Connected Components in an Undirected Graph",
+      "difficulty": "medium",
+      "topic": "graphs",
+      "tags": [
+        "graphs"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "An undirected graph has n vertices numbered 0 through n - 1 and the supplied edges. Count its connected components, including isolated vertices. Self-loops and repeated edges are allowed and do not create extra connections.",
+      "constraints": [
+        "n is between 0 and 70,000.",
+        "There are at most 200,000 edges; each endpoint is a valid vertex number."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "n": 6,
+            "edges": [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          },
+          "expected": 3,
+          "explanation": "The groups are {0,2,4}, {1,3}, and isolated vertex 5."
+        },
+        {
+          "inputs": {
+            "n": 3,
+            "edges": []
+          },
+          "expected": 3,
+          "explanation": "Without edges, every vertex stands alone."
+        }
+      ],
+      "starter_code": "class Solution:\n    def countComponents(self, n: int, edges: List[List[int]]) -> int:\n        pass\n"
+    },
+    {
+      "id": "number-of-islands",
+      "title": "Number of Islands",
+      "difficulty": "medium",
+      "topic": "graphs",
+      "tags": [
+        "graphs"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "A rectangular map uses the strings `\"1\"` for land and `\"0\"` for water. Count the land groups connected by side-sharing cells. Diagonal contact does not connect groups. You may modify the map while working.",
+      "constraints": [
+        "The map has 0 to 250 rows and 0 to 250 columns; all rows have equal length.",
+        "Every cell is the one-character string 0 or 1."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "grid": [
+              [
+                "1",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1"
+              ]
+            ]
+          },
+          "expected": 2,
+          "explanation": "The left cluster and the right vertical pair are separate."
+        },
+        {
+          "inputs": {
+            "grid": [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1"
+              ]
+            ]
+          },
+          "expected": 2,
+          "explanation": "The diagonal cells belong to different islands."
+        }
+      ],
+      "starter_code": "class Solution:\n    def numIslands(self, grid: List[List[str]]) -> int:\n        pass\n"
+    },
+    {
+      "id": "pacific-atlantic-water-flow",
+      "title": "Pacific Atlantic Water Flow",
+      "difficulty": "medium",
+      "topic": "graphs",
+      "tags": [
+        "graphs"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "A rectangular height map borders the Pacific along its top and left edges, and the Atlantic along its bottom and right edges. Water may move to a side-sharing cell of equal or lower height. Return all [row, column] cells from which water can reach both oceans, in any order. A border cell already touches the ocean on that border.",
+      "constraints": [
+        "The grid has 0 to 220 rows and columns.",
+        "Heights are integers from 0 to 1,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "heights": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          },
+          "expected": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "explanation": "Only the low top-left cell cannot send water to the Atlantic."
+        },
+        {
+          "inputs": {
+            "heights": [
+              [
+                3,
+                1,
+                4
+              ]
+            ]
+          },
+          "expected": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "explanation": "With a single row, every cell touches both top and bottom ocean borders."
+        }
+      ],
+      "starter_code": "class Solution:\n    def pacificAtlantic(self, heights: List[List[int]]) -> List[List[int]]:\n        pass\n"
+    },
+    {
+      "id": "rotting-oranges",
+      "title": "Rotting Oranges",
+      "difficulty": "medium",
+      "topic": "graphs",
+      "tags": [
+        "graphs"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "A grid contains empty cells (0), fresh oranges (1), and rotten oranges (2). Each minute, every rotten orange spoils fresh oranges sharing its sides, simultaneously. Return the minutes until no fresh oranges remain, -1 if some can never spoil, or zero when none are fresh initially.",
+      "constraints": [
+        "The grid is rectangular with 0 to 60,000 rows and columns and at most 62,500 cells.",
+        "Each cell is 0, 1 or 2."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "grid": [
+              [
+                2,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          "expected": 3,
+          "explanation": "Spoilage reaches the far lower-right orange in minute three."
+        },
+        {
+          "inputs": {
+            "grid": [
+              [
+                2,
+                0,
+                1
+              ]
+            ]
+          },
+          "expected": -1,
+          "explanation": "The empty cell blocks the only route to the fresh orange."
+        }
+      ],
+      "starter_code": "class Solution:\n    def orangesRotting(self, grid: List[List[int]]) -> int:\n        pass\n"
+    },
+    {
+      "id": "word-ladder",
+      "title": "Word Ladder",
+      "difficulty": "hard",
+      "topic": "graphs",
+      "tags": [
+        "graphs"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Transform beginWord into endWord by changing exactly one letter per step. Each new word, including endWord, must be in wordList; beginWord need not be listed. Return the minimum number of words in a valid sequence, counting both endpoints, or zero if no sequence exists.",
+      "constraints": [
+        "The two endpoint words differ and all words share a length between 1 and 13.",
+        "Words contain only lowercase English letters; wordList has 0 to 9,000 distinct entries."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "beginWord": "lamp",
+            "endWord": "limp",
+            "wordList": [
+              "limp",
+              "lime"
+            ]
+          },
+          "expected": 2,
+          "explanation": "One letter changes, so the sequence has two words."
+        },
+        {
+          "inputs": {
+            "beginWord": "cold",
+            "endWord": "warm",
+            "wordList": [
+              "cord",
+              "card",
+              "ward",
+              "warm"
+            ]
+          },
+          "expected": 5,
+          "explanation": "cold → cord → card → ward → warm uses four changes and five words."
+        }
+      ],
+      "starter_code": "class Solution:\n    def ladderLength(self, beginWord: str, endWord: str, wordList: List[str]) -> int:\n        pass\n"
+    },
+    {
+      "id": "gas-station",
+      "title": "Gas Station",
+      "difficulty": "medium",
+      "topic": "greedy",
+      "tags": [
+        "greedy"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Stations form a one-way circle. At station i, add gas[i] fuel to an unlimited tank; driving to the next station costs cost[i]. Start with an empty tank at a station of your choice. Return any zero-based starting index that permits one full circuit without negative fuel, or -1 if none works.",
+      "constraints": [
+        "gas and cost have the same length, from 1 to 120,000.",
+        "Every fuel amount and road cost is an integer between 0 and 1,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "gas": [
+              1,
+              4,
+              2
+            ],
+            "cost": [
+              2,
+              2,
+              3
+            ]
+          },
+          "expected": 1,
+          "explanation": "Starting at station 1 leaves enough fuel to pass stations 2 and 0 and return."
+        },
+        {
+          "inputs": {
+            "gas": [
+              2,
+              2
+            ],
+            "cost": [
+              1,
+              1
+            ]
+          },
+          "expected": 0,
+          "explanation": "Either station works; returning 0 or 1 is accepted."
+        }
+      ],
+      "starter_code": "class Solution:\n    def canCompleteCircuit(self, gas: List[int], cost: List[int]) -> int:\n        pass\n"
+    },
+    {
+      "id": "jump-game",
+      "title": "Jump Game",
+      "difficulty": "medium",
+      "topic": "greedy",
+      "tags": [
+        "greedy"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Start at index zero of nums. At index i you may jump forward by any positive distance at most nums[i]. Return whether the last index can be reached. A one-entry array is already reached; an empty array has no starting position and returns False.",
+      "constraints": [
+        "There are 0 to 150,000 entries, each an integer from 0 to 1,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "nums": [
+              2,
+              1,
+              0,
+              3
+            ]
+          },
+          "expected": false,
+          "explanation": "Every path stops at or before index 2."
+        },
+        {
+          "inputs": {
+            "nums": [
+              2,
+              0,
+              2,
+              0,
+              0
+            ]
+          },
+          "expected": true,
+          "explanation": "Jump from index 0 to 2, then to the last index."
+        }
+      ],
+      "starter_code": "class Solution:\n    def canJump(self, nums: List[int]) -> bool:\n        pass\n"
+    },
+    {
+      "id": "maximum-subarray",
+      "title": "Maximum Subarray",
+      "difficulty": "medium",
+      "topic": "greedy",
+      "tags": [
+        "greedy"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "A sequence records gains and losses. Choose a nonempty contiguous segment with the greatest possible sum and return that sum. Even when every value is negative, you must choose at least one entry.",
+      "constraints": [
+        "The sequence contains 1 to 150,000 integers.",
+        "Each integer lies between -1,000,000 and 1,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "nums": [
+              3,
+              -5,
+              6,
+              2,
+              -1
+            ]
+          },
+          "expected": 8,
+          "explanation": "The segment [6,2] has the greatest sum."
+        },
+        {
+          "inputs": {
+            "nums": [
+              -8,
+              -2,
+              -6
+            ]
+          },
+          "expected": -2,
+          "explanation": "The best nonempty segment is the single -2."
+        }
+      ],
+      "starter_code": "class Solution:\n    def maxSubArray(self, nums: List[int]) -> int:\n        pass\n"
+    },
+    {
+      "id": "find-median-from-data-stream",
+      "title": "Find Median from Data Stream",
+      "difficulty": "hard",
+      "topic": "heap",
+      "tags": [
+        "heap"
+      ],
+      "interview_weight": 5,
+      "kind": "design",
+      "description_md": "Implement `MedianFinder`. `addNum(num)` records another integer and `findMedian()` reports the median of everything recorded. An odd count uses the middle sorted value; an even count uses the mean of the two middle values. Aim for logarithmic insertion and constant-time median queries.",
+      "constraints": [
+        "There are at most 100,001 operations per test.",
+        "Recorded integers range from -1,000,000 to 1,000,000.",
+        "findMedian is called only after at least one insertion.",
+        "Answers within absolute error 0.00001 are accepted."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "operations": [
+              "MedianFinder",
+              "addNum",
+              "addNum",
+              "findMedian",
+              "addNum",
+              "findMedian"
+            ],
+            "arguments": [
+              [],
+              [
+                9
+              ],
+              [
+                2
+              ],
+              [],
+              [
+                4
+              ],
+              []
+            ]
+          },
+          "expected": [
+            null,
+            null,
+            null,
+            5.5,
+            null,
+            4.0
+          ],
+          "explanation": "The sorted values change from [2,9] to [2,4,9]."
+        },
+        {
+          "inputs": {
+            "operations": [
+              "MedianFinder",
+              "addNum",
+              "findMedian"
+            ],
+            "arguments": [
+              [],
+              [
+                -7
+              ],
+              []
+            ]
+          },
+          "expected": [
+            null,
+            null,
+            -7.0
+          ],
+          "explanation": "The only value is also the median."
+        }
+      ],
+      "starter_code": "class MedianFinder:\n    def __init__(self):\n        pass\n\n    def addNum(self, num: int) -> None:\n        pass\n\n    def findMedian(self) -> float:\n        pass\n"
+    },
+    {
+      "id": "k-closest-points-to-origin",
+      "title": "K Closest Points to Origin",
+      "difficulty": "medium",
+      "topic": "heap",
+      "tags": [
+        "heap"
+      ],
+      "interview_weight": 4,
+      "kind": "function",
+      "description_md": "Return the k points nearest the origin (0, 0), measuring ordinary straight-line distance. Point order in the output does not matter, and repeated points count as separate entries. The selected multiset is unique: when k is smaller than the input length, the kth point's distance is strictly smaller than the next distance.",
+      "constraints": [
+        "There are 1 to 100,000 points, each a pair of integers between -1,000,000 and 1,000,000.",
+        "1 <= k <= len(points); no distance tie crosses the selection boundary."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "points": [
+              [
+                4,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                -1,
+                0
+              ]
+            ],
+            "k": 2
+          },
+          "expected": [
+            [
+              1,
+              2
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "explanation": "Their squared distances are 5 and 1, smaller than 17."
+        },
+        {
+          "inputs": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            "k": 2
+          },
+          "expected": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "explanation": "Both copies of the origin must be retained."
+        }
+      ],
+      "starter_code": "class Solution:\n    def kClosest(self, points: List[List[int]], k: int) -> List[List[int]]:\n        pass\n"
+    },
+    {
+      "id": "kth-largest-element-in-an-array",
+      "title": "Kth Largest Element in an Array",
+      "difficulty": "medium",
+      "topic": "heap",
+      "tags": [
+        "heap"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Return the kth entry when nums is sorted from largest to smallest, counting duplicates as separate entries. k starts at one. You do not need to return the rearranged array.",
+      "constraints": [
+        "There are 1 to 160,000 integers from -1,000,000 to 1,000,000.",
+        "1 <= k <= len(nums)."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "nums": [
+              8,
+              2,
+              6,
+              8,
+              3
+            ],
+            "k": 3
+          },
+          "expected": 6,
+          "explanation": "Descending order starts 8, 8, 6, so the third entry is 6."
+        },
+        {
+          "inputs": {
+            "nums": [
+              -4,
+              -9,
+              -2
+            ],
+            "k": 1
+          },
+          "expected": -2,
+          "explanation": "The greatest negative value is -2."
+        }
+      ],
+      "starter_code": "class Solution:\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        pass\n"
+    },
+    {
+      "id": "merge-k-sorted-lists",
+      "title": "Merge K Sorted Lists",
+      "difficulty": "hard",
+      "topic": "heap",
+      "tags": [
+        "heap"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Combine several singly linked chains, each already sorted in nondecreasing order, into one sorted chain containing all their values. Return its head. Empty chains and an empty collection are allowed. The input is an array of arrays, with each inner array describing one chain.",
+      "constraints": [
+        "There are 0 to 5,000 chains and at most 100,000 nodes in total.",
+        "Node values range from -200,000 to 200,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "lists": [
+              [
+                1,
+                8
+              ],
+              [
+                2,
+                5,
+                9
+              ],
+              []
+            ]
+          },
+          "expected": [
+            1,
+            2,
+            5,
+            8,
+            9
+          ],
+          "explanation": "Take the smallest available head each time."
+        },
+        {
+          "inputs": {
+            "lists": [
+              [],
+              [
+                -3,
+                -3
+              ]
+            ]
+          },
+          "expected": [
+            -3,
+            -3
+          ],
+          "explanation": "An empty chain adds nothing."
+        }
+      ],
+      "starter_code": "# Definition supplied by CodeHelper:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        pass\n"
+    },
+    {
+      "id": "insert-interval",
+      "title": "Insert Interval",
+      "difficulty": "medium",
+      "topic": "intervals",
+      "tags": [
+        "intervals"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Insert newInterval into a list of closed intervals already sorted by start and mutually disjoint. Merge all intervals whose coverage overlaps or touches after insertion. Return the resulting intervals sorted by start, without overlaps.",
+      "constraints": [
+        "There are 0 to 100,000 existing intervals, each [start,end] with start <= end.",
+        "Existing neighboring intervals satisfy previous_end < next_start.",
+        "All endpoints, including newInterval's, are integers from -2,000,000 to 2,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "intervals": [
+              [
+                1,
+                3
+              ],
+              [
+                7,
+                9
+              ]
+            ],
+            "newInterval": [
+              3,
+              8
+            ]
+          },
+          "expected": [
+            [
+              1,
+              9
+            ]
+          ],
+          "explanation": "The new interval touches the first and overlaps the second, connecting them."
+        },
+        {
+          "inputs": {
+            "intervals": [],
+            "newInterval": [
+              -2,
+              4
+            ]
+          },
+          "expected": [
+            [
+              -2,
+              4
+            ]
+          ],
+          "explanation": "With no existing intervals, the inserted interval is the whole answer."
+        }
+      ],
+      "starter_code": "class Solution:\n    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:\n        pass\n"
+    },
+    {
+      "id": "meeting-rooms-ii",
+      "title": "Meeting Rooms II",
+      "difficulty": "medium",
+      "topic": "intervals",
+      "tags": [
+        "intervals"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Assign every meeting to a room so that meetings sharing a room never overlap. A meeting occupies [start,end), so a room can be reused immediately at a meeting's end time. Return the fewest rooms needed for all meetings, supplied in any order.",
+      "constraints": [
+        "There are 0 to 100,000 meetings.",
+        "Start and end are integers from -2,000,000 to 2,000,000, with start < end."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "intervals": [
+              [
+                2,
+                7
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                6,
+                9
+              ]
+            ]
+          },
+          "expected": 2,
+          "explanation": "The room for [4,6] can immediately host [6,9], while [2,7] uses another."
+        },
+        {
+          "inputs": {
+            "intervals": [
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                6
+              ]
+            ]
+          },
+          "expected": 1,
+          "explanation": "The meetings do not overlap and can share one room."
+        }
+      ],
+      "starter_code": "class Solution:\n    def minMeetingRooms(self, intervals: List[List[int]]) -> int:\n        pass\n"
+    },
+    {
+      "id": "merge-intervals",
+      "title": "Merge Intervals",
+      "difficulty": "medium",
+      "topic": "intervals",
+      "tags": [
+        "intervals"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Each pair [start,end] describes an inclusive time interval. Replace overlapping intervals with their combined coverage until none overlap. Intervals touching at an endpoint count as overlapping. Return the combined intervals in any order.",
+      "constraints": [
+        "There are 0 to 50,000 intervals.",
+        "Endpoints are integers from -2,000,000 to 2,000,000, with start no greater than end."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "intervals": [
+              [
+                6,
+                9
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                4,
+                7
+              ]
+            ]
+          },
+          "expected": [
+            [
+              1,
+              9
+            ]
+          ],
+          "explanation": "The touching intervals create one continuous covered span."
+        },
+        {
+          "inputs": {
+            "intervals": [
+              [
+                0,
+                1
+              ],
+              [
+                5,
+                5
+              ]
+            ]
+          },
+          "expected": [
+            [
+              0,
+              1
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "explanation": "A gap separates these intervals."
+        }
+      ],
+      "starter_code": "class Solution:\n    def merge(self, intervals: List[List[int]]) -> List[List[int]]:\n        pass\n"
+    },
+    {
+      "id": "non-overlapping-intervals",
+      "title": "Non-overlapping Intervals",
+      "difficulty": "medium",
+      "topic": "intervals",
+      "tags": [
+        "intervals"
+      ],
+      "interview_weight": 4,
+      "kind": "function",
+      "description_md": "Remove as few schedule intervals as possible so that no remaining pair overlaps for a positive duration. An interval occupies [start,end): it includes its start but excludes its end. Touching endpoints therefore do not conflict. Return the number removed.",
+      "constraints": [
+        "There are 0 to 100,000 intervals.",
+        "Endpoints are integers from -2,000,000 to 2,000,000, with start < end."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "intervals": [
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                6
+              ]
+            ]
+          },
+          "expected": 1,
+          "explanation": "Remove [1,5]; the other two touch without overlapping."
+        },
+        {
+          "inputs": {
+            "intervals": [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                4,
+                6
+              ]
+            ]
+          },
+          "expected": 0,
+          "explanation": "All three intervals can remain because touching endpoints are allowed."
+        }
+      ],
+      "starter_code": "class Solution:\n    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:\n        pass\n"
+    },
+    {
+      "id": "linked-list-cycle",
+      "title": "Linked List Cycle",
+      "difficulty": "easy",
+      "topic": "linked-list",
+      "tags": [
+        "linked-list"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Determine whether repeatedly following next pointers will eventually revisit a node. The input display describes a chain as `values` plus `pos`: if pos is nonnegative, the tail points back to that zero-based node; -1 means the tail points to None. Your method receives only head, not pos. Return a boolean and use constant extra space.",
+      "constraints": [
+        "There are 0 to 100,000 nodes.",
+        "pos is -1 or a valid node index; an empty chain uses -1.",
+        "Values range from -1,000,000 to 1,000,000 and may repeat."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "head": {
+              "values": [
+                9,
+                4,
+                7,
+                2
+              ],
+              "pos": 2
+            }
+          },
+          "expected": true,
+          "explanation": "The tail leads back to the node containing 7."
+        },
+        {
+          "inputs": {
+            "head": {
+              "values": [
+                5,
+                5
+              ],
+              "pos": -1
+            }
+          },
+          "expected": false,
+          "explanation": "Equal values do not mean the nodes are identical."
+        }
+      ],
+      "starter_code": "# Definition supplied by CodeHelper:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        pass\n"
+    },
+    {
+      "id": "lru-cache",
+      "title": "LRU Cache",
+      "difficulty": "medium",
+      "topic": "linked-list",
+      "tags": [
+        "linked-list"
+      ],
+      "interview_weight": 5,
+      "kind": "design",
+      "description_md": "Implement `LRUCache(capacity)` with `get(key)` and `put(key, value)`. get returns a stored value or -1 when absent. put inserts or replaces a value. Successful reads and all writes mark that key most recently used. If inserting would exceed capacity, discard the least recently used key. Both methods must take expected constant time.",
+      "constraints": [
+        "capacity is between 1 and 50,000; a test uses at most 300,000 operations.",
+        "Keys and values are integers from 0 to 1,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "operations": [
+              "LRUCache",
+              "put",
+              "put",
+              "get",
+              "put",
+              "get"
+            ],
+            "arguments": [
+              [
+                2
+              ],
+              [
+                7,
+                70
+              ],
+              [
+                8,
+                80
+              ],
+              [
+                7
+              ],
+              [
+                9,
+                90
+              ],
+              [
+                8
+              ]
+            ]
+          },
+          "expected": [
+            null,
+            null,
+            null,
+            70,
+            null,
+            -1
+          ],
+          "explanation": "Reading key 7 makes key 8 the oldest, so inserting key 9 evicts key 8."
+        },
+        {
+          "inputs": {
+            "operations": [
+              "LRUCache",
+              "put",
+              "put",
+              "get"
+            ],
+            "arguments": [
+              [
+                1
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                3
+              ]
+            ]
+          },
+          "expected": [
+            null,
+            null,
+            null,
+            6
+          ],
+          "explanation": "Updating key 3 replaces its value without using a second slot."
+        }
+      ],
+      "starter_code": "class LRUCache:\n    def __init__(self, capacity: int):\n        pass\n\n    def get(self, key: int) -> int:\n        pass\n\n    def put(self, key: int, value: int) -> None:\n        pass\n"
+    },
+    {
+      "id": "merge-two-sorted-lists",
+      "title": "Merge Two Sorted Lists",
+      "difficulty": "easy",
+      "topic": "linked-list",
+      "tags": [
+        "linked-list"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Combine two singly linked chains whose values are each in nondecreasing order. Return a sorted chain containing every node value from both inputs, including duplicates. Empty arrays in the display mean missing heads.",
+      "constraints": [
+        "There are at most 100,000 nodes across both chains, and either chain may be empty.",
+        "Values are integers between -200,000 and 200,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "list1": [
+              -3,
+              4,
+              8
+            ],
+            "list2": [
+              1,
+              4,
+              9
+            ]
+          },
+          "expected": [
+            -3,
+            1,
+            4,
+            4,
+            8,
+            9
+          ],
+          "explanation": "Both copies of 4 stay in the merged chain."
+        },
+        {
+          "inputs": {
+            "list1": [],
+            "list2": [
+              2,
+              6
+            ]
+          },
+          "expected": [
+            2,
+            6
+          ],
+          "explanation": "An empty first chain contributes no values."
+        }
+      ],
+      "starter_code": "# Definition supplied by CodeHelper:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:\n        pass\n"
+    },
+    {
+      "id": "remove-nth-node-from-end-of-list",
+      "title": "Remove Nth Node From End of List",
+      "difficulty": "medium",
+      "topic": "linked-list",
+      "tags": [
+        "linked-list"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Remove the nth node counted backward from the tail of a singly linked chain, then return the resulting head. n = 1 removes the tail. Try to locate the node in one forward pass with constant extra space.",
+      "constraints": [
+        "The chain contains 1 to 40,000 nodes with values between -50,000 and 50,000.",
+        "n is between 1 and the number of nodes."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "head": [
+              6,
+              2,
+              9,
+              4
+            ],
+            "n": 2
+          },
+          "expected": [
+            6,
+            2,
+            4
+          ],
+          "explanation": "The second node from the end contains 9."
+        },
+        {
+          "inputs": {
+            "head": [
+              8,
+              5
+            ],
+            "n": 2
+          },
+          "expected": [
+            5
+          ],
+          "explanation": "Removing the original head makes 5 the new head."
+        }
+      ],
+      "starter_code": "# Definition supplied by CodeHelper:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        pass\n"
+    },
+    {
+      "id": "reverse-linked-list",
+      "title": "Reverse Linked List",
+      "difficulty": "easy",
+      "topic": "linked-list",
+      "tags": [
+        "linked-list"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Reverse the next pointers of a singly linked chain and return its new head. Reuse the existing nodes. The displayed input and output arrays list node values from head to tail; an empty array represents a missing head.",
+      "constraints": [
+        "The chain has 0 to 12,000 nodes and no cycle.",
+        "Node values are integers from -50,000 to 50,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "head": [
+              8,
+              3,
+              6
+            ]
+          },
+          "expected": [
+            6,
+            3,
+            8
+          ],
+          "explanation": "6 becomes the head and 8 the tail."
+        },
+        {
+          "inputs": {
+            "head": [
+              -2
+            ]
+          },
+          "expected": [
+            -2
+          ],
+          "explanation": "A single node already has the required order."
+        }
+      ],
+      "starter_code": "# Definition supplied by CodeHelper:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        pass\n"
+    },
+    {
+      "id": "rotate-image",
+      "title": "Rotate Image",
+      "difficulty": "medium",
+      "topic": "math",
+      "tags": [
+        "math"
+      ],
+      "interview_weight": 4,
+      "kind": "function",
+      "description_md": "Turn a square matrix one quarter-turn clockwise by changing the supplied matrix itself. Return None. Do not allocate another square matrix; use only constant extra space. The test output displays the matrix after your method returns.",
+      "constraints": [
+        "The matrix has n rows and n columns, with 1 <= n <= 181.",
+        "Every entry is an integer from -50,000 to 50,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "matrix": [
+              [
+                2,
+                7
+              ],
+              [
+                5,
+                9
+              ]
+            ]
+          },
+          "expected": [
+            [
+              5,
+              2
+            ],
+            [
+              9,
+              7
+            ]
+          ],
+          "explanation": "The left column becomes the top row in reverse order."
+        },
+        {
+          "inputs": {
+            "matrix": [
+              [
+                1,
+                0,
+                4
+              ],
+              [
+                2,
+                6,
+                5
+              ],
+              [
+                8,
+                3,
+                7
+              ]
+            ]
+          },
+          "expected": [
+            [
+              8,
+              2,
+              1
+            ],
+            [
+              3,
+              6,
+              0
+            ],
+            [
+              7,
+              5,
+              4
+            ]
+          ],
+          "explanation": "The center remains fixed while its surrounding entries turn."
+        }
+      ],
+      "starter_code": "class Solution:\n    def rotate(self, matrix: List[List[int]]) -> None:\n        pass\n"
+    },
+    {
+      "id": "spiral-matrix",
+      "title": "Spiral Matrix",
+      "difficulty": "medium",
+      "topic": "math",
+      "tags": [
+        "math"
+      ],
+      "interview_weight": 4,
+      "kind": "function",
+      "description_md": "Read a rectangular matrix in a clockwise spiral, starting at its upper-left cell and initially moving right. Continue around the outside, then spiral inward until every cell has been read exactly once. Return the resulting list of values.",
+      "constraints": [
+        "The rectangular matrix has 0 to 250 rows and columns.",
+        "Entries are integers from -100,000 to 100,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "matrix": [
+              [
+                2,
+                4,
+                6
+              ],
+              [
+                8,
+                10,
+                12
+              ]
+            ]
+          },
+          "expected": [
+            2,
+            4,
+            6,
+            12,
+            10,
+            8
+          ],
+          "explanation": "Read across the top, down the right, then back along the bottom."
+        },
+        {
+          "inputs": {
+            "matrix": [
+              [
+                5
+              ],
+              [
+                7
+              ],
+              [
+                9
+              ]
+            ]
+          },
+          "expected": [
+            5,
+            7,
+            9
+          ],
+          "explanation": "A one-column matrix is read straight down."
+        }
+      ],
+      "starter_code": "class Solution:\n    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:\n        pass\n"
+    },
+    {
+      "id": "best-time-to-buy-and-sell-stock",
+      "title": "Best Time to Buy and Sell Stock",
+      "difficulty": "easy",
+      "topic": "sliding-window",
+      "tags": [
+        "sliding-window"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "A price list records one share's cost on successive days. You may buy once and sell once on a later day. Return the greatest possible profit; return zero if making no trade is best.",
+      "constraints": [
+        "There are 0 to 180,000 prices, each an integer between 0 and 1,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "prices": [
+              9,
+              3,
+              6,
+              2,
+              8
+            ]
+          },
+          "expected": 6,
+          "explanation": "Buying at 2 and later selling at 8 earns 6."
+        },
+        {
+          "inputs": {
+            "prices": [
+              8,
+              5,
+              1
+            ]
+          },
+          "expected": 0,
+          "explanation": "Every later selling price is lower, so skip trading."
+        }
+      ],
+      "starter_code": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        pass\n"
+    },
+    {
+      "id": "longest-repeating-character-replacement",
+      "title": "Longest Repeating Character Replacement",
+      "difficulty": "medium",
+      "topic": "sliding-window",
+      "tags": [
+        "sliding-window"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Choose a contiguous span of uppercase letters and change at most k positions in that span. Return the largest span length that can become a single repeated letter. The replacement letter may be any uppercase English letter.",
+      "constraints": [
+        "s contains 0 to 160,000 uppercase English letters.",
+        "k is an integer from 0 to len(s)."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "s": "ABBCB",
+            "k": 1
+          },
+          "expected": 4,
+          "explanation": "Changing the C in BBCB makes four Bs."
+        },
+        {
+          "inputs": {
+            "s": "XYZ",
+            "k": 0
+          },
+          "expected": 1,
+          "explanation": "Without replacements, only single-letter spans qualify."
+        }
+      ],
+      "starter_code": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        pass\n"
+    },
+    {
+      "id": "longest-substring-without-repeating-characters",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "medium",
+      "topic": "sliding-window",
+      "tags": [
+        "sliding-window"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "A scanner reads a string one character at a time. Find the greatest length of a contiguous span in which every character is different. Spaces and punctuation are characters too; comparison is case-sensitive.",
+      "constraints": [
+        "The string has 0 to 50,000 Unicode characters."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "s": "abcaef"
+          },
+          "expected": 5,
+          "explanation": "The span bcaef has five different characters."
+        },
+        {
+          "inputs": {
+            "s": "xxxx"
+          },
+          "expected": 1,
+          "explanation": "Any two-character span repeats x."
+        }
+      ],
+      "starter_code": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        pass\n"
+    },
+    {
+      "id": "minimum-window-substring",
+      "title": "Minimum Window Substring",
+      "difficulty": "hard",
+      "topic": "sliding-window",
+      "tags": [
+        "sliding-window"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Find a shortest contiguous part of s containing every character of t with at least the multiplicity it has in t. Matching is case-sensitive. Return an empty string when no such part exists, or when t is empty. If several shortest parts qualify, return any one.",
+      "constraints": [
+        "s and t contain only uppercase and lowercase English letters.",
+        "Each string has 0 to 150,000 characters."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "s": "cabbeaf",
+            "t": "ab"
+          },
+          "expected": "ab",
+          "explanation": "The adjacent a and b already cover the request."
+        },
+        {
+          "inputs": {
+            "s": "aabdcba",
+            "t": "abc"
+          },
+          "expected": "cba",
+          "explanation": "The final three characters cover a, b and c with no extra characters."
+        }
+      ],
+      "starter_code": "class Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        pass\n"
+    },
+    {
+      "id": "daily-temperatures",
+      "title": "Daily Temperatures",
+      "difficulty": "medium",
+      "topic": "stack",
+      "tags": [
+        "stack"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "For each daily temperature reading, report how many days must pass before a strictly warmer reading occurs. Write zero when no later day is warmer. Equal readings do not count as warmer.",
+      "constraints": [
+        "There are 0 to 150,000 integer readings, each between -200,000 and 200,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "temperatures": [
+              18,
+              21,
+              20,
+              24
+            ]
+          },
+          "expected": [
+            1,
+            2,
+            1,
+            0
+          ],
+          "explanation": "Day 1 waits two days for 24; day 3 has no later reading."
+        },
+        {
+          "inputs": {
+            "temperatures": [
+              9,
+              9,
+              8
+            ]
+          },
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "explanation": "An equal reading does not resolve a waiting day."
+        }
+      ],
+      "starter_code": "class Solution:\n    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:\n        pass\n"
+    },
+    {
+      "id": "evaluate-reverse-polish-notation",
+      "title": "Evaluate Reverse Polish Notation",
+      "difficulty": "medium",
+      "topic": "stack",
+      "tags": [
+        "stack"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Evaluate an integer expression written as tokens in postfix order: an operator follows its left and right operands. Supported operators are +, -, * and /. Division discards the fractional part toward zero. Return the final integer value.",
+      "constraints": [
+        "The token list is a valid expression with 1 to 120,000 tokens.",
+        "Number tokens and intermediate results fit in a signed 64-bit integer.",
+        "No divisor evaluates to zero."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "tokens": [
+              "8",
+              "3",
+              "-",
+              "2",
+              "*"
+            ]
+          },
+          "expected": 10,
+          "explanation": "First 8 - 3 gives 5, then multiplying by 2 gives 10."
+        },
+        {
+          "inputs": {
+            "tokens": [
+              "-11",
+              "4",
+              "/"
+            ]
+          },
+          "expected": -2,
+          "explanation": "-2.75 is truncated toward zero."
+        }
+      ],
+      "starter_code": "class Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        pass\n"
+    },
+    {
+      "id": "min-stack",
+      "title": "Min Stack",
+      "difficulty": "medium",
+      "topic": "stack",
+      "tags": [
+        "stack"
+      ],
+      "interview_weight": 5,
+      "kind": "design",
+      "description_md": "Build `MinStack`, a stack of integers with `push(val)`, `pop()`, `top()`, and `getMin()`. The last method reports the smallest stored integer without removing it. Every operation must take constant time. Construction and methods that do not return a value appear as null in the output.",
+      "constraints": [
+        "At most 180,001 operations occur in a test.",
+        "Values range from -1,000,000 to 1,000,000.",
+        "pop, top and getMin are called only on a nonempty stack."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "operations": [
+              "MinStack",
+              "push",
+              "push",
+              "getMin",
+              "pop",
+              "top"
+            ],
+            "arguments": [
+              [],
+              [
+                8
+              ],
+              [
+                3
+              ],
+              [],
+              [],
+              []
+            ]
+          },
+          "expected": [
+            null,
+            null,
+            null,
+            3,
+            null,
+            8
+          ],
+          "explanation": "Removing 3 exposes 8 again."
+        },
+        {
+          "inputs": {
+            "operations": [
+              "MinStack",
+              "push",
+              "push",
+              "getMin"
+            ],
+            "arguments": [
+              [],
+              [
+                -4
+              ],
+              [
+                -4
+              ],
+              []
+            ]
+          },
+          "expected": [
+            null,
+            null,
+            null,
+            -4
+          ],
+          "explanation": "Duplicate minima remain valid entries."
+        }
+      ],
+      "starter_code": "class MinStack:\n    def __init__(self):\n        pass\n\n    def push(self, val: int) -> None:\n        pass\n\n    def pop(self) -> None:\n        pass\n\n    def top(self) -> int:\n        pass\n\n    def getMin(self) -> int:\n        pass\n"
+    },
+    {
+      "id": "valid-parentheses",
+      "title": "Valid Parentheses",
+      "difficulty": "easy",
+      "topic": "stack",
+      "tags": [
+        "stack"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Check a sequence made only of (), [] and {} brackets. Every opening bracket must close with the same kind, and pairs must nest rather than cross. Return True for a valid sequence, including the empty sequence.",
+      "constraints": [
+        "s contains 0 to 180,000 characters chosen from ()[]{}."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "s": "[({})]()"
+          },
+          "expected": true,
+          "explanation": "All pairs close in reverse order of opening."
+        },
+        {
+          "inputs": {
+            "s": "[(])"
+          },
+          "expected": false,
+          "explanation": "The square and round pairs cross."
+        }
+      ],
+      "starter_code": "class Solution:\n    def isValid(self, s: str) -> bool:\n        pass\n"
+    },
+    {
+      "id": "binary-tree-level-order-traversal",
+      "title": "Binary Tree Level Order Traversal",
+      "difficulty": "medium",
+      "topic": "trees",
+      "tags": [
+        "trees"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Return a binary tree's values grouped by depth. List the root's level first and keep left-to-right order within each level. Missing children do not appear in the result.",
+      "constraints": [
+        "The tree contains 0 to 65,535 nodes, with integer values between -100,000 and 100,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "root": [
+              8,
+              3,
+              12,
+              null,
+              5
+            ]
+          },
+          "expected": [
+            [
+              8
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              5
+            ]
+          ],
+          "explanation": "The lone grandchild forms its own final level."
+        },
+        {
+          "inputs": {
+            "root": [
+              6
+            ]
+          },
+          "expected": [
+            [
+              6
+            ]
+          ],
+          "explanation": "A single root creates one level."
+        }
+      ],
+      "starter_code": "# Definition supplied by CodeHelper:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def levelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:\n        pass\n"
+    },
+    {
+      "id": "binary-tree-maximum-path-sum",
+      "title": "Binary Tree Maximum Path Sum",
+      "difficulty": "hard",
+      "topic": "trees",
+      "tags": [
+        "trees"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Find the greatest sum along a nonempty path in a binary tree. A path follows parent-child links without visiting a node twice. It can start and end anywhere, and it may pass through a node from one child subtree to the other.",
+      "constraints": [
+        "The tree contains 1 to 20,000 nodes.",
+        "Each value is an integer from -1,000 to 1,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "root": [
+              -4,
+              7,
+              2,
+              3,
+              5
+            ]
+          },
+          "expected": 15,
+          "explanation": "The path 3 → 7 → 5 has sum 15 and need not touch the root."
+        },
+        {
+          "inputs": {
+            "root": [
+              -6,
+              -2,
+              -9
+            ]
+          },
+          "expected": -2,
+          "explanation": "A single node is the best path when every extension decreases the sum."
+        }
+      ],
+      "starter_code": "# Definition supplied by CodeHelper:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def maxPathSum(self, root: Optional[TreeNode]) -> int:\n        pass\n"
+    },
+    {
+      "id": "invert-binary-tree",
+      "title": "Invert Binary Tree",
+      "difficulty": "easy",
+      "topic": "trees",
+      "tags": [
+        "trees"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Mirror a binary tree by exchanging the left and right child of every node. Return the mirrored root. The display uses level-order arrays and null for a missing child; an empty array represents an empty tree.",
+      "constraints": [
+        "The tree contains 0 to 65,535 nodes.",
+        "Values are integers from -100,000 to 100,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "root": [
+              7,
+              2,
+              9,
+              null,
+              4,
+              8
+            ]
+          },
+          "expected": [
+            7,
+            9,
+            2,
+            null,
+            8,
+            4
+          ],
+          "explanation": "The root's branches exchange sides, and so do their children."
+        },
+        {
+          "inputs": {
+            "root": []
+          },
+          "expected": [],
+          "explanation": "An empty tree remains empty."
+        }
+      ],
+      "starter_code": "# Definition supplied by CodeHelper:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        pass\n"
+    },
+    {
+      "id": "kth-smallest-element-in-a-bst",
+      "title": "Kth Smallest Element in a BST",
+      "difficulty": "medium",
+      "topic": "trees",
+      "tags": [
+        "trees"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "In a strict binary search tree, return the kth smallest value, counting from one. Values are distinct and k always identifies an existing node.",
+      "constraints": [
+        "The tree contains 1 to 65,535 nodes with distinct integers from -1,000,000 to 1,000,000.",
+        "1 <= k <= the number of nodes."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "root": [
+              7,
+              3,
+              11,
+              1,
+              5,
+              9,
+              13
+            ],
+            "k": 4
+          },
+          "expected": 7,
+          "explanation": "The first four values in sorted order are 1, 3, 5 and 7."
+        },
+        {
+          "inputs": {
+            "root": [
+              2,
+              1,
+              4,
+              null,
+              null,
+              3
+            ],
+            "k": 3
+          },
+          "expected": 3,
+          "explanation": "The sorted values are 1, 2, 3 and 4."
+        }
+      ],
+      "starter_code": "# Definition supplied by CodeHelper:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:\n        pass\n"
+    },
+    {
+      "id": "lowest-common-ancestor-of-a-bst",
+      "title": "Lowest Common Ancestor of a BST",
+      "difficulty": "medium",
+      "topic": "trees",
+      "tags": [
+        "trees"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "In a binary search tree with distinct values, find the deepest node that is an ancestor of both p and q. A node counts as its own ancestor. Inputs show p and q as values; the harness passes the corresponding TreeNode objects. Return the ancestor node itself; the display shows its value.",
+      "constraints": [
+        "The tree has 2 to 32,767 nodes with distinct integer values from -100,000 to 100,000.",
+        "p and q are different nodes already in the tree.",
+        "Every left descendant is smaller and every right descendant is larger than its ancestor."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "root": [
+              10,
+              5,
+              16,
+              2,
+              7,
+              13,
+              19
+            ],
+            "p": 2,
+            "q": 7
+          },
+          "expected": 5,
+          "explanation": "Both targets meet below the root at 5."
+        },
+        {
+          "inputs": {
+            "root": [
+              10,
+              5,
+              16,
+              2,
+              7,
+              13,
+              19
+            ],
+            "p": 10,
+            "q": 19
+          },
+          "expected": 10,
+          "explanation": "The root is itself one requested node."
+        }
+      ],
+      "starter_code": "# Definition supplied by CodeHelper:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def lowestCommonAncestor(self, root: TreeNode, p: TreeNode, q: TreeNode) -> TreeNode:\n        pass\n"
+    },
+    {
+      "id": "maximum-depth-of-binary-tree",
+      "title": "Maximum Depth of Binary Tree",
+      "difficulty": "easy",
+      "topic": "trees",
+      "tags": [
+        "trees"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Measure the longest root-to-leaf path in a binary tree, counting nodes rather than edges. An empty tree has depth zero. Trees are displayed in level order, with null marking a missing child.",
+      "constraints": [
+        "The tree has 0 to 12,000 nodes.",
+        "Each value is an integer between -50,000 and 50,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "root": [
+              7,
+              4,
+              9,
+              null,
+              6
+            ]
+          },
+          "expected": 3,
+          "explanation": "The path 7 → 4 → 6 contains three nodes."
+        },
+        {
+          "inputs": {
+            "root": []
+          },
+          "expected": 0,
+          "explanation": "There is no root to count."
+        }
+      ],
+      "starter_code": "# Definition supplied by CodeHelper:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def maxDepth(self, root: Optional[TreeNode]) -> int:\n        pass\n"
+    },
+    {
+      "id": "same-tree",
+      "title": "Same Tree",
+      "difficulty": "easy",
+      "topic": "trees",
+      "tags": [
+        "trees"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Return whether two binary trees have exactly the same structure and the same value at each corresponding node. Equal traversal values alone are insufficient when child positions differ.",
+      "constraints": [
+        "Each tree contains 0 to 65,535 nodes with integer values from -100,000 to 100,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "p": [
+              4,
+              2,
+              8
+            ],
+            "q": [
+              4,
+              2,
+              8
+            ]
+          },
+          "expected": true,
+          "explanation": "Every child position and value agrees."
+        },
+        {
+          "inputs": {
+            "p": [
+              4,
+              2
+            ],
+            "q": [
+              4,
+              null,
+              2
+            ]
+          },
+          "expected": false,
+          "explanation": "The value 2 is on opposite sides."
+        }
+      ],
+      "starter_code": "# Definition supplied by CodeHelper:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:\n        pass\n"
+    },
+    {
+      "id": "validate-binary-search-tree",
+      "title": "Validate Binary Search Tree",
+      "difficulty": "medium",
+      "topic": "trees",
+      "tags": [
+        "trees"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Decide whether a binary tree is a strict binary search tree. Every value anywhere in a node's left subtree must be smaller than that node, and every value in its right subtree must be larger. Duplicate values invalidate the tree. An empty tree is valid.",
+      "constraints": [
+        "There are 0 to 65,535 nodes with integer values from -1,000,000 to 1,000,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "root": [
+              8,
+              4,
+              12,
+              2,
+              6,
+              10,
+              15
+            ]
+          },
+          "expected": true,
+          "explanation": "Every subtree respects the ancestor bounds."
+        },
+        {
+          "inputs": {
+            "root": [
+              8,
+              4,
+              12,
+              null,
+              9
+            ]
+          },
+          "expected": false,
+          "explanation": "9 is in 8's left subtree, so comparing only with its parent would miss the violation."
+        }
+      ],
+      "starter_code": "# Definition supplied by CodeHelper:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isValidBST(self, root: Optional[TreeNode]) -> bool:\n        pass\n"
+    },
+    {
+      "id": "design-add-and-search-words",
+      "title": "Design Add and Search Words",
+      "difficulty": "medium",
+      "topic": "tries",
+      "tags": [
+        "tries"
+      ],
+      "interview_weight": 5,
+      "kind": "design",
+      "description_md": "Build `WordDictionary` with `addWord(word)` and `search(pattern)`. Stored words use lowercase English letters. In a search pattern, a dot matches exactly one arbitrary letter; every other character must match itself. Return whether at least one whole stored word matches. Adding the same word again is harmless.",
+      "constraints": [
+        "Words and patterns have 1 to 32 characters.",
+        "A pattern has at most three dots; a test contains at most 80,000 operations."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "operations": [
+              "WordDictionary",
+              "addWord",
+              "addWord",
+              "search",
+              "search"
+            ],
+            "arguments": [
+              [],
+              [
+                "moss"
+              ],
+              [
+                "most"
+              ],
+              [
+                "mos."
+              ],
+              [
+                "mo."
+              ]
+            ]
+          },
+          "expected": [
+            null,
+            null,
+            null,
+            true,
+            false
+          ],
+          "explanation": "mos. matches a four-letter stored word; mo. has the wrong length."
+        },
+        {
+          "inputs": {
+            "operations": [
+              "WordDictionary",
+              "search",
+              "addWord",
+              "search"
+            ],
+            "arguments": [
+              [],
+              [
+                "sun"
+              ],
+              [
+                "sun"
+              ],
+              [
+                "s.n"
+              ]
+            ]
+          },
+          "expected": [
+            null,
+            false,
+            null,
+            true
+          ],
+          "explanation": "A query can fail before insertion and succeed afterward."
+        }
+      ],
+      "starter_code": "class WordDictionary:\n    def __init__(self):\n        pass\n\n    def addWord(self, word: str) -> None:\n        pass\n\n    def search(self, word: str) -> bool:\n        pass\n"
+    },
+    {
+      "id": "implement-trie",
+      "title": "Implement Trie",
+      "difficulty": "medium",
+      "topic": "tries",
+      "tags": [
+        "tries"
+      ],
+      "interview_weight": 5,
+      "kind": "design",
+      "description_md": "Implement `Trie` with `insert(word)`, `search(word)` for a complete stored word, and `startsWith(prefix)` for any stored word beginning with a prefix. Inserting an existing word is harmless. The structure starts empty. Prefix lookup is different from full-word lookup.",
+      "constraints": [
+        "Words and prefixes contain 1 to 60 lowercase English letters.",
+        "A test makes at most 60,001 operations."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "operations": [
+              "Trie",
+              "insert",
+              "search",
+              "startsWith",
+              "search"
+            ],
+            "arguments": [
+              [],
+              [
+                "forest"
+              ],
+              [
+                "for"
+              ],
+              [
+                "for"
+              ],
+              [
+                "forest"
+              ]
+            ]
+          },
+          "expected": [
+            null,
+            null,
+            false,
+            true,
+            true
+          ],
+          "explanation": "for is a prefix but has not been inserted as a word."
+        },
+        {
+          "inputs": {
+            "operations": [
+              "Trie",
+              "search",
+              "insert",
+              "insert",
+              "search"
+            ],
+            "arguments": [
+              [],
+              [
+                "sun"
+              ],
+              [
+                "sun"
+              ],
+              [
+                "sun"
+              ],
+              [
+                "sun"
+              ]
+            ]
+          },
+          "expected": [
+            null,
+            false,
+            null,
+            null,
+            true
+          ],
+          "explanation": "A repeated insertion leaves the same word present."
+        }
+      ],
+      "starter_code": "class Trie:\n    def __init__(self):\n        pass\n\n    def insert(self, word: str) -> None:\n        pass\n\n    def search(self, word: str) -> bool:\n        pass\n\n    def startsWith(self, prefix: str) -> bool:\n        pass\n"
+    },
+    {
+      "id": "word-search-ii",
+      "title": "Word Search II",
+      "difficulty": "hard",
+      "topic": "tries",
+      "tags": [
+        "tries"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Find all dictionary words that can be traced on a letter board. Consecutive letters must share a side, and a single trace cannot use a cell twice. Different words may reuse cells. Return each found word once, in any order.",
+      "constraints": [
+        "The rectangular board has 0 to 12 rows and columns, and contains lowercase English letters.",
+        "There are 0 to 12,000 distinct dictionary words, each with 1 to 12 lowercase letters."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "board": [
+              [
+                "c",
+                "a",
+                "t"
+              ],
+              [
+                "o",
+                "r",
+                "e"
+              ]
+            ],
+            "words": [
+              "cat",
+              "car",
+              "toe",
+              "ore",
+              "coat"
+            ]
+          },
+          "expected": [
+            "cat",
+            "car",
+            "ore"
+          ],
+          "explanation": "Side-sharing traces can spell cat and ore; diagonal moves are unavailable."
+        },
+        {
+          "inputs": {
+            "board": [
+              [
+                "a",
+                "a"
+              ]
+            ],
+            "words": [
+              "a",
+              "aa",
+              "aaa"
+            ]
+          },
+          "expected": [
+            "a",
+            "aa"
+          ],
+          "explanation": "Two cells can spell aa, but a third a would require reusing a cell."
+        }
+      ],
+      "starter_code": "class Solution:\n    def findWords(self, board: List[List[str]], words: List[str]) -> List[str]:\n        pass\n"
+    },
+    {
+      "id": "3sum",
+      "title": "3Sum",
+      "difficulty": "medium",
+      "topic": "two-pointers",
+      "tags": [
+        "two-pointers"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Find every distinct triple of values that sums to zero using three different array positions. Repeated values may be used when enough copies occur in the array, but a value triple should appear only once in the answer. Any ordering of triples or their entries is accepted.",
+      "constraints": [
+        "The array has 0 to 6,000 integers, each from -100,000 to 100,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "nums": [
+              -4,
+              1,
+              3,
+              2,
+              -1
+            ]
+          },
+          "expected": [
+            [
+              -4,
+              1,
+              3
+            ]
+          ],
+          "explanation": "Only -4 + 1 + 3 uses available entries to make zero."
+        },
+        {
+          "inputs": {
+            "nums": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "expected": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "explanation": "Many choices of positions describe the same value triple."
+        }
+      ],
+      "starter_code": "class Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        pass\n"
+    },
+    {
+      "id": "container-with-most-water",
+      "title": "Container With Most Water",
+      "difficulty": "medium",
+      "topic": "two-pointers",
+      "tags": [
+        "two-pointers"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "At each integer position i stands a vertical wall of height height[i]. Choose two walls to hold the greatest area of water: the width is their index distance and the height is the shorter wall. Return that area. Interior walls do not reduce the container's capacity.",
+      "constraints": [
+        "There are 2 to 150,000 nonnegative wall heights, each at most 20,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "height": [
+              3,
+              7,
+              2,
+              6,
+              4
+            ]
+          },
+          "expected": 12,
+          "explanation": "One best choice is indices 1 and 4: width 3 times usable height 4."
+        },
+        {
+          "inputs": {
+            "height": [
+              5,
+              0,
+              0,
+              5
+            ]
+          },
+          "expected": 15,
+          "explanation": "The end walls hold height 5 across width 3."
+        }
+      ],
+      "starter_code": "class Solution:\n    def maxArea(self, height: List[int]) -> int:\n        pass\n"
+    },
+    {
+      "id": "trapping-rain-water",
+      "title": "Trapping Rain Water",
+      "difficulty": "hard",
+      "topic": "two-pointers",
+      "tags": [
+        "two-pointers"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "A row of unit-width ground columns receives rain. Water stays above a column only when taller boundaries contain it on both sides. Return the total number of unit squares of water remaining after excess water drains away.",
+      "constraints": [
+        "There are 0 to 150,000 columns with integer heights from 0 to 20,000."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "height": [
+              4,
+              1,
+              2,
+              0,
+              4
+            ]
+          },
+          "expected": 9,
+          "explanation": "The three interior gaps hold 3, 2 and 4 units."
+        },
+        {
+          "inputs": {
+            "height": [
+              1,
+              3,
+              5
+            ]
+          },
+          "expected": 0,
+          "explanation": "No dip has boundaries high enough on both sides."
+        }
+      ],
+      "starter_code": "class Solution:\n    def trap(self, height: List[int]) -> int:\n        pass\n"
+    },
+    {
+      "id": "valid-palindrome",
+      "title": "Valid Palindrome",
+      "difficulty": "easy",
+      "topic": "two-pointers",
+      "tags": [
+        "two-pointers"
+      ],
+      "interview_weight": 5,
+      "kind": "function",
+      "description_md": "Check a label by ignoring everything except letters and digits and treating uppercase and lowercase letters alike. Return whether the remaining characters read identically in both directions. A label with no letters or digits qualifies.",
+      "constraints": [
+        "The label contains 0 to 180,000 ASCII characters."
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "s": "A1, b? B1a"
+          },
+          "expected": true,
+          "explanation": "The useful characters spell a1bb1a."
+        },
+        {
+          "inputs": {
+            "s": "Desk 42"
+          },
+          "expected": false,
+          "explanation": "The first and last useful characters differ."
+        }
+      ],
+      "starter_code": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        pass\n"
+    }
+  ]
+}

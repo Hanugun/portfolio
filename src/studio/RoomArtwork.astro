@@ -1,0 +1,38 @@
+---
+import { getImage } from 'astro:assets';
+import source from './timber.svg?raw';
+import { ortaCapture } from './orta-captures';
+import patron from '../ink/assets/patron-tv-home.jpg';
+import curizm from '../ink/assets/curizm-player.png';
+import mind from '../ink/assets/mindsight-mood-wheel.png';
+import film from '../ink/assets/film-tenz.jpg';
+import portrait from '../ink/assets/portrait.jpg';
+import code from '../ink/assets/codehelper/problem.jpg';
+import { projectsFor, studioCopy } from './copy';
+import { featuresCopy } from './features-copy';
+import type { Lang } from '../ink/content';
+const { lang } = Astro.props as { lang: Lang };
+const p = projectsFor(lang), f = featuresCopy(lang);
+const ortaImage = {src:ortaCapture('sale-3-two-packs',lang)};
+const [patronImage, curizmImage, mindImage, filmImage, portraitImage, codeImage] = await Promise.all([
+  getImage({src:patron,width:540,format:'webp'}),
+  getImage({src:curizm,width:400,format:'webp'}), getImage({src:mind,width:400,format:'webp'}),
+  getImage({src:film,width:480,format:'webp'}), getImage({src:portrait,width:440,format:'webp'}),
+  getImage({src:code,width:1200,format:'webp'}),
+]);
+const values: Record<string,string> = {
+  ORTA_SCREEN:ortaImage.src, PATRON_SCREEN:patronImage.src, CURIZM_SCREEN:curizmImage.src,
+  MINDSIGHT_SCREEN:mindImage.src, FILM_SCREEN:filmImage.src, PORTRAIT:portraitImage.src, CODE_SCREEN:codeImage.src,
+  PERSON_NAME:f.name, SCENE_TITLE:studioCopy[lang].sceneTitle, SCENE_DESCRIPTION:studioCopy[lang].sceneDescription,
+  CURIZM_TYPE:lang==='ko'?'미술관 오디오 가이드':'MUSEUM AUDIO', LISTEN_ART:lang==='ko'?'작품을 듣고,':'Listen to the art.',
+  ASK_CURI:lang==='ko'?'Curi에게 질문하기.':'Ask Curi.', AUDIO_GUIDE:lang==='ko'?'오디오 가이드':'AUDIO GUIDE',
+  NOTE_SPEC:f.noteSpec, NOTE_TESTS:f.noteTests, NAME_FILM:p.film.name,
+};
+const escape = (s:string) => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let artwork = source.replace(/__(SYSTEMS|PROJECT_CAPTIONS)__/g,'').replace(/__([A-Z_]+)__/g,(_,key)=>escape(values[key]??''));
+// The same source artwork, not a second scene. Namespace all fragment references
+// so embedded and standalone inspections cannot capture the room's SVG clips.
+artwork = artwork.replace(/id="([^"]+)"/g,'id="inspect-$1"').replace(/url\(#([^)]+)\)/g,'url(#inspect-$1)')
+  .replace(/aria-labelledby="[^"]*"/g,'aria-hidden="true"').replace(/ tabindex="[^"]*"/g,'');
+---
+<div class="inspection-artwork timber-world" aria-hidden="true" inert set:html={artwork} />

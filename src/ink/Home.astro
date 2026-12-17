@@ -4,9 +4,7 @@ import { Image } from 'astro:assets';
 import Layout from './Layout.astro';
 import { copy, careerBar, careerMonths, careerYears, links, type Lang } from './content';
 import { projectCopy, workPath } from './projects';
-import shotSale from './assets/orta-sale.png';
-import shotToday from './assets/orta-today.png';
-import shotCustomer from './assets/orta-customer.png';
+import { ortaCapture } from '../studio/orta-captures';
 // Leonid's photo, background cut out (BiRefNet), on white in the 4:5 frame
 import portrait from './assets/portrait.jpg';
 
@@ -25,7 +23,7 @@ const {
   orta = `${base}/orta`,
 } = Astro.props;
 const t = copy[lang];
-const shots = [shotSale, shotToday, shotCustomer];
+const shots = ['sale-3-two-packs','sale-6-done','app-customer'].map(key=>ortaCapture(key,lang));
 const w = t.work;
 ---
 <Layout t={t} home={home} other={other}>
@@ -113,7 +111,7 @@ const w = t.work;
             <canvas class="deck-sun" data-tone="sun" data-ink="red" data-cell="11" data-angle="30" data-max="0.9" aria-hidden="true"></canvas>
             {shots.map((img, i) => (
               <button type="button" class="card" data-card data-pos={i} data-caption={w.orta.screens[i]}>
-                <Image src={img} alt={w.orta.screens[i]} widths={[320, 600]} sizes="(max-width: 819px) 52vw, 300px" loading="lazy" />
+                <Image src={img} width={800} height={1516} alt={w.orta.screens[i]} loading="lazy" />
               </button>
             ))}
           </div>

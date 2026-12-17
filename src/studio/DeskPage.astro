@@ -1,0 +1,74 @@
+---
+import type { Lang } from '../ink/content';
+import { getImage } from 'astro:assets';
+import CaseNotes from './CaseNotes.astro';
+import { links } from '../ink/content';
+import { caseEvidence } from './case-evidence';
+import { ortaCapture } from './orta-captures';
+import curizm from '../ink/assets/curizm-player.png';
+import patron from '../ink/assets/patron-tv-home.jpg';
+import mindsight from '../ink/assets/mindsight-mood-wheel.png';
+import codehelper from '../ink/assets/codehelper/problem.jpg';
+import film from '../ink/assets/film-tenz.jpg';
+import pattern from '../ink/assets/pattern-table/map.jpg';
+import OutageReplay from './OutageReplay.astro';
+import './case-page.css';
+import { deskKey, projectsForDesk } from './desk-copy';
+import { projectBriefs } from './project-briefs';
+import SocialMeta from './SocialMeta.astro';
+interface Props { lang: Lang; slug?: string }
+const { lang, slug = 'orta' } = Astro.props;
+const initial = deskKey(slug);
+const p = projectsForDesk(lang)[initial];
+const path = Astro.url.pathname;
+const other = lang === 'ko' ? path.replace(/^\/ko/, '') : `/ko${path}`;
+const archive = ['pattern-table','vsya-korea'].includes(slug) ? slug : undefined;
+const archiveName=archive==='pattern-table'?'Pattern Table':archive==='vsya-korea'?'Vsya Korea':undefined;
+const title=`${archiveName??p.name} — Leonid Tsoy`;
+const ko=lang==='ko', home=ko?'/ko/':'/';
+const say=(en:string,kr:string)=>ko?kr:en;
+const text=(value:readonly [string,string])=>value[ko?1:0];
+const brief=projectBriefs[initial], evidence=caseEvidence[initial];
+const sources={curizm,patron,mindsight,codehelper,film};
+const source=archive==='pattern-table'?pattern:initial==='orta'?null:sources[initial];
+const image=archive==='vsya-korea'?null:initial==='orta'?{src:ortaCapture('sale-3-two-packs',lang),attributes:{width:800,height:1516}}:source?await getImage({src:source,width:960,format:'webp'}):null;
+const description=archive==='pattern-table'
+  ? (lang==='ko'?'패턴 60개·문제 481개로 배우는 코딩 면접 강좌. 교육 과정 설계, 브라우저 TypeScript 실행기와 오프라인 Android 앱.':'A coding interview course with 60 patterns and 481 tested problems. Curriculum design, an in-browser TypeScript runner and an offline Android app.')
+  : archive==='vsya-korea'
+    ? (lang==='ko'?'뉴스 게시물부터 완성된 영상까지: 교차 모델 팩트 체크, 로컬 생성과 다시 이어지는 게시를 갖춘 제작 파이프라인.':'A news-to-video production pipeline with cross-model fact checking, local generation and resumable publishing.')
+    : projectBriefs[initial].purpose[lang==='ko'?1:0]+' '+projectBriefs[initial].built[lang==='ko'?1:0];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#765135" /><title>{title}</title>
+    <meta name="description" content={description} /><link rel="canonical" href={new URL(path, Astro.site)} />
+    <SocialMeta title={title} description={description} path={path} lang={lang} image={image?.src} imageWidth={image?.attributes.width} imageHeight={image?.attributes.height} imageAlt={archiveName??p.name}/>
+    <link rel="alternate" hreflang={lang} href={new URL(path, Astro.site)} /><link rel="alternate" hreflang={lang === 'ko' ? 'en' : 'ko'} href={new URL(other, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" /><link rel="stylesheet" href="/fonts/wanted-sans.css" />
+  </head>
+  <body class="reading-page">
+    <a class="case-skip" href="#main">{say('Skip to content','본문으로 건너뛰기')}</a>
+    <header class="reading-header"><a href={home}>LT / Leonid Tsoy</a><nav aria-label={say('Navigation','탐색')}>
+      <a href={`${home}work/`}>{say('All projects','전체 프로젝트')}</a><a href={`${home}#bio`}>{say('Profile','소개')}</a><a href={links.resume[lang]}>{say('Résumé','이력서')} ↗</a><a href={`mailto:${links.email}`}>{say('Contact','연락처')}</a><a data-case-locale href={other} lang={ko?'en':'ko'}>{ko?'English':'한국어'}</a>
+    </nav></header>
+    <main id="main" class="reading-main">
+      {archive ? <section class="archive-intro"><p class="reading-kicker">{say('ARCHIVE / ENGINEERING CASE','아카이브 / 엔지니어링 사례')}</p><h1>{archiveName}</h1><p>{description}</p><nav class="reading-actions" aria-label={say('Case links','사례 링크')}><a class="reading-button" href="#notes">{say('Read the case','사례 읽기')} ↓</a>{archive==='pattern-table'&&<a href="https://pattern-table.pages.dev" target="_blank" rel="noopener noreferrer">{say('Try the live course','실제 강좌 사용해 보기')} ↗</a>}</nav></section> : <>
+      <section class="reading-hero">
+        <div><p class="reading-kicker">{text(brief.org)} / {say('ENGINEERING CASE','엔지니어링 사례')}</p><h1>{brief.name}</h1><p class="reading-headline">{text(brief.headline)}</p>
+          <dl class="reading-facts"><div><dt>{say('Problem','문제')}</dt><dd>{text(brief.purpose)}</dd></div><div><dt>{say('What I built','제가 만든 것')}</dt><dd>{text(brief.built)}</dd></div><div><dt>{text(evidence.label)}</dt><dd>{text(brief.evidence)}</dd></div><div><dt>{say('Stack','사용 기술')}</dt><dd>{brief.stack}</dd></div></dl>
+          <nav class="reading-actions" aria-label={say('Case sections','사례 탐색')}><a class="reading-button" href="#notes">{say('Engineering notes','엔지니어링 노트')} ↓</a><a href={`${path}walkthrough/`}>{say('Try the walkthrough','제품 흐름 체험하기')} →</a></nav>
+        </div>
+        {image&&<figure class:list={['reading-capture',['orta','curizm','mindsight'].includes(initial)&&'phone-capture']}><img src={image.src} width={image.attributes.width} height={image.attributes.height} alt={say(`Original ${brief.name} ${initial==='film'?'published documentary cover':'product capture'}`,`${brief.name} ${initial==='film'?'공개 다큐멘터리 원본 표지':'제품 원본 화면'}`)} fetchpriority="high"/><figcaption>{text(evidence.label)} · {say('Original source asset; not a live account.','원본 자료이며 실제 계정에 연결되지 않습니다.')}</figcaption></figure>}
+      </section>
+      <section class="reading-decision"><p class="reading-kicker">{say('BACKEND / DESIGN DECISION','백엔드 / 설계 결정')}</p><h2>{say('Behind the product','제품 뒤의 설계')}</h2><p>{text(evidence.decision)}</p>{initial==='orta'&&<><p>{say('Shipped in three weeks, replacing paper records at two wholesale clothing shops in Tashkent. PostgreSQL integration tests and a regression test for cross-shop balances guard the sync boundary.','3주 만에 출시해 타슈켄트 의류 도매 매장 두 곳의 종이 장부를 대체했습니다. PostgreSQL 통합 테스트와 매장 간 잔액 회귀 테스트로 동기화 경계를 검증합니다.')}</p><OutageReplay lang={lang}/></>}
+      {initial==='codehelper'&&<p>{say('The walkthrough controls are localized. Original problem prompts remain in English. Code execution, grading and AI are not provided in this public slice.','체험 조작부는 한국어로 제공하며 문제 원문은 영어입니다. 공개 기능에서는 코드 실행·채점·AI 답변을 제공하지 않습니다.')}</p>}</section>
+      {initial==='film'&&<nav class="reading-actions film-links" aria-label={say('Watch published documentaries','공개 다큐멘터리 감상')}><a href="https://youtu.be/eQlKp99p5rg" target="_blank" rel="noopener noreferrer">TenZ ↗</a><a href="https://youtu.be/orqD7ukqxwY" target="_blank" rel="noopener noreferrer">Sacy ↗</a><a href="https://youtu.be/uqwVSIbaRqQ" target="_blank" rel="noopener noreferrer">Crashies ↗</a></nav>}
+      </>}
+      <section id="notes" class="reading-notes"><div class="reading-notes-heading"><h2>{say('Engineering notes','엔지니어링 노트')}</h2><a data-case-locale href={`${other}#notes`} lang={ko?'en':'ko'}>{ko?'Read in English':'한국어로 읽기'} →</a></div><CaseNotes slug={slug} lang={lang}/></section>
+      <footer class="reading-footer"><a href={`${home}work/`}>← {say('All projects','전체 프로젝트')}</a><a href={links.resume[lang]}>{say('Résumé','이력서')} ↗</a><a href={`mailto:${links.email}`}>{links.email} ↗</a></footer>
+    </main>
+    <script>import './case-navigation';</script>
+  </body>
+</html>

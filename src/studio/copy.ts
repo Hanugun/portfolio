@@ -1,4 +1,4 @@
-import { copy, links, type Lang } from '../ink/content';
+import { copy, type Lang } from '../ink/content';
 import { productPath } from './products';
 
 export const projectKeys = ['orta', 'art', 'film', 'code', 'mindsight', 'patron', 'bio'] as const;
@@ -20,7 +20,7 @@ export interface Project {
 }
 
 const en = {
-  title: 'Leonid Tsoy — Timber & Vinyl Studio',
+  title: 'Leonid Tsoy — Backend & Product Engineer · Seoul',
   description: copy.en.description,
   skip: 'Skip to projects',
   studio: 'studio',
@@ -31,7 +31,7 @@ const en = {
   heading: ['A place', 'for', 'making.'],
   lead: 'Useful systems. Thoughtful details.',
   invitation: 'Pick an object. Find its story.',
-  available: 'Open to backend roles',
+  available: 'Open to backend or product engineering roles',
   note: ['Nothing here is just decoration.', 'Well, maybe the coffee.'],
   location: 'SOUTH KOREA',
   since: 'BUILDING THINGS SINCE 2020',
@@ -54,7 +54,7 @@ const en = {
   sceneCaption: 'A SMALL STUDIO. MANY POSSIBILITIES.',
   shotTabs: ['Today', 'New sale', 'Customer'],
   shotAlts: ['Orta Today screen: sales, received cash and customer debt totals', 'Orta New sale screen: products and checkout', 'Orta customer balance and transaction history'],
-  shotCaption: 'Real app screens, with demo data. Russian and Uzbek interface.',
+  shotCaption: 'Real demo captures, with text translated into English. Original layout and amounts preserved.',
   codeStatus: 'Runs locally. Nothing leaves the machine.',
   codeAlt: 'CodeHelper: Top K Frequent Elements, Python editor, priced hints, and test cases',
   codeCaption: 'THE REAL APP / A practice session with priced hints, test cases and a Python editor.',
@@ -77,11 +77,11 @@ const en = {
 
 type StudioCopy = { [K in keyof typeof en]: (typeof en)[K] };
 const ko: StudioCopy = {
-  title: 'Leonid Tsoy — 나무와 레코드 작업실', description: copy.ko.description,
+  title: '레오니드 최 — 백엔드 · 프로덕트 엔지니어 · 서울', description: copy.ko.description,
   skip: '프로젝트로 건너뛰기', studio: '작업실', header: '백엔드 엔지니어 · 호기심을 동력으로',
   hello: '연락하기', allWork: '모든 작업', welcome: '저의 작은 작업실에 오신 것을 환영합니다',
   heading: ['생각을', '만들어 가는', '작업실.'], lead: '쓸모 있는 시스템, 세심한 디테일.',
-  invitation: '작업실의 물건을 눌러 이야기를 살펴보세요.', available: '백엔드 포지션을 찾고 있습니다',
+  invitation: '작업실의 물건을 눌러 이야기를 살펴보세요.', available: '백엔드·프로덕트 엔지니어 포지션을 찾고 있습니다',
   note: ['모든 물건에 이야기가 있습니다.', '커피만 빼고요.'], location: '대한민국',
   since: '2020년부터 소프트웨어를 만들고 있습니다', index: '작업실의 이야기', mobilePrompt: '일곱 가지 프로젝트, 일곱 가지 이야기',
   mobileAction: '↓ 하나를 골라 보세요', explore: '천천히 둘러보세요 ↗', daylight: '낮', evening: '저녁',
@@ -91,7 +91,7 @@ const ko: StudioCopy = {
   sceneDescription: '남산이 보이는 작업실에 레오니드의 프로젝트가 놓여 있습니다. 카운터 단말기의 실제 Orta 판매 화면, 벽 액자의 Curizm 미술관 오디오 가이드, 선반의 History of Esports 다큐멘터리 썸네일, 모니터의 CodeHelper 코딩 연습 화면, 충전 거치대 위 휴대폰의 실제 Mindsight 감정 휠, 실제 Patron TV 화면입니다. 사진 액자, 작업 수첩과 소개 카드는 레오니드의 소개를 엽니다. 물건에 초점을 맞추면 이름이 나타나며, 프로젝트 목록에서도 선택할 수 있습니다.',
   sceneCaption: '작은 작업실, 다양한 가능성.', shotTabs: ['오늘', '새 판매', '고객'],
   shotAlts: ['Orta 오늘 화면: 판매, 수금, 신규 외상 합계', 'Orta 새 판매 화면: 상품과 결제', 'Orta 고객 잔액과 거래 내역'],
-  shotCaption: '데모 데이터를 사용한 실제 앱 화면입니다. UI는 러시아어와 우즈베크어입니다.',
+  shotCaption: '실제 데모 캡처의 텍스트를 한국어 번역했습니다. 원래 배치와 금액은 유지했습니다.',
   codeStatus: '로컬에서 실행됩니다. 데이터는 PC 밖으로 나가지 않습니다.',
   codeAlt: 'CodeHelper의 Top K Frequent Elements 문제, Python 편집기, 힌트 비용, 테스트 케이스',
   codeCaption: '실제 앱 / 힌트 비용, 테스트 케이스, Python 편집기가 있는 연습 화면입니다.',
@@ -108,6 +108,7 @@ export const studioCopy = { en, ko };
 export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
   const c = copy[lang];
   const korean = lang === 'ko';
+  const workPath = korean ? '/ko/work/' : '/work/';
   return {
     orta: {
       n: '01', name: 'Orta', object: korean ? '카운터 POS 단말기' : 'THE COUNTERTOP POS',
@@ -115,7 +116,7 @@ export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
       intro: korean ? '좋은 소프트웨어는 일상을 따라갑니다. 인터넷이 끊겨도요.' : 'Good software should keep up with real life. Even when the internet doesn’t.',
       body: c.work.orta.body,
       facts: korean ? [['2개 매장', '매일 사용하는 도매 의류 매장'], ['150+', '매장당 하루 평균 판매 건수']] : [['2 shops', 'using it every day'], ['150+', 'sales per shop, per day']],
-      stack: ['React', 'Capacitor', 'Fastify', 'PostgreSQL'], url: '/work/orta/',
+      stack: ['React', 'Capacitor', 'Fastify', 'PostgreSQL'], url: `${workPath}orta/`,
       link: korean ? 'Orta 사례 연구 읽기' : 'Explore the case study', caption: korean ? '실제 Orta 화면 · 데모 데이터' : 'Real Orta screens · demo data',
     },
     art: {
@@ -133,8 +134,8 @@ export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
       intro: korean ? '한 대의 PC에서 돌아가는 영화 스튜디오.' : 'A film studio. On one PC.',
       body: korean ? 'AI 에이전트 팀이 프로 e스포츠 선수의 다큐멘터리를 조사하고, 내레이션을 만들고, 편집하고, 검토합니다. 대부분의 작업은 로컬 모델이 처리합니다. 저는 이야기를 고르고 규칙을 정한 뒤 완성된 영화를 봅니다.' : 'A team of AI agents researches, narrates, edits and checks documentaries about pro esports players. Local models do most of the work. I choose the story, set the rules and review the finished film.',
       facts: korean ? [['34가지', '자동 검토 항목'], ['PC 1대', '로컬 스튜디오의 기반']] : [['34', 'automated review checks'], ['1 PC', 'for the whole local studio']],
-      stack: ['Claude Code', 'Ollama', 'FFmpeg', 'Whisper'], url: '/work/history-of-esports/',
-      link: korean ? '스튜디오 살펴보기 (영어)' : 'Step inside the studio', caption: korean ? '공개된 영화와 제작 과정' : 'Public films and the process behind them',
+      stack: ['Claude Code', 'Ollama', 'FFmpeg', 'Whisper'], url: `${workPath}history-of-esports/`,
+      link: korean ? '스튜디오 살펴보기' : 'Step inside the studio', caption: korean ? '공개된 영화와 제작 과정' : 'Public films and the process behind them',
     },
     code: {
       n: '04', name: 'CodeHelper', object: korean ? '컴퓨터와 키보드' : 'THE COMPUTER & KEYBOARD',
@@ -142,8 +143,8 @@ export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
       intro: korean ? '언제 도와주지 않아야 하는지 아는 AI 면접관.' : 'An AI interviewer that knows when not to help.',
       body: korean ? '제 PC에서만 실행되는 코딩 연습 도구입니다. 도움에는 비용이 있고, 힌트는 단계별로 나옵니다. AI가 만든 문제는 서로 독립적인 두 풀이가 모든 테스트에서 일치해야만 남습니다.' : 'Coding practice on my own PC. Help has a cost, hints arrive in steps, and a generated problem is kept only when two independent solutions agree on every test.',
       facts: korean ? [['75개', '기본 연습 문제'], ['0', '계정이나 클라우드 서비스']] : [['75', 'built-in practice problems'], ['0', 'accounts or cloud services']],
-      stack: ['FastAPI', 'React', 'Monaco', 'Ollama'], url: '/work/codehelper/',
-      link: korean ? '사례 연구 읽기 (영어)' : 'Open the case study', caption: korean ? '실제 CodeHelper 문제 화면' : 'A real CodeHelper problem screen',
+      stack: ['FastAPI', 'React', 'Monaco', 'Ollama'], url: `${workPath}codehelper/`,
+      link: korean ? '사례 연구 읽기' : 'Open the case study', caption: korean ? '실제 CodeHelper 문제 화면' : 'A real CodeHelper problem screen',
     },
     mindsight: {
       n: '05', name: 'Mindsight', object: korean ? '감정 기록 앱' : 'THE MOOD CHECK-IN APP',
@@ -169,8 +170,8 @@ export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
       intro: korean ? '백엔드 엔지니어. 만들기를 좋아하는 사람.' : 'Backend engineer. Builder. Endlessly curious.',
       body: c.hero.intro,
       facts: korean ? [['F–4', '별도의 비자 스폰서십 불필요'], ['3개 언어', '러시아어 / 영어 / 한국어']] : [['F–4', 'visa · no sponsorship needed'], ['3', 'languages · RU / EN / KO']],
-      stack: ['TypeScript', 'Java', 'PostgreSQL', 'AWS'], url: links.resume[lang],
-      link: korean ? '이력서 열기 (PDF)' : 'Open my résumé', caption: c.career.education,
+      stack: ['TypeScript', 'Java', 'PostgreSQL', 'AWS'], url: korean ? '/ko/#bio' : '/#bio',
+      link: korean ? '프로필 읽기' : 'Read my profile', caption: c.career.education,
     },
   };
 }

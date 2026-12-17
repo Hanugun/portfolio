@@ -22,7 +22,7 @@ const otherProduct = product === 'curizm' ? 'mindsight' : 'curizm';
     <link rel="alternate" hreflang="ko" href={new URL(productPath(product, 'ko'), Astro.site)} />
     <link rel="alternate" hreflang="x-default" href={new URL(productPath(product, 'en'), Astro.site)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+    <link rel="stylesheet" href="/fonts/wanted-sans.css" />
   </head>
   <body>
     <a class="case-skip" href="#main">{lang === 'ko' ? '본문으로 건너뛰기' : 'Skip to content'}</a>

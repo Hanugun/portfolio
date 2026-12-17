@@ -1,0 +1,28 @@
+---
+import type { Lang } from '../ink/content';
+import { links } from '../ink/content';
+import RoomInspection from './RoomInspection.astro';
+import { deskPath, type DeskKey } from './desk-copy';
+import './desk.css';
+import './timber-palette.css';
+import './room-inspection.css';
+import './walkthrough.css';
+import './project-demos.css';
+import './code-study.css';
+import './about-inspection.css';
+import './project-brief.css';
+interface Props { lang: Lang; initial?: DeskKey; embedded?: boolean }
+const { lang, initial='orta', embedded=false }=Astro.props;
+const ko=lang==='ko', home=ko?'/ko/':'/';
+---
+<div class="desk-experience room-inspection" data-lang={lang} data-initial={initial} data-embedded={embedded}>
+  <RoomInspection lang={lang} initial={initial}/>
+  <nav class="desk-utilities" aria-label={ko?'작업실 탐색':'Workbench navigation'}>
+    <a class="desk-language" href={deskPath(initial,ko?'en':'ko')+'walkthrough/'} lang={ko?'en':'ko'}>{ko?'English':'한국어'}</a>
+    <a class="desk-about" href={home+'#bio'}>{ko?'소개':'Profile'}</a>
+    <a href={links.resume[lang]}>{ko?'이력서':'Résumé'}</a>
+    <a href={'mailto:'+links.email}>{ko?'연락처':'Contact'}</a>
+    <a href={home+'work/'}>{ko?'전체 프로젝트':'All projects'}</a>
+  </nav>
+  <noscript><div class="desk-no-script"><p>{ko?'체험은 JavaScript를 사용합니다. 일반 사례 페이지에서 모든 내용을 읽을 수 있습니다.':'The walkthrough uses JavaScript. All case content is available on the reading page.'}</p><a href={deskPath(initial,lang)+'#notes'}>{ko?'사례와 노트 읽기':'Read the case and notes'} →</a></div></noscript>
+</div>

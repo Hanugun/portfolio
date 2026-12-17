@@ -4,7 +4,7 @@
 // checked 13 Dec 2026. The screenshot is of the app run locally on 13 Dec 2026 (headless Edge); Leonid's practice
 // history was backed up first and restored after. His own scores and practice time are not shown.
 import { Image } from 'astro:assets';
-import Layout from './Layout.astro';
+
 import { copy } from './content';
 import problemShot from './assets/codehelper/problem.jpg';
 
@@ -72,7 +72,7 @@ const story = [
   ['Fixed', 'A short block of Python 3.12 facts at the end of the prompt fixed it in 4 of 4 runs. The same block in the middle of the prompt did not.'],
 ];
 ---
-<Layout t={t} home={home} other={other} project="codehelper" title="CodeHelper case study | Leonid Tsoy">
+<div class="legacy-notes" lang="en">
   <article>
     <header class="case-hero ch-hero">
       <div class="wrap fit">
@@ -188,9 +188,9 @@ const story = [
       </section>
 
       <nav class="block next" aria-label="More">
-        <a class="btn" href={`${home}#work`}>Back to all work</a>
+        <a class="btn" href={`${home}work/`}>Back to all work</a>
         <a class="btn btn-line" href={`${home}#contact`}>Contact</a>
       </nav>
     </div>
   </article>
-</Layout>
+</div>
