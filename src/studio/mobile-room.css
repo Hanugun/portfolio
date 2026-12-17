@@ -14,14 +14,19 @@ html:not(.js) .mobile-vinyl-control{display:none}
   .recruiter-entry .presence-identity img{width:34px;height:34px}
   .recruiter-entry .presence-role{margin-top:8px;font-size:12px}
   .recruiter-entry .entry-intro{font-size:13px;line-height:1.6;margin:12px 0}
-  .recruiter-entry :is(.entry-proof,.presence-stack,.presence-availability){display:none}
+  .recruiter-entry :is(.entry-proof,.presence-stack,.presence-availability){display:block;color:#334b35}
+  .recruiter-entry .entry-proof{font-size:13px;line-height:1.6;margin:8px 0}
+  .recruiter-entry .presence-stack{font-size:11px;margin:8px 0}
+  .recruiter-entry .presence-role{color:#334b35}
+  .recruiter-entry .presence-availability p:last-child{color:#334b35;font-size:11px}
+  .timber-index :is(.project-number,.mobile-object,.mobile-arrow),.compact-intro :is(.eyebrow,p:last-child){color:#344f36}
   .entry-actions{margin:10px 0 0;grid-template-columns:1fr 1fr}
   .entry-actions a{font-size:11px;min-height:44px;padding:9px}
   .timber-toolbar{width:100%;gap:8px}
   .utility-links{width:100%;box-sizing:border-box;gap:0;padding:2px}
   .utility-links>a,.recruiter-trigger,.command-trigger{min-height:44px}
   .utility-links>a{padding:7px;font-size:11px}
-  .room-settings{align-self:stretch}
+  .room-settings{position:absolute;top:calc(100% + 54px);right:18px;z-index:6}
   .room-settings>summary{min-height:44px;box-sizing:border-box;font-size:11px;background:var(--chrome);border-color:var(--chrome-line);padding:9px 12px}
   .room-settings .room-controls{width:100%;max-width:100%;box-sizing:border-box;gap:6px;justify-content:flex-start}
   .room-controls :is(button,.quiet-control){min-height:44px;font-size:11px}

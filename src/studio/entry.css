@@ -4,6 +4,10 @@
 .recruiter-entry h1{font:inherit;margin:0;min-width:0}
 .recruiter-entry .presence-name{font-size:36px;letter-spacing:-1px}
 .recruiter-entry .presence-identity img{width:40px;height:40px}
+.recruiter-entry .entry-experience{font-size:11px;line-height:1.6;margin:8px 0;color:#334b35}
+.evening .recruiter-entry .entry-experience{color:#e7dfc4}
+.static-profile{background:#f3efdf;color:#304738;padding:50px max(24px,calc((100% - 1000px)/2));font:15px/1.8 DM,'Wanted Sans Variable',sans-serif;scroll-margin-top:24px}
+.static-profile h2{font:48px/1.2 Instrument,'Wanted Sans Variable',serif;margin:12px 0 22px}.static-profile h3{font-size:24px;margin-top:35px;scroll-margin-top:24px}.static-profile h4{font-size:16px;margin:5px 0}.static-profile p{max-width:75ch}.static-profile nav{display:flex;gap:24px;flex-wrap:wrap}.static-profile a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:4px}.static-profile ol{list-style:none;padding:0}.static-profile li{border-top:1px solid #bdc5ad;padding:20px 0;max-width:80ch}.static-profile small{font-size:12px}
 .recruiter-entry .seoul-clock{display:none}
 .recruiter-entry .presence-role{font-size:12px;margin:10px 0 0;color:#46614a}
 .recruiter-entry .entry-intro{font-size:14px;line-height:1.65;margin:17px 0 12px;text-wrap:pretty}

@@ -1,4 +1,7 @@
 import { openProject, setLight } from './studio';
+document.querySelectorAll<HTMLElement>('[data-shortcut]').forEach(hint=>{
+  hint.textContent=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K';
+});
 import { setLamp, setRain } from './atmosphere';
 import { openRecruiter } from './recruiter';
 
@@ -106,7 +109,7 @@ options.forEach(option => {
   option.addEventListener('click', () => {
     const command = option.dataset.command!;
     closePalette();
-    if (command.startsWith('project:')) void openProject(command.slice(8));
+    if (command.startsWith('project:')) location.assign(option.dataset.href!);
     else if (command === 'day') setLight(false);
     else if (command === 'evening') setLight(true);
     else if (command === 'xray') toggleXray();

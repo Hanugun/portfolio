@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leonid-tsoy.pages.dev/sitemap.xml

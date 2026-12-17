@@ -43,8 +43,8 @@ const [curizmThumbnail, mindsightThumbnail, filmThumbnail] = await Promise.all([
 ]);
 const saleImg = {src:ortaCapture('sale-3-two-packs',lang),attributes:{width:800,height:1516}};
 const [codeImg, portraitImg] = await Promise.all([
-  getImage({ src: codeShot, width: 1200, format: 'webp' }),
-  getImage({ src: portrait, width: 440, format: 'webp' }),
+  getImage({ src: codeShot, width: 480, format: 'webp' }),
+  getImage({ src: portrait, width: 160, format: 'webp' }),
 ]);
 const projectPreviews = { orta: saleImg, art: curizmThumbnail, film: filmThumbnail, code: codeImg, mindsight: mindsightThumbnail, patron: patronThumbnail, bio: portraitImg };
 const escape = (s: string) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -104,7 +104,7 @@ const portraitScene = mobileRoom(scene, lang);
     <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/instrument-serif-regular.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+    <link rel="stylesheet" href="/fonts/wanted-sans.css" />
   </head>
   <body class:list={[lang === 'ko' && 'korean']}>
     <a class="studio-skip" href="#project-index">{t.skip}</a>
@@ -113,12 +113,13 @@ const portraitScene = mobileRoom(scene, lang);
       <header class="timber-header">
         <section class="presence-card recruiter-entry" aria-label={f.presenceLabel}>
           <div class="presence-heading">
-            <div class="presence-identity"><img src={portraitImg.src} width="40" height="40" alt="" /><h1><a class="presence-name" href={projects.bio.url} data-project="bio">{f.name}<span aria-hidden="true">↗</span></a></h1></div>
+            <div class="presence-identity"><img src={portraitImg.src} width="40" height="40" alt="" /><h1><a class="presence-name" href="#bio">{f.name}<span aria-hidden="true">↗</span></a></h1></div>
             <div class="seoul-clock"><span>{f.seoul}</span><time id="seoul-time" datetime={new Date().toISOString()} aria-label={f.seoulTime}>UTC+9</time></div>
           </div>
           <p class="presence-role">{lang === 'ko' ? '백엔드 · 프로덕트 엔지니어 / 서울' : 'Backend & product engineer · Seoul'}</p>
           <p class="entry-intro">{lang === 'ko' ? '판매·재고 시스템, 미술관 오디오 가이드와 연결된 디스플레이. 실제로 쓰이는 제품을 만듭니다.' : 'I build offline retail systems, museum audio guides and connected screens.'}</p>
           <p class="entry-proof">{lang === 'ko' ? 'Orta는 타슈켄트 의류 도매 매장 두 곳에서 매일 쓰이고 있습니다.' : 'Orta now runs daily in two Tashkent wholesale clothing shops.'}</p>
+          <p class="entry-experience">{lang === 'ko' ? '5년 차 · 백엔드와 제품 소프트웨어 개발' : 'Five years · backend & product software engineering'}</p>
           <p class="presence-stack">TypeScript / Node.js · Java / Spring Boot · PostgreSQL</p>
           <nav class="entry-actions" aria-label={lang === 'ko' ? '추천 프로젝트부터 보기' : 'Start exploring the work'}>
             <a class="entry-primary" href={lang === 'ko' ? '/ko/work/orta/' : '/work/orta/'} data-project="orta">{lang === 'ko' ? 'Orta부터 살펴보기' : 'Start with Orta'} <span aria-hidden="true">→</span></a>
@@ -129,8 +130,8 @@ const portraitScene = mobileRoom(scene, lang);
         <div class="timber-toolbar">
           <div class="utility-links">
             <button class="recruiter-trigger js-only" id="recruiter-trigger" aria-haspopup="dialog" aria-controls="recruiter-view"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 2.5h7l3 3V16H4zM10.5 2.5V6H14M6.5 9h5M6.5 12h5" /></svg>{f.recruiter}<span aria-hidden="true">↗</span></button>
-            <button class="command-trigger js-only" id="command-trigger" aria-haspopup="dialog" aria-controls="command-palette" aria-label={f.palette}><span aria-hidden="true">⌕</span><span class="search-word">{f.search}</span><kbd>⌘ K</kbd></button>
-            <a class="timber-language" href={other} lang={lang === 'en' ? 'ko' : 'en'} hreflang={lang === 'en' ? 'ko' : 'en'}>{lang === 'en' ? 'KO' : 'EN'}</a>
+            <button class="command-trigger js-only" id="command-trigger" aria-haspopup="dialog" aria-controls="command-palette" aria-label={`${f.search} — ${f.palette}`}><span aria-hidden="true">⌕</span><span class="search-word">{f.search}</span><kbd data-shortcut>Ctrl K</kbd></button>
+            <a class="timber-language" href={other} lang={lang === 'en' ? 'ko' : 'en'} hreflang={lang === 'en' ? 'ko' : 'en'}>{lang === 'en' ? '한국어' : 'English'}</a>
             <a href={links.resume[lang]}>{f.resume} ↗</a>
             <a class="desktop-link" href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a href={`mailto:${links.email}`}>{f.contact} ↗</a>
@@ -177,6 +178,12 @@ const portraitScene = mobileRoom(scene, lang);
 
     <CommandPalette lang={lang} />
     <RecruiterView lang={lang} previews={projectPreviews} />
+    <section class="static-profile" id="bio" aria-labelledby="profile-title">
+      <p class="eyebrow">{lang==='ko'?'소개 · 이력서':'PROFILE & RÉSUMÉ'}</p><h2 id="profile-title">{f.name}</h2><p>{c.hero.intro}</p>
+      <nav aria-label={lang==='ko'?'프로필 링크':'Profile links'}><a href={links.resume[lang]}>{f.resume} ↗</a><a href="#career">{lang==='ko'?'경력':'Experience'} ↓</a><a href={`mailto:${links.email}`}>{f.contact} ↗</a></nav>
+      <h3 id="career">{lang==='ko'?'경력':'Experience'}</h3><ol>{c.career.rows.map(row=><li><small>{row.when}</small><h4>{row.role} · {row.where}</h4>{row.note&&<p>{row.note}</p>}</li>)}</ol>
+      <p>{c.career.education}</p><h3 id="contact">{lang==='ko'?'연락처':'Contact'}</h3><p>{c.hero.facts[1][1]}</p><nav><a href={`mailto:${links.email}`}>{links.email}</a><a href={links.linkedin}>LinkedIn ↗</a></nav>
+    </section>
 
     <noscript><section id="work" class="catalogue no-script"><h2>{t.allWork}</h2><p>{t.noScript}</p>{catalogue.map(item => <article><h3>{item.name}</h3><p>{item.text}</p>{'href' in item && item.href && <a href={item.href}>{t.open} ↗</a>}</article>)}<h2>{projects.bio.title}</h2><p>{projects.bio.body}</p><p><a href={links.resume[lang]}>{c.contact.resume} ↗</a> · <a href={links.linkedin}>LinkedIn ↗</a> · <a href={`mailto:${links.email}`}>{links.email}</a></p></section></noscript>
     <script>import './studio'; import './features'; import './atmosphere'; import './recruiter';</script>

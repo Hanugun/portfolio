@@ -21,7 +21,7 @@ const en = {
   blueprints: 'Toggle Systems X-Ray', dayAction: 'Switch to daylight', nightAction: 'Switch to evening',
   lamp: 'Desk lamp', lampOn: 'Turn on desk lamp', lampOff: 'Turn off desk lamp',
   rain: 'Rain', rainOn: 'Add window rain', rainOff: 'Clear window rain',
-  atmosphere: 'Window atmosphere', recruiter: 'Quick profile',
+  atmosphere: 'Window atmosphere', recruiter: 'Profile & résumé',
 };
 
 const ko: typeof en = {
@@ -44,7 +44,7 @@ const ko: typeof en = {
   blueprints: '시스템 X-Ray 전환', dayAction: '낮의 조명으로 바꾸기', nightAction: '저녁의 조명으로 바꾸기',
   lamp: '스탠드', lampOn: '책상 스탠드 켜기', lampOff: '책상 스탠드 끄기',
   rain: '비', rainOn: '창밖에 비 내리기', rainOff: '창밖의 비 그치기',
-  atmosphere: '창밖 분위기', recruiter: '프로필 요약',
+  atmosphere: '창밖 분위기', recruiter: '소개 · 이력서',
 };
 export const featuresCopy = (lang: Lang) => lang === 'ko' ? ko : en;
 
