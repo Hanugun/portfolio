@@ -22,9 +22,22 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
   const $=(id:string)=>root.querySelector<HTMLElement>(`#${id}`)!;
   const controls=root.querySelector<HTMLElement>('.lab-controls')!, surface=root.querySelector<HTMLElement>('.product-surface')!;
   const cue=root.querySelector<HTMLElement>('.journey-cue')!, viewer=root.querySelector<HTMLDialogElement>('.source-viewer')!;
-  const context=root.querySelector<HTMLDetailsElement>('.project-context')!;
+  const context=root.querySelector<HTMLDialogElement>('.project-context')!;
+  const briefTrigger=root.querySelector<HTMLButtonElement>('[data-open-brief]')!;
+  briefTrigger.addEventListener('click',()=>{
+    $('brief-project').textContent=$('project-name').textContent;
+    context.showModal();
+    context.querySelector<HTMLElement>('.context-body')!.scrollTop=0;
+  });
+  root.querySelector('[data-close-brief]')!.addEventListener('click',()=>context.close());
+  context.addEventListener('close',()=>briefTrigger.focus({preventScroll:true}));
   context.addEventListener('keydown',event=>{
-    if(event.key==='Escape'&&context.open){event.preventDefault();event.stopPropagation();context.open=false;context.querySelector('summary')!.focus({preventScroll:true});}
+    if(event.key==='Escape')event.stopPropagation();
+  });
+  context.addEventListener('click',event=>{
+    if(event.target!==context)return;
+    const box=context.getBoundingClientRect();
+    if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)context.close();
   });
   const body=viewer.querySelector<HTMLElement>('.source-viewer-body')!, selection=createJourneyState(journeys,workflows);
   let active:InspectionKey='orta', previousFocus:HTMLElement|null=null, showWhole=false, tracking=false;
@@ -161,7 +174,7 @@ export function createProjectDemos(root: HTMLElement, ko: boolean) {
     viewer.querySelector<HTMLElement>('.source-viewer-actions')!.innerHTML=`${whole}${!sourceOverride&&view().next?primaryButton():''}`;body.scrollTop=0;
   }
   function inspect(source:WorkflowStep|null=null){if(active==='bio')return;previousFocus=document.activeElement as HTMLElement;sourceOverride=source;showWhole=false;renderViewer();if(!viewer.open)viewer.showModal();}
-  function pause(){if(viewer.open)viewer.close();study?.close();}
+  function pause(){if(viewer.open)viewer.close();if(context.open)context.close();study?.close();}
   viewer.addEventListener('close',()=>{body.replaceChildren();sourceOverride=null;const target=previousFocus?.isConnected?previousFocus:active==='bio'?$('step-back'):controls.querySelector<HTMLElement>('[data-workflow="inspect"]');target?.focus({preventScroll:true});});
   viewer.addEventListener('keydown',event=>{if(event.key==='Escape')event.stopPropagation();});
   viewer.addEventListener('click',event=>{if(event.target===viewer){const b=viewer.getBoundingClientRect();if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)viewer.close();}});
