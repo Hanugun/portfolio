@@ -1,4 +1,4 @@
-import { copy, links, type Lang } from '../ink/content';
+import { copy, type Lang } from '../ink/content';
 import { productPath } from './products';
 
 export const projectKeys = ['orta', 'art', 'film', 'code', 'mindsight', 'patron', 'bio'] as const;
@@ -170,8 +170,8 @@ export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
       intro: korean ? '백엔드 엔지니어. 만들기를 좋아하는 사람.' : 'Backend engineer. Builder. Endlessly curious.',
       body: c.hero.intro,
       facts: korean ? [['F–4', '별도의 비자 스폰서십 불필요'], ['3개 언어', '러시아어 / 영어 / 한국어']] : [['F–4', 'visa · no sponsorship needed'], ['3', 'languages · RU / EN / KO']],
-      stack: ['TypeScript', 'Java', 'PostgreSQL', 'AWS'], url: links.resume[lang],
-      link: korean ? '이력서 열기 (PDF)' : 'Open my résumé', caption: c.career.education,
+      stack: ['TypeScript', 'Java', 'PostgreSQL', 'AWS'], url: korean ? '/ko/#bio' : '/#bio',
+      link: korean ? '프로필 읽기' : 'Read my profile', caption: c.career.education,
     },
   };
 }
