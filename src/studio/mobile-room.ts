@@ -27,7 +27,7 @@ export function mobileRoom(source: string, lang: Lang) {
     // Korean. Keep the phone's label right-aligned inside the room edge.
     const labelX = key === 'mindsight' ? 500 : x - 7;
     const target = `<rect x="${frame.x}" y="${frame.y}" width="${Math.max(frame.width, 112 / scale)}" height="${Math.max(frame.height, 112 / scale)}" fill="transparent"/>`;
-    return `<g transform="translate(${x} ${y}) scale(${scale}) translate(${-frame.x} ${-frame.y})">${object.replace('class="object"', `class="object" data-camera-frame="${bounds}"`).replace('</title>', `</title>${target}`)}</g>
+    return `<g transform="translate(${x} ${y}) scale(${scale}) translate(${-frame.x} ${-frame.y})">${object.replace(/aria-label="[^"]*"/, `aria-label="${escape(projects[key].name)}"`).replace('class="object"', `class="object" data-camera-frame="${bounds}"`).replace('</title>', `</title>${target}`)}</g>
       <a class="mobile-room-link" data-project="${key}" href="${escape(projects[key].url)}" tabindex="-1" aria-label="${escape(projects[key].name)}"><foreignObject class="mobile-room-caption" x="${labelX}" y="${labelY - 23}" width="${786 - labelX}" height="40"><div xmlns="http://www.w3.org/1999/xhtml"${key === 'mindsight' ? ' class="align-right"' : ''}><span class="mobile-room-label">${escape(projects[key].name)}<span aria-hidden="true">↗</span></span></div></foreignObject></a>`;
   }).join('');
   const scene = `<svg id="mobile-room" data-room-layout="mobile" viewBox="0 0 800 1040" xmlns="http://www.w3.org/2000/svg" aria-labelledby="mobile-room-title mobile-room-description">

@@ -4,6 +4,9 @@
 .room-inspection *{box-sizing:border-box}
 .inspection-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .room-inspection button{font:inherit;color:inherit;cursor:pointer;border:0}
+.room-inspection>.desk-utilities a{display:inline-flex;align-items:center;min-height:44px;padding-inline:3px}
+@media(max-width:760px){.room-inspection>.desk-utilities{position:relative!important;inset:auto!important;width:100%;justify-content:center;gap:10px!important;padding:0 8px!important;flex-wrap:wrap}.room-inspection>.desk-utilities .desk-about{display:inline-flex}}
+@media(hover:none){.room-inspection kbd,.recruiter-sheet kbd{display:none}}
 .room-inspection .inspection-artwork{position:absolute;inset:0;overflow:clip;pointer-events:none;background:var(--wall);isolation:isolate}
 .inspection-artwork>svg{position:absolute;left:0;top:0;width:1600px!important;height:1000px!important;max-width:none!important;overflow:visible;transform-origin:0 0;font-family:var(--sans);will-change:transform}
 .inspection-artwork .object{pointer-events:none!important;filter:none!important;translate:none!important;animation:none!important}

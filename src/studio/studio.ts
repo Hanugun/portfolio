@@ -1,6 +1,5 @@
 // The scene stays static HTML/SVG. Only direct interaction and motion need JS.
 export {};
-import './desk';
 import { deskKey, roomKey, type InspectionKey } from './desk-copy';
 import { openRecruiter } from './recruiter';
 import { cameraFor } from './room-camera';
@@ -21,6 +20,7 @@ const desk = deskPortal.querySelector<HTMLElement>('.desk-experience')!;
 const roomScene = () => world.querySelector<SVGSVGElement>(matchMedia('(max-width:760px)').matches ? '#mobile-room' : '#room')!;
 
 async function openDesk(key: InspectionKey, updateHistory: boolean, returnFocus?: HTMLElement | SVGElement, instant = false) {
+  await import('./desk');
   const token = ++transition;
   const wasOpen = deskPortal.open;
   if (!wasOpen) previousFocus = returnFocus ?? document.activeElement as HTMLElement | SVGElement;
@@ -48,6 +48,17 @@ async function closeDesk(updateHistory = true) {
   if (previousFocus?.isConnected) previousFocus.focus({ preventScroll:true });
 }
 desk.addEventListener('desk:back', () => void closeDesk());
+desk.querySelector<HTMLAnchorElement>('.desk-about')!.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  void closeDesk(false).then(() => {
+    location.hash = 'bio';
+    const profile = document.querySelector<HTMLElement>('#bio')!;
+    profile.tabIndex = -1;
+    profile.focus({ preventScroll:true });
+    profile.scrollIntoView();
+  });
+});
 desk.addEventListener('desk:selection', ((event: CustomEvent<{key: InspectionKey}>) => { if (deskPortal.open) { active = roomKey(event.detail.key); reflectSelection(); } }) as EventListener);
 deskPortal.addEventListener('cancel', event => { if (event.target !== deskPortal) return; event.preventDefault(); void closeDesk(); });
 
@@ -71,7 +82,7 @@ document.addEventListener('click', event => {
   const target = event.target as Element;
   const project = target.closest<HTMLElement | SVGElement>('[data-project]');
   if (target.closest('.desk-experience')) return;
-  if (project && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+  if (project && project.closest('.timber-scene,.mobile-room-scene') && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
     void openProject(project.dataset.project!,true,project);
     return;
@@ -155,7 +166,7 @@ function followHash() {
     await closeDesk(false);
     if (location.hash === '#recruiter') openRecruiter();
   })();
-  else if (['bio','career','contact'].includes(key) || ['orta','art','curizm','patron','mindsight','code','codehelper','film','history-of-esports','work'].includes(key)) void openProject(key, false);
+  else if (['orta','art','curizm','patron','mindsight','code','codehelper','film','history-of-esports','work'].includes(key)) void openProject(key, false);
   else if (deskPortal.open) void closeDesk(false);
 }
 window.addEventListener('hashchange', followHash);

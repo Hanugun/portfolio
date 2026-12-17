@@ -1,14 +1,8 @@
 ---
 import type { Lang } from '../ink/content';
+import { links } from '../ink/content';
 import RoomInspection from './RoomInspection.astro';
-import { deskKeys, deskPath, type DeskKey } from './desk-copy';
-import Orta from '../ink/Orta.astro';
-import CodeHelper from '../ink/CodeHelper.astro';
-import Film from '../ink/Studio.astro';
-import PatternTable from '../ink/PatternTable.astro';
-import VsyaKorea from '../ink/VsyaKorea.astro';
-import KoreanNotes from './KoreanNotes.astro';
-import { productFor, productKeys } from './products';
+import { deskPath, type DeskKey } from './desk-copy';
 import './desk.css';
 import './timber-palette.css';
 import './room-inspection.css';
@@ -16,35 +10,19 @@ import './walkthrough.css';
 import './project-demos.css';
 import './code-study.css';
 import './about-inspection.css';
-import './field-notes.css';
 import './project-brief.css';
-interface Props { lang: Lang; initial?: DeskKey; embedded?: boolean; notes?: string }
-const { lang, initial = 'orta', embedded = false, notes } = Astro.props;
-const ko = lang === 'ko';
+interface Props { lang: Lang; initial?: DeskKey; embedded?: boolean }
+const { lang, initial='orta', embedded=false }=Astro.props;
+const ko=lang==='ko', home=ko?'/ko/':'/';
 ---
-<div class="desk-experience room-inspection" data-lang={lang} data-initial={initial} data-embedded={embedded} data-initial-notes={notes}>
+<div class="desk-experience room-inspection" data-lang={lang} data-initial={initial} data-embedded={embedded}>
   <RoomInspection lang={lang} initial={initial}/>
-  <nav class="desk-utilities" aria-label={ko ? '작업실 탐색' : 'Workbench navigation'}>
-    <a class="desk-language" href={notes?`${ko?'/':'/ko/'}work/${notes}/`:deskPath(initial,ko?'en':'ko')} lang={ko ? 'en' : 'ko'}>{ko ? 'EN' : 'KO'}</a>
-    <a class="desk-about" href={ko ? '/ko/#bio' : '/#bio'} data-desk-project={embedded?'bio':undefined}>{ko ? '소개' : 'About me'}</a>
-    <a href={ko ? '/ko/work/' : '/work/'}>{ko ? '전체 프로젝트' : 'All work'}</a>
+  <nav class="desk-utilities" aria-label={ko?'작업실 탐색':'Workbench navigation'}>
+    <a class="desk-language" href={deskPath(initial,ko?'en':'ko')+'walkthrough/'} lang={ko?'en':'ko'}>{ko?'English':'한국어'}</a>
+    <a class="desk-about" href={home+'#bio'}>{ko?'소개':'Profile'}</a>
+    <a href={links.resume[lang]}>{ko?'이력서':'Résumé'}</a>
+    <a href={'mailto:'+links.email}>{ko?'연락처':'Contact'}</a>
+    <a href={home+'work/'}>{ko?'전체 프로젝트':'All projects'}</a>
   </nav>
-  <dialog class="field-notes" aria-labelledby="notes-heading">
-    <header class="notes-bar"><span id="notes-heading">{ko ? '엔지니어링 현장 노트' : 'Engineering field notes'}</span><button data-close-notes>{ko ? '내려놓기' : 'Put back'} <kbd>ESC</kbd></button></header>
-    <div class="notes-layout">
-      <nav class="notes-index" aria-label={ko?'현장 노트 목차':'Field notes contents'} hidden><details open><summary>{ko?'이 노트의 내용':'IN THIS NOTE'}</summary><ol></ol></details></nav>
-      <div class="notes-content"></div>
-    </div>
-    <footer class="notes-archive"><p>{ko ? '책상 서랍에서 더 찾아보기' : 'More from the desk drawer'}</p><button data-notes-key="pattern-table">Pattern Table ↗</button><button data-notes-key="vsya-korea">Vsya Korea ↗</button></footer>
-  </dialog>
-  <template data-field-notes="orta">{ko?<KoreanNotes kind="orta"/>:<Orta lang={lang} home="/"/>}</template>
-  <template data-field-notes="codehelper">{ko?<KoreanNotes kind="codehelper"/>:<CodeHelper/>}</template>
-  <template data-field-notes="film">{ko?<KoreanNotes kind="film"/>:<Film/>}</template>
-  <template data-field-notes="pattern-table">{ko?<KoreanNotes kind="pattern-table"/>:<PatternTable/>}</template>
-  <template data-field-notes="vsya-korea">{ko?<KoreanNotes kind="vsya-korea"/>:<VsyaKorea/>}</template>
-  {productKeys.map(key => { const p = productFor(key, lang); return <template data-field-notes={key}><article class="product-notes"><p class="notes-eyebrow">{p.eyebrow}</p><h1>{p.name}</h1><h2>{p.headline}</h2><p>{p.intro}</p><h2>{p.roleTitle}</h2><p>{p.role}</p>{p.body.map(text => <p>{text}</p>)}<p>{p.stack}</p><h2>{p.flowTitle}</h2><ol>{p.flow.map(text => <li>{text}</li>)}</ol><p>{p.review}</p><p>{p.screenNote}</p></article></template>; })}
-  <noscript><div class="desk-no-script"><p>{ko ? '인터랙티브 작업실은 JavaScript를 사용합니다. 아래에서 이 프로젝트의 현장 노트를 읽을 수 있습니다.' : 'The interactive studio uses JavaScript. Read this project’s complete field notes below.'}</p><nav><a href={ko?'/ko/work/':'/work/'}>{ko?'전체 프로젝트':'All work'}</a>{deskKeys.map(key => <a href={deskPath(key, lang)}>{key}</a>)}</nav>
-    {notes==='pattern-table'?(ko?<KoreanNotes kind="pattern-table"/>:<PatternTable/>):notes==='vsya-korea'?(ko?<KoreanNotes kind="vsya-korea"/>:<VsyaKorea/>):initial==='orta'?(ko?<KoreanNotes kind="orta"/>:<Orta home="/"/>):initial==='codehelper'?(ko?<KoreanNotes kind="codehelper"/>:<CodeHelper/>):initial==='film'?(ko?<KoreanNotes kind="film"/>:<Film/>):(()=>{const p=productFor(initial as 'curizm'|'patron'|'mindsight',lang);return <article><h2>{p.name}</h2><p>{p.intro}</p>{p.body.map(text=><p>{text}</p>)}<ol>{p.flow.map(text=><li>{text}</li>)}</ol></article>;})()}
-  </div></noscript>
+  <noscript><div class="desk-no-script"><p>{ko?'체험은 JavaScript를 사용합니다. 일반 사례 페이지에서 모든 내용을 읽을 수 있습니다.':'The walkthrough uses JavaScript. All case content is available on the reading page.'}</p><a href={deskPath(initial,lang)+'#notes'}>{ko?'사례와 노트 읽기':'Read the case and notes'} →</a></div></noscript>
 </div>
-<script>import './desk';</script>

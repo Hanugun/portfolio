@@ -1,4 +1,3 @@
-import { openProject } from './studio';
 
 const sheet = document.querySelector<HTMLDialogElement>('#recruiter-view')!;
 let previousFocus: HTMLElement | null = null;
@@ -21,9 +20,7 @@ sheet.addEventListener('click', event => {
   if (link) {
     // Preserve ordinary link behavior for opening a separate tab.
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
     sheet.close();
-    void openProject(link.dataset.recruiterProject!, true, document.querySelector<HTMLElement>('#recruiter-trigger')!);
     return;
   }
   if (event.target !== sheet) return;

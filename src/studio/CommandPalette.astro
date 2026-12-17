@@ -10,7 +10,7 @@ const projects = projectsFor(lang);
 const otherProjects = projectsFor(lang === 'en' ? 'ko' : 'en');
 const commands = [
   { key: 'recruiter', label: f.recruiter, detail: lang === 'ko' ? '경력 · 6개 프로젝트' : 'Background · 6 projects', search: 'recruiter hiring overview quick scan career 채용 경력 요약', href: '' },
-  ...projectKeys.map(key => ({ key: `project:${key}`, label: projects[key].name, detail: projects[key].object, search: `${key} ${projects[key].name} ${otherProjects[key].name} ${projects[key].object} ${otherProjects[key].object}`, href: '' })),
+  ...projectKeys.map(key => ({ key: `project:${key}`, label: projects[key].name, detail: projects[key].object, search: `${key} ${projects[key].name} ${otherProjects[key].name} ${projects[key].object} ${otherProjects[key].object}`, href: key==='bio'?'#bio':projects[key].url })),
   { key: 'day', label: f.dayAction, detail: '☼', search: 'day daylight light 조명 낮', href: '' },
   { key: 'evening', label: f.nightAction, detail: '☾', search: 'night evening light 조명 밤 저녁', href: '' },
   { key: 'xray', label: f.blueprints, detail: 'X', search: 'systems xray blueprint architecture 시스템 설계 구조', href: '' },

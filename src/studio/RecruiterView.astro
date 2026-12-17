@@ -36,7 +36,7 @@ const summaries = ko ? [
     <section class="recruiter-intro">
       <div>
         <p class="recruiter-kicker">{ko ? '백엔드 · 프로덕트 엔지니어 / 서울' : 'BACKEND & PRODUCT ENGINEER · SEOUL'}</p>
-        <h2 id="recruiter-title">{f.name}<span>{ko ? '아이디어를, 동작하는 제품으로.' : 'From idea to working product.'}</span></h2>
+        <h2 id="recruiter-title">{f.name}<span>{ko ? '5년 차 백엔드 · 제품 개발 엔지니어' : 'Five years building backend systems.'}</span></h2>
       </div>
       <div class="recruiter-intro-actions"><p class="recruiter-availability"><i aria-hidden="true"></i>{ko ? '백엔드·프로덕트 엔지니어 포지션을 찾고 있습니다' : 'Open to backend or product engineering roles'}</p><a class="recruiter-resume" href={links.resume[lang]} target="_blank" rel="noopener noreferrer">{ko ? '이력서 열기' : 'Open résumé'}<span>PDF ↗</span></a></div>
     </section>
@@ -56,7 +56,7 @@ const summaries = ko ? [
     <nav class="recruiter-more" aria-label={ko?'전체 프로젝트와 추가 사례':'All projects and additional case studies'}><a href={ko?'/ko/work/':'/work/'}>{ko?'전체 프로젝트':'All work'} ↗</a><a href={ko?'/ko/work/pattern-table/':'/work/pattern-table/'}>Pattern Table ↗</a><a href={ko?'/ko/work/vsya-korea/':'/work/vsya-korea/'}>Vsya Korea ↗</a><a href={`mailto:${links.email}`}>{ko?'이메일':'Email'} ↗</a></nav>
     <section class="recruiter-career" aria-label={ko ? '경력 요약' : 'Career at a glance'}>
       <h3>{ko ? '경력' : 'Experience'}</h3>
-      <p>{c.career.rows.slice(0, 3).map((row, i) => <>{i > 0 && <span aria-hidden="true"> / </span>}<span>{row.where.split(',')[0]}</span></>)}</p>
+      <p>{c.career.rows.slice(0, 3).map((row, i) => <>{i > 0 && <span aria-hidden="true"> / </span>}<span>{row.when} · {row.role} · {row.where.split(',')[0]}</span></>)}</p>
       <a href={lang === 'ko' ? '/ko/#career' : '/#career'} data-recruiter-project="career">{ko ? '전체 경력 보기' : 'Full background'} ↗</a>
     </section>
     <footer class="recruiter-actions">

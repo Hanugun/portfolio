@@ -2,7 +2,11 @@
 
 A bilingual portfolio for backend engineer Leonid Tsoy. Built with Astro and TypeScript, with English at `/` and Korean at `/ko/`.
 
-The shared close-up lives at `/work/` and `/ko/work/`, with direct URLs for all six objects in both languages. The camera zooms into each object's actual place in the room. Workflows use the original product captures, not re-created application UI or generated artwork. Marked areas open a readable source-image viewer. Full engineering write-ups remain in the field-notes sheet; the older English originals are explicitly labeled on Korean pages. Pattern Table and Vsya Korea retain their original URLs.
+The recruiter path starts at `/work/` and `/ko/work/`. Each case is a readable page with problem, contribution, evidence, stack and engineering notes; `#notes` is shareable and survives a locale switch. Pattern Table and Vsya Korea have independent archive pages. Native `#bio`, `#career` and `#contact` sections work without JavaScript.
+
+The room remains an optional tour. Each primary case links to a `/walkthrough/` page where the camera zooms into the object's actual place in the room. Workflows use original product captures, not re-created application UI or generated artwork. Marked areas open a readable source-image viewer. The walkthrough links back to its canonical reading page rather than rewriting that page's URL or metadata.
+
+`robots.txt` and the generated `sitemap.xml` advertise canonical EN/KO reading pages, not the optional walkthroughs. Cloudflare Pages uses the top-level `404.html` for unknown paths instead of its SPA fallback; `/en/` and `/ru/` are deliberately unsupported and should return 404. Verify status and MIME headers on the Pages preview before merging. Wanted Sans's original Unicode subsets are self-hosted under `public/fonts/` with the upstream OFL license; browsers request only the subsets the page uses.
 
 ## Original-screen workflows
 

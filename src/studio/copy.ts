@@ -1,4 +1,4 @@
-import { copy, links, type Lang } from '../ink/content';
+import { copy, type Lang } from '../ink/content';
 import { productPath } from './products';
 
 export const projectKeys = ['orta', 'art', 'film', 'code', 'mindsight', 'patron', 'bio'] as const;
@@ -20,7 +20,7 @@ export interface Project {
 }
 
 const en = {
-  title: 'Leonid Tsoy — Timber & Vinyl Studio',
+  title: 'Leonid Tsoy — Backend & Product Engineer · Seoul',
   description: copy.en.description,
   skip: 'Skip to projects',
   studio: 'studio',
@@ -77,7 +77,7 @@ const en = {
 
 type StudioCopy = { [K in keyof typeof en]: (typeof en)[K] };
 const ko: StudioCopy = {
-  title: 'Leonid Tsoy — 나무와 레코드 작업실', description: copy.ko.description,
+  title: '레오니드 최 — 백엔드 · 프로덕트 엔지니어 · 서울', description: copy.ko.description,
   skip: '프로젝트로 건너뛰기', studio: '작업실', header: '백엔드 엔지니어 · 호기심을 동력으로',
   hello: '연락하기', allWork: '모든 작업', welcome: '저의 작은 작업실에 오신 것을 환영합니다',
   heading: ['생각을', '만들어 가는', '작업실.'], lead: '쓸모 있는 시스템, 세심한 디테일.',
@@ -170,8 +170,8 @@ export function projectsFor(lang: Lang): Record<ProjectKey, Project> {
       intro: korean ? '백엔드 엔지니어. 만들기를 좋아하는 사람.' : 'Backend engineer. Builder. Endlessly curious.',
       body: c.hero.intro,
       facts: korean ? [['F–4', '별도의 비자 스폰서십 불필요'], ['3개 언어', '러시아어 / 영어 / 한국어']] : [['F–4', 'visa · no sponsorship needed'], ['3', 'languages · RU / EN / KO']],
-      stack: ['TypeScript', 'Java', 'PostgreSQL', 'AWS'], url: links.resume[lang],
-      link: korean ? '이력서 열기 (PDF)' : 'Open my résumé', caption: c.career.education,
+      stack: ['TypeScript', 'Java', 'PostgreSQL', 'AWS'], url: korean ? '/ko/#bio' : '/#bio',
+      link: korean ? '프로필 읽기' : 'Read my profile', caption: c.career.education,
     },
   };
 }
