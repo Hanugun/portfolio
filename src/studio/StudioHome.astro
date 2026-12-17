@@ -131,6 +131,7 @@ const portraitScene = mobileRoom(scene, lang);
           <div class="utility-links">
             <button class="recruiter-trigger js-only" id="recruiter-trigger" aria-haspopup="dialog" aria-controls="recruiter-view"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 2.5h7l3 3V16H4zM10.5 2.5V6H14M6.5 9h5M6.5 12h5" /></svg>{f.recruiter}<span aria-hidden="true">↗</span></button>
             <button class="command-trigger js-only" id="command-trigger" aria-haspopup="dialog" aria-controls="command-palette" aria-label={`${f.search} — ${f.palette}`}><span aria-hidden="true">⌕</span><span class="search-word">{f.search}</span><kbd data-shortcut>Ctrl K</kbd></button>
+            <a href={lang === 'ko' ? '/ko/systems/' : '/systems/'}>{lang === 'ko' ? '시스템 랩' : 'Systems Lab'} ↗</a>
             <a class="timber-language" href={other} lang={lang === 'en' ? 'ko' : 'en'} hreflang={lang === 'en' ? 'ko' : 'en'}>{lang === 'en' ? '한국어' : 'English'}</a>
             <a href={links.resume[lang]}>{f.resume} ↗</a>
             <a class="desktop-link" href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -151,7 +152,7 @@ const portraitScene = mobileRoom(scene, lang);
           </details>
         </div>
       </header>
-      <a class="xray-mobile-prompt" href="#mobile-systems-title" aria-controls="mobile-systems">{lang === 'ko' ? '시스템 설계 노트 보기 ↓' : 'Explore the architecture notes ↓'}</a>
+      <a class="xray-mobile-prompt" href={lang === 'ko' ? '/ko/systems/' : '/systems/'}>{lang === 'ko' ? '시스템 랩에서 직접 실험하기 ↗' : 'Try the interactive Systems Lab ↗'}</a>
       <div class="timber-scene" set:html={scene} />
       <p class="mobile-room-invitation"><span>{lang === 'ko' ? '물건을 눌러 둘러보세요.' : 'Tap an object. Find its story.'}</span><a href="#project-index">{lang === 'ko' ? '목록으로 보기 ↓' : 'See the list ↓'}</a></p>
       <div class="mobile-room-scene" set:html={portraitScene} />

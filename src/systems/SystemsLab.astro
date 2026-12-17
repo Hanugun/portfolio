@@ -1,0 +1,118 @@
+---
+import { experimentIds, labCopy } from './copy';
+import './systems.css';
+interface Props { lang: 'en' | 'ko' }
+const { lang } = Astro.props;
+const t = labCopy(lang);
+const { s } = t;
+const home = lang === 'ko' ? '/ko/' : '/';
+const path = (language: string) => `${language === 'ko' ? '/ko' : ''}/systems/`;
+const other = lang === 'ko' ? 'en' : 'ko';
+const casePath = (id: string) => `${lang === 'ko' && (id === 'curizm' || id === 'patron') ? '/ko' : ''}/work/${id}/`;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ede8d8" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(path(lang), Astro.site)} />
+    <link rel="canonical" href={new URL(path(lang), Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(path('en'), Astro.site)} />
+    <link rel="alternate" hreflang="ko" href={new URL(path('ko'), Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(path('en'), Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{s('Skip to the experiments', '실험으로 건너뛰기')}</a>
+    <header class="lab-header">
+      <a class="lab-brand" href={home}><span class="brand-mark" aria-hidden="true">lt<span> /</span></span> Leonid Tsoy</a>
+      <nav aria-label={s('Navigation', '탐색')}><a class="back-link" href={home} aria-label={t.back}>← <span>{t.back}</span></a><a class="language-link" href={path(other)} lang={other} hreflang={other} data-language>{lang === 'ko' ? 'EN' : '한국어'}</a></nav>
+    </header>
+    <main id="main" tabindex="-1" data-lab data-lang={lang}>
+      <section class="lab-hero" aria-labelledby="lab-title">
+        <div><p class="eyebrow">{t.eyebrow}</p><h1 id="lab-title">{t.titleA}<br /><em>{t.titleB}</em></h1><p class="hero-intro">{t.intro}</p></div>
+        <div class="lab-seal" aria-hidden="true"><div class="seal-record"><span>lt /</span></div><p>SYSTEMS LAB<span>01 — 04 / INTERACTIVE</span></p></div>
+      </section>
+      <div class="lab-disclosure"><span class="status-dot" aria-hidden="true"></span><p><strong>{t.local}</strong><span>{t.modelNote}</span></p></div>
+      <nav class="experiment-nav" aria-label={t.index}>
+        {experimentIds.map((id, i) => <a href={`#${id}`} data-experiment-link={id} aria-current={i === 0 ? 'location' : undefined}><span class="experiment-number">{t.modules[id].number}</span><span><strong>{t.modules[id].name}</strong><small>{t.modules[id].kind}</small></span><span class="experiment-icon" aria-hidden="true">{t.modules[id].icon}</span></a>)}
+      </nav>
+      <noscript><p class="noscript-note">{t.noScript}</p></noscript>
+      {experimentIds.map((id, index) => {
+        const m = t.modules[id];
+        return <section id={id} class:list={['experiment', index === 0 && 'is-active']} data-experiment={id} aria-labelledby={`${id}-heading`}>
+          <header class="experiment-heading"><div><p class="eyebrow">{m.number} / {m.name.toUpperCase()}</p><h2 id={`${id}-heading`}>{m.heading}</h2><p>{m.intro}</p></div><div class="stack-tags">{m.tags.map(tag => <span>{tag}</span>)}</div></header>
+          <div class="workbench">
+            <div class="bench-bar"><span><i aria-hidden="true"></i>{s('SIGNAL BOARD', '시그널 보드')} / {m.number}</span><button class="reset-button" data-reset disabled>↺ {t.reset}</button></div>
+            <div class="topology" role="group" aria-label={`${m.name} — ${t.diagram}`}>
+              {m.nodes.map((node, n) => <button class:list={['graph-node', n === 0 && 'is-selected']} data-node={n} aria-pressed={n === 0 ? 'true' : 'false'} disabled><span class="node-top"><span class="node-symbol" aria-hidden="true">{node.symbol}</span><span class="node-index">0{n + 1}</span></span><span class="node-name">{node.name}</span><span class="node-tool">{node.tool}</span><span class="node-state" data-node-state={n}>{n === 0 ? t.ready : t.waiting}</span><span class="port port-in" aria-hidden="true"></span><span class="port port-out" aria-hidden="true"></span></button>)}
+            </div>
+            <div class="graph-key"><span><i aria-hidden="true"></i>{t.inspectHint}</span><span>{s('MODEL / NOT A LIVE CONNECTION', '모델 / 실제 서비스 연결 아님')}</span></div>
+          </div>
+          <div class="experiment-body">
+            <div class="interaction-area">
+              <p class="eyebrow controls-label">{t.controls}</p>
+              {id === 'orta' && <>
+                <fieldset class="control-group" disabled aria-label={s('Offline sales controls', '오프라인 판매 조작')}>
+                  <div class="action-row"><button class="button button-network" data-action="network"><span class="status-dot" aria-hidden="true"></span><span data-network-label>{s('Cut the internet', '인터넷 끊기')}</span></button><button class="button button-primary" data-action="sale">＋ {s('Record a sale', '판매 기록')}</button></div>
+                  <div class="action-row secondary-actions"><button class="button" data-action="sync" disabled>{s('Retry queue', '대기열 재시도')} ↗</button><button class="button" data-action="replay" disabled>{s('Replay last request', '마지막 요청 재전송')} ↺</button></div>
+                  <label class="check-control"><input type="checkbox" data-drop-reply /><span>{s('Lose the next server reply', '다음 서버 응답 유실시키기')}<small>{s('Applied on the server, but not acknowledged on the phone.', '서버에는 반영되지만 휴대폰은 응답을 받지 못합니다.')}</small></span></label>
+                </fieldset>
+                <p class="feedback" data-feedback role="status">{s('Try this: disconnect → record two sales → reconnect → replay.', '연결 끊기 → 판매 두 건 기록 → 다시 연결 → 재전송 순서로 해보세요.')}</p>
+                <div class="receipt-grid"><section><h3>{s('Pending commands', '대기 중인 명령')}<span data-queue-count>0</span></h3><ul class="receipt-list" data-queue><li class="empty">{t.empty}</li></ul></section><section><h3>{s('Server ledger', '서버 장부')}<span data-ledger-count>0</span></h3><ul class="receipt-list" data-ledger><li class="empty">{t.empty}</li></ul></section></div>
+              </>}
+              {id === 'curizm' && <>
+                <fieldset class="control-group" disabled aria-label={s('Audio pipeline controls', '오디오 파이프라인 조작')}><div class="action-row"><button class="button button-primary" data-action="advance">{s('Create description', '설명 만들기')} →</button><span class="step-counter" data-pipeline-progress>0 / 4</span></div></fieldset>
+                <p class="feedback" data-feedback role="status">{s('Start with a sample artwork. Each click advances one stage.', '예시 작품에서 시작합니다. 클릭할 때마다 한 단계씩 진행합니다.')}</p>
+                <div class="pipeline-artifacts">
+                  <div class="artwork-fixture"><div class="abstract-art art-0" role="img" aria-label={s('Original abstract green demo artwork', '초록색 추상 데모 작품')}></div><div><small>{s('DEMO INPUT', '데모 입력')}</small><h3>{s('Study in green', '초록의 습작')}</h3><p>{s('Fictional artwork · Systems Lab', '가상의 작품 · 시스템 랩')}</p></div></div>
+                  <section class="artifact-stage" data-artifact="description" hidden><label for="description-edit">01 / {s('Korean description', '한국어 작품 설명')} <span>OpenAI</span></label><textarea id="description-edit" rows="3" maxlength="500" data-description></textarea><button class="text-button" data-action="edit">{s('Save edit & reset later stages', '수정 저장 · 이후 단계 초기화')} ↺</button></section>
+                  <section class="artifact-stage" data-artifact="narration" hidden><h3>02 / {s('Narration artifact', '내레이션 결과물')} <span>CLOVA</span></h3><div class="waveform" aria-hidden="true">{Array.from({length: 42}, (_, i) => <i style={`--bar:${12 + ((i * 17 + 11) % 35)}px`}></i>)}</div><p>{s('Modeled audio only — no generation or playback.', '음성 결과물의 모형입니다. 생성·재생하지 않습니다.')}</p></section>
+                  <section class="artifact-stage" data-artifact="subtitles" hidden><h3>03 / {s('Subtitle preview', '자막 미리보기')} <span>VTT</span></h3><pre data-vtt></pre><p>{s('Illustrative timing, not measured audio.', '실제 음성이 아닌 설명용 타임코드입니다.')}</p></section>
+                </div>
+              </>}
+              {id === 'patron' && <>
+                <fieldset class="control-group" disabled aria-label={s('Display controls', '디스플레이 조작')}>
+                  <form class="pair-form" data-pair-form><label for="pair-code">{s('Code on the demo TV', '데모 TV의 코드')}</label><div><input id="pair-code" name="code" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="0000" autocomplete="off" required aria-describedby="patron-feedback" /><button class="button button-primary" type="submit" data-pair-button>{s('Pair phone', '휴대폰 연결')} ↗</button></div></form>
+                  <div class="action-row secondary-actions"><button class="button button-network" data-action="socket"><span class="status-dot" aria-hidden="true"></span><span data-socket-label>{s('Cut control connection', '제어 연결 끊기')}</span></button><span class="step-counter" data-command-count>{s('0 commands', '명령 0개')}</span></div>
+                </fieldset>
+                <p class="feedback" id="patron-feedback" data-feedback role="status">{s('Enter 1846 to pair these two demo screens.', '1846을 입력해 두 데모 화면을 연결하세요.')}</p>
+                <div class="patron-devices">
+                  <div class="phone-shell"><div class="phone-speaker" aria-hidden="true"></div><p class="device-label">PATRON / {s('REMOTE', '리모컨')}</p><div class="abstract-art art-0 phone-art" role="img" aria-label={s('Selected demo artwork', '선택한 데모 작품')}></div><strong data-phone-art>{s('Study in green', '초록의 습작')}</strong><div class="remote-buttons"><button data-action="previous" aria-label={s('Previous artwork', '이전 작품')} disabled>←</button><button data-action="play" aria-label={s('Play artwork', '작품 재생')} aria-pressed="false" disabled>▷</button><button data-action="next" aria-label={s('Next artwork', '다음 작품')} disabled>→</button></div><small data-remote-state>{s('Pair to use remote', '연결 후 조작 가능')}</small></div>
+                  <div class="tv-wrap"><div class="tv-shell"><div class="abstract-art art-0 tv-art" role="img" aria-label={s('Demo TV artwork', '데모 TV 작품')}></div><div class="tv-pair-code" data-tv-code><small>{s('CONNECT YOUR PHONE', '휴대폰 연결')}</small><strong>1846</strong></div><div class="tv-caption"><span data-tv-art>{s('Study in green', '초록의 습작')}</span><span data-playback>{s('Paused', '일시정지')}</span></div></div><div class="tv-stand" aria-hidden="true"></div><p>{s('Control via WebSocket · media via CDN', 'WebSocket 제어 · CDN 미디어 전송')}</p></div>
+                </div>
+              </>}
+              {id === 'codehelper' && <>
+                <form data-verify-form><fieldset class="control-group" disabled aria-label={s('Verifier controls', '검증기 조작')}>
+                  <p class="problem-statement">{s('Two distinct positions. Do their values sum to the target?', '서로 다른 두 위치의 값을 더해 목표값을 만들 수 있나요?')}</p>
+                  <div class="verifier-inputs"><label for="array-input">{s('Array (up to 12 integers)', '배열 (정수 최대 12개)')}<input id="array-input" type="text" value="3" data-values aria-describedby="verifier-help" /></label><label for="target-input">{s('Target', '목표값')}<input id="target-input" type="number" value="6" min="-9999" max="9999" step="1" required data-target /></label></div>
+                  <p class="input-help" id="verifier-help">{s('Comma-separated integers from −9999 to 9999. An empty array is valid.', '−9999~9999 정수를 쉼표로 구분하세요. 빈 배열도 가능합니다.')}</p>
+                  <label class="check-control bug-control"><input type="checkbox" data-bug /><span>{s('Introduce a self-pairing bug', '자기 자신과 짝짓는 버그 넣기')}<small>{s('Let the reference reuse one array position.', '기준 풀이가 같은 배열 위치를 두 번 사용하게 합니다.')}</small></span></label>
+                  <button class="button button-primary" type="submit">▷ {s('Run both solutions', '두 풀이 실행하기')}</button>
+                </fieldset></form>
+                <p class="feedback" data-feedback role="status">{s('Six fixed cases + your input. Results come from running both algorithms.', '고정 케이스 6개와 입력한 케이스를 두 알고리즘으로 직접 실행합니다.')}</p>
+                <div class="verification-output" data-verification hidden><div class="verdict" data-verdict></div><div class="table-scroll" tabindex="0" role="region" aria-label={s('Verification results', '검증 결과')}><table><caption class="sr-only">{s('Reference versus brute-force results', '기준 풀이와 완전 탐색 결과 비교')}</caption><thead><tr><th>{s('Input → target', '입력 → 목표')}</th><th>{s('Reference', '기준')}</th><th>{s('Brute', '완전 탐색')}</th><th>{s('Match', '일치')}</th></tr></thead><tbody data-results></tbody></table></div></div>
+                <details class="algorithm-details"><summary>{s('Read the two algorithms', '두 알고리즘 살펴보기')}</summary><p>{s('Reference (correct version)', '기준 풀이 (정상 버전)')}</p><pre><code>{`const seen = new Set();\nfor (const value of values) {\n  if (seen.has(target - value)) return true;\n  seen.add(value);\n}\nreturn false;`}</code></pre><p>{s('Independent brute-force check', '독립적인 완전 탐색 검사')}</p><pre><code>{`for (let i = 0; i < values.length; i++)\n  for (let j = i + 1; j < values.length; j++)\n    if (values[i] + values[j] === target) return true;\nreturn false;`}</code></pre></details>
+              </>}
+            </div>
+            <aside class="observation-area" aria-label={s('Inspect the system', '시스템 살펴보기')}>
+              <section class="node-inspector"><p class="eyebrow">{t.inspect} <span aria-hidden="true">↗</span></p><h3 data-inspector-title>{m.nodes[0].name}</h3><p data-inspector-detail>{m.nodes[0].detail}</p></section>
+              <section class="event-journal"><h3>{t.events}<span data-event-count>00</span></h3><p>{t.journalNote}</p><ol data-events aria-label={t.events}><li class="empty">{t.emptyEvents}</li></ol></section>
+            </aside>
+          </div>
+          <footer class="design-note"><div class="design-symbol" aria-hidden="true">{m.icon}</div><div><p class="eyebrow">{s('THE DESIGN DECISION', '설계 결정')}</p><h3>{m.lesson}</h3><p>{m.fact}</p></div><a href={casePath(id)}>{id === 'orta' || id === 'codehelper' ? t.sourceEnglish : t.sourceLocal}</a></footer>
+        </section>;
+      })}
+    </main>
+    <footer class="lab-footer"><a href={home}>lt / {t.lab}</a><p>{t.footer}</p><a href={`${home}#bio`}>{t.footerLink}</a></footer>
+    <script>import './systems';</script>
+  </body>
+</html>
