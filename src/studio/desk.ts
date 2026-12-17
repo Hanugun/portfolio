@@ -45,7 +45,7 @@ document.querySelectorAll<HTMLElement>('.desk-experience').forEach(root=>{
     if(embedded)root.dispatchEvent(new CustomEvent('desk:back',{bubbles:true}));
     else location.assign(deskPath(active as DeskKey,lang));
   });
-  if(!embedded) root.addEventListener('keydown',event=>{
+  if(!embedded) document.addEventListener('keydown',event=>{
     if(event.key==='Escape'&&!root.querySelector('dialog[open]'))location.assign(deskPath(active as DeskKey,lang));
   });
   if(!embedded) $('back-text').textContent=say('Back to case study','사례 페이지로 돌아가기');
