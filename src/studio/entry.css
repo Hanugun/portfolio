@@ -40,6 +40,8 @@ html:not(.js) .room-settings{display:none}
 @media(min-width:1251px){.timber-toolbar{flex-direction:row;align-items:flex-start}}
 @media(min-width:1101px) and (max-width:1250px){.room-settings{align-self:flex-start;transform:translateX(-40px)}}
 @media(max-width:1100px){.recruiter-entry{width:360px;flex-shrink:0}.timber-header{align-items:flex-start}}
+/* Keep every utility link reachable beside the fixed-width tablet intro. */
+@media(min-width:761px) and (max-width:1100px){.timber-toolbar{min-width:0}.utility-links{max-width:100%;flex-wrap:wrap;justify-content:flex-end}}
 @media(max-width:760px){
   .timber-header{gap:12px}
   .recruiter-entry{width:100%;padding:20px}
