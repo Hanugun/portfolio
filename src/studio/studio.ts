@@ -48,6 +48,17 @@ async function closeDesk(updateHistory = true) {
   if (previousFocus?.isConnected) previousFocus.focus({ preventScroll:true });
 }
 desk.addEventListener('desk:back', () => void closeDesk());
+desk.querySelector<HTMLAnchorElement>('.desk-about')!.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  void closeDesk(false).then(() => {
+    location.hash = 'bio';
+    const profile = document.querySelector<HTMLElement>('#bio')!;
+    profile.tabIndex = -1;
+    profile.focus({ preventScroll:true });
+    profile.scrollIntoView();
+  });
+});
 desk.addEventListener('desk:selection', ((event: CustomEvent<{key: InspectionKey}>) => { if (deskPortal.open) { active = roomKey(event.detail.key); reflectSelection(); } }) as EventListener);
 deskPortal.addEventListener('cancel', event => { if (event.target !== deskPortal) return; event.preventDefault(); void closeDesk(); });
 
