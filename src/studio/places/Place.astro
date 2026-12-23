@@ -5,15 +5,15 @@ import type { WorkKey } from '../work-data';
 import { allWork, workPath } from '../work-data';
 import Scene from './Scene.astro';
 import FilmList from './FilmList.astro';
-interface Props { id: WorkKey; lang: Lang; org: string; stacked?: boolean }
-const { id, lang, org, stacked = false } = Astro.props;
+interface Props { id: WorkKey; lang: Lang; org: string }
+const { id, lang, org } = Astro.props;
 const ko = lang === 'ko', i = ko ? 1 : 0;
 const item = allWork.find(work => work.key === id)!;
 const href = workPath(item.slug, lang);
 ---
-<article class:list={['place', 'opens', stacked && 'stacked']} data-place={id} id={`place-${item.slug}`}>
+<article class="place opens" data-place={id} id={`place-${item.slug}`}>
   <Scene id={id} lang={lang} />
-  <div class:list={['place-text', !stacked && 'site-width']}>
+  <div class="place-text site-width">
     <p class="place-org">{org}</p>
     <h3 class:list={['place-name', item.name.length > 9 && 'long']}><a href={href}>{item.name}</a></h3>
     <p class="place-what">{item.what[i]}</p>

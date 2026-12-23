@@ -1,0 +1,111 @@
+/* The home page moves screen by screen. Each project fills the window, and a
+   scroll always comes to rest with one of them in place. A part that is taller
+   than the window (the résumé, or any part with enlarged text) scrolls freely. */
+.site-page.home-page{--header:64px}
+@media(max-width:760px){.site-page.home-page{--header:60px}}
+html:has(.home-page){scroll-padding:0}
+/* Fingers get the browser's own snapping; panels.ts moves the page for a wheel or keys. */
+@media(hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
+  html:has(.home-page){scroll-snap-type:y mandatory}
+  /* the shop under the words is a stop of its own, where it isn't beside them */
+  @media(max-width:1160px){.site-page.home-page .sync-opening{scroll-snap-align:start;scroll-margin-top:clamp(-30px,100svh - 592px,10px)}}
+  @media(min-width:621px) and (max-width:1160px) and (min-height:640px){.site-page.home-page .sync-opening{scroll-snap-align:end;scroll-margin:0}}
+}
+.site-page.home-page :is(.opening,.place,.orta-real,.about-room,#career){scroll-snap-align:start;scroll-snap-stop:always}
+.site-page.home-page .opening{scroll-margin-top:var(--header)}
+.site-page.home-page #career{scroll-margin-top:0}
+.site-page.home-page :is(.room-camera-frame,.site-footer){scroll-snap-align:end;scroll-snap-stop:always}
+
+.site-page.home-page :is(.place,.orta-real,.about-room){min-height:100svh}
+.site-page.home-page .orta-real{display:grid;align-items:center}
+/* Under a phone's folding address bar the floor of the drawing is what gets covered. */
+@media(hover:none) and (pointer:coarse){
+  .site-page.home-page .place{min-height:100lvh}
+  .site-page.home-page .orta-real{min-height:100lvh;padding-bottom:calc(100lvh - 100svh)}
+}
+
+.site-page.home-page .place-name:not(.long){max-width:none;white-space:nowrap}
+
+/* Wide windows, a phone held sideways included: words beside the drawing. */
+@media(min-aspect-ratio:1/1){
+  .site-page.home-page .place{display:grid;align-items:center}
+  .site-page.home-page .place-text{padding:clamp(16px,5svh,64px) var(--gutter)}
+  .site-page.home-page .place-text>*{max-width:min(38%,560px)}
+  .site-page.home-page .place-name.long{max-width:38%}
+  .site-page.home-page .place-scene{position:absolute;inset:0;height:auto;margin:0}
+  /* the subject stands right of the words, and a low window doesn't cut off its top */
+  .site-page.home-page .place-canvas{--w:min(max(100cqw,177.78cqh),188cqh);left:clamp(var(--slack),calc(71cqw - var(--focus)*var(--w)),max(0px,var(--slack)))}
+  .site-page.home-page .place-name{font-size:clamp(2.5rem,min(8vw,16svh),12rem)}
+  .site-page.home-page .place-name.long{font-size:clamp(2.125rem,min(5.6vw,12svh),9rem)}
+  .site-page.home-page .place-org{margin-bottom:clamp(4px,1.6svh,14px)}
+  .site-page.home-page :is(.place-what,.place-result){font-size:clamp(1rem,min(1.55vw,2.9svh),1.875rem)}
+  .site-page.home-page .place-what{margin-top:clamp(8px,2.9svh,26px)}
+  .site-page.home-page .place-result{margin-top:clamp(4px,1.8svh,16px)}
+  .site-page.home-page :is(.place,.orta-real) .button-row{margin-top:clamp(10px,3.3svh,32px)}
+  .site-page.home-page .film-list{margin-top:clamp(8px,2.8svh,26px)}
+  .site-page.home-page .orta-real .site-width{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);padding-block:clamp(16px,5svh,72px)}
+  /* the three screens are as tall as the window allows */
+  .site-page.home-page .orta-shelf{width:100%;max-width:calc((90svh - 130px)*1.583 + 160px);justify-self:end}
+}
+/* Upright windows: words first, and the drawing takes the rest of the screen. */
+@media not all and (min-aspect-ratio:1/1){
+  .site-page.home-page .place{display:flex;flex-direction:column;align-items:stretch}
+  .site-page.home-page .place-text{padding:clamp(24px,5svh,72px) var(--gutter) clamp(14px,2.4svh,28px)}
+  .site-page.home-page .place-text>*{max-width:34rem}
+  .site-page.home-page .place-name{font-size:clamp(3rem,min(16vw,10svh),7.5rem)}
+  .site-page.home-page .place-name.long{font-size:clamp(2.5rem,min(13vw,8.4svh),6.5rem)}
+  .site-page.home-page .place-org{margin-bottom:clamp(6px,1.2svh,14px)}
+  .site-page.home-page .place-what{margin-top:clamp(10px,2.2svh,28px)}
+  .site-page.home-page .place-result{margin-top:clamp(6px,1svh,16px)}
+  .site-page.home-page :is(.place,.orta-real) .button-row{margin-top:clamp(14px,2.2svh,30px)}
+  .site-page.home-page .film-list{margin-top:clamp(12px,2svh,26px)}
+  .site-page.home-page .place-scene{position:relative;inset:auto;order:2;flex:1 0 max(200px,34svh);height:auto;margin-top:auto}
+  .site-page.home-page .orta-real .site-width{grid-template-columns:1fr;gap:clamp(20px,4svh,56px);padding-block:clamp(24px,5svh,72px)}
+  .site-page.home-page .orta-shelf{width:100%;max-width:calc((62svh - 90px)*1.583 + 60px);justify-self:center}
+}
+
+/* On a phone the five films share one row. */
+@media(max-width:480px){.site-page.home-page .film-list{gap:5px}.site-page.home-page .film-list button{padding-inline:9px;font-size:.9375rem}}
+
+/* The portrait stands on the beam the room begins with. */
+.site-page.home-page .about-room{display:grid;grid-template-rows:auto 1fr}
+.site-page.home-page .about-room .section-title{font-size:clamp(2.75rem,min(7.5vw,13svh),8rem);font-weight:800;line-height:.95;letter-spacing:-.045em}
+@media(min-width:761px) and (min-height:481px){
+  .site-page.home-page .about-room>.site-width{grid-template-columns:minmax(0,min(36%,58svh)) minmax(0,1fr);align-items:end}
+  .site-page.home-page .about-text{margin-top:clamp(16px,3.4svh,36px);font-size:clamp(1.0625rem,min(1.6vw,2.6svh),1.625rem)}
+  .site-page.home-page .fact-list{margin-top:clamp(16px,3.4svh,40px)}
+  .site-page.home-page .about-room .fact-list>div{padding-block:clamp(8px,1.6svh,18px)}
+}
+@media(max-width:760px){
+  .site-page.home-page .about-room>.site-width{align-content:end}
+  .site-page.home-page .room-camera-frame{display:grid;min-height:100svh}
+  .site-page.home-page .world.timber-world{display:flex;flex-direction:column}
+  .site-page.home-page .room-bar{flex:1;align-content:center}
+}
+/* Where the shop doesn't fit beside the words, each gets a screen of its own. */
+@media(max-width:1160px) and (min-aspect-ratio:1/1){
+  .site-page.home-page .opening-text{display:grid;align-content:center;min-height:calc(100svh - var(--header));padding-block:16px}
+  .site-page.home-page .opening h1{max-width:20ch}
+}
+@media(max-width:360px){.site-page.home-page .opening h1{font-size:2rem}.site-page.home-page .opening-text{padding-top:18px}.site.opening .opening-text>p{font-size:1.0625rem;line-height:1.5}}
+@media(min-width:1101px){.site-page.home-page .world.timber-world{height:100svh;min-height:min(560px,100svh)}}
+@media(min-width:761px) and (max-width:1100px){
+  .site-page.home-page .world.timber-world{display:flex;flex-direction:column;min-height:100svh}
+  .site-page.home-page .room-view{display:flex;flex:1}
+  .site-page.home-page .timber-scene{aspect-ratio:auto;flex:1;min-height:280px}
+}
+/* a phone on its side */
+@media(max-height:480px) and (min-aspect-ratio:1/1){
+  .site-page.home-page .place-text>*{max-width:46%}
+  .site-page.home-page .place-name{font-size:clamp(1.75rem,min(6.6vw,13svh),4rem)}
+  .site-page.home-page .place-name.long{font-size:clamp(1.625rem,min(5vw,10.5svh),3.5rem)}
+  .site-page.home-page .opening h1{max-width:24ch;font-size:clamp(1.75rem,min(5vw,11svh),3rem)}
+  .site-page.home-page .about-room>.site-width{grid-template-columns:minmax(0,200px) minmax(0,1fr)}
+  .site-page.home-page .place-org,.site-page.home-page :is(.place-what,.place-result){font-size:.9375rem;line-height:1.35}
+  .site-page.home-page .film-list{flex-wrap:nowrap;gap:5px}
+  .site-page.home-page .film-list button{padding:6px 9px;font-size:.875rem}
+}
+
+/* Experience and contact */
+.site-page.home-page #career{padding-block:clamp(48px,8svh,104px)}
+.site-page.home-page .site-footer .site-width{align-content:end}
