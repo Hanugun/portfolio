@@ -3,8 +3,6 @@
 .timber-world .object:is(:hover,.highlighted,:focus-visible) { translate:0 -3px;filter:drop-shadow(0 6px 4px #233c3a30) brightness(1.035); }
 .timber-world .wall-tv:is(:hover,.highlighted,:focus-visible),.timber-world .object[data-project="art"]:is(:hover,.highlighted,:focus-visible) { translate:none;filter:drop-shadow(0 0 5px #f2da9d70) brightness(1.04); }
 .timber-world .object:active { translate:0 0; }
-.timber-index a { transition:background .2s,color .2s,transform .2s; }
-.timber-index a:hover { transform:translateY(-2px); }
 .timber-world .desk-lamp { outline:none; }
 .js .desk-lamp { cursor:pointer; }
 .js .desk-lamp:focus-visible .lamp-hit-area { stroke:#f5e1a9;stroke-width:2;stroke-dasharray:4 5; }
@@ -14,7 +12,6 @@
 .lamp-light { opacity:1;transition:opacity .55s;pointer-events:none; }
 .lamp-off .lamp-light { opacity:0; }
 .lamp-off .lamp-shade > ellipse:not(.lamp-light) { fill:var(--lamp-highlight); }
-.lamp-control[aria-pressed="true"] .control-icon { filter:drop-shadow(0 0 3px #e8c58c70); }
 .window-weather { opacity:0;transition:opacity .8s; }
 .is-raining .window-weather { opacity:1; }
 .rain-haze { opacity:.18; }
@@ -33,34 +30,9 @@
 @keyframes window-rain-fall { to { transform:translateY(150px); } }
 @keyframes coffee-steam { 0%,100% { opacity:.15;transform:translateY(0); } 50% { opacity:.5;transform:translateY(-5px); } }
 
-@media(min-width:1101px) {
-  .timber-toolbar { min-width:0;max-width:calc(100% - 332px);flex-wrap:wrap;justify-content:flex-end;gap:6px; }
-  .timber-toolbar .room-controls { gap:1px; }
-  .timber-toolbar :is(.utility-links,.room-controls) { min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end; }
-  .timber-toolbar .quiet-control { padding:9px 8px; }
-  .timber-toolbar .utility-links { padding:3px 5px;gap:2px; }
-  .timber-toolbar .utility-links > a { padding:8px 7px; }
-}
-@media(max-width:1100px) {
-  .timber-toolbar { max-width:600px; }
-  .room-controls { flex-wrap:wrap;justify-content:flex-end;border-radius:6px; }
-}
-@media(max-width:760px) {
-  .room-controls { justify-content:space-between; }
-  .utility-links { justify-self:stretch;justify-content:space-between; }
-  .room-controls button { min-height:40px; }
-}
-@media(max-width:600px) {
-  .js .room-controls.js-only { display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px; }
-  .light-options { grid-column:span 2; }
-  .light-options button { flex:1;justify-content:center;padding-inline:7px; }
-  .room-controls > .quiet-control { padding:9px 5px;min-width:0; }
-  .room-controls > :is(#xray-toggle,.vinyl-control) { grid-column:span 2; }
-  .room-controls .quiet-control { font-size:10px; }
-}
 @media(prefers-reduced-motion:reduce) {
   .rain-fall,.timber-scene .steam { animation:none; }
-  .lamp-light,.window-weather,.lamp-shade,.timber-world .object,.timber-index a { transition:none; }
-  .timber-world .object:is(:hover,.highlighted,:focus-visible),.timber-index a:hover { translate:none;transform:none; }
+  .lamp-light,.window-weather,.lamp-shade,.timber-world .object { transition:none; }
+  .timber-world .object:is(:hover,.highlighted,:focus-visible) { translate:none; }
   .js .desk-lamp:is(:hover,:focus-visible) .lamp-shade { transform:none; }
 }

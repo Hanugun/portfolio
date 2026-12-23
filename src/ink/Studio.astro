@@ -3,23 +3,7 @@
 // Facts follow D:\EsportsStudio (channel/HistoryOfEsports.md, AGENTS.md, tools/, episodes/*/plan.md), checked 13 Dec 2026.
 // No view counts or retention (single snapshots, not for publishing), no footage, no player photos.
 
-import { copy } from './content';
-
-interface Props {
-  home?: string;
-  other?: string;
-}
-const { home = '/', other = '/ko/' } = Astro.props;
-const t = copy.en;
-
 const channel = 'https://www.youtube.com/@TheHistoryOfEsports';
-
-const facts = [
-  ['Role', 'Creator and director. I set the rules; AI agents do the work.'],
-  ['Period', 'November 2026 to now'],
-  ['Output', 'Documentary films and Shorts in English, with Korean, Spanish and Portuguese subtitles'],
-  ['Runs on', 'One PC with an RTX 4080, plus Claude Code and Codex'],
-];
 
 // Public films, titles as YouTube shows them
 const films = [
@@ -93,35 +77,21 @@ const rules = [
 ---
 <div class="legacy-notes" lang="en">
   <article>
-    <header class="field-key case-hero studio-hero">
-      <div class="wrap fit">
-        <p class="crumb"><a href="/work/">All projects</a> / History of Esports</p>
-        <h1 class="case-title studio-title"><span>History</span> <span>of Esports</span></h1>
-        <div class="case-top">
-          <p class="lead">A film studio that runs on my PC. AI agents research, narrate, edit and check documentaries about pro esports players.</p>
-          <dl class="case-facts">
-            {facts.map(([k, v]) => (
-              <div>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+    <div class="wrap">
+      <section class="block" aria-labelledby="films-h">
+        <h2 class="h-sub" id="films-h">The films</h2>
         <div class="slates">
           {films.map((f) => (
             <a class="slate" href={f.href}>
-              <span class="slate-n">{f.n}</span>
               <span class="slate-player">{f.player}</span>
               <span class="slate-title">{f.title}</span>
-              <span class="slate-go">Watch on YouTube ↗</span>
+              <span class="slate-go">Watch on YouTube</span>
             </a>
           ))}
         </div>
-        <p class="studio-channel"><a href={channel}>The channel: @TheHistoryOfEsports ↗</a></p>
-      </div>
-    </header>
-    <canvas class="tone-edge tone-edge-after" data-tone="down" data-ink="key" data-cell="10" data-angle="45" aria-hidden="true"></canvas>
+        <p class="studio-channel"><a href={channel}>The channel: @TheHistoryOfEsports</a></p>
+      </section>
+    </div>
 
     <div class="wrap">
       <section class="block two" aria-label="The idea and my part">
@@ -165,7 +135,7 @@ const rules = [
         <ol class="line">
           {line.map(([title, text, tools], i) => (
             <li>
-              <span class="line-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="line-n" aria-hidden="true">{i + 1}</span>
               <div>
                 <h3 class="h-small">{title}</h3>
                 <p>{text}</p>
@@ -222,10 +192,6 @@ const rules = [
         </div>
       </section>
 
-      <nav class="block next" aria-label="More">
-        <a class="btn" href={`${home}work/`}>Back to all work</a>
-        <a class="btn btn-line" href={`${home}#contact`}>Contact</a>
-      </nav>
     </div>
   </article>
 </div>

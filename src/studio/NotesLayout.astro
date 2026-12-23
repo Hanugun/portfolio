@@ -1,0 +1,18 @@
+---
+// Wraps the long case notes: builds the contents list from their headings.
+import type { Lang } from '../ink/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const contents: { id: string; title: string }[] = [];
+const html = (await Astro.slots.render('default')).replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (_match, attributes: string, title: string) => {
+  const id = attributes.match(/\bid="([^"]+)"/)?.[1] ?? `part-${contents.length + 1}`;
+  contents.push({ id, title: title.replace(/<[^>]+>/g, '').trim() });
+  return `<h2${attributes.includes('id=') ? attributes : `${attributes} id="${id}"`}>${title}</h2>`;
+});
+---
+<div class="notes-grid">
+  <nav class="notes-contents" aria-label={lang === 'ko' ? '이 페이지의 내용' : 'On this page'}>
+    <details open><summary>{lang === 'ko' ? '이 페이지의 내용' : 'On this page'}</summary><ol>{contents.map(item => <li><a href={`#${item.id}`} set:html={item.title} /></li>)}</ol></details>
+  </nav>
+  <div class="case-notes" set:html={html} />
+</div>

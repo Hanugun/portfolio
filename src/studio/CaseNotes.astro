@@ -6,19 +6,9 @@ import Film from '../ink/Studio.astro';
 import PatternTable from '../ink/PatternTable.astro';
 import VsyaKorea from '../ink/VsyaKorea.astro';
 import KoreanNotes from './KoreanNotes.astro';
-import { productFor, type ProductKey } from './products';
-import './field-notes.css';
-const { slug, lang } = Astro.props as { slug: string; lang: Lang };
-const kind = slug === 'history-of-esports' ? 'film' : slug;
-const legacy = ['orta','codehelper','film','pattern-table','vsya-korea'].includes(kind);
-const product = !legacy ? productFor(slug as ProductKey,lang) : null;
+import type { KoreanNoteKey } from './korean-notes';
+interface Props { kind: KoreanNoteKey; lang: Lang }
+const { kind, lang } = Astro.props;
+const English = { orta: Orta, codehelper: CodeHelper, film: Film, 'pattern-table': PatternTable, 'vsya-korea': VsyaKorea }[kind];
 ---
-<div class="case-notes">
-  {legacy ? (lang==='ko' ? <KoreanNotes kind={kind as any}/> : kind==='orta' ? <Orta home="/" other="/ko/work/orta/#notes"/> : kind==='codehelper' ? <CodeHelper/> : kind==='film' ? <Film/> : kind==='pattern-table' ? <PatternTable/> : <VsyaKorea/>) : product && <article>
-    <h2>{product.flowTitle}</h2><p>{product.role}</p>{product.body.map(p=><p>{p}</p>)}<ol>{product.flow.map(step=><li>{step}</li>)}</ol><p>{product.review}</p>
-  </article>}
-</div>
-<script>
-  import { startNoteReplays } from './notes-replay';
-  startNoteReplays(document.body);
-</script>
+{lang === 'ko' ? <KoreanNotes kind={kind} /> : <English />}

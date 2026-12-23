@@ -3,21 +3,16 @@ import { Image } from 'astro:assets';
 import { koreanNotes, type KoreanNoteKey } from './korean-notes';
 import { ortaCapture } from './orta-captures';
 import OutageReplay from './OutageReplay.astro';
-import code from '../ink/assets/codehelper/problem.jpg';
-import map from '../ink/assets/pattern-table/map.jpg';
 import problem from '../ink/assets/pattern-table/problem.jpg';
 const {kind}=Astro.props as {kind:KoreanNoteKey};
 const p=koreanNotes[kind];
-const slug=kind==='film'?'history-of-esports':kind;
 const ortaScreens=[['sale-3-two-packs','도매 주문과 결제','두 묶음, 셔츠 8장의 주문입니다. 확정 전 주문과 결제 방식을 확인합니다.'],['sale-6-done','당일 판매 기록','판매액·수금액·새 미수금과 거래별 결제 내역을 확인합니다.'],['app-customer','별도의 고객 장부','이 고객의 예시는 판매 데모와 별개입니다. 판매 1,500,000숨·수금 900,000숨에서 미수금 600,000숨을 추적합니다.'],['purchase-1-cargo','운송 중인 물품','운송비 96 USD와 입고할 물품을 확인합니다. 공급처 통화와 당시 환율은 별도로 보존합니다.']];
 ---
 <div class="legacy-notes" lang="ko"><article>
-  <header class="case-hero"><div class="wrap fit"><p class="crumb"><a href="/ko/work/">전체 프로젝트</a> / {p.name} · <a href={`/work/${slug}/#notes`} lang="en">English</a></p><h1 class="case-title">{p.name}</h1><div class="case-top"><p class="lead">{p.lead}</p><dl class="case-facts">{p.facts.map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div>{p.figures&&<dl class="case-figures">{p.figures.map(([value,label])=><div><dt>{value}</dt><dd>{label}</dd></div>)}</dl>}</div></header>
   <div class="wrap">{p.sections.map(section=><section class="block"><h2 class="h-sub">{section.title}</h2>{section.paragraphs?.map(text=><p>{text}</p>)}{section.entries&&<ul class="decisions">{section.entries.map(([title,text])=><li><h3 class="h-small">{title}</h3><p>{text}</p></li>)}</ul>}
     {section.visual==='outage'&&<OutageReplay lang="ko"/>}
     {section.visual==='orta'&&<div class="shots">{ortaScreens.map(([key,title,caption])=><figure class="shot"><div class="shot-img"><img src={ortaCapture(key,'ko')} width="800" height="1516" alt={title} loading="lazy"/></div><figcaption><h3>{title}</h3><p>{caption}</p></figcaption></figure>)}</div>}
-    {section.visual==='codehelper'&&<figure class="pt-shot"><Image src={code} widths={[800,1600]} sizes="(min-width:1180px) 760px, 100vw" alt="문제·Python 편집기·테스트·도움 비용이 있는 CodeHelper 원본 화면. 개인 점수와 시간은 가렸습니다." loading="lazy"/><figcaption>실제 문제 화면입니다. 도움 버튼에서 비용을 먼저 확인할 수 있습니다.</figcaption></figure>}
-    {section.visual==='pattern-table'&&<><figure class="pt-shot"><Image src={map} widths={[800,1600]} sizes="(min-width:1180px) 760px, 100vw" alt="주제 16개를 주기율표처럼 배치한 Pattern Table 원본 지도" loading="lazy"/><figcaption>후속 주제가 앞의 주제에 의존하므로 추천 학습 순서대로 번호를 붙였습니다.</figcaption></figure><figure class="pt-shot"><Image src={problem} widths={[800,1600]} sizes="(min-width:1180px) 760px, 100vw" alt="문제·코드 편집기·기대 출력이 있는 Pattern Table 원본 연습 화면" loading="lazy"/><figcaption>브라우저에서 코드를 실행하고 테스트로 확인하는 실제 연습 화면입니다.</figcaption></figure><p><a href="https://pattern-table.pages.dev" target="_blank" rel="noopener noreferrer">실제 Pattern Table 사용해 보기 ↗</a></p></>}
-    {section.visual==='film'&&<nav class="next" aria-label="공개 다큐멘터리"><a href="https://youtu.be/eQlKp99p5rg" target="_blank" rel="noopener noreferrer">TenZ 원본 영상 ↗</a><a href="https://youtu.be/orqD7ukqxwY" target="_blank" rel="noopener noreferrer">Sacy 원본 영상 ↗</a><a href="https://youtu.be/uqwVSIbaRqQ" target="_blank" rel="noopener noreferrer">Crashies 원본 영상 ↗</a></nav>}
-  </section>)}<nav class="block next" aria-label="다음 탐색"><a href="/ko/work/">전체 프로젝트로 돌아가기</a><a href="mailto:hanugun@gmail.com">이메일로 연락하기 ↗</a></nav></div>
+    {section.visual==='pattern-table'&&<><figure class="pt-shot"><Image src={problem} widths={[800,1600]} sizes="(min-width:1180px) 760px, 100vw" alt="문제·코드 편집기·기대 출력이 있는 Pattern Table 원본 연습 화면" loading="lazy"/><figcaption>브라우저에서 코드를 실행하고 테스트로 확인하는 실제 연습 화면입니다.</figcaption></figure><p><a href="https://pattern-table.pages.dev" target="_blank" rel="noopener noreferrer">실제 Pattern Table 사용해 보기</a></p></>}
+    {section.visual==='film'&&<nav class="next" aria-label="공개 다큐멘터리"><a href="https://youtu.be/eQlKp99p5rg" target="_blank" rel="noopener noreferrer">TenZ 원본 영상</a><a href="https://youtu.be/orqD7ukqxwY" target="_blank" rel="noopener noreferrer">Sacy 원본 영상</a><a href="https://youtu.be/uqwVSIbaRqQ" target="_blank" rel="noopener noreferrer">Crashies 원본 영상</a></nav>}
+  </section>)}</div>
 </article></div>

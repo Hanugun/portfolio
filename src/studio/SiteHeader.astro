@@ -1,0 +1,17 @@
+---
+import { links, type Lang } from '../ink/content';
+// The same header on every page. `other` is this page in the other language.
+interface Props { lang: Lang; other: string; current?: 'home' | 'work'; keepSection?: boolean }
+const { lang, other, current, keepSection = false } = Astro.props;
+const ko = lang === 'ko', home = ko ? '/ko/' : '/';
+---
+<header class="site site-header">
+  <a class="site-name" href={home} aria-current={current === 'home' ? 'page' : undefined}>{ko ? '레오니드 최' : 'Leonid Tsoy'}</a>
+  <nav aria-label={ko ? '주요 메뉴' : 'Main'}>
+    <a href={`${home}work/`} aria-current={current === 'work' ? 'page' : undefined}>{ko ? '프로젝트' : 'Work'}</a>
+    <a class="wide-only" href={`${home}#career`}>{ko ? '경력' : 'Experience'}</a>
+    <a class="wide-only" href="#contact">{ko ? '연락처' : 'Contact'}</a>
+    <a href={other} lang={ko ? 'en' : 'ko'} hreflang={ko ? 'en' : 'ko'} data-case-locale={keepSection ? '' : undefined}>{ko ? 'English' : '한국어'}</a>
+    <a class="site-button" href={links.resume[lang]}>{ko ? '이력서' : 'Résumé'}</a>
+  </nav>
+</header>

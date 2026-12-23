@@ -1,11 +1,13 @@
-// Native anchors and document navigation own history; locale links retain the
-// current article/section instead of silently returning to a workbench.
+// Switching language on a case page keeps the reader in the same part of it.
+// The two languages have different headings, so any place inside the notes
+// leads to the start of the notes.
 function preserveSection() {
-  document.querySelectorAll<HTMLAnchorElement>('[data-case-locale]').forEach(link=>{
-    const target=new URL(link.href);
-    target.hash=location.hash || (link.closest('.reading-notes')?'#notes':'');
-    link.href=target.href;
+  const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  document.querySelectorAll<HTMLAnchorElement>('[data-case-locale]').forEach(link => {
+    const url = new URL(link.href);
+    url.hash = target?.closest('#notes') ? '#notes' : '';
+    link.href = url.href;
   });
 }
 preserveSection();
-window.addEventListener('hashchange',preserveSection);
+window.addEventListener('hashchange', preserveSection);

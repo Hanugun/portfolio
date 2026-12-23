@@ -14,14 +14,14 @@ const say=(en:string,kr:string)=>ko?kr:en;
 <div class="inspection-vignette" aria-hidden="true"></div>
 <header class="inspection-heading inspection-chrome">
   <button id="step-back" class="inspection-back"><span aria-hidden="true">←</span><span id="back-text">{say('Step back to room','작업실로 돌아가기')}</span><kbd>ESC</kbd></button>
-  <div class="inspection-title"><p><span id="project-number"></span><span id="project-org"></span></p><h2 id="project-name" tabindex="-1"></h2><p id="inspection-location"></p><button type="button" class="context-toggle" aria-haspopup="dialog" aria-controls="project-brief" data-open-brief>{say('Project brief','프로젝트 요약')} <span aria-hidden="true">↗</span></button></div>
+  <div class="inspection-title"><p><span id="project-number"></span><span id="project-org"></span></p><h2 id="project-name" tabindex="-1"></h2><p id="inspection-location"></p><button type="button" class="context-toggle" aria-haspopup="dialog" aria-controls="project-brief" data-open-brief>{say('Project brief','프로젝트 요약')}</button></div>
 </header>
 <!-- Original captures, never redrawn product UI. The separate layer lets the
      visitor follow source-screen hotspots without making the room interactive. -->
 <div id="product-output" class="product-surface" role="region" tabindex="-1" aria-label={say('Original product screen','원본 제품 화면')}></div>
 <CodeStudy lang={lang}/>
 <section class="journey-cue inspection-chrome" aria-label={say('Product controls','제품 체험 조작')}>
-  <div class="lab-eyebrow"><span id="lab-step"></span><button type="button" data-workflow="restart">↶ {say('Start over','처음부터')}</button></div>
+  <div class="lab-eyebrow"><span id="lab-step"></span><button type="button" data-workflow="restart">{say('Start over','처음부터')}</button></div>
   <div id="journey-choices" class="journey-choices" role="group" aria-label={say('Choose a product task','제품 체험 선택')}></div>
   <ol id="journey-progress" class="journey-progress" aria-label={say('Task progress','체험 진행 상황')}></ol>
   <div id="journey-companion"></div>
@@ -30,11 +30,11 @@ const say=(en:string,kr:string)=>ko?kr:en;
   <div class="lab-controls"></div>
 </section>
 <dialog id="project-brief" class="project-context" aria-labelledby="brief-project" aria-describedby="brief-label">
-<header class="context-heading"><div><small id="brief-label">{say('PROJECT BRIEF','프로젝트 요약')}</small><h2 id="brief-project"></h2></div><button type="button" data-close-brief aria-label={say('Close project brief','프로젝트 요약 닫기')}><span aria-hidden="true">×</span><kbd>ESC</kbd></button></header>
+<header class="context-heading"><div><small id="brief-label">{say('Project brief','프로젝트 요약')}</small><h2 id="brief-project"></h2></div><button type="button" data-close-brief aria-label={say('Close project brief','프로젝트 요약 닫기')}><span aria-hidden="true">×</span><kbd>ESC</kbd></button></header>
 <div class="context-body">
 <aside class="project-lab" aria-labelledby="lab-title">
   <header class="project-summary"><small id="lab-org"></small><h3 id="lab-title"></h3><p id="lab-mission"></p></header>
-  <div class="lab-evidence"><small>{say('In use / evidence','사용 현황 · 근거')}</small><p id="lab-evidence"></p></div>
+  <div class="lab-evidence"><small>{say('In use','사용 현황')}</small><p id="lab-evidence"></p></div>
   <section class="project-contribution"><h4>{say('My contribution','제가 맡은 일')}</h4><ul id="lab-ownership"></ul><h4 class="stack-heading">{say('Built with','사용 기술')}</h4><ul id="lab-stack" aria-label={say('Technology stack','사용 기술')}></ul></section>
 </aside>
 <details class="journey-engineering">
@@ -47,20 +47,20 @@ const say=(en:string,kr:string)=>ko?kr:en;
     <section><h4>{say('Design choice','설계 결정')}</h4><p id="note-rear"></p></section>
     <section><h4>{say('In practice','실제 현장에서')}</h4><p id="detail-rear"></p></section>
   </div>
-  <button class="lab-source" data-open-field-notes>{say('Complete engineering field notes','전체 엔지니어링 현장 노트')} ↗</button>
+  <button class="lab-source" data-open-field-notes>{say('Read the full case notes','전체 사례 노트 읽기')}</button>
   </div>
 </details>
 <details class="lab-provenance"><summary>{say('Original screens & sources','원본 화면과 출처')} <span aria-hidden="true">+</span></summary><div class="provenance-body"><p class="lab-disclosure" id="workflow-source"></p><div id="journey-archive"></div></div></details>
 </div>
 </dialog>
 <dialog class="source-viewer" aria-labelledby="source-viewer-title">
-  <header><div><small>{say('THE CAPTURE, UP CLOSE','캡처 화면, 더 가까이')}</small><h3 id="source-viewer-title"></h3></div><button data-workflow="close">{say('Put back','내려놓기')} <kbd>ESC</kbd></button></header>
+  <header><div><small>{say('Original screen','원본 화면')}</small><h3 id="source-viewer-title"></h3></div><button data-workflow="close">{say('Put back','내려놓기')} <kbd>ESC</kbd></button></header>
   <div class="source-viewer-body"></div>
   <footer><p class="source-viewer-caption"></p><nav class="source-viewer-actions" aria-label={say('Workflow actions','제품 흐름 탐색')}></nav></footer>
 </dialog>
 <AboutInspection lang={lang}/>
 <footer class="inspection-console inspection-chrome">
-  <nav class="inspection-directory" aria-label={say('Explore the room','작업실 프로젝트')}><span>{say('IN THIS ROOM','이 방의 물건들')}</span>{deskKeys.map(key=><a href={deskPath(key,lang)} data-desk-project={key}><small>{projects[key].n}</small>{projects[key].name}</a>)}</nav>
+  <nav class="inspection-directory" aria-label={say('Explore the room','작업실 프로젝트')}>{deskKeys.map(key=><a href={deskPath(key,lang)} data-desk-project={key}>{projects[key].name}</a>)}</nav>
 </footer>
 <div hidden>
   <!-- State mirrors gain a source only after that product is selected. The
