@@ -42,7 +42,8 @@ document.addEventListener('keydown', event => {
   const key = event.key.toLowerCase();
   const target = event.target as HTMLElement;
   if (event.metaKey || event.ctrlKey || event.altKey || target.closest('input,textarea,select,[contenteditable="true"]') || document.querySelector('dialog[open]')) return;
-  if (key === 'x') { event.preventDefault(); toggleXray(); }
+  const box = world.getBoundingClientRect();
+  if (key === 'x' && box.bottom > 0 && box.top < innerHeight) { event.preventDefault(); toggleXray(); }
 });
 
 // Sound is opt-in on every page load. No network, audio files, autoplay or

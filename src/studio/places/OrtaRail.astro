@@ -1,0 +1,26 @@
+---
+// The clothes on the shop's rail. Drawn once, hung in the shop and on the first screen.
+type Kind = 'tee' | 'dress' | 'jacket' | 'polo';
+const shapes: Record<Kind, string> = {
+  tee: 'M-22 36-64 58-80 116-54 124-48 98V238H48V98L54 124 80 116 64 58 22 36Q0 58-22 36Z',
+  polo: 'M-22 36-64 58-80 116-54 124-48 98V238H48V98L54 124 80 116 64 58 22 36 0 66Z',
+  dress: 'M-20 36-46 50-38 128-72 330H72L38 128 46 50 20 36Q0 66-20 36Z',
+  jacket: 'M-24 36-66 56-88 232-60 238-50 128V256H50V128L60 238 88 232 66 56 24 36 0 92Z',
+};
+const rail: [number, Kind, string, string][] = [
+  [742, 'tee', '#f8ecd2', '#e4d2a8'], [846, 'jacket', '#25605c', '#1a4744'], [962, 'dress', '#c4472b', '#9f3520'],
+  [1078, 'polo', '#2c3f6e', '#1f2e54'], [1190, 'tee', '#f8ecd2', '#e4d2a8'], [1300, 'dress', '#25605c', '#1a4744'],
+  [1412, 'jacket', '#e58a6d', '#c96d50'], [1524, 'polo', '#c4472b', '#9f3520'],
+];
+---
+  {rail.map(([x, kind, color, shade], i) => <g class="garment" style={`--i:${i}`} transform={`translate(${x} 214)`}>
+    <g>
+      <path d="M0 6q-13-18 0-20 13 2 7 13-7 8-7 18" fill="none" stroke="#6d4015" stroke-width="4"/>
+      <path d="M-54 54 0 22l54 32" fill="none" stroke="#8f5a22" stroke-width="7" stroke-linecap="round"/>
+      <path d={shapes[kind]} fill={color}/>
+      {kind === 'tee' && <path d="M-48 150H48M-48 172H48M-48 194H48" stroke="#c4472b" stroke-width="9"/>}
+      {kind === 'polo' && <><path d="M-22 36 0 66 22 36 30 58 0 84-30 58Z" fill={shade}/><path d="M0 84v44" stroke={shade} stroke-width="5"/></>}
+      {kind === 'jacket' && <><path d="M0 92V256" stroke={shade} stroke-width="5"/><path d="M-24 36 0 92-20 122-44 60ZM24 36 0 92 20 122 44 60Z" fill={shade}/><circle cx="11" cy="150" r="5" fill="#f3ce6b"/><circle cx="11" cy="190" r="5" fill="#f3ce6b"/></>}
+      {kind === 'dress' && <><path d="M-38 128H38" stroke={shade} stroke-width="9"/><path d="M-20 134-34 330M4 134 0 330M26 134 40 330" stroke={shade} stroke-width="4" opacity=".7"/></>}
+    </g>
+  </g>)}

@@ -1,13 +1,13 @@
 /* A phone and a ledger stand on the shelf, joined by a line you can unplug. */
 .sync{container-type:inline-size;--off:#8b3f24}
 .sync [hidden]{display:none!important}
-.sync.sync :is(ul,ol,dl,dd,p,h3){margin:0;padding:0}
+.sync.sync :is(ul,ol,dl,dd,p,h2,h3){margin:0;padding:0}
 .sync button{font:600 1rem/1.3 var(--sans);cursor:pointer}
 .sync ul{list-style:none}
 .sync.sync .sync-text{display:grid;gap:10px;padding:26px 26px 26px 46px;border-radius:6px;background:var(--wall)}
 .sync-stage{position:relative;display:grid;grid-template-columns:minmax(0,310px) minmax(190px,1fr) minmax(0,370px);align-items:end;padding:36px clamp(20px,5cqi,64px) 16px;background:var(--wall);border-radius:6px 6px 0 0}
 .sync-stage::after{content:'';position:absolute;inset:auto 0 0;height:16px;background:linear-gradient(var(--timber) 0 10px,var(--timber-edge) 10px)}
-.sync.sync h3{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;min-height:30px;font-size:1.0625rem}
+.sync.sync .sync-title{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;min-height:30px;font-size:1.0625rem}
 .sync-phone{position:relative;z-index:1;display:flex;flex-direction:column;height:432px;padding:18px 16px 16px;border:9px solid #1d2c24;border-radius:34px;background:#fff}
 .sync-ledger{position:relative;z-index:1;display:flex;flex-direction:column;height:372px;padding:18px 22px 16px 38px;background:linear-gradient(90deg,transparent 24px,#e2b9a4 24px 25px,transparent 25px),#fffefa;border-radius:3px 6px 6px 3px;box-shadow:-7px 0 0 var(--moss)}
 .sync-signal{padding:3px 10px;border-radius:20px;background:var(--moss);color:var(--on-moss);font-size:.875rem;font-weight:600}
@@ -79,8 +79,8 @@
   .sync .sync-plug,.sync .sync-cut{max-width:none;width:100%;min-height:48px;font-size:.9375rem;padding-inline:6px}
   .sync-phone{height:378px;padding:12px 9px 9px;border-width:6px;border-radius:24px}
   .sync-ledger{height:342px;padding:12px 10px 8px 20px;background:linear-gradient(90deg,transparent 11px,#e2b9a4 11px 12px,transparent 12px),#fffefa;box-shadow:-5px 0 0 var(--moss)}
-  .sync.sync h3{font-size:.9375rem;min-height:28px;line-height:1.2}
-  .sync-phone h3{flex-wrap:nowrap}.sync-signal{padding:2px 7px}
+  .sync.sync .sync-title{font-size:.9375rem;min-height:28px;line-height:1.2}
+  .sync-phone .sync-title{flex-wrap:nowrap}.sync-signal{padding:2px 7px}
   .sync.sync .sync-list{gap:5px;margin-top:8px}.sync li{padding:5px 8px}.sync-ledger li{padding:5px 0}
   .sync-ledger li[data-kind=repeated] span{font-size:.875rem;line-height:1.3}
   .sync-score{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px}

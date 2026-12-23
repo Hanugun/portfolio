@@ -38,6 +38,7 @@
 .place{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(620px,56.25vw,980px);overflow:clip;background:var(--place);color:var(--place-ink);view-timeline:--place block}
 .place-text{padding-block:64px}
 .place-text>*{max-width:min(38%,520px)}
+@media(min-width:1181px){[data-place=vsya-korea]:not(.band) .place-text>p{max-width:min(33%,440px)}}
 .site .place-name{font-size:clamp(3.5rem,8.4vw,8.25rem);font-weight:800;line-height:.92;letter-spacing:-.05em}
 .site .place-name a{text-decoration:none}
 .place-name.long{font-size:clamp(3rem,6.4vw,6.25rem)}
