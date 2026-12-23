@@ -1,7 +1,7 @@
 // Runs the "try to lose a sale" model on the page. The rules live in sync-model.ts.
 import { confirm, markSent, markWaiting, nextToSend, receive, restore, sell, startState, totals, type SyncState } from './sync-model';
 
-const STORE = 'orta-sync-model', ROWS = 4;
+const STORE = 'orta-sync-model';
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 type Copy = Record<string, string>;
 
@@ -10,13 +10,14 @@ function start(root: HTMLElement) {
   const copy = JSON.parse(root.dataset.copy!) as Copy;
   const say = (name: string, sale?: { no: number; key: string }) =>
     copy[name].replace('{n}', String(sale?.no ?? '')).replace('{key}', sale?.key.slice(0, 4) ?? '');
+  const ROWS = root.dataset.play === undefined ? 4 : 3;
   const line = $('line'), plug = $<HTMLButtonElement>('plug'), cut = $<HTMLButtonElement>('cut'), message = $('message');
   const saved = () => { try { return sessionStorage.getItem(STORE); } catch { return null; } };
   let state: SyncState = restore(saved()) ?? startState();
-  let running = false, run = 0, cutKey = '';
+  let running = false, run = 0, cutKey = '', playing = false;
 
   const wait = (ms: number) => new Promise<void>(done => setTimeout(done, still.matches ? Math.min(ms, 120) : ms));
-  const set = (next: SyncState) => { state = next; try { sessionStorage.setItem(STORE, JSON.stringify(state)); } catch { /* private window */ } render(); };
+  const set = (next: SyncState) => { state = next; if (!playing) try { sessionStorage.setItem(STORE, JSON.stringify(state)); } catch { /* private window */ } render(); };
 
   function row(no: number, key: string, status: string, kind: string) {
     const li = document.createElement('li'), name = document.createElement('b'), code = document.createElement('code'), text = document.createElement('span');
@@ -83,17 +84,56 @@ function start(root: HTMLElement) {
     const key = crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, '0')).join('');
     set(sell(state, key)); return state.phone.at(-1)!;
   }
-  $('sell').addEventListener('click', () => { const sale = add(); if (state.online) void sendQueue(); else tell('saved', sale); });
+  const sellOne = () => { const sale = add(); if (state.online) void sendQueue(); else tell('saved', sale); };
+  $('sell').addEventListener('click', sellOne);
   cut.addEventListener('click', () => { const sale = add(); cutKey = sale.key; tell('cutting', sale); void sendQueue(); });
-  plug.addEventListener('click', () => {
+  const flip = () => {
     cutKey = ''; set({ ...state, online: !state.online });
     if (state.online) { tell(nextToSend(state) ? 'back' : 'backEmpty'); void sendQueue(); } else tell('dropped');
-  });
-  $('reset').addEventListener('click', () => { run++; running = false; cutKey = ''; line.querySelectorAll('.sync-slip').forEach(slip => slip.remove()); set(startState()); tell('start'); });
+  };
+  plug.addEventListener('click', flip);
+  const reset = $<HTMLButtonElement>('reset');
+  reset.addEventListener('click', () => { run++; running = false; cutKey = ''; line.querySelectorAll('.sync-slip').forEach(slip => slip.remove()); set(startState()); tell('start'); });
 
   render(); tell(state.online ? 'start' : 'dropped');
   root.querySelector<HTMLElement>('[data-sync-text]')!.hidden = true;
   root.querySelector<HTMLElement>('[data-sync-model]')!.hidden = false;
   if (state.online && nextToSend(state)) void sendQueue();
+  if (root.dataset.play !== undefined && !saved() && !still.matches) playWhenSeen();
+
+  /** One outage, played once while the model is in view. The first touch hands it over. */
+  function playWhenSeen() {
+    let stopped = false;
+    const settled = () => new Promise<void>(done => { const look = () => stopped || !running && !nextToSend(state) ? done() : void setTimeout(look, 80); look(); });
+    const press = async (button: HTMLElement, action: () => void, after: number) => {
+      if (stopped) return;
+      button.classList.add('is-pressed'); await wait(170); button.classList.remove('is-pressed');
+      if (stopped) return;
+      action(); await wait(after);
+    };
+    const end = () => {
+      if (stopped) return; stopped = true; playing = false; seen.disconnect();
+      reset.textContent = copy.again_from_start; message.setAttribute('aria-live', 'polite');
+      for (const name of ['pointerdown', 'keydown'] as const) root.removeEventListener(name, takeOver, true);
+    };
+    // "Stop" only stops: the click must not also start over.
+    const takeOver = (event: Event) => {
+      if (event instanceof KeyboardEvent && !['Enter', ' '].includes(event.key)) return;
+      const onReset = event.target === reset && playing; end();
+      if (onReset) reset.addEventListener('click', click => click.stopImmediatePropagation(), { capture: true, once: true });
+    };
+    const seen = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) { seen.disconnect(); void play(); } }, { threshold: .6 });
+    async function play() {
+      await wait(1500); if (stopped) return;
+      playing = true; reset.textContent = copy.stop; message.setAttribute('aria-live', 'off');
+      await press($('sell'), sellOne, 300); await settled(); await wait(1100);
+      await press(plug, flip, 1500);
+      await press($('sell'), sellOne, 1000); await press($('sell'), sellOne, 2100);
+      await press(plug, flip, 300); await settled(); await wait(700);
+      if (!stopped) { tell('turn'); end(); }
+    }
+    for (const name of ['pointerdown', 'keydown'] as const) root.addEventListener(name, takeOver, true);
+    seen.observe(root.querySelector('.sync-stage')!);
+  }
 }
 document.querySelectorAll<HTMLElement>('[data-sync-demo]').forEach(start);

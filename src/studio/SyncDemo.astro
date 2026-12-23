@@ -2,7 +2,10 @@
 // A working model of Orta's offline sync that visitors can try to break.
 import type { Lang } from '../ink/content';
 import './sync-demo.css';
-const { lang } = Astro.props as { lang: Lang };
+// `opening` is the version on the home page's first screen: it stands on the shop's
+// counter and plays one outage by itself until a visitor takes over.
+const { lang, opening = false } = Astro.props as { lang: Lang; opening?: boolean };
+const Title = opening ? 'h2' : 'h3';
 const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
 const copy = {
   sale: say('Sale {n}', '판매 {n}'), ok: say('Got it', '확인'),
@@ -11,20 +14,28 @@ const copy = {
   earlier: say('and {n} earlier', '이전 {n}건'), online: say('Online', '온라인'), offline: say('Offline', '오프라인'),
   unplug: say('Unplug the internet', '인터넷 끊기'), plugIn: say('Plug it back in', '다시 연결하기'),
   start: say('Make a sale, then unplug the internet and keep selling.', '판매를 한 건 한 뒤, 인터넷을 끊고 계속 판매해 보세요.'),
-  reached: say('Sale {n} reached the server.', '판매 {n}이 서버에 기록됐습니다.'),
+  reached: say('Sale {n} reached the server.', '{n}번 판매가 서버에 기록됐습니다.'),
   dropped: say('The internet is down. The shop can keep selling.', '인터넷이 끊겼습니다. 매장은 계속 판매할 수 있습니다.'),
-  saved: say('Sale {n} is saved on the phone under its own key, {key}. It waits there. Even a page reload won’t lose it.', '판매 {n}은 고유 키 {key}와 함께 휴대폰에 저장되어 기다립니다. 페이지를 새로고침해도 사라지지 않습니다.'),
-  cutting: say('Sending sale {n}. The line is about to go down.', '판매 {n}을 보내는 중입니다. 곧 연결이 끊깁니다.'),
-  cut: say('The server recorded sale {n}, but the line went down before it could answer. The phone can’t know that, so it will send the sale again. Plug it back in.', '서버는 판매 {n}을 기록했지만, 응답하기 전에 연결이 끊겼습니다. 휴대폰은 이를 알 수 없어 다시 보냅니다. 다시 연결해 보세요.'),
+  saved: say('Sale {n} is saved on the phone under its own key, {key}. It waits there. Even a page reload won’t lose it.', '{n}번 판매는 고유 키 {key}와 함께 휴대폰에 저장되어 기다립니다. 페이지를 새로고침해도 사라지지 않습니다.'),
+  cutting: say('Sending sale {n}. The line is about to go down.', '{n}번 판매를 보내는 중입니다. 곧 연결이 끊깁니다.'),
+  cut: say('The server recorded sale {n}, but the line went down before it could answer. The phone can’t know that, so it will send the sale again. Plug it back in.', '서버는 {n}번 판매를 기록했지만, 응답하기 전에 연결이 끊겼습니다. 휴대폰은 이를 알 수 없어 다시 보냅니다. 다시 연결해 보세요.'),
   back: say('The internet is back. The phone sends what it saved, oldest first.', '인터넷이 다시 연결됐습니다. 저장된 판매를 오래된 것부터 보냅니다.'),
   backEmpty: say('The internet is back. Nothing was waiting.', '인터넷이 다시 연결됐습니다. 대기 중인 판매가 없었습니다.'),
-  again: say('Sale {n} arrived a second time. The server knows key {key}, so it doesn’t count it again.', '판매 {n}이 한 번 더 도착했습니다. 서버가 키 {key}를 이미 알고 있어 다시 기록하지 않습니다.'),
+  again: say('Sale {n} arrived a second time. The server knows key {key}, so it doesn’t count it again.', '{n}번 판매가 한 번 더 도착했습니다. 서버가 키 {key}를 이미 알고 있어 다시 기록하지 않습니다.'),
+  turn: say('Nothing lost, nothing counted twice. Now you try: cut the line in the middle of a sale.', '사라지거나 두 번 기록된 판매가 없습니다. 이제 직접 해 보세요. 전송 도중에 연결을 끊어 보세요.'),
+  stop: say('Stop', '멈추기'), again_from_start: say('Start over', '처음부터'),
   agree: say('Everything arrived. The phone and the server agree.', '모두 도착했습니다. 휴대폰과 서버의 기록이 같습니다.'),
   agreeRepeat: say('The phone and the server agree again. Nothing lost, nothing counted twice.', '휴대폰과 서버의 기록이 다시 같아졌습니다. 사라지거나 두 번 기록된 판매가 없습니다.'),
 };
+// Less room on the counter, so the longest messages are shorter there.
+if (opening) Object.assign(copy, {
+  saved: say('Sale {n} is saved on the phone and waits there. Even a page reload won’t lose it.', '{n}번 판매는 휴대폰에 저장되어 기다립니다. 페이지를 새로고침해도 사라지지 않습니다.'),
+  cut: say('The server has sale {n}, but the line went down before it could answer. Plug it back in, and the phone sends it again.', '서버는 {n}번 판매를 기록했지만, 응답하기 전에 연결이 끊겼습니다. 다시 연결하면 휴대폰이 다시 보냅니다.'),
+  again: say('Sale {n} arrived a second time. The server knows its key, so it doesn’t count it again.', '{n}번 판매가 한 번 더 도착했습니다. 서버가 키를 이미 알고 있어 다시 기록하지 않습니다.'),
+});
 const score = [['sold', say('Sold', '판매')], ['recorded', say('On the server', '서버 기록')], ['lost', say('Lost', '사라짐')], ['twice', say('Counted twice', '중복 기록')]];
 ---
-<div class="sync" data-sync-demo data-online="true" data-copy={JSON.stringify(copy)}>
+<div class:list={['sync', opening && 'sync-opening']} data-sync-demo data-play={opening ? '' : undefined} data-online="true" data-copy={JSON.stringify(copy)}>
   <ol class="sync-text" data-sync-text>
     <li>{say('The phone saves every sale first, under its own key.', '휴대폰은 모든 판매를 고유 키와 함께 먼저 저장합니다.')}</li>
     <li>{say('With no internet, sales wait on the phone and the shop keeps selling.', '인터넷이 없으면 판매는 휴대폰에서 기다리고, 매장은 계속 판매합니다.')}</li>
@@ -34,7 +45,7 @@ const score = [['sold', say('Sold', '판매')], ['recorded', say('On the server'
   <div data-sync-model hidden>
     <div class="sync-stage">
       <div class="sync-phone" role="group" aria-label={say('Phone', '휴대폰')}>
-        <h3>{say('Phone', '휴대폰')} <span class="sync-signal" data-sync="signal"></span></h3>
+        <Title class="sync-title">{say('Phone', '휴대폰')} <span class="sync-signal" data-sync="signal"></span></Title>
         <ul class="sync-list" data-sync="phone"></ul><p class="sync-more" data-sync="phone-more"></p>
         <button type="button" class="sync-sell" data-sync="sell">{say('Sell a shirt', '셔츠 판매하기')}</button>
       </div>
@@ -44,7 +55,7 @@ const score = [['sold', say('Sold', '판매')], ['recorded', say('On the server'
         <button type="button" class="sync-cut" data-sync="cut">{say('Cut the line mid-sale', '전송 도중에 끊기')}</button>
       </div>
       <div class="sync-ledger" role="group" aria-label={say('Server', '서버')}>
-        <h3>{say('Server', '서버')}</h3>
+        <Title class="sync-title">{say('Server', '서버')}</Title>
         <ul class="sync-list" data-sync="ledger"></ul><p class="sync-more" data-sync="ledger-more"></p>
       </div>
     </div>
@@ -52,7 +63,7 @@ const score = [['sold', say('Sold', '판매')], ['recorded', say('On the server'
       <p class="sync-message" data-sync="message" aria-live="polite"></p>
       <dl class="sync-score">{score.map(([key, label]) => <div class={`score-${key}`}><dt>{label}</dt><dd data-sync={key}></dd></div>)}</dl>
     </div>
-    <p class="sync-note"><span>{say('A working model of the rules Orta follows, not the app itself. It sends one sale at a time; the app sends up to 15. The sales are made up.', 'Orta가 따르는 규칙을 옮긴 모형이며, 실제 앱은 아닙니다. 모형은 한 건씩, 앱은 최대 15건씩 보냅니다. 판매는 예시입니다.')}</span> <button type="button" data-sync="reset">{say('Start over', '처음부터')}</button></p>
+    <p class="sync-note"><span>{opening ? say('A working model of Orta’s rules, not the app. The sales are made up.', 'Orta의 규칙을 옮긴 모형이며, 실제 앱은 아닙니다. 판매는 예시입니다.') : say('A working model of the rules Orta follows, not the app itself. It sends one sale at a time; the app sends up to 15. The sales are made up.', 'Orta가 따르는 규칙을 옮긴 모형이며, 실제 앱은 아닙니다. 모형은 한 건씩, 앱은 최대 15건씩 보냅니다. 판매는 예시입니다.')}</span> <button type="button" data-sync="reset">{say('Start over', '처음부터')}</button></p>
   </div>
 </div>
 <script>import './sync-demo';</script>

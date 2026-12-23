@@ -1,0 +1,29 @@
+---
+// Orta itself: three real screens on the shop's shelf.
+import type { Lang } from '../ink/content';
+import { ortaCapture } from './orta-captures';
+import { allWork, workPath } from './work-data';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const item = allWork.find(work => work.key === 'orta')!, i = lang === 'ko' ? 1 : 0, href = workPath('orta', lang);
+const screens = [
+  ['sale-3-two-packs', 1516, say('A seller adds two packs', '두 묶음을 담은 판매')],
+  ['sale-5-part', 1516, say('Part paid, the rest on credit', '일부 결제, 나머지는 외상')],
+  ['owner-report', 1520, say('The owner sees the day', '사장이 보는 하루 매출')],
+] as const;
+---
+<article class="orta-real" data-place="orta" id="place-orta">
+  <div class="site-width">
+    <div class="orta-words">
+      <p class="place-org">{say('My own product, 2026', '개인 제품, 2026')}</p>
+      <h3 class="place-name"><a href={href}>{item.name}</a></h3>
+      <p class="place-what">{item.what[i]}</p>
+      <p class="place-result">{item.result[i]}</p>
+      <div class="button-row"><a class="site-button" href={href} data-enter>{say('See how Orta works', 'Orta 자세히 보기')}</a></div>
+    </div>
+    <div class="orta-shelf">
+      <ul>{screens.map(([key, height, caption]) => <li><div><img src={ortaCapture(key, lang)} width="800" height={height} alt="" loading="lazy" decoding="async" /></div><span>{caption}</span></li>)}</ul>
+      <p>{say('Real screens with sample data.', '예시 데이터를 넣은 실제 화면입니다.')}</p>
+    </div>
+  </div>
+</article>

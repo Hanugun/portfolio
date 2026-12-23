@@ -18,6 +18,9 @@ const deskPortal = document.querySelector<HTMLDialogElement>('#desk-portal')!;
 const desk = deskPortal.querySelector<HTMLElement>('.desk-experience')!;
 const roomScene = () => world.querySelector<SVGSVGElement>(matchMedia('(max-width:760px)').matches ? '#mobile-room' : '#room')!;
 
+// The room sits further down the page; the camera needs it on screen.
+const inView = (element: HTMLElement) => { const box = element.getBoundingClientRect(); return box.bottom > innerHeight * .4 && box.top < innerHeight * .6; };
+
 async function openDesk(key: InspectionKey, updateHistory: boolean, returnFocus?: HTMLElement | SVGElement, instant = false) {
   await import('./desk');
   const token = ++transition;
@@ -29,6 +32,7 @@ async function openDesk(key: InspectionKey, updateHistory: boolean, returnFocus?
   if (updateHistory) history.replaceState(null, '', `#${roomKey(key)}`);
   deskPortal.setAttribute('aria-label', key === 'bio' ? (document.documentElement.lang === 'ko' ? '레오니드 소개' : 'About Leonid') : (document.documentElement.lang === 'ko' ? '프로젝트 작업대' : 'Project workbench'));
   if (wasOpen) return;
+  if (!inView(world)) world.scrollIntoView({ block:'center', behavior:'instant' });
   deskPortal.showModal();
   document.body.style.overflow = 'hidden';
   await cameraFor(desk).enter(roomScene(),instant);

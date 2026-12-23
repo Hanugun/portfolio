@@ -1,0 +1,87 @@
+/* The first screen is Orta's shop. Its phone and ledger stand on the counter,
+   and the counter's front carries the count. */
+.home-page .site-header{background:#eebc5a;color:#2c170b}
+.home-page .site-header :is(a,button):focus-visible{outline-color:#2c170b}
+.opening{--counter:214px;position:relative;isolation:isolate;overflow:clip;min-height:max(660px,min(100svh - 64px,1000px));display:grid;color:var(--place-ink)}
+[data-place=orta].opening{background:linear-gradient(#0000 calc(100% - 112px),#8f5a22 0 calc(100% - 106px),#b97a33 0) var(--place)}
+.opening-grid{display:grid;grid-template-columns:minmax(0,.67fr) minmax(0,1fr);gap:clamp(36px,4.5vw,84px)}
+.opening-text{align-self:center;padding-block:24px 150px}
+.opening h1{font-size:clamp(2.5rem,3.8vw,4.25rem);font-weight:800;line-height:1.02;letter-spacing:-.04em}
+.opening:lang(ko) h1,.korean .opening h1{font-size:clamp(2.125rem,3.3vw,3.5rem);line-height:1.22}
+.site.opening .opening-text>p{max-width:36em;margin-top:22px;font-size:1.125rem;line-height:1.55}
+.opening .button-row{margin-top:26px}
+.site.opening .button-row .site-button{border-color:var(--place-action);background:var(--place-action);color:#fff}
+.site.opening .button-row .site-button:hover{border-color:var(--place-ink);background:var(--place-ink)}
+.site.opening .button-row .site-button.quiet{border-color:var(--place-ink);background:none;color:var(--place-ink)}
+.site.opening .button-row .site-button.quiet:hover{background:var(--place-ink);color:var(--place)}
+.site.opening :is(a,button):focus-visible{outline-color:var(--place-ink)}
+
+.opening-shop{position:relative;display:grid;align-items:end}
+/* the counter runs from here to the edge of the window */
+.opening-shop::before{content:'';position:absolute;z-index:-1;left:-28px;width:100vw;bottom:0;height:var(--counter);background:linear-gradient(#f8ecd2 0 24px,#d9c391 24px 32px,#0000 32px),linear-gradient(90deg,#8b2f18 0 6px,#0000 6px),#a63d22}
+.opening-rail{position:absolute;z-index:-2;left:-28px;top:-92px;width:calc(100% + 28px);height:auto;overflow:visible}
+.opening-shutter{position:absolute;z-index:3;left:-28px;width:100vw;top:-20px;bottom:0;pointer-events:none;visibility:hidden;translate:0 -110%;background:repeating-linear-gradient(#86a0a4 0 3px,#4a6268 3px 9px,#5f7a80 9px 30px);border-bottom:22px solid #33474c}
+@media(prefers-reduced-motion:no-preference) and (min-width:1241px){
+  .opening-shutter{animation:open-shop 1s .25s cubic-bezier(.65,0,.25,1) backwards}
+  @keyframes open-shop{from{translate:0 -38%;visibility:visible}to{visibility:visible}}
+}
+
+/* The model without its own shelf */
+.sync.sync-opening{--rule:#ead9b4}
+.sync-opening .sync-plug{box-shadow:0 3px 0 #2c170b40}
+.sync-opening .is-pressed{translate:0 2px;filter:brightness(.8)}
+.sync-opening .sync-score dt,.sync.sync-opening .sync-note{color:#f8dcc0}
+.site .sync-opening .sync-note button{color:#fff3dd}
+.site.opening .sync-note button:focus-visible{outline-color:#fff3dd}
+.sync.sync-opening .sync-text{align-self:end;margin-bottom:calc(var(--counter) + 24px);background:var(--paper)}
+.sync-opening .sync-stage,.sync-opening .sync-stage::after{background:none}
+.sync-opening .sync-cut{text-wrap:balance}
+.sync-opening .sync-foot{color:#fff3dd}
+@container(min-width:621px){
+  .sync-opening .sync-stage{grid-template-columns:minmax(0,36fr) minmax(150px,28fr) minmax(0,36fr);padding:0;background:none}
+  .sync-opening .sync-stage::after{display:none}
+  .sync-opening .sync-phone{height:clamp(372px,46svh,404px);margin-bottom:-12px}
+  .sync-opening .sync-ledger{height:clamp(318px,40svh,348px);margin-bottom:-12px}
+  .sync-opening .sync-middle{padding:0 14px 20px}
+  .sync-opening .sync-line{width:calc(100% + 28px);height:84px}
+  .sync-opening .sync-cut{padding-inline:12px;border-radius:8px;background:var(--place)}
+  .sync-opening .sync-foot{grid-template-columns:minmax(0,1fr) auto;height:150px;padding-top:46px;color:#fff3dd;gap:12px 36px}
+  .sync-opening .sync-message{min-height:0;font-size:1.0625rem;line-height:1.42;max-width:44ch}
+  .sync-opening .sync-score dd{font-size:2.125rem}
+  .sync.sync-opening .sync-note{height:64px;margin-top:0;padding-bottom:10px;font-size:.875rem}
+}
+/* On a phone the counter's front is as tall as its words. */
+@container(max-width:620px){
+  .sync-opening .sync-stage{margin-inline:0;padding:0}
+  .sync-opening :is(.sync-phone,.sync-ledger){margin-bottom:-10px}
+  .sync-opening .sync-phone{height:350px}
+  .sync-opening .sync-ledger{height:316px}
+  .sync-opening .sync-foot,.sync.sync-opening .sync-note{margin:0 calc(-1*var(--gutter));padding-inline:var(--gutter);background:#a63d22}
+  .sync-opening .sync-foot{padding-top:18px;border-top:24px solid #f8ecd2;box-shadow:inset 0 7px 0 #d9c391}
+  .sync-opening .sync-message{min-height:5.6em}
+  .sync.sync-opening .sync-note{padding-block:4px 14px}
+}
+
+/* Orta's real screens */
+.orta-real .site-width{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(36px,6vw,110px);align-items:center;padding-block:clamp(64px,7vw,116px)}
+[data-place=orta].orta-real{--place-soft:var(--soft)}
+.orta-real .button-row{margin-top:30px}
+.orta-shelf ul{--gap:clamp(14px,2.4vw,40px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--gap);margin:0;padding:0 var(--gap);list-style:none}
+.orta-shelf li div{position:relative;padding-bottom:16px}
+.orta-shelf li div::after{content:'';position:absolute;inset:auto calc(-1*var(--gap)) 0;height:16px;background:linear-gradient(var(--timber) 0 10px,var(--timber-edge) 10px)}
+.site .orta-shelf img{width:100%;aspect-ratio:800/1516;object-fit:cover;object-position:top;border-radius:10.5%/5.5%}
+.orta-shelf li span{display:block;padding-top:14px;font-weight:600;line-height:1.35;text-align:center;text-wrap:balance}
+.orta-shelf>p{margin-top:14px;text-align:center;font-size:.9375rem;color:var(--soft)}
+
+@media(max-width:1240px){
+  .opening{min-height:0}
+  .opening-grid{grid-template-columns:1fr;gap:0}
+  .opening-text{padding-block:34px 0;align-self:start}
+  .opening h1{max-width:15ch;font-size:clamp(2.375rem,8.4vw,4.25rem)}
+  .opening-shop{margin-top:20px;padding-top:clamp(150px,30vw,250px)}
+  .opening-shop::before,.opening-rail{left:calc(-1*var(--gutter))}
+  .opening-rail{top:-14px;width:100vw;overflow:clip}
+  .opening-shutter{display:none}
+  .orta-real .site-width{grid-template-columns:1fr}
+}
+@media(max-width:681px){.opening-shop::before{display:none}.orta-shelf ul{--gap:12px;padding-inline:4px}.orta-shelf li span{font-size:.9375rem}}

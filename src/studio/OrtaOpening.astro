@@ -1,0 +1,30 @@
+---
+// The first screen: who I am, beside a shop that is selling while you read.
+import { links, type Lang } from '../ink/content';
+import SyncDemo from './SyncDemo.astro';
+import OrtaRail from './places/OrtaRail.astro';
+import './opening.css';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+---
+<section class="site opening" data-place="orta">
+  <div class="site-width opening-grid">
+    <div class="opening-text">
+      <h1>{say('I’m Leonid. I build backends for shops, museums and TV screens.', '레오니드 최입니다. 매장, 미술관, TV를 위한 백엔드를 만듭니다.')}</h1>
+      <p>{say('Backend and product engineer in Seoul, five years in. My latest product, Orta, records 300+ sales on an average day in clothing shops in Tashkent. When the internet drops, they keep selling.', '서울에서 일하는 5년 차 백엔드·프로덕트 엔지니어입니다. 최근 만든 Orta는 타슈켄트의 의류 매장에서 하루 평균 300건 이상의 판매를 기록합니다. 인터넷이 끊겨도 판매는 계속됩니다.')}</p>
+      <div class="button-row">
+        <a class="site-button" href="#work">{say('See my work', '프로젝트 보기')}</a>
+        <a class="site-button quiet" href={links.resume[lang]}>{say('Open résumé', '이력서 열기')}</a>
+      </div>
+    </div>
+    <div class="opening-shop">
+      <svg class="opening-rail" viewBox="650 0 930 560" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <g stroke="#6d4015" stroke-width="7"><path d="M700-900V214M1130-900V214M1560-900V214"/></g>
+        <rect x="650" y="208" width="4000" height="13" rx="6" fill="#6d4015"/>
+        <OrtaRail />
+      </svg>
+      <SyncDemo lang={lang} opening />
+      <div class="opening-shutter" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
