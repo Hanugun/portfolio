@@ -1,0 +1,25 @@
+---
+// A desk at night. The computer under it is where the whole app runs, and a rubber duck listens.
+const rain = Array.from({ length: 26 }, (_, i) => [((i * 197) % 620) + 720, (i * 83) % 420, 30 + (i * 13) % 34]);
+---
+<svg viewBox="0 0 1600 900" aria-hidden="true">
+  <defs>
+    <radialGradient id="screen-glow"><stop stop-color="#7fe0cf" stop-opacity=".36"/><stop offset="1" stop-color="#7fe0cf" stop-opacity="0"/></radialGradient>
+    <linearGradient id="desk-cone" x2="0" y2="1"><stop stop-color="#ffd877" stop-opacity=".72"/><stop offset="1" stop-color="#ffd877" stop-opacity=".04"/></linearGradient>
+  </defs>
+  <rect x="-1200" y="-600" width="4000" height="1600" fill="#0f4146"/>
+  <g><path d="M760-80h740v560H760Z" fill="#0a2a33"/><g fill="#123c46"><path d="M764 340h30v140h-30ZM806 290h80v190h-80ZM902 370h120v110H902ZM1180 320h84v160h-84ZM1280 260h70v220h-70ZM1366 350h134v130h-134Z"/></g><g fill="#f3ce6b" opacity=".85"><path d="M822 310h12v14h-12ZM848 340h12v14h-12ZM1296 284h12v14h-12ZM1322 316h12v14h-12ZM1398 372h12v14h-12ZM1442 392h12v14h-12Z"/></g>
+    <g class="rain" stroke="#4f8790" stroke-width="3" stroke-linecap="round">{rain.map(([x, y, l]) => <path d={`M${x + 60} ${y}l-8 ${l}`}/>)}</g>
+    <path d="M760-80h740v560H760ZM1130-80v560" fill="none" stroke="#1d5b5f" stroke-width="22"/><path d="M736 480h788v26H736Z" fill="#2a6f70"/></g>
+  <ellipse class="screen-light" cx="1110" cy="420" rx="640" ry="430" fill="url(#screen-glow)"/>
+  <rect x="560" y="742" width="2400" height="26" fill="#d99a57"/><rect x="560" y="768" width="2400" height="16" fill="#a86f36"/><path d="M600 784h2300v300H600Z" fill="#0b3338"/>
+  <g><path d="M1050 640h120l20 88h-160Z" fill="#16272b"/><path d="M988 726h244v16H988Z" fill="#22383d"/></g>
+  <path d="M1516 742v-20h104v20Z" fill="#c8543a"/><path d="M1566 722 1500 520l70-120" fill="none" stroke="#c8543a" stroke-width="12" stroke-linejoin="round"/><path d="M1540 360 1624 420 1520 470Z" fill="#e06a4c"/><path class="lamp-light" d="M1624 420 1520 470 1330 742H1720Z" fill="url(#desk-cone)"/>
+</svg>
+<slot />
+<svg class="over" viewBox="0 0 1600 900" aria-hidden="true">
+  <path d="M900 712h330l16 30H884Z" fill="#e8ede2"/><path d="M912 718h306M906 727h318M900 735h330" stroke="#b9c7b9" stroke-width="5" stroke-dasharray="13 5"/>
+  <path d="M700 662h66v80h-66Z" fill="#f3ead2"/><path d="M766 678q34 0 34 24t-34 24" fill="none" stroke="#f3ead2" stroke-width="11"/><path class="steam" d="M718 644q-14-20 0-38t0-38M746 644q-14-20 0-38t0-38" fill="none" stroke="#dfeee6" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+  <g class="duck"><path d="M1318 742q-40-6-38-42 18 10 34 2-14-52 32-56 44 0 40 44 46-2 42 32-6 22-44 20Z" fill="#f7c844"/><circle cx="1350" cy="672" r="6" fill="#16272b"/><path d="M1312 676q-24-2-28 10 16 12 32 4Z" fill="#e8743b"/><path d="M1352 706q26 20 54 0-6 26-28 26t-26-26Z" fill="#e0ae2c"/></g>
+  <g font-family="'Wanted Sans Variable',sans-serif" font-weight="800" font-size="34" fill="#2a2413" text-anchor="middle"><path d="M1490 150l88 8-8 88-88-8Z" fill="#f7d868"/><text x="1530" y="211" transform="rotate(5 1530 198)">−5</text><path d="M1500 268l88-10 10 88-88 10Z" fill="#f2a08a"/><text x="1549" y="320" transform="rotate(-6 1549 308)">−20</text></g>
+</svg>

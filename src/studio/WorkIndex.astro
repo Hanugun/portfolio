@@ -1,85 +1,45 @@
 ---
-import { getImage } from 'astro:assets';
 import { copy, type Lang } from '../ink/content';
-import Device from './Device.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
 import SocialMeta from './SocialMeta.astro';
 import type { DeskKey } from './desk-copy';
-import { ortaCapture } from './orta-captures';
 import { projectBriefs } from './project-briefs';
-import { personalWork, plainStack, productWork, workPath } from './work-data';
-import curizm from '../ink/assets/curizm-player.png';
-import curizmChat from '../ink/assets/curizm-curi-chat.png';
-import patron from '../ink/assets/patron-tv-home.jpg';
-import mindsight from '../ink/assets/mindsight-mood-wheel.png';
-import mindsightChat from '../ink/assets/mindsight-jia-chat.png';
-import codehelper from '../ink/assets/codehelper/problem.jpg';
-import film from '../ink/assets/film-tenz.jpg';
-import pattern from '../ink/assets/pattern-table/map.jpg';
+import { allWork, plainStack } from './work-data';
+import PlaceBand from './places/PlaceBand.astro';
 import './site.css';
 import './work.css';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const ko = lang === 'ko', i = ko ? 1 : 0, home = ko ? '/ko/' : '/';
+const ko = lang === 'ko', home = ko ? '/ko/' : '/';
 const say = (en: string, kr: string) => ko ? kr : en;
 const title = say('Work — Leonid Tsoy, backend engineer', '프로젝트 — 백엔드 엔지니어 레오니드 최');
-const picture = async (src: ImageMetadata, width: number, kind: 'phone' | 'screen') => {
-  const image = await getImage({ src, width: Math.min(width, src.width), format: 'webp' });
-  return { src: image.src, width: image.attributes.width, height: image.attributes.height, kind };
-};
-const orta = (key: string) => ({ src: ortaCapture(key, lang), width: 800, height: 1516, kind: 'framed' as const });
-const screens = {
-  orta: [orta('sale-3-two-packs'), orta('sale-6-done')],
-  patron: [await picture(patron, 1100, 'screen')],
-  curizm: [await picture(curizm, 480, 'phone'), await picture(curizmChat, 480, 'phone')],
-  mindsight: [await picture(mindsight, 480, 'phone'), await picture(mindsightChat, 480, 'phone')],
-  codehelper: [await picture(codehelper, 800, 'screen')],
-  film: [await picture(film, 480, 'screen')],
-  'pattern-table': [await picture(pattern, 800, 'screen')],
-} as const;
-const shots = (key: string) => screens[key as keyof typeof screens] ?? [];
+const personal = say('Personal project', '개인 프로젝트');
+const org: Partial<Record<string, string>> = { orta: say('My own product, 2026', '개인 제품, 2026'), patron: 'Nodamen, 2021–2024', curizm: 'Mesis, 2024–2025', mindsight: 'Nodamen, 2021–2024' };
+const tools = (key: string) => key === 'pattern-table' ? 'TypeScript, Preact, Cloudflare' : key === 'vsya-korea' ? 'Python, FFmpeg, Telegram, Claude' : plainStack(projectBriefs[key as DeskKey].stack);
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={copy[lang].description} /><meta name="theme-color" content="#f4f6ef" />
+    <meta name="description" content={copy[lang].description} /><meta name="theme-color" content="#2c4a39" />
     <SocialMeta title={title} description={copy[lang].description} path={`${home}work/`} lang={lang} />
     <link rel="canonical" href={new URL(`${home}work/`, Astro.site)} />
     <link rel="alternate" hreflang="en" href={new URL('/work/', Astro.site)} /><link rel="alternate" hreflang="ko" href={new URL('/ko/work/', Astro.site)} />
     <link rel="icon" href="/favicon.svg" /><link rel="stylesheet" href="/fonts/wanted-sans.css" />
   </head>
-  <body class="site-page">
+  <body class="site-page home-page">
     <a class="skip-link" href="#selected-work">{say('Skip to projects', '프로젝트로 건너뛰기')}</a>
     <SiteHeader lang={lang} other={ko ? '/work/' : '/ko/work/'} current="work" />
-    <main class="site site-width work-page">
-      <header>
+    <main class="site work-page">
+      <header class="site-width">
         <h1>{say('Work', '프로젝트')}</h1>
-        <p class="section-lead">{say('Four products I built for clients, employers and my own users, then four personal projects.', '회사와 고객, 그리고 제 사용자를 위해 만든 제품 네 가지와 개인 프로젝트 네 가지입니다.')}</p>
+        <p>{say('Four products I built for clients, employers and my own users, then four personal projects.', '회사와 고객, 그리고 제 사용자를 위해 만든 제품 네 가지와 개인 프로젝트 네 가지입니다.')}</p>
       </header>
       <div id="selected-work">
-        {productWork.map((item, n) => { const brief = projectBriefs[item.key as DeskKey]; return <article class="work-item" id={item.key}>
-          <a class="stage" href={workPath(item.slug, lang)} tabindex="-1" aria-hidden="true">{shots(item.key).map(shot => <Device {...shot} alt="" eager={n === 0} />)}</a>
-          <div>
-            <h2><a href={workPath(item.slug, lang)}>{item.name}</a></h2>
-            <p class="work-org">{item.key === 'orta' ? say('My own product, 2026', '개인 제품, 2026') : plainStack(brief.org[i])}</p>
-            <p class="work-what">{brief.purpose[i]}</p>
-            <p class="work-result">{item.result[i]}</p>
-            <ul>{brief.contributions.map(part => <li>{part[i]}</li>)}</ul>
-            <p class="work-stack">{plainStack(brief.stack)}</p>
-          </div>
-        </article>; })}
+        {allWork.map((item, n) => <PlaceBand item={item} lang={lang} kicker={org[item.key] ?? personal} tools={tools(item.key)} eager={n < 2} id={item.key} />)}
       </div>
-      <section aria-labelledby="personal-title">
-        <h2 class="section-title" id="personal-title">{say('Personal projects', '개인 프로젝트')}</h2>
-        <div class="personal-grid">{personalWork.filter(item => shots(item.key).length).map(item => <article id={item.key}>
-          <a class="stage" href={workPath(item.slug, lang)} tabindex="-1" aria-hidden="true">{shots(item.key).map(shot => <Device {...shot} alt="" />)}</a>
-          <h3><a href={workPath(item.slug, lang)}>{item.name}</a></h3><p>{item.what[i]}</p><p class="work-result">{item.result[i]}</p>
-        </article>)}</div>
-        <ul class="plain-list">{personalWork.filter(item => !shots(item.key).length).map(item => <li id={item.key}><a href={workPath(item.slug, lang)}><h3>{item.name}</h3><p>{item.what[i]}</p><p>{item.result[i]}</p></a></li>)}</ul>
-      </section>
     </main>
     <SiteFooter lang={lang} />
   </body>

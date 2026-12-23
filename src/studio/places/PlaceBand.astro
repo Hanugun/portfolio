@@ -1,0 +1,19 @@
+---
+// A project as a wide strip of its place: the /work/ list and "Next project".
+import type { Lang } from '../../ink/content';
+import { workPath, type allWork } from '../work-data';
+import Scene from './Scene.astro';
+interface Props { item: (typeof allWork)[number]; lang: Lang; kicker?: string; tools?: string; level?: 'h2' | 'h3'; eager?: boolean; id?: string }
+const { item, lang, kicker, tools, level: Heading = 'h2', eager = false, id } = Astro.props;
+const i = lang === 'ko' ? 1 : 0;
+---
+<article class="place band" data-place={item.key} id={id}>
+  <Scene id={item.key} lang={lang} eager={eager} />
+  <div class="place-text site-width">
+    {kicker && <p class="place-org">{kicker}</p>}
+    <Heading class="place-name"><a href={workPath(item.slug, lang)}>{item.name}</a></Heading>
+    <p class="place-what">{item.what[i]}</p>
+    <p class="place-result">{item.result[i]}</p>
+    {tools && <p class="band-tools">{tools}</p>}
+  </div>
+</article>

@@ -14,7 +14,7 @@ const english: Record<KoreanNoteKey, CaseFacts> = {
     ['Built with', 'React, Capacitor, Fastify, PostgreSQL, Cloudflare'],
   ], figures: copy.en.work.orta.figures },
   'codehelper': { facts: [
-    ['Role', 'Product design, the spec and the API contract. Codex built the backend and Claude the frontend, from my briefs.'],
+    ['Role', 'Product design, the spec and the API contract. From my briefs, Codex built most of the backend; Claude built the frontend and one backend feature.'],
     ['Period', 'November 2026'],
     ['Runs on', 'My PC only. No account, nothing online.'],
     ['Built with', 'Python 3.12, FastAPI, SQLite, React, TypeScript, Monaco, Ollama with gpt-oss:20b'],
@@ -27,25 +27,29 @@ const english: Record<KoreanNoteKey, CaseFacts> = {
   'film': { facts: [
     ['Role', 'Creator and director. I set the rules; AI agents do the work.'],
     ['Period', 'November 2026 to now'],
-    ['Output', 'Documentary films and Shorts in English, with Korean, Spanish and Portuguese subtitles'],
+    ['Output', 'Documentary films with Korean, Spanish and Portuguese subtitles, and Shorts in English'],
     ['Runs on', 'One PC with an RTX 4080, plus Claude Code and Codex'],
+  ], figures: [
+    ['5', 'published documentaries'],
+    ['34', 'automated measurements of each finished film'],
+    ['21', 'of them can stop a film'],
   ] },
   'pattern-table': { facts: [
     ['Role', 'Course design and every product decision. The code was written with Claude as the coding agent.'],
     ['Period', 'Autumn 2026'],
     ['Runs on', 'One HTML page on Cloudflare Pages, and an offline Android app'],
-    ['Built with', 'TypeScript, Preact, CodeMirror, the TypeScript compiler running in the browser'],
+    ['Built with', 'TypeScript, Preact, a small custom code editor, the TypeScript compiler running in the browser'],
   ], figures: [
     ['16', 'topics'],
     ['60', 'patterns'],
     ['481', 'problems, each with tests'],
-    ['0', 'servers: progress stays on the device'],
+    ['9,794', 'wrong versions of the code, each proven wrong by a test'],
   ] },
   'vsya-korea': { facts: [
     ['Role', 'I designed the pipeline and its rules and built it for the channel’s owner. AI coding agents wrote most of the code.'],
     ['Period', 'December 2026 to now'],
     ['Output', 'Russian-language Shorts (9:16) and longer videos (16:9) about news from South Korea'],
-    ['Runs on', 'One PC with an RTX 4080, shared with the History of Esports studio'],
+    ['Runs on', 'One PC with an RTX 4080'],
   ] },
 };
 

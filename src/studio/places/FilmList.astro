@@ -1,0 +1,16 @@
+---
+// Buttons that change which published film is on the cinema screen.
+import type { Lang } from '../../ink/content';
+import { films } from '../films';
+const { lang } = Astro.props as { lang: Lang };
+---
+<ul class="film-list js-only" aria-label={lang === 'ko' ? '스크린에 표시할 영상' : 'Film on the screen'}>
+  {films.map((film, n) => <li><button type="button" data-show-film={film.id} aria-pressed={n === 0 ? 'true' : 'false'}>{film.player}</button></li>)}
+</ul>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-show-film]').forEach(button => button.addEventListener('click', () => {
+    const place = button.closest('[data-place]')!;
+    place.querySelectorAll<HTMLButtonElement>('[data-show-film]').forEach(each => each.setAttribute('aria-pressed', String(each === button)));
+    place.querySelectorAll<HTMLImageElement>('[data-film]').forEach(cover => { cover.hidden = cover.dataset.film !== button.dataset.showFilm; });
+  }));
+</script>

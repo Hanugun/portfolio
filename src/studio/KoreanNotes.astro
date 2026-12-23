@@ -2,7 +2,11 @@
 import { Image } from 'astro:assets';
 import { koreanNotes, type KoreanNoteKey } from './korean-notes';
 import { ortaCapture } from './orta-captures';
-import OutageReplay from './OutageReplay.astro';
+import SyncDemo from './SyncDemo.astro';
+import FilmPosters from './places/FilmPosters.astro';
+import LastShirt from './demos/LastShirt.astro';
+import FindTheBug from './demos/FindTheBug.astro';
+import DraftCheck from './demos/DraftCheck.astro';
 import problem from '../ink/assets/pattern-table/problem.jpg';
 const {kind}=Astro.props as {kind:KoreanNoteKey};
 const p=koreanNotes[kind];
@@ -10,9 +14,12 @@ const ortaScreens=[['sale-3-two-packs','도매 주문과 결제','두 묶음, �
 ---
 <div class="legacy-notes" lang="ko"><article>
   <div class="wrap">{p.sections.map(section=><section class="block"><h2 class="h-sub">{section.title}</h2>{section.paragraphs?.map(text=><p>{text}</p>)}{section.entries&&<ul class="decisions">{section.entries.map(([title,text])=><li><h3 class="h-small">{title}</h3><p>{text}</p></li>)}</ul>}
-    {section.visual==='outage'&&<OutageReplay lang="ko"/>}
-    {section.visual==='orta'&&<div class="shots">{ortaScreens.map(([key,title,caption])=><figure class="shot"><div class="shot-img"><img src={ortaCapture(key,'ko')} width="800" height="1516" alt={title} loading="lazy"/></div><figcaption><h3>{title}</h3><p>{caption}</p></figcaption></figure>)}</div>}
+    {section.visual==='outage'&&<SyncDemo lang="ko"/>}
+    {section.visual==='shirt'&&<LastShirt lang="ko"/>}
+    {section.visual==='bug'&&<FindTheBug lang="ko"/>}
+    {section.visual==='draft'&&<DraftCheck lang="ko"/>}
+    {section.visual==='orta'&&<div class="shots" data-screen-set aria-label="앱 화면">{ortaScreens.map(([key,title,caption])=><figure class="shot"><div class="shot-img"><img src={ortaCapture(key,'ko')} width="800" height="1516" alt={title} loading="lazy"/></div><figcaption><h3>{title}</h3><p>{caption}</p></figcaption></figure>)}</div>}
     {section.visual==='pattern-table'&&<><figure class="pt-shot"><Image src={problem} widths={[800,1600]} sizes="(min-width:1180px) 760px, 100vw" alt="문제·코드 편집기·기대 출력이 있는 Pattern Table 원본 연습 화면" loading="lazy"/><figcaption>브라우저에서 코드를 실행하고 테스트로 확인하는 실제 연습 화면입니다.</figcaption></figure><p><a href="https://pattern-table.pages.dev" target="_blank" rel="noopener noreferrer">실제 Pattern Table 사용해 보기</a></p></>}
-    {section.visual==='film'&&<nav class="next" aria-label="공개 다큐멘터리"><a href="https://youtu.be/eQlKp99p5rg" target="_blank" rel="noopener noreferrer">TenZ 원본 영상</a><a href="https://youtu.be/orqD7ukqxwY" target="_blank" rel="noopener noreferrer">Sacy 원본 영상</a><a href="https://youtu.be/uqwVSIbaRqQ" target="_blank" rel="noopener noreferrer">Crashies 원본 영상</a></nav>}
+    {section.visual==='film'&&<FilmPosters lang="ko"/>}
   </section>)}</div>
 </article></div>

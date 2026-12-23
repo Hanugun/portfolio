@@ -1,0 +1,27 @@
+---
+// A living room at night. The television is the only gallery in it, and the cat approves.
+---
+<svg viewBox="0 0 1600 900" aria-hidden="true">
+  <defs>
+    <radialGradient id="tv-glow"><stop stop-color="#8fb9d9" stop-opacity=".62"/><stop offset="1" stop-color="#8fb9d9" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lamp-cone" x2="0" y2="1"><stop stop-color="#ffd98a" stop-opacity=".62"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="-1200" y="-600" width="4000" height="1600" fill="#222a52"/>
+  <rect x="-1200" y="716" width="4000" height="400" fill="#171c3a"/>
+  <rect x="-1200" y="704" width="4000" height="14" fill="#2f3869"/>
+  <ellipse class="tv-light" cx="1096" cy="330" rx="720" ry="470" fill="url(#tv-glow)"/>
+  <g transform="translate(-22 0)"><path d="M1536 214 1452 704h230l-84-490Z" fill="url(#lamp-cone)"/>
+  <path d="M1566 214v496" stroke="#c98f5a" stroke-width="8"/><path d="M1518 706h98" stroke="#c98f5a" stroke-width="12" stroke-linecap="round"/>
+  <path d="M1522 130h88l34 90h-156Z" fill="#f2a65e"/><path d="M1522 130h88l6 16h-100Z" fill="#ffc98a"/></g>
+  <path d="M782 612h700v88H782Z" fill="#8a4f35"/><path d="M782 612h700v16H782Z" fill="#a9674a"/><path d="M1016 628v72M1248 628v72" stroke="#6f3c27" stroke-width="5"/><path d="M806 700v26M1458 700v26" stroke="#5c3120" stroke-width="12"/>
+  <g transform="translate(14 0)"><path d="M1398 612v-42h52v42Z" fill="#e7d7b6"/><path d="M1424 570c-34-26-40-66-26-92 20 18 30 50 26 92Zm0 0c30-18 56-22 74-10-14 22-44 28-74 10Zm0 0c4-40 22-68 48-76 4 30-14 62-48 76Z" fill="#4c8a72"/></g>
+</svg>
+<slot />
+<svg class="over" viewBox="0 0 1600 900" aria-hidden="true">
+  <path d="M600 900V808q0-46 46-46h20q46 0 46 46v92ZM1500 900V808q0-46 46-46h20q46 0 46 46v92Z" fill="#c55540"/>
+  <path d="M690 1000V818q0-54 54-54h724q54 0 54 54v182Z" fill="#dd6b50"/>
+  <path d="M690 832q0-68 54-68h724q54 0 54 68-6-42-54-42H744q-48 0-54 42Z" fill="#ee8a6b"/>
+  <path d="M1106 790V960" stroke="#c55540" stroke-width="6"/>
+  <g fill="#0e1228"><path d="M1262 772c-6-66 14-104 48-118l-6-40 30 22h28l30-22-4 42c30 20 44 60 38 116Z"/><path class="cat-tail" d="M1420 764c42 10 60 42 48 82-6 22-28 22-26 2 4-30-8-46-30-54Z"/></g>
+  <path d="M1318 640l2-14 10 10ZM1378 640l-2-14-10 10Z" fill="#dd6b50"/>
+</svg>

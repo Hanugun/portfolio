@@ -1,0 +1,32 @@
+---
+// A museum room. The phone stands on a plinth like any other exhibit.
+---
+<svg viewBox="0 0 1600 900" aria-hidden="true">
+  <defs><linearGradient id="spot" x2="0" y2="1"><stop stop-color="#fff5dc" stop-opacity=".85"/><stop offset="1" stop-color="#fff5dc" stop-opacity=".06"/></linearGradient></defs>
+  <rect x="-1200" y="-600" width="4000" height="1600" fill="#eba48d"/>
+  <rect x="-1200" y="-600" width="4000" height="650" fill="#d98a72"/>
+  <rect x="-1200" y="736" width="4000" height="400" fill="#d9b179"/>
+  <path d="M-1200 736H2800" stroke="#fff4e4" stroke-width="26"/><path d="M-1200 752H2800" stroke="#b88a51" stroke-width="5"/>
+  <path d="M-200 752-700 1000M160 752-120 1000M520 752 440 1000M880 752 1000 1000M1240 752 1560 1000M1600 752 2120 1000M-1200 820H2800" stroke="#c39a61" stroke-width="4"/>
+  <rect x="-1200" y="44" width="4000" height="12" fill="#5b2117"/>
+  <g class="spots"><path d="M1158 78 940 640h440Z" fill="url(#spot)"/><path d="M812 78 640 650h330Z" fill="url(#spot)"/><path d="M1486 78 1390 560h200Z" fill="url(#spot)"/></g>
+  <g fill="#5b2117"><path d="M1138 50h40l14 34h-68ZM792 50h40l14 34h-68ZM1466 50h40l14 34h-68Z"/></g>
+  <g>
+    <path d="M1390 190h176v232h-176Z" fill="#b57b2c"/><path d="M1402 202h152v208h-152Z" fill="#fff4e4"/><path d="M1402 330q76-90 152-18v98h-152Z" fill="#2f6b68"/><circle cx="1508" cy="256" r="26" fill="#d8472b"/><path d="M1402 372q60-46 152 8v30h-152Z" fill="#1f4b4a"/>
+    <rect x="1448" y="446" width="60" height="24" fill="#fff4e4"/>
+  </g>
+  <path d="M994 142h330v416H994Z" fill="#b57b2c"/><path d="M994 142h330l-16 16h-298v384l-16 16Z" fill="#d9a04a"/>
+  <rect x="1130" y="584" width="70" height="26" fill="#fff4e4"/>
+  <path d="M712 650h206v230H712Z" fill="#fff8ec"/><path d="M700 628h230v26H700Z" fill="#fffdf6"/><path d="M700 654h230v8H700Z" fill="#dccbb0"/><path d="M886 662h32v218h-32Z" fill="#eadfca"/>
+  <ellipse cx="815" cy="882" rx="150" ry="10" fill="#a87c45" opacity=".5"/>
+</svg>
+<slot />
+<svg class="over" viewBox="0 0 1600 900" aria-hidden="true">
+  <ellipse cx="1238" cy="878" rx="96" ry="10" fill="#a87c45" opacity=".55"/>
+  <path d="M1206 730h26l-2 138h-22ZM1246 730h26l-2 138h-22Z" fill="#33254a"/><path d="M1200 866h34v14h-40ZM1244 866h34l6 14h-40Z" fill="#1f1530"/>
+  <path d="M1184 560q8-46 54-46t54 46l20 186q-74 24-148 0Z" fill="#2f6b68"/><path d="M1184 560l-20 150q-2 20 14 22l14-90ZM1292 560l20 150q2 20-14 22l-14-90Z" fill="#25565a"/><path d="M1238 516V752" stroke="#25565a" stroke-width="5"/>
+  <path d="M1222 494h32v32h-32Z" fill="#e2a67f"/>
+  <circle cx="1238" cy="458" r="42" fill="#3a1b14"/><circle cx="1238" cy="404" r="20" fill="#3a1b14"/>
+  <path d="M1194 462a44 44 0 0 1 88 0" fill="none" stroke="#fff8ec" stroke-width="9"/><rect x="1184" y="452" width="20" height="36" rx="9" fill="#ff5c35"/><rect x="1272" y="452" width="20" height="36" rx="9" fill="#ff5c35"/>
+  <g class="sound" fill="none" stroke="#fff8ec" stroke-width="7" stroke-linecap="round"><path d="M950 300v40M970 276v88M990 306v28"/></g>
+</svg>

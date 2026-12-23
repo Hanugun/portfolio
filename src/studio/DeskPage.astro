@@ -4,6 +4,9 @@ import type { Lang } from '../ink/content';
 import CaseNotes from './CaseNotes.astro';
 import Device from './Device.astro';
 import NotesLayout from './NotesLayout.astro';
+import FilmList from './places/FilmList.astro';
+import PlaceBand from './places/PlaceBand.astro';
+import Scene from './places/Scene.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
 import SocialMeta from './SocialMeta.astro';
@@ -12,7 +15,7 @@ import { deskKey } from './desk-copy';
 import { ortaCapture } from './orta-captures';
 import { projectBriefs } from './project-briefs';
 import { workflows } from './project-workflows';
-import { allWork, caseScreens, workPath } from './work-data';
+import { allWork, caseScreens } from './work-data';
 import curizmPlayer from '../ink/assets/curizm-player.png';
 import curizmChat from '../ink/assets/curizm-curi-chat.png';
 import patronHome from '../ink/assets/patron-tv-home.jpg';
@@ -87,23 +90,22 @@ const social = devices[0];
     <link rel="alternate" hreflang={lang} href={new URL(path, Astro.site)} /><link rel="alternate" hreflang={ko ? 'en' : 'ko'} href={new URL(other, Astro.site)} />
     <link rel="icon" href="/favicon.svg" /><link rel="stylesheet" href="/fonts/wanted-sans.css" />
   </head>
-  <body class="site-page">
+  <body class="site-page case-page" data-place={key}>
     <a class="skip-link" href="#main">{say('Skip to content', '본문으로 건너뛰기')}</a>
     <SiteHeader lang={lang} other={other} current="work" keepSection />
     <main id="main" class="site">
-      <section class:list={['case-hero', `case-hero-${key}`, !devices.length && 'no-device']}>
-        <div class="site-width">
-          <div class="case-intro">
-            <h1>{name}</h1>
-            <p class="case-headline">{headline}</p>
-            <p>{purpose}</p>
-            <div class="button-row">
-              {!archive && <a class="site-button" href={`${path}walkthrough/`}>{key === 'codehelper' ? say('Try a practice question', '연습 문제 풀어 보기') : key === 'film' ? say('See how a film is made', '제작 과정 살펴보기') : say('Click through the product', '제품 화면 직접 넘겨 보기')}</a>}
-              {key === 'pattern-table' && <a class="site-button" href="https://pattern-table.pages.dev" target="_blank" rel="noopener noreferrer">{say('Open the course', '강좌 열기')}</a>}
-              <a class:list={['site-button', key !== 'vsya-korea' && 'quiet']} href="#notes">{say('Read how it works', '작동 방식 읽기')}</a>
-            </div>
+      <section class="place case-place arrives">
+        <Scene id={key} lang={lang} eager label={devices.length ? devices.map(device => device.alt).join('. ') : undefined} />
+        <div class="place-text site-width">
+          <h1 class:list={['place-name', name.length > 9 && 'long']}>{name}</h1>
+          <p class="case-headline">{headline}</p>
+          <p>{purpose}</p>
+          {key === 'film' && <FilmList lang={lang} />}
+          <div class="button-row">
+            {!archive && <a class="site-button" href={`${path}walkthrough/`}>{key === 'codehelper' ? say('Try a practice question', '연습 문제 풀어 보기') : key === 'film' ? say('See how a film is made', '제작 과정 살펴보기') : say('Click through the product', '제품 화면 직접 넘겨 보기')}</a>}
+            {key === 'pattern-table' && <a class="site-button" href="https://pattern-table.pages.dev" target="_blank" rel="noopener noreferrer">{say('Open the course', '강좌 열기')}</a>}
+            <a class:list={['site-button', key !== 'vsya-korea' && 'quiet']} href="#notes">{say('Read how it works', '작동 방식 읽기')}</a>
           </div>
-          {devices.length > 0 && <div class="case-devices">{devices.map(device => <Device {...device} eager />)}</div>}
         </div>
       </section>
 
@@ -111,9 +113,9 @@ const social = devices[0];
         <div>
           <h2>{say('What I built', '제가 만든 것')}</h2>
           <ul>{built.map(item => <li>{item}</li>)}</ul>
-          {figures && <dl class="case-figures">{figures.map(([value, label]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
         </div>
         <dl class="case-facts">{facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        {figures && <dl class="case-figures">{figures.map(([value, label]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
       </section>
 
       <section id="notes" class="site-width case-body">
@@ -128,17 +130,13 @@ const social = devices[0];
       </section>
 
       <nav class="case-next" aria-label={say('Next project', '다음 프로젝트')}>
-        <div class="site-width">
-          <a href={workPath(next.slug, lang)}><span>{say('Next project', '다음 프로젝트')}</span><strong>{next.name}</strong><span>{next.what[i]}</span></a>
-          <a class="all-work" href={`${ko ? '/ko' : ''}/work/`}>{say('See all work', '전체 프로젝트 보기')}</a>
-        </div>
+        <PlaceBand item={next} lang={lang} kicker={say('Next project', '다음 프로젝트')} />
       </nav>
     </main>
     <SiteFooter lang={lang} />
     <script>
       import './case-navigation';
-      import { startNoteReplays } from './notes-replay';
-      startNoteReplays(document.body);
+      import './screen-set';
       // The contents list starts closed on narrow screens, where it sits above the text.
       const contents = document.querySelector<HTMLDetailsElement>('.notes-contents details');
       const wide = matchMedia('(min-width: 1001px)');

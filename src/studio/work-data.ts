@@ -21,7 +21,7 @@ export const productWork: WorkItem[] = [
 ];
 export const personalWork: WorkItem[] = [
   { key: 'codehelper', slug: 'codehelper', name: 'CodeHelper', what: ['Coding interview practice with a local AI', '로컬 AI로 연습하는 코딩 면접'], result: ['75 built-in problems', '내장 문제 75개'] },
-  { key: 'film', slug: 'history-of-esports', name: 'History of Esports', what: ['A documentary studio run by AI agents', 'AI 에이전트가 만드는 다큐멘터리 스튜디오'], result: ['3 published documentaries', '공개 다큐멘터리 3편'] },
+  { key: 'film', slug: 'history-of-esports', name: 'History of Esports', what: ['A documentary studio run by AI agents', 'AI 에이전트가 만드는 다큐멘터리 스튜디오'], result: ['5 published documentaries', '공개 다큐멘터리 5편'] },
   { key: 'pattern-table', slug: 'pattern-table', name: 'Pattern Table', what: ['A coding interview course in the browser', '브라우저에서 배우는 코딩 면접 강좌'], result: ['481 tested problems', '테스트가 있는 문제 481개'] },
   { key: 'vsya-korea', slug: 'vsya-korea', name: 'Vsya Korea', what: ['A pipeline that turns news posts into videos', '뉴스 게시물을 영상으로 만드는 파이프라인'], result: ['Made for a Russian-language news channel', '러시아어 뉴스 채널용'] },
 ];

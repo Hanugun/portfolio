@@ -20,11 +20,11 @@ export const projects = [
     ink: 'blue',
     category: { en: 'Interview practice', ko: '코딩 인터뷰 연습' },
     summary: {
-      en: 'A coding-interview course in one web page: learn a pattern, watch real code run, then write it from memory. Progress stays on the device, with an offline Android app too.',
-      ko: '패턴을 배우고, 실제 코드 실행을 보고, 기억해서 직접 작성하는 코딩 인터뷰 코스입니다. 웹 페이지 하나로 동작하고 학습 기록은 기기에 남습니다. 오프라인 Android 앱도 있습니다.',
+      en: 'A coding-interview course in one web page: learn a pattern, watch real code run, then write it from memory. Progress is saved on the device, with optional sync and an offline Android app.',
+      ko: '패턴을 배우고, 실제 코드 실행을 보고, 기억해서 직접 작성하는 코딩 인터뷰 코스입니다. 웹 페이지 하나로 동작하고 학습 기록은 기기에 저장되고 원하면 동기화할 수 있습니다. 오프라인 Android 앱도 있습니다.',
     },
     evidence: { en: '16 topics · 60 patterns · 481 problems', ko: '16개 주제 · 60개 패턴 · 481개 문제' },
-    tools: ['TypeScript', 'Preact', 'CodeMirror', 'Android'],
+    tools: ['TypeScript', 'Preact', 'Android'],
   },
   {
     id: 'codehelper',
@@ -32,8 +32,8 @@ export const projects = [
     ink: 'red',
     category: { en: 'Interview practice', ko: '코딩 인터뷰 연습' },
     summary: {
-      en: 'Interview practice on my PC with a local AI interviewer. Help costs points, and generated problems are kept only when two independent solutions agree on every test.',
-      ko: '제 PC에서 로컬 AI 면접관과 함께하는 코딩 인터뷰 연습 앱입니다. 도움을 받으면 점수가 줄고, AI가 만든 문제는 독립적인 두 풀이가 모든 테스트에서 일치해야 저장됩니다.',
+      en: 'Interview practice on my PC with a local AI interviewer. Help costs points, and generated problems are kept only when a fast solution and a brute force agree on every test.',
+      ko: '제 PC에서 로컬 AI 면접관과 함께하는 코딩 인터뷰 연습 앱입니다. 도움을 받으면 점수가 줄고, AI가 만든 문제는 효율적인 풀이와 완전 탐색 풀이가 모든 테스트에서 일치해야 저장됩니다.',
     },
     evidence: { en: '75 built-in problems · no cloud services', ko: '기본 문제 75개 · 클라우드 서비스 불필요' },
     tools: ['Python', 'FastAPI', 'React', 'Monaco', 'Ollama'],
@@ -47,7 +47,7 @@ export const projects = [
       en: 'A documentary studio on one PC. AI agents research, narrate, edit and check films about pro esports players; sourced facts and a review of each finished film keep the work grounded.',
       ko: 'PC 한 대로 운영하는 다큐멘터리 스튜디오입니다. AI 에이전트가 프로게이머 영화의 리서치, 내레이션, 편집, 검수를 맡습니다. 사실마다 출처를 확인하고 완성된 영화는 제가 직접 검토합니다.',
     },
-    evidence: { en: 'Local GPU crew · 34 review checks', ko: '로컬 GPU 작업 · 34개 검수 항목' },
+    evidence: { en: 'Local GPU crew · 34 review measurements', ko: '로컬 GPU 작업 · 34개 검수 항목' },
     tools: ['Claude', 'Codex', 'Ollama', 'Whisper', 'FFmpeg'],
   },
   {

@@ -6,11 +6,11 @@
 // shows no thumbnails or frames, and gives no spend, credit, view or subscriber figures.
 
 const line = [
-  ['A new post', 'A Telegram bot watches the channel. Each new post shows up in a private group with three buttons: make a video, make a fast one without AI clips, or skip.', 'Telethon, Telegram Bot API'],
+  ['A new post', 'A Telegram bot watches the channel. Each new post shows up in a private group with buttons to choose a video format or skip it.', 'Telethon, Telegram Bot API'],
   ['The plan', 'A language model turns the post into a plan: what the narrator says, the text on screen, the picture for every sentence, the title and the cover.', 'Claude, Gemini as fallback'],
-  ['Fact check', 'A model from the other family compares every line with the post. Unsupported claims are rewritten and checked again before anything is drawn or recorded.', 'Claude checks Gemini, and the reverse'],
-  ['Voice', 'A local voice reads the draft for free. The paid voice reads once, after approval, and is cached. Russian stress is marked by code, not left to the voice model.', 'Qwen3-TTS, ElevenLabs'],
-  ['Pictures', 'Licensed photos from Wikimedia Commons, checked against the sentence by a local vision model. Missing scenes are drawn and animated locally.', 'Gemma, Qwen-Image, Wan 2.2, LTX'],
+  ['Fact check', 'A model from the other family compares every line with the post. Lines with problems are rewritten and checked again before anything is drawn or recorded.', 'Claude checks Gemini, and the reverse'],
+  ['Voice', 'ElevenLabs reads the narration, and the result is cached so the same line is never paid for twice. Russian stress is marked by code, not left to the voice model.', 'ElevenLabs'],
+  ['Pictures', 'Licensed photos from Wikimedia Commons, checked against the sentence by a local vision model. Missing scenes are drawn and animated locally.', 'Gemma, MOSS-Image, Qwen-Image, Wan 2.2, LTX'],
   ['Render', 'Remotion builds the video and its cover from the plan. A 3D tiger mascot lip-syncs to the voice. Foreign prices also show their value in won.', 'Remotion, Rhubarb, ComfyUI'],
   ['Publish', 'Before upload, a vision model looks at a contact sheet of every shot. Then the YouTube API uploads the video, its cover, subtitles and playlists.', 'Claude, YouTube Data API'],
 ];
@@ -42,8 +42,8 @@ const fixes = [
 const rules = [
   ['The editor’s notes become code', 'Each note from the channel’s editor, such as “the cover must say who gets what in one second”, is written into the rules and checked on every video.'],
   ['Two models, not one', 'The model that writes a plan never checks it. A second family checks the facts, and a separate pass reads it as an impatient viewer.'],
-  ['Pay once', 'Drafts use local models. The paid voice runs once per approved script, and its output is cached by content.'],
-  ['One GPU, one queue', 'This studio and History of Esports take turns on the same graphics card through one shared queue, so neither breaks the other’s job.'],
+  ['Pay once', 'The paid voice is cached by content, so an unchanged line costs nothing the second time.'],
+  ['One GPU, one queue', 'Heavy jobs wait their turn in one queue for the graphics card, so none of them breaks another.'],
 ];
 ---
 <div class="legacy-notes" lang="en">
@@ -120,7 +120,7 @@ const rules = [
           <h2 class="h-sub">Stack</h2>
           <p>
             Python and TypeScript. Remotion for video, ComfyUI for local image and video models, Ollama for the local
-            vision check, Telethon and the Telegram Bot API, the YouTube Data API, the Claude and Gemini APIs, Qwen3-TTS
+            vision check, Telethon and the Telegram Bot API, the YouTube Data API, the Claude and Gemini APIs
             and ElevenLabs for voice, ACE-Step for music.
           </p>
         </div>

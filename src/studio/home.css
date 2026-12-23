@@ -8,22 +8,27 @@
 .world.timber-world .object:focus-visible{outline:3px solid #1f3529;outline-offset:5px;filter:drop-shadow(0 0 3px #f3ce6b)}
 .js .timber-world .desk-lamp:focus-visible .lamp-hit-area{stroke:#1f3529;stroke-width:4;stroke-dasharray:none}
 .timber-world .turntable:focus-visible{outline:3px solid #f3ce6b;outline-offset:4px}
-.world.timber-world{display:flex;flex-direction:column;height:calc(100svh - 64px);min-height:560px}
-.room-view{position:relative;flex:1;min-height:0;container-type:size}
-.timber-scene{position:absolute;inset:0}
+.world.timber-world{display:flex;flex-direction:column;height:calc(100svh - 64px);min-height:590px}
+.room-view{display:flex;flex-direction:column;flex:1;min-height:0}
+/* The drawing is a little taller than its frame, so the bare floor is what gets cropped. */
+.timber-scene{position:relative;inset:auto;flex:1;min-height:0;overflow:hidden}
+.timber-scene>svg{position:absolute;inset:0 0 auto;height:112%}
 
-/* Introduction, hanging in the window. --u is one unit of the room drawing. */
-.hello{--u:min(100cqw/1600,100cqh/1000);--ink:#1f3529;--soft:#4f6355;position:absolute;z-index:3;top:calc(56*var(--u));left:calc(50cqw - 452*var(--u));width:clamp(410px,640*var(--u),580px);padding:22px 26px 24px;background:#f4f6ef;border-radius:6px;color:var(--ink)}
-.hello h1{font-size:clamp(1.5rem,calc(39*var(--u)),2.25rem)}
-.hello p{margin-top:10px;line-height:1.5;color:var(--soft)}
-.hello .button-row{margin-top:16px}
-.xray .hello{display:none}
-/* Short laptop windows: a wider, lower card, so the monitor stays in view. */
-@container (max-height:680px){
-  .hello{top:calc(34*var(--u));left:calc(50cqw - 464*var(--u));width:max(400px,826*var(--u));padding:18px 24px 20px}
-  .hello h1{font-size:clamp(1.3125rem,calc(41*var(--u)),1.625rem)}
-  .hello p{margin-top:8px;font-size:.9375rem}
-  .hello .button-row{margin-top:12px}
+/* Introduction, above the room so that nothing covers it. */
+.hello{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:20px clamp(40px,5vw,72px);align-items:start;padding:clamp(12px,2.6svh,28px) max(var(--gutter),calc((100% - var(--page-width))/2)) clamp(18px,3.4svh,36px);background:var(--moss);color:#f4efdc}
+.hello h1{font-size:clamp(2.125rem,3.35vw,3.125rem);line-height:1.08;letter-spacing:-.03em}
+.hello p{margin-top:4px;line-height:1.5;color:#d3dfcd}
+.site .hello .site-button,.site.hello .site-button{border-color:#f3ce6b;background:#f3ce6b;color:#1f3529}
+.site.hello .site-button:hover{border-color:#fff;background:#fff}
+.site.hello .site-button.quiet{border-color:#ffffff80;background:none;color:#fff}
+.site.hello .site-button.quiet:hover{background:#ffffff1f}
+.home-page .site-header{background:var(--moss);color:#fff}
+.home-page :is(.site-header,.hello) :is(a,button):focus-visible{outline-color:#f3ce6b}
+.hello .button-row{margin-top:14px}
+.korean .hello h1{font-size:clamp(1.875rem,2.9vw,2.75rem);line-height:1.25}
+@media(min-width:1101px) and (max-height:760px){
+  .hello{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .hello h1,.korean .hello h1{font-size:2.25rem}
 }
 
 /* Bar under the room */
@@ -42,21 +47,28 @@
 .room-controls button[aria-pressed=true]{background:var(--moss);color:#fff}
 .light-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .light-options button{justify-content:center}
-.room-bar :is(a,summary):focus-visible{outline-color:var(--lamp)}
+.room-bar :is(a,summary):focus-visible{outline-color:#f3ce6b}
 
 /* About and experience */
 .section{scroll-margin-top:32px}
-.about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:start}
-.about>img{border-radius:6px}
+/* The same room again: its wall, its beam and its desk. */
+.about-room{--soft:#5c5636;--rule:#c9b98f;position:relative;background:#e4d8bb;color:#1f3529}
+.about-room::before{content:'';display:block;height:20px;background:linear-gradient(#a8794a 0 14px,#7c5430 14px)}
+.about-room::after{content:'';display:block;height:44px;background:linear-gradient(#c79a63 0 14px,#a8794a 14px)}
+.about-room>.site-width{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(32px,7vw,104px);align-items:end;padding-top:clamp(48px,6vw,88px)}
+.about-room .site-width>div:last-child{padding-bottom:clamp(44px,5vw,72px)}
+.portrait{padding:18px;border:14px solid #a8794a;border-bottom-width:16px;outline:3px solid #7c5430;outline-offset:-3px;background:#f7f1e0}
+.portrait img{width:100%}
 .about-text{margin-top:20px;font-size:1.1875rem;max-width:62ch}
 .fact-list{margin-top:28px}
 .fact-list>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding-block:12px;border-top:1px solid var(--rule)}
 .fact-list dt{color:var(--soft)}
 .fact-list dd{font-weight:500}
-.career-list{margin-top:36px;list-style:none}
-.career-list li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 32px;padding-block:26px;border-top:1px solid var(--rule)}
-.career-when{color:var(--soft)}
-.career-list h3{font-size:1.25rem}
+#career .section-title{font-size:clamp(2.5rem,6vw,5rem);font-weight:800;letter-spacing:-.045em;line-height:1}
+.career-list{margin-top:clamp(28px,4vw,52px);list-style:none}
+.career-list li{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:8px 40px;padding-block:30px;border-top:2px solid var(--ink)}
+.career-when{font-size:1.125rem;font-weight:650}
+.career-list h3{font-size:clamp(1.375rem,2.3vw,1.875rem);line-height:1.2}
 .career-list div p{max-width:68ch;margin-top:10px}
 .career-more{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:48px clamp(32px,6vw,80px);margin-top:48px}
 .career-more h3{font-size:1.375rem}
@@ -65,15 +77,15 @@
 @media(min-width:1101px) and (max-width:1320px){.room-hint{display:none!important}.room-index{margin-left:-11px;margin-right:auto}}
 @media(max-width:1100px){
   .world.timber-world{display:block;height:auto;min-height:0;overflow:visible}
-  .hello{position:static;width:auto;padding:36px var(--gutter);border-radius:0}
+  .room-view{display:block}
+  .hello{display:block;padding:36px var(--gutter)}
   .hello h1{max-width:20ch;font-size:clamp(2rem,6vw,3rem)}
-  .hello p{max-width:58ch;font-size:1.125rem}
-  .room-view{container-type:normal}
-  .timber-scene{position:relative;inset:auto;aspect-ratio:8/5;width:100%}
+  .hello p{max-width:58ch;margin-top:12px;font-size:1.125rem}
+  .timber-scene{aspect-ratio:8/5;width:100%}
+  .timber-scene>svg{height:100%}
   .room-hint{display:none!important}
   .room-bar{flex-wrap:wrap;padding-block:10px}
   .room-index{margin-left:-11px;margin-right:auto}
-  .xray .hello{display:block}
   .systems-overlay :is(.system-card,.blueprint-heading,.blueprint-note){display:none}
 }
 @media(max-width:760px){
@@ -83,8 +95,9 @@
   .room-index{display:none}
   .room-hint{display:block!important;flex:1 1 150px}
   .room-controls{right:0;width:min(290px,calc(100vw - 2*var(--gutter)))}
-  .about{grid-template-columns:1fr}
-  .about>img{width:200px}
+  .about-room>.site-width{grid-template-columns:1fr;padding-top:36px}
+  .about-room .portrait{order:2;width:min(260px,72%);margin-inline:auto}
+  .about-room .site-width>div:last-child{padding-bottom:0}
   .fact-list>div{grid-template-columns:1fr;gap:0}
   .career-list li{grid-template-columns:1fr}
   .career-more{grid-template-columns:1fr}
@@ -101,3 +114,11 @@
   .mobile-systems ol{margin:0;padding-left:20px;font-size:.9375rem;line-height:1.6}
 }
 @media(prefers-reduced-motion:reduce){.site-page *,.site-page *::before,.site-page *::after{animation:none!important;transition:none!important}}
+
+/* The offline model, on the shop's own paper */
+.trial{padding-block:clamp(56px,7vw,104px);background:var(--paper);color:var(--ink)}
+.trial h3{font-size:clamp(2.25rem,5.2vw,4rem);line-height:1.05;letter-spacing:-.03em}
+.korean .trial h3{font-size:clamp(1.875rem,4vw,3rem);line-height:1.25}
+.trial .section-lead{max-width:62ch}
+.trial .sync{margin-top:clamp(28px,3.4vw,44px)}
+.trial-more{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:600}

@@ -1,0 +1,30 @@
+---
+// A quiet lake at dusk. The sun is the app's own mood wheel.
+const colors = ['#f25b5b', '#f79a4b', '#f7d154', '#a6d65c', '#53c79a', '#4bb7e0', '#5a7df0', '#8a63e8', '#c158dc', '#ee5cae'];
+const point = (angle: number, r: number) => `${(1190 + r * Math.cos(angle)).toFixed(1)} ${(330 + r * Math.sin(angle)).toFixed(1)}`;
+const arcs = colors.map((color, i) => {
+  const step = Math.PI * 2 / colors.length, a = i * step + .05, b = (i + 1) * step - .05;
+  return { color, d: `M${point(a, 262)}A262 262 0 0 1 ${point(b, 262)}` };
+});
+---
+<svg viewBox="0 0 1600 900" aria-hidden="true">
+  <rect x="-1200" y="-600" width="4000" height="1500" fill="#cdbef0"/>
+  <path d="M-1200 330q700-70 1500-10t2500-30v700H-1200Z" fill="#e0c3ee"/>
+  <path d="M-1200 460q900-60 1800-6t2200-34v600H-1200Z" fill="#f3cbdc"/>
+  <g class="sun"><circle cx="1190" cy="330" r="218" fill="#ff9db4"/><circle cx="1190" cy="330" r="164" fill="#ffb7c4"/>{arcs.map(({ color, d }) => <path d={d} fill="none" stroke={color} stroke-width="20" stroke-linecap="round"/>)}</g>
+  <path d="M430 704q190-120 430-150t420-52 520 40 1000-20v182H430Z" fill="#ab97e0"/>
+  <path d="M560 704q200-74 420-84t460-26 560 26 800-40v124H560Z" fill="#8b74cc"/>
+  <rect x="-1200" y="696" width="4000" height="500" fill="#a794e2"/>
+  <path d="M-1200 696H2800v10H-1200Z" fill="#8f7ad0"/>
+  <g class="ripples" stroke-linecap="round" stroke-width="12"><path d="M1010 724h360" stroke="#ffb7c4"/><path d="M980 782h330" stroke="#ffb7c4"/><path d="M1090 818h250" stroke="#ff9db4"/><path d="M260 770h180M500 806h110M60 846h150" stroke="#bbabee"/></g>
+  <g><path d="M600 860 830 736h800v170H600Z" fill="#5a3f6e"/><path d="M600 860 830 736h800v14H842L612 874Z" fill="#7b5a8f"/><path d="M700 806h930M650 834h980" stroke="#482f5b" stroke-width="5"/><path d="M842 866v120M1540 866v120" stroke="#482f5b" stroke-width="20"/></g>
+  <ellipse cx="1190" cy="782" rx="160" ry="11" fill="#3b2549" opacity=".5"/>
+</svg>
+<slot />
+<svg class="over" viewBox="0 0 1600 900" aria-hidden="true">
+  <g transform="translate(900 0)">
+    <path d="M14 776q-10-74 30-96 44-12 54 34l12 62Z" fill="#ffcf6b"/><path d="M52 772q60-26 96 0l20 60h-24l-20-34-70 4Z" fill="#33254a"/><path d="M138 826h36l8 14h-44Z" fill="#1f1530"/>
+    <circle cx="64" cy="648" r="32" fill="#e2a67f"/><path d="M30 652q-6-46 34-48 40 0 36 40-24-4-34-18-6 24-20 26l2 22q-14-6-18-22Z" fill="#33203b"/>
+    <path d="M70 706q34 34 62 40l8-14q-30-18-46-50Z" fill="#e8b34f"/><circle cx="138" cy="740" r="9" fill="#e2a67f"/>
+  </g>
+</svg>

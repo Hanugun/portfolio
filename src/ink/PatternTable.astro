@@ -5,6 +5,7 @@
 // code runner, Android README). Screenshots are of the live app, taken with headless Edge on 13 Dec 2026.
 import { Image } from 'astro:assets';
 
+import FindTheBug from '../studio/demos/FindTheBug.astro';
 import problemShot from './assets/pattern-table/problem.jpg';
 
 // The six parts of every worked example, as the app names them
@@ -27,12 +28,12 @@ const practice = [
 
 const built = [
   [
-    'One page, no backend',
-    'A build script joins about 200 source files (course content, the engine and the screens) into one HTML page. There is nothing to run on a server.',
+    'One page',
+    'A build script joins about 180 files (course content, the engine and the screens) into one HTML page, and the whole course runs in the browser.',
   ],
   [
     'Progress only grows',
-    'Progress is saved in the browser. A backup code moves it to another device, and two copies are merged, never replaced, so an older copy can’t wipe out newer work.',
+    'Progress is saved in the browser. A sync code keeps devices in step through one small Cloudflare Worker with a D1 database, or a backup code moves it by hand. Copies are merged, never replaced, so an older one can’t wipe out newer work.',
   ],
   [
     'Offline on Android',
@@ -65,7 +66,7 @@ const built = [
       <section class="block" aria-labelledby="steps-h">
         <div class="block-head">
           <h2 class="h-sub" id="steps-h">One pattern, six steps</h2>
-          <p>The topics are numbered in the suggested order, because later ones lean on earlier ones. Every pattern starts with the same worked example, so the path from slow code to the pattern is always visible.</p>
+          <p>The topics are numbered in the suggested order, because later ones lean on earlier ones. 48 patterns follow these six steps. The 12 dynamic-programming ones go from recursion to memo to table instead.</p>
         </div>
         <ol class="line">
           {steps.map(([title, text], i) => (
@@ -82,37 +83,27 @@ const built = [
 
       <section class="block" aria-labelledby="steps-count-h">
         <div class="block-head">
-          <h2 class="h-sub" id="steps-count-h">Counted, not claimed</h2>
+          <h2 class="h-sub" id="steps-count-h">Proven wrong, proven fast</h2>
           <p>
-            The page doesn’t just say the pattern is faster. It runs both versions and counts the steps. Here is the
-            first pattern, the counting map, on 200 letters:
+            The course never invents a wrong answer. It changes one spot in a real solution, runs the tests, and keeps the
+            change only if a test then fails. There are 9,794 of them. Try one pattern, then see why it beats the obvious code.
           </p>
         </div>
-        <div class="pt-race">
-          <div class="pt-race-row">
-            <p class="pt-race-name">Brute force: recount for every position</p>
-            <p class="pt-race-n">40,201 <span>steps</span></p>
-            <span class="pt-bar pt-bar-slow" aria-hidden="true"></span>
-          </div>
-          <div class="pt-race-row">
-            <p class="pt-race-name">The pattern: count once, then scan</p>
-            <p class="pt-race-n">401 <span>steps</span></p>
-            <span class="pt-bar pt-bar-fast" aria-hidden="true"></span>
-          </div>
-        </div>
+        <FindTheBug lang="en" />
         <div class="two pt-runner">
           <div>
             <h3 class="h-small">How the steps are counted</h3>
             <p>
               Your TypeScript is compiled in the browser. On the way, a counter is added to the top of every loop and every
-              function, so a step is one loop turn or one call.
+              function, so a step is one
+              loop turn or one call. A run stops at 5,000,000 steps with a plain message instead of freezing the page.
             </p>
           </div>
           <div>
-            <h3 class="h-small">Slow code stops, the tab doesn’t</h3>
+            <h3 class="h-small">It shows where your code went wrong</h3>
             <p>
-              A run stops at 5,000,000 steps with a plain message: too slow, or a loop that never ends. A recursion too deep
-              for the browser is reported the same way, instead of freezing the page.
+              When a test fails, the course runs your code and a correct version side by side and points to the step where they
+              part: a bad read, a wrong key, the first wrong cell. No AI is involved.
             </p>
           </div>
         </div>

@@ -1,0 +1,44 @@
+---
+// Orta: two phones sell the same shirt while offline. The server's stock decides.
+import type { Lang } from '../../ink/content';
+import './demos.css';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const copy = {
+  online: say('Online', '온라인'), offline: say('Offline', '오프라인'), stock: say('{n} in stock', '재고 {n}장'),
+  none: say('No sale yet', '판매 없음'), waiting: say('Sale waiting', '판매 대기 중'),
+  recorded: say('Sale recorded', '판매 기록됨'), refused: say('Sale refused: out of stock', '판매 거절: 재고 없음'),
+  start: say('Both phones are offline and both believe there is one shirt left. Sell it twice.', '두 휴대폰 모두 오프라인이고, 둘 다 셔츠가 한 장 남았다고 알고 있습니다. 두 번 팔아 보세요.'),
+  sold: say('Phone {p} sold the shirt. The server doesn’t know yet.', '휴대폰 {p}에서 셔츠를 팔았습니다. 서버는 아직 모릅니다.'),
+  both: say('One shirt, sold twice. Both sales looked right when they were made. Reconnect the phones in any order.', '한 장을 두 번 팔았습니다. 판매할 때는 둘 다 맞아 보였습니다. 원하는 순서로 다시 연결해 보세요.'),
+  recordedSay: say('Phone {p} got there first. The server had one shirt, so it recorded the sale.', '휴대폰 {p}의 판매가 먼저 도착했습니다. 서버에 한 장이 있어 판매를 기록했습니다.'),
+  refusedSay: say('The server had no shirt left, so it refused phone {p}’s sale. The phone keeps that sale in view and stops resending it, so the seller can sort it out with the customer.', '서버에 남은 셔츠가 없어 휴대폰 {p}의 판매를 거절했습니다. 휴대폰은 이 판매를 계속 보여주되 다시 보내지 않으므로, 판매자가 고객과 해결할 수 있습니다.'),
+  connected: say('Phone {p} is online and has the server’s number.', '휴대폰 {p}가 연결되어 서버의 재고를 받았습니다.'),
+  gone: say('Phone {p} already knows the shirt is gone, so it can’t sell it again.', '휴대폰 {p}는 셔츠가 팔린 것을 이미 알고 있어 다시 팔 수 없습니다.'),
+};
+const phones = [{ id: 'a', name: say('Phone A', '휴대폰 A') }, { id: 'b', name: say('Phone B', '휴대폰 B') }];
+---
+<div class="demo" data-demo="shirt" data-copy={JSON.stringify(copy)}>
+  <p class="demo-text" data-demo-text>{say('If two offline phones sell the last shirt, both sales reach the server later. The server checks its own stock: it records the first and refuses the second. The refused sale stays visible on its phone and isn’t sent again.', '오프라인 휴대폰 두 대가 마지막 셔츠를 팔면 두 판매가 나중에 서버에 도착합니다. 서버는 자체 재고를 확인해 첫 번째는 기록하고 두 번째는 거절합니다. 거절된 판매는 휴대폰에 계속 보이지만 다시 전송하지 않습니다.')}</p>
+  <div data-demo-model hidden>
+    <div class="demo-stage shirt-stage">
+      {phones.map(({ id, name }) => (
+        <div class={`shirt-phone shirt-${id}`} data-phone={id} role="group" aria-label={name}>
+          <h3>{name} <span class="demo-badge" data-part="signal"></span></h3>
+          <p class="shirt-count" data-part="stock"></p>
+          <p class="shirt-sale" data-part="sale"></p>
+          <button type="button" class="demo-main" data-part="sell">{say('Sell the shirt', '셔츠 판매하기')}</button>
+          <button type="button" class="demo-quiet" data-part="connect">{say('Reconnect', '다시 연결하기')}</button>
+        </div>
+      ))}
+      <div class="shirt-server" role="group" aria-label={say('Server', '서버')}>
+        <h3>{say('Server', '서버')}</h3>
+        <svg viewBox="0 0 120 104" aria-hidden="true"><path class="hanger" d="M60 25c0-6 9-5 9-12a9 9 0 0 0-18 0M60 25 14 47h92Z"/><path class="shirt" d="M44 34 18 48l9 19 10-5v38h46V62l10 5 9-19-26-14c-4 9-28 9-32 0Z"/></svg>
+        <p class="shirt-count" data-part="server"></p>
+      </div>
+    </div>
+    <p class="demo-say" data-part="message" aria-live="polite"></p>
+    <p class="demo-note"><span>{say('A model of the rule, not the app itself.', '규칙을 보여주는 모형이며 실제 앱은 아닙니다.')}</span> <button type="button" data-part="reset">{say('Start over', '처음부터')}</button></p>
+  </div>
+</div>
+<script>import './demos';</script>
