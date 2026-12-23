@@ -52,10 +52,14 @@ export function startPanels() {
   const stop = () => { cancelAnimationFrame(frame); frame = 0; };
   const glide = (to: number) => {
     stop();
-    const from = scrollY, way = to - from, start = performance.now(), time = Math.min(760, 420 + Math.abs(way) * .32);
+    const from = scrollY, way = to - from, time = Math.min(760, 420 + Math.abs(way) * .32);
     if (Math.abs(way) < 1) return;
+    const start = performance.now(); let gone = 0, before = start;
     const step = (now: number) => {
-      const t = Math.min(1, Math.max(0, (now - start) / time)), eased = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+      // If drawing holds up a frame, carry on from there instead of jumping ahead,
+      // but never end more than 300 ms late: a slow computer shouldn't get a slow page.
+      gone = Math.max(gone + Math.min(34, Math.max(0, now - before)), now - start - 300); before = now;
+      const t = Math.min(1, gone / time), eased = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
       scrollTo({ top: from + way * eased, behavior: 'instant' });
       frame = t < 1 ? requestAnimationFrame(step) : 0;
     };
@@ -75,6 +79,18 @@ export function startPanels() {
     }
     return false;
   };
+
+  // Pictures further down are made ready while nothing else is going on, so a glide never waits for one.
+  const prepare = async () => {
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    for (const image of document.querySelectorAll<HTMLImageElement>('main img[loading=lazy]')) {
+      while (frame) await new Promise(done => setTimeout(done, 200));
+      image.loading = 'eager';
+      try { await image.decode(); } catch { /* it will load when it is reached */ }
+    }
+  };
+  const later = () => setTimeout(() => void prepare(), 600);
+  if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
 
   addEventListener('wheel', event => {
     if (off() || event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || !event.deltaY) return;
