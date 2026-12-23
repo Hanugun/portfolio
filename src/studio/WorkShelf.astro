@@ -1,0 +1,31 @@
+---
+// The four products, standing on one shelf. Each screen is an original capture.
+import { getImage } from 'astro:assets';
+import type { Lang } from '../ink/content';
+import Device from './Device.astro';
+import { ortaCapture } from './orta-captures';
+import { productWork, workPath } from './work-data';
+import curizm from '../ink/assets/curizm-player.png';
+import patron from '../ink/assets/patron-tv-home.jpg';
+import mindsight from '../ink/assets/mindsight-mood-wheel.png';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ko = lang === 'ko', i = ko ? 1 : 0;
+const [curizmImage, patronImage, mindsightImage] = await Promise.all([
+  getImage({ src: curizm, width: 420, format: 'webp' }),
+  getImage({ src: patron, width: 800, format: 'webp' }),
+  getImage({ src: mindsight, width: 420, format: 'webp' }),
+]);
+const screens = {
+  orta: { src: ortaCapture('sale-3-two-packs', lang), width: 800, height: 1516, kind: 'framed', alt: ko ? 'Orta 판매 화면: 셔츠 8장의 도매 주문' : 'Orta sale screen with a wholesale order of eight shirts' },
+  patron: { src: patronImage.src, width: patronImage.attributes.width, height: patronImage.attributes.height, kind: 'screen', alt: ko ? 'Patron TV 홈: 전시와 작품 목록' : 'Patron TV home with exhibitions and artworks' },
+  curizm: { src: curizmImage.src, width: curizmImage.attributes.width, height: curizmImage.attributes.height, kind: 'phone', alt: ko ? 'Curizm 오디오 가이드: 작품과 재생 버튼' : 'Curizm audio guide with an artwork and playback controls' },
+  mindsight: { src: mindsightImage.src, width: mindsightImage.attributes.width, height: mindsightImage.attributes.height, kind: 'phone', alt: ko ? 'Mindsight 감정 휠' : 'Mindsight mood wheel' },
+} as const;
+---
+<ul class="shelf-row">
+  {productWork.map(item => <li><a href={workPath(item.slug, lang)}>
+    <div class="stage"><Device {...screens[item.key as keyof typeof screens]} /></div>
+    <div class="shelf-label"><h3>{item.name}</h3><p>{item.what[i]}</p><p class="result">{item.result[i]}</p></div>
+  </a></li>)}
+</ul>

@@ -767,7 +767,7 @@
 <g transform="translate(1407 206)" fill="none" stroke="#e76f4e" stroke-width="2.2" stroke-linecap="round"><path d="M0 9V20M6 4V25M12 0V29M18 7V22M24 3V26M30 9V20M36 5V24M42 10V19M48 7V22M54 2V27M60 9V20"/></g>
 <text x="1405" y="261" font-size="8" fill="#475e50">__LISTEN_ART__</text>
 <text x="1405" y="276" font-size="8" fill="#475e50">__ASK_CURI__</text>
-<text x="1405" y="318" font-size="7.4" fill="#536c59">02 / __AUDIO_GUIDE__ ↗</text>
+<text x="1405" y="318" font-size="7.4" fill="#475e50">__AUDIO_GUIDE__</text>
 <rect class="museum-glass" x="1293" y="136" width="208" height="188" fill="url(#studio-glass)" pointer-events="none"/>
 <path d="M1282 334V125H1512" fill="none" stroke="var(--wood-highlight)" stroke-width="1" opacity=".7"/>
 </a>

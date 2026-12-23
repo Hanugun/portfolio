@@ -5,22 +5,6 @@
 // Leonid built the studio for the channel's owner (his answer, 13 Dec 2026). The page doesn't name or link the channel,
 // shows no thumbnails or frames, and gives no spend, credit, view or subscriber figures.
 
-import { copy } from './content';
-
-interface Props {
-  home?: string;
-  other?: string;
-}
-const { home = '/', other = '/ko/' } = Astro.props;
-const t = copy.en;
-
-const facts = [
-  ['Role', 'I designed the pipeline and its rules and built it for the channel’s owner. AI coding agents wrote most of the code.'],
-  ['Period', 'December 2026 to now'],
-  ['Output', 'Russian-language Shorts (9:16) and longer videos (16:9) about news from South Korea'],
-  ['Runs on', 'One PC with an RTX 4080, shared with the History of Esports studio'],
-];
-
 const line = [
   ['A new post', 'A Telegram bot watches the channel. Each new post shows up in a private group with three buttons: make a video, make a fast one without AI clips, or skip.', 'Telethon, Telegram Bot API'],
   ['The plan', 'A language model turns the post into a plan: what the narrator says, the text on screen, the picture for every sentence, the title and the cover.', 'Claude, Gemini as fallback'],
@@ -64,24 +48,6 @@ const rules = [
 ---
 <div class="legacy-notes" lang="en">
   <article>
-    <header class="field-red case-hero vk-hero">
-      <div class="wrap fit">
-        <p class="crumb"><a href="/work/">All projects</a> / Vsya Korea</p>
-        <h1 class="case-title vk-title">Vsya Korea</h1>
-        <div class="case-top">
-          <p class="lead">A studio on my PC that turns a news post into a finished video, for a Russian-language news channel about South Korea.</p>
-          <dl class="case-facts">
-            {facts.map(([k, v]) => (
-              <div>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
-    </header>
-    <canvas class="tone-edge tone-edge-after" data-tone="down" data-ink="red" data-cell="10" data-angle="45" aria-hidden="true"></canvas>
 
     <div class="wrap">
       <section class="block two" aria-label="The job and my part">
@@ -109,7 +75,7 @@ const rules = [
         <ol class="line">
           {line.map(([title, text, tools], i) => (
             <li>
-              <span class="line-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="line-n" aria-hidden="true">{i + 1}</span>
               <div>
                 <h3 class="h-small">{title}</h3>
                 <p>{text}</p>
@@ -164,10 +130,6 @@ const rules = [
         </div>
       </section>
 
-      <nav class="block next" aria-label="More">
-        <a class="btn" href={`${home}work/`}>Back to all work</a>
-        <a class="btn btn-line" href={`${home}#contact`}>Contact</a>
-      </nav>
     </div>
   </article>
 </div>

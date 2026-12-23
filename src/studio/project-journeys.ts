@@ -90,7 +90,7 @@ export const journeys: Record<DeskKey, readonly Journey[]> = {
       built:['I built OAuth2 device pairing and WebSocket display control: the phone can address the right screen without a TV keyboard.','OAuth2 기기 연결과 WebSocket 화면 제어를 개발해 TV 키보드 없이 휴대폰으로 해당 화면을 제어하도록 했습니다.'],
       pipeline:[['Phone pairing','휴대폰 연결'],['OAuth2 + WebSocket','OAuth2 + WebSocket'],['TV gallery','TV 갤러리']],
       stages:[
-        stage('pair',['Pair','연결'],['The TV shows a pairing code; the companion phone accepts it. This is a walkthrough, not a live connection to your TV.','TV에 연결 코드가 뜨고 휴대폰 앱에서 입력합니다. 실제 TV에 연결하는 기능이 아닌 제품 체험입니다.'],['See the connected gallery','연결 후 갤러리 보기']),
+        stage('pair',['Pair','연결'],['The TV shows a pairing code, and you enter it on the phone.','TV에 연결 코드가 뜨고 휴대폰 앱에서 입력합니다.'],['See the connected gallery','연결 후 갤러리 보기']),
         stage('browse',['Connected','연결됨'],['The TV becomes a browsable artwork gallery. Choose “Play artwork” above to explore its playback controls.','TV가 작품을 탐색하는 갤러리가 됩니다. 위의 ‘작품 재생’에서 재생·제어 흐름을 살펴보세요.']),
       ],
     },

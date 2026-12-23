@@ -1,7 +1,6 @@
 // The scene stays static HTML/SVG. Only direct interaction and motion need JS.
 export {};
 import { deskKey, roomKey, type InspectionKey } from './desk-copy';
-import { openRecruiter } from './recruiter';
 import { cameraFor } from './room-camera';
 import { revealProfileSection } from './profile-navigation';
 const world = document.querySelector<HTMLElement>('#world')!;
@@ -141,7 +140,6 @@ export function setLight(evening: boolean) {
   world.classList.toggle('evening', evening);
   lightButton.setAttribute('aria-pressed', String(evening));
   document.querySelector('#light-day')!.setAttribute('aria-pressed', String(!evening));
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', evening ? '#69705a' : '#d3c8ad');
   try { localStorage.setItem('studio-light', evening ? 'evening' : 'day'); } catch { /* Storage is optional. */ }
 }
 lightButton.addEventListener('click', () => setLight(true));
@@ -150,7 +148,6 @@ function syncMotion() {
   world.classList.toggle('motion-paused', paused || document.hidden);
   motionButton.setAttribute('aria-pressed', String(paused));
   motionButton.setAttribute('aria-label', (paused ? motionButton.dataset.playLabel : motionButton.dataset.pauseLabel)!);
-  motionButton.querySelector('.motion-symbol')!.textContent = paused ? '▷' : 'Ⅱ';
   resetParallax();
 }
 motionButton.addEventListener('click', () => { paused = !paused; syncMotion(); try { localStorage.setItem('studio-paused', String(paused)); } catch {} });
@@ -160,13 +157,7 @@ syncMotion();
 
 function followHash() {
   const key = location.hash.slice(1);
-  const recruiter = document.querySelector<HTMLDialogElement>('#recruiter-view')!;
-  if (key !== 'recruiter' && recruiter.open) recruiter.close();
-  if (key === 'recruiter') void (async () => {
-    await closeDesk(false);
-    if (location.hash === '#recruiter') openRecruiter();
-  })();
-  else if (['orta','art','curizm','patron','mindsight','code','codehelper','film','history-of-esports','work'].includes(key)) void openProject(key, false);
+  if (['orta','art','curizm','patron','mindsight','code','codehelper','film','history-of-esports'].includes(key)) void openProject(key, false);
   else if (deskPortal.open) void closeDesk(false);
 }
 window.addEventListener('hashchange', followHash);

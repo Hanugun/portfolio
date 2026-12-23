@@ -1,73 +1,161 @@
 ---
-import type { Lang } from '../ink/content';
 import { getImage } from 'astro:assets';
+import type { Lang } from '../ink/content';
 import CaseNotes from './CaseNotes.astro';
-import { links } from '../ink/content';
-import { caseEvidence } from './case-evidence';
-import { ortaCapture } from './orta-captures';
-import curizm from '../ink/assets/curizm-player.png';
-import patron from '../ink/assets/patron-tv-home.jpg';
-import mindsight from '../ink/assets/mindsight-mood-wheel.png';
-import codehelper from '../ink/assets/codehelper/problem.jpg';
-import film from '../ink/assets/film-tenz.jpg';
-import pattern from '../ink/assets/pattern-table/map.jpg';
-import './case-page.css';
-import { deskKey, projectsForDesk } from './desk-copy';
-import { projectBriefs } from './project-briefs';
+import Device from './Device.astro';
+import NotesLayout from './NotesLayout.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
 import SocialMeta from './SocialMeta.astro';
+import { caseFacts, caseFlow } from './case-facts';
+import { deskKey } from './desk-copy';
+import { ortaCapture } from './orta-captures';
+import { projectBriefs } from './project-briefs';
+import { workflows } from './project-workflows';
+import { allWork, caseScreens, workPath } from './work-data';
+import curizmPlayer from '../ink/assets/curizm-player.png';
+import curizmChat from '../ink/assets/curizm-curi-chat.png';
+import patronHome from '../ink/assets/patron-tv-home.jpg';
+import patronPhone from '../ink/assets/patron-mobile-control.jpg';
+import mindsightWheel from '../ink/assets/mindsight-mood-wheel.png';
+import mindsightChat from '../ink/assets/mindsight-jia-chat.png';
+import codehelperShot from '../ink/assets/codehelper/problem.jpg';
+import filmCover from '../ink/assets/film-tenz.jpg';
+import patternMap from '../ink/assets/pattern-table/map.jpg';
+import './site.css';
+import './case.css';
+import './notes.css';
 interface Props { lang: Lang; slug?: string }
 const { lang, slug = 'orta' } = Astro.props;
-const initial = deskKey(slug);
-const p = projectsForDesk(lang)[initial];
+const ko = lang === 'ko', i = ko ? 1 : 0;
+const say = (en: string, kr: string) => ko ? kr : en;
+const index = allWork.findIndex(item => item.slug === slug);
+const work = allWork[index], next = allWork[(index + 1) % allWork.length];
+const { key, name } = work;
 const path = Astro.url.pathname;
-const other = lang === 'ko' ? path.replace(/^\/ko/, '') : `/ko${path}`;
-const archive = ['pattern-table','vsya-korea'].includes(slug) ? slug : undefined;
-const archiveName=archive==='pattern-table'?'Pattern Table':archive==='vsya-korea'?'Vsya Korea':undefined;
-const title=`${archiveName??p.name} — Leonid Tsoy`;
-const ko=lang==='ko', home=ko?'/ko/':'/';
-const say=(en:string,kr:string)=>ko?kr:en;
-const text=(value:readonly [string,string])=>value[ko?1:0];
-const brief=projectBriefs[initial], evidence=caseEvidence[initial];
-const sources={curizm,patron,mindsight,codehelper,film};
-const source=archive==='pattern-table'?pattern:initial==='orta'?null:sources[initial];
-const image=archive==='vsya-korea'?null:initial==='orta'?{src:ortaCapture('sale-3-two-packs',lang),attributes:{width:800,height:1516}}:source?await getImage({src:source,width:960,format:'webp'}):null;
-const description=archive==='pattern-table'
-  ? (lang==='ko'?'패턴 60개·문제 481개로 배우는 코딩 면접 강좌. 교육 과정 설계, 브라우저 TypeScript 실행기와 오프라인 Android 앱.':'A coding interview course with 60 patterns and 481 tested problems. Curriculum design, an in-browser TypeScript runner and an offline Android app.')
-  : archive==='vsya-korea'
-    ? (lang==='ko'?'뉴스 게시물부터 완성된 영상까지: 교차 모델 팩트 체크, 로컬 생성과 다시 이어지는 게시를 갖춘 제작 파이프라인.':'A news-to-video production pipeline with cross-model fact checking, local generation and resumable publishing.')
-    : projectBriefs[initial].purpose[lang==='ko'?1:0]+' '+projectBriefs[initial].built[lang==='ko'?1:0];
+const other = ko ? path.replace(/^\/ko/, '') : `/ko${path}`;
+
+// Pattern Table and Vsya Korea have case notes but no walkthrough in the room.
+const archive = key === 'pattern-table' || key === 'vsya-korea';
+const brief = archive ? null : projectBriefs[deskKey(slug)];
+const archiveCopy = {
+  'pattern-table': {
+    headline: say('A coding interview course that runs in the browser.', '브라우저에서 바로 실행하며 배우는 코딩 면접 강좌.'),
+    purpose: say('Sixty patterns, each taught from brute force to the pattern, and 481 problems with tests.', '패턴 60개를 완전 탐색부터 차근차근 배우고, 테스트가 있는 문제 481개로 연습합니다.'),
+    built: ko ? ['교육 과정과 학습 흐름 설계', '단계를 세는 브라우저 TypeScript 실행기', '오프라인 Android 앱'] : ['The curriculum and learning flow', 'An in-browser TypeScript runner that counts steps', 'An offline Android app'],
+  },
+  'vsya-korea': {
+    headline: say('From a news post to a finished video.', '뉴스 게시물에서 완성된 영상까지.'),
+    purpose: say('A production pipeline for a Russian-language news channel about South Korea.', '한국 소식을 전하는 러시아어 뉴스 채널을 위한 영상 제작 파이프라인입니다.'),
+    built: ko ? ['게시물 수집부터 업로드까지의 파이프라인', '서로 다른 모델을 사용하는 팩트 체크', '중단된 지점부터 이어지는 생성과 게시'] : ['The pipeline from post to upload', 'Fact checks by a second model', 'Generation and publishing that resume where they stopped'],
+  },
+} as const;
+const headline = archive ? archiveCopy[key].headline : brief!.headline[i];
+const purpose = archive ? archiveCopy[key].purpose : brief!.purpose[i];
+const built: readonly string[] = archive ? archiveCopy[key].built : brief!.contributions.map(item => item[i]);
+const { facts, figures } = caseFacts(key, lang);
+const flow = key === 'curizm' || key === 'patron' || key === 'mindsight' ? caseFlow[key][lang] : null;
+const flowNote = key === 'curizm' ? say('Original Curizm designs. Artwork and text examples differ between screens.', 'Curizm 원본 디자인입니다. 화면마다 예시 작품과 문구가 다릅니다.')
+  : key === 'patron' ? say('Original Patron TV designs from the product plan.', '제품 기획서에 담긴 Patron 원본 TV 디자인입니다.')
+  : say('Original Mindsight designs with their sample data.', '예시 데이터가 담긴 Mindsight 원본 디자인입니다.');
+const screens = flow ? caseScreens[key as 'curizm']!.map(({ id, caption }) => ({ caption: caption[i], ...workflows[key as 'curizm'].steps.find(step => step.id === id)!.capture })) : [];
+
+const picture = async (src: ImageMetadata, width: number, kind: 'phone' | 'screen', alt: string) => {
+  const image = await getImage({ src, width: Math.min(width, src.width), format: 'webp' });
+  return { src: image.src, width: image.attributes.width, height: image.attributes.height, kind, alt };
+};
+const orta = (capture: string, alt: string) => ({ src: ortaCapture(capture, lang), width: 800, height: 1516, kind: 'framed' as const, alt });
+const devices = key === 'orta' ? [orta('sale-3-two-packs', say('Orta sale screen with a wholesale order of eight shirts', 'Orta 판매 화면: 셔츠 8장의 도매 주문')), orta('sale-6-done', say('Orta screen with the day’s sales, cash and new debt', 'Orta 오늘 화면: 판매, 현금과 신규 미수금'))]
+  : key === 'curizm' ? [await picture(curizmPlayer, 562, 'phone', say('Curizm audio guide with an artwork and playback controls', 'Curizm 오디오 가이드: 작품과 재생 버튼')), await picture(curizmChat, 562, 'phone', say('Curi answering a question about an artwork', '작품에 관한 질문에 답하는 Curi'))]
+  : key === 'patron' ? [await picture(patronHome, 1251, 'screen', say('Patron TV home with exhibitions and artworks', 'Patron TV 홈: 전시와 작품 목록')), await picture(patronPhone, 360, 'phone', say('Patron phone remote with playback controls', '재생 버튼이 있는 Patron 휴대폰 리모컨'))]
+  : key === 'mindsight' ? [await picture(mindsightWheel, 562, 'phone', say('Mindsight mood wheel', 'Mindsight 감정 휠')), await picture(mindsightChat, 562, 'phone', say('A Mindsight chat with Jia', 'Jia와의 Mindsight 대화'))]
+  : key === 'codehelper' ? [await picture(codehelperShot, 1200, 'screen', say('A CodeHelper problem with a Python editor, tests and hint prices', '문제, Python 편집기, 테스트와 도움 비용이 있는 CodeHelper'))]
+  : key === 'film' ? [await picture(filmCover, 480, 'screen', say('Cover of the published TenZ documentary', '공개된 TenZ 다큐멘터리 표지'))]
+  : key === 'pattern-table' ? [await picture(patternMap, 1200, 'screen', say('The Pattern Table map of 16 topics', '주제 16개를 배치한 Pattern Table 지도'))]
+  : [];
+const title = `${name} — Leonid Tsoy`;
+const description = `${purpose} ${brief ? brief.built[i] : ''}`.trim();
+const social = devices[0];
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#765135" /><title>{title}</title>
+    <meta name="theme-color" content="#f4f6ef" /><title>{title}</title>
     <meta name="description" content={description} /><link rel="canonical" href={new URL(path, Astro.site)} />
-    <SocialMeta title={title} description={description} path={path} lang={lang} image={image?.src} imageWidth={image?.attributes.width} imageHeight={image?.attributes.height} imageAlt={archiveName??p.name}/>
-    <link rel="alternate" hreflang={lang} href={new URL(path, Astro.site)} /><link rel="alternate" hreflang={lang === 'ko' ? 'en' : 'ko'} href={new URL(other, Astro.site)} />
+    <SocialMeta title={title} description={description} path={path} lang={lang} image={social?.src} imageWidth={social && Number(social.width)} imageHeight={social && Number(social.height)} imageAlt={social?.alt ?? name} />
+    <link rel="alternate" hreflang={lang} href={new URL(path, Astro.site)} /><link rel="alternate" hreflang={ko ? 'en' : 'ko'} href={new URL(other, Astro.site)} />
     <link rel="icon" href="/favicon.svg" /><link rel="stylesheet" href="/fonts/wanted-sans.css" />
   </head>
-  <body class="reading-page">
-    <a class="case-skip" href="#main">{say('Skip to content','본문으로 건너뛰기')}</a>
-    <header class="reading-header"><a href={home}>LT / Leonid Tsoy</a><nav aria-label={say('Navigation','탐색')}>
-      <a href={`${home}work/`}>{say('All projects','전체 프로젝트')}</a><a href={`${home}#bio`}>{say('Profile','소개')}</a><a href={links.resume[lang]}>{say('Résumé','이력서')} ↗</a><a href={`mailto:${links.email}`}>{say('Contact','연락처')}</a><a data-case-locale href={other} lang={ko?'en':'ko'}>{ko?'English':'한국어'}</a>
-    </nav></header>
-    <main id="main" class="reading-main">
-      {archive ? <section class="archive-intro"><p class="reading-kicker">{say('ARCHIVE / ENGINEERING CASE','아카이브 / 엔지니어링 사례')}</p><h1>{archiveName}</h1><p>{description}</p><nav class="reading-actions" aria-label={say('Case links','사례 링크')}><a class="reading-button" href="#notes">{say('Read the case','사례 읽기')} ↓</a>{archive==='pattern-table'&&<a href="https://pattern-table.pages.dev" target="_blank" rel="noopener noreferrer">{say('Try the live course','실제 강좌 사용해 보기')} ↗</a>}</nav></section> : <>
-      <section class="reading-hero">
-        <div><p class="reading-kicker">{text(brief.org)} / {say('ENGINEERING CASE','엔지니어링 사례')}</p><h1>{brief.name}</h1><p class="reading-headline">{text(brief.headline)}</p>
-          <dl class="reading-facts"><div><dt>{initial==='orta'?say('Problem','문제'):say('Product','제품')}</dt><dd>{text(brief.purpose)}</dd></div><div><dt>{say('What I built','제가 만든 것')}</dt><dd>{text(brief.built)}</dd></div><div><dt>{text(evidence.label)}</dt><dd>{text(brief.evidence)}</dd></div><div><dt>{say('Stack','사용 기술')}</dt><dd>{brief.stack}</dd></div></dl>
-          <nav class="reading-actions" aria-label={say('Case sections','사례 탐색')}><a class="reading-button" href="#notes">{say('Engineering notes','엔지니어링 노트')} ↓</a><a href={`${path}walkthrough/`}>{say('Try the walkthrough','제품 흐름 체험하기')} →</a></nav>
+  <body class="site-page">
+    <a class="skip-link" href="#main">{say('Skip to content', '본문으로 건너뛰기')}</a>
+    <SiteHeader lang={lang} other={other} current="work" keepSection />
+    <main id="main" class="site">
+      <section class:list={['case-hero', `case-hero-${key}`, !devices.length && 'no-device']}>
+        <div class="site-width">
+          <div class="case-intro">
+            <h1>{name}</h1>
+            <p class="case-headline">{headline}</p>
+            <p>{purpose}</p>
+            <div class="button-row">
+              {!archive && <a class="site-button" href={`${path}walkthrough/`}>{key === 'codehelper' ? say('Try a practice question', '연습 문제 풀어 보기') : key === 'film' ? say('See how a film is made', '제작 과정 살펴보기') : say('Click through the product', '제품 화면 직접 넘겨 보기')}</a>}
+              {key === 'pattern-table' && <a class="site-button" href="https://pattern-table.pages.dev" target="_blank" rel="noopener noreferrer">{say('Open the course', '강좌 열기')}</a>}
+              <a class:list={['site-button', key !== 'vsya-korea' && 'quiet']} href="#notes">{say('Read how it works', '작동 방식 읽기')}</a>
+            </div>
+          </div>
+          {devices.length > 0 && <div class="case-devices">{devices.map(device => <Device {...device} eager />)}</div>}
         </div>
-        {image&&<figure class:list={['reading-capture',['orta','curizm','mindsight'].includes(initial)&&'phone-capture']}><img src={image.src} width={image.attributes.width} height={image.attributes.height} alt={say(`Original ${brief.name} ${initial==='film'?'published documentary cover':'product capture'}`,`${brief.name} ${initial==='film'?'공개 다큐멘터리 원본 표지':'제품 원본 화면'}`)} fetchpriority="high"/><figcaption>{initial==='film'?say('Cover of a published film','공개된 다큐멘터리 표지'):initial==='orta'||initial==='codehelper'?say('Real app screen','실제 앱 화면'):say('Original product design','원본 제품 디자인')}</figcaption></figure>}
       </section>
-      <section class="reading-decision"><p class="reading-kicker">{say('BACKEND / DESIGN DECISION','백엔드 / 설계 결정')}</p><h2>{say('Behind the product','제품 뒤의 설계')}</h2><p>{text(evidence.decision)}</p>{initial==='orta'&&<><p>{say('Shipped in three weeks, replacing paper records at wholesale clothing shops in Tashkent. PostgreSQL integration tests and a regression test for cross-shop balances guard the sync boundary.','3주 만에 출시해 타슈켄트 의류 도매 매장의 종이 장부를 대체했습니다. PostgreSQL 통합 테스트와 매장 간 잔액 회귀 테스트로 동기화 경계를 검증합니다.')}</p></>}
-      {initial==='codehelper'&&<p>{say('The walkthrough controls are localized. Original problem prompts remain in English. Code execution, grading and AI are not provided in this public slice.','체험 조작부는 한국어로 제공하며 문제 원문은 영어입니다. 공개 기능에서는 코드 실행·채점·AI 답변을 제공하지 않습니다.')}</p>}</section>
-      {initial==='film'&&<nav class="reading-actions film-links" aria-label={say('Watch published documentaries','공개 다큐멘터리 감상')}><a href="https://youtu.be/eQlKp99p5rg" target="_blank" rel="noopener noreferrer">TenZ ↗</a><a href="https://youtu.be/orqD7ukqxwY" target="_blank" rel="noopener noreferrer">Sacy ↗</a><a href="https://youtu.be/uqwVSIbaRqQ" target="_blank" rel="noopener noreferrer">Crashies ↗</a></nav>}
-      </>}
-      <section id="notes" class="reading-notes"><div class="reading-notes-heading"><h2>{say('Engineering notes','엔지니어링 노트')}</h2><a data-case-locale href={`${other}#notes`} lang={ko?'en':'ko'}>{ko?'Read in English':'한국어로 읽기'} →</a></div><CaseNotes slug={slug} lang={lang}/></section>
-      <footer class="reading-footer"><a href={`${home}work/`}>← {say('All projects','전체 프로젝트')}</a><a href={links.resume[lang]}>{say('Résumé','이력서')} ↗</a><a href={`mailto:${links.email}`}>{links.email} ↗</a></footer>
+
+      <section class="site-width case-summary" aria-label={say('Summary', '요약')}>
+        <div>
+          <h2>{say('What I built', '제가 만든 것')}</h2>
+          <ul>{built.map(item => <li>{item}</li>)}</ul>
+          {figures && <dl class="case-figures">{figures.map(([value, label]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
+        </div>
+        <dl class="case-facts">{facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+      </section>
+
+      <section id="notes" class="site-width case-body">
+        {flow ? <>
+          <h2 class="section-title">{flow.title}</h2>
+          <ol class="flow">{flow.steps.map(([step, text]) => <li><h3>{step}</h3><p>{text}</p></li>)}</ol>
+          <div class="case-prose">{flow.body.map(text => <p>{text}</p>)}</div>
+          <h2 class="section-title screens-title">{say('The screens', '제품 화면')}</h2>
+          <p class="screens-note">{flowNote}</p>
+          <ul class:list={['screen-shelf', key === 'patron' && 'wide-screens']}>{screens.map(screen => <li><div class="stage"><Device src={screen.image} width={screen.portrait ? 393 : 1228} height={screen.portrait ? 852 : 691} alt={screen.alt[i]} kind={screen.portrait ? 'phone' : 'screen'} /></div><p>{screen.caption}</p></li>)}</ul>
+        </> : <NotesLayout lang={lang}><CaseNotes kind={key as any} lang={lang} /></NotesLayout>}
+      </section>
+
+      <nav class="case-next" aria-label={say('Next project', '다음 프로젝트')}>
+        <div class="site-width">
+          <a href={workPath(next.slug, lang)}><span>{say('Next project', '다음 프로젝트')}</span><strong>{next.name}</strong><span>{next.what[i]}</span></a>
+          <a class="all-work" href={`${ko ? '/ko' : ''}/work/`}>{say('See all work', '전체 프로젝트 보기')}</a>
+        </div>
+      </nav>
     </main>
-    <script>import './case-navigation';</script>
+    <SiteFooter lang={lang} />
+    <script>
+      import './case-navigation';
+      import { startNoteReplays } from './notes-replay';
+      startNoteReplays(document.body);
+      // The contents list starts closed on narrow screens, where it sits above the text.
+      const contents = document.querySelector<HTMLDetailsElement>('.notes-contents details');
+      const wide = matchMedia('(min-width: 1001px)');
+      const fit = () => { if (contents) contents.open = wide.matches; };
+      fit(); wide.addEventListener('change', fit);
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('.notes-contents a')];
+      const headings = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1)))!);
+      if (headings.length) {
+        const mark = () => {
+          let current = -1;
+          headings.forEach((heading, n) => { if (heading.getBoundingClientRect().top < innerHeight * .3) current = n; });
+          links.forEach((link, n) => n === current ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'));
+        };
+        let frame = 0;
+        addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(mark); }, { passive: true });
+        mark();
+      }
+    </script>
   </body>
 </html>

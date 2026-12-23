@@ -5,46 +5,46 @@ const s=(en:string,ko:string)=>lang==='ko'?ko:en;
 // Source: Leo's EsportsStudio channel/film-steps.json, verified by his owner.
 const stages=[
   {
-    title:s('Research & story','리서치와 이야기'),
+    title:s('Story','이야기'),
     result:s('A sourced timeline, not an invented biography.','추측한 전기가 아닌, 출처가 있는 연표.'),
     work:s('Sweep sources, extract dated events and build the timeline. I review the story before scripting.','자료를 수집하고 날짜별 사건을 추출해 연표를 만듭니다. 대본 작성 전 이야기 방향을 검토합니다.'),
     check:s('Each event needs a quote found in its source; unsupported events are dropped.','각 사건의 인용문을 원문에서 확인하고, 근거가 없는 사건은 제외합니다.'),
     tools:'Ollama · Whisper',
   },
   {
-    title:s('Script & checks','대본과 검증'),
+    title:s('Script','대본'),
     result:s('A script that survives fact-checking and a listen.','사실 검증과 청취 검토를 통과한 대본.'),
     work:s('Write the script, term sheet and footage request. Listen to a local scratch narration before paid recording.','대본·용어표·영상 요청서를 작성합니다. 유료 녹음 전 로컬 임시 내레이션을 들으며 검토합니다.'),
     check:s('Fact and ear checks happen before voice production. Names are checked against a pronunciation dictionary.','음성 제작 전에 사실과 청취 검토를 진행하고, 이름 발음을 사전과 대조합니다.'),
     tools:'Claude · VoxCPM2',
   },
   {
-    title:s('Footage, voice & score','영상·음성·음악'),
+    title:s('Footage and sound','영상·음성'),
     result:s('A catalog of usable clips, narration and sound cues.','편집에 쓸 클립 목록과 내레이션·사운드 큐.'),
     work:s('Pull footage, record voiceover, catalog clips and prepare the cue sheet, music and sound effects.','영상을 수집하고 내레이션을 녹음합니다. 클립 목록·큐시트·음악·효과음을 준비합니다.'),
     check:s('Catalog and listening checks connect the requested footage and sound to the story.','클립 목록과 청취 검토를 통해 영상·사운드가 이야기와 맞는지 확인합니다.'),
     tools:'ElevenLabs · ACE-Step · Stable Audio · CLAP',
   },
   {
-    title:s('Picture & assembly','화면 구성과 편집'),
+    title:s('Edit','편집'),
     result:s('A complete film, reviewed before sign-off.','최종 승인을 받기 전 검토한 완성 영상.'),
     work:s('Plan the picture, build the intro and scenes, mix sound and review a sample before the full build.','화면을 계획하고 인트로·장면을 제작합니다. 사운드를 믹싱한 뒤 샘플을 검토하고 전체 영상을 빌드합니다.'),
     check:s('I watch the build and sign off on QA. Issues I catch become reusable checks for later films.','완성본을 직접 시청하고 품질을 승인합니다. 발견한 문제는 다음 영상의 재사용 가능한 검사로 만듭니다.'),
     tools:'Python · FFmpeg · Claude Code · Codex',
   },
   {
-    title:s('Packaging & Shorts','공개 준비와 Shorts'),
-    result:s('The films above are the published output.','위의 영화들이 실제 공개된 결과물입니다.'),
+    title:s('Release','공개'),
+    result:s('Three published films.','공개된 다큐멘터리 세 편.'),
     work:s('Prepare upload packaging, translations and Shorts cuts. I make the editorial and brand decisions before publication.','업로드 자료·번역·Shorts 편집본을 준비합니다. 공개 전 편집 방향과 브랜드 관련 결정을 내립니다.'),
-    check:s('The studio is private; TenZ, Sacy and Crashies are real public films, not simulated render results.','스튜디오 코드는 비공개이며 TenZ·Sacy·Crashies는 모의 렌더링이 아닌 실제 공개 영화입니다.'),
-    tools:s('Human editorial review → YouTube','사람의 최종 검토 → YouTube'),
+    check:s('TenZ, Sacy and Crashies are public on YouTube. The studio’s code is private.','TenZ·Sacy·Crashies 편은 YouTube에 공개되어 있습니다. 스튜디오 코드는 비공개입니다.'),
+    tools:'YouTube',
   },
 ];
 ---
 <section class="film-production" hidden aria-labelledby="film-production-title">
-  <header><small>{s('MY DOCUMENTARY STUDIO','제가 만든 다큐멘터리 스튜디오')}</small><h3 id="film-production-title">{s('How I make the films','영화를 만드는 과정')}</h3><p>{s('I direct the story and review the result. Agents and local tools handle repeatable production. Explore each stage.','이야기 방향과 결과 검토는 제가 맡고, 반복 제작은 에이전트와 로컬 도구로 처리합니다. 각 단계를 살펴보세요.')}</p></header>
+  <header><h3 id="film-production-title">{s('How I make the films','영화를 만드는 과정')}</h3><p>{s('I direct the story and review the result. Agents and local tools handle repeatable production.','이야기 방향과 결과 검토는 제가 맡고, 반복 제작은 에이전트와 로컬 도구로 처리합니다. 각 단계를 살펴보세요.')}</p></header>
   <div class="film-production-tabs" role="tablist" aria-label={s('Film production stages','영화 제작 단계')}>
-    {stages.map((stage,i)=><button type="button" id={`film-stage-${i}`} role="tab" aria-selected={i===0?'true':'false'} aria-controls={`film-stage-panel-${i}`} tabindex={i===0?0:-1} data-film-stage={i}><span>{String(i+1).padStart(2,'0')}</span>{stage.title}</button>)}
+    {stages.map((stage,i)=><button type="button" id={`film-stage-${i}`} role="tab" aria-selected={i===0?'true':'false'} aria-controls={`film-stage-panel-${i}`} tabindex={i===0?0:-1} data-film-stage={i}>{stage.title}</button>)}
   </div>
   {stages.map((stage,i)=><section id={`film-stage-panel-${i}`} class="film-stage-panel" role="tabpanel" aria-labelledby={`film-stage-${i}`} tabindex="0" hidden={i!==0}><h4>{stage.result}</h4><p>{stage.work}</p><p class="film-stage-check"><strong>{s('The quality check','품질 검증')}</strong>{stage.check}</p><small>{stage.tools}</small></section>)}
 </section>

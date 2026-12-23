@@ -1,0 +1,20 @@
+---
+import { links, type Lang } from '../ink/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+---
+<footer class="site site-footer" id="contact">
+  <div class="site-width">
+    <div>
+      <h2>{ko ? '백엔드·프로덕트 엔지니어 포지션을 찾고 있습니다.' : 'I’m looking for a backend or product engineering role.'}</h2>
+      <p>{ko ? 'F-4 비자로 별도의 비자 스폰서십이 필요하지 않습니다.' : 'I have an F-4 visa, so no sponsorship is needed.'}</p>
+      <a class="site-email" href={`mailto:${links.email}`}>{links.email}</a>
+    </div>
+    <nav aria-label={ko ? '프로필' : 'Profiles'}>
+      <a href={links.resume[lang]}>{ko ? '이력서 (PDF)' : 'Résumé (PDF)'}</a>
+      <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/Hanugun" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+</footer>

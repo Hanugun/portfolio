@@ -3,25 +3,15 @@
 // Text follows build_portfolio.py and build_resume.py; screen notes describe what the demo screens show.
 import { Image } from 'astro:assets';
 
-import { copy, type Lang } from './content';
+import type { Lang } from './content';
 import { ortaCapture } from '../studio/orta-captures';
 
 interface Props {
   lang?: Lang;
-  home?: string; // the home page this page belongs to
-  other?: string; // the same page in the other language
 }
-const { home = '/mockups/ink/home', other = '/mockups/ink/ko', lang = 'en' } = Astro.props;
+const { lang = 'en' } = Astro.props;
 const [shotSale,shotToday,shotCustomer,shotCargo] = ['sale-3-two-packs','sale-6-done','app-customer','purchase-1-cargo'].map(key=>ortaCapture(key,lang));
 const label = (en:string,ko:string) => lang==='ko'?ko:en;
-const t = copy.en;
-
-const facts = [
-  ['Role', 'Product engineer'],
-  ['Period', 'March 2026 to now'],
-  ['Where', 'In daily use in Tashkent, Uzbekistan'],
-  ['Built with', 'React, Capacitor, Fastify, PostgreSQL, Cloudflare'],
-];
 
 const steps = [
   ['A normal sale', 'While the shop is online, each sale goes straight to the server and into the ledger.'],
@@ -183,32 +173,6 @@ const record = {
 ---
 <div class="legacy-notes" lang="en">
   <article>
-    <header class="field-gold on-field case-hero">
-      <div class="wrap fit">
-        <p class="crumb"><a href="/work/">All projects</a> / Orta</p>
-        <h1 class="case-title">Orta</h1>
-        <div class="case-top">
-          <p class="lead">An offline-first sales and inventory system</p>
-          <dl class="case-facts">
-            {facts.map(([k, v]) => (
-              <div>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <dl class="case-figures">
-          {t.work.orta.figures.map(([n, l]) => (
-            <div>
-              <dt>{n}</dt>
-              <dd>{l}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </header>
-    <canvas class="tone-edge tone-edge-after" data-tone="down" data-ink="gold" data-cell="10" data-angle="45" aria-hidden="true"></canvas>
 
     <div class="wrap">
       <section class="block two" aria-label="Problem and my part">
@@ -293,7 +257,7 @@ const record = {
       <section class="block" aria-labelledby="screens-h">
         <div class="block-head">
           <h2 class="h-sub" id="screens-h">The app</h2>
-          <p lang={lang}>{label('Real demo captures, with text translated into English for this portfolio. Layout, amounts and privacy masks are preserved. The Orta app is unchanged.', '실제 데모 캡처의 텍스트를 포트폴리오용으로 한국어 번역했습니다. 배치·금액·개인정보 가림은 유지했으며 Orta 앱은 변경하지 않았습니다.')}</p>
+          <p lang={lang}>{label('Screens from the demo version, translated into English for this page. Customer details are hidden.', '데모 버전의 화면을 이 페이지에 맞게 한국어로 옮겼습니다. 고객 정보는 가렸습니다.')}</p>
         </div>
         <div class="shots">
           {screens.map((s) => (
@@ -431,10 +395,6 @@ const record = {
         </div>
       </section>
 
-      <nav class="block next" aria-label="More">
-        <a class="btn" href={`${home}work/`}>Back to all work</a>
-        <a class="btn btn-line" href={`${home}#contact`}>Contact</a>
-      </nav>
     </div>
   </article>
 </div>

@@ -3,31 +3,6 @@
 // Facts follow D:\CodeHelper (README.md, SPEC.md, docs/briefs/, backend/app/ai/prompts.py, git log 13–17 Nov 2026),
 // checked 13 Dec 2026. The screenshot is of the app run locally on 13 Dec 2026 (headless Edge); Leonid's practice
 // history was backed up first and restored after. His own scores and practice time are not shown.
-import { Image } from 'astro:assets';
-
-import { copy } from './content';
-import problemShot from './assets/codehelper/problem.jpg';
-
-interface Props {
-  home?: string;
-  other?: string;
-}
-const { home = '/', other = '/ko/' } = Astro.props;
-const t = copy.en;
-
-const facts = [
-  ['Role', 'Product design, the spec and the API contract. Codex built the backend and Claude the frontend, from my briefs.'],
-  ['Period', 'November 2026'],
-  ['Runs on', 'My PC only. No account, nothing online.'],
-  ['Built with', 'Python 3.12, FastAPI, SQLite, React, TypeScript, Monaco, Ollama with gpt-oss:20b'],
-];
-
-const figures = [
-  ['75', 'built-in problems, written in our own words'],
-  ['16', 'topics'],
-  ['8', 'written briefs for Codex'],
-  ['0', 'accounts or cloud services'],
-];
 
 // What help costs, as the app charges it (SPEC.md, "Scoring")
 const prices = [
@@ -35,7 +10,7 @@ const prices = [
   ['Syntax help question', '−5'],
   ['Wrong submission', '−5'],
   ['Approach help question', '−20'],
-  ['Show solution', '→ 0'],
+  ['Show solution', 'score to 0'],
 ];
 
 const honest = [
@@ -74,31 +49,6 @@ const story = [
 ---
 <div class="legacy-notes" lang="en">
   <article>
-    <header class="case-hero ch-hero">
-      <div class="wrap fit">
-        <p class="crumb"><a href="/work/">All projects</a> / CodeHelper</p>
-        <h1 class="case-title ch-title">CodeHelper</h1>
-        <div class="case-top">
-          <p class="lead">Coding-interview practice that runs only on my PC, with a local AI that plays the interviewer and charges points for help.</p>
-          <dl class="case-facts">
-            {facts.map(([k, v]) => (
-              <div>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <dl class="case-figures">
-          {figures.map(([n, l]) => (
-            <div>
-              <dt>{n}</dt>
-              <dd>{l}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </header>
 
     <div class="wrap">
       <section class="block two" aria-label="Why I built it and my part">
@@ -120,15 +70,10 @@ const story = [
         </div>
       </section>
 
-      <figure class="block pt-shot">
-        <Image src={problemShot} alt="A CodeHelper problem page: Top K Frequent Elements on the left, a Python editor and test cases on the right, and buttons for Clarify (free), Syntax help (−5), Approach help (−20) and Show solution." widths={[800, 1600]} sizes="(min-width: 1180px) 1100px, 100vw" loading="lazy" />
-        <figcaption>A problem page. Every kind of help shows its price on the button.</figcaption>
-      </figure>
-
       <section class="block" aria-labelledby="price-h">
         <div class="block-head">
           <h2 class="h-sub" id="price-h">Help has a price</h2>
-          <p>Each problem starts at 100 points. The score never drops below zero and is locked once you solve it. After that, help is free.</p>
+          <p>Each problem starts at 100 points, and every kind of help shows its price on the button. The score never drops below zero and is locked once you solve it. After that, help is free.</p>
         </div>
         <dl class="ch-prices">
           {prices.map(([what, cost]) => (
@@ -187,10 +132,6 @@ const story = [
         </div>
       </section>
 
-      <nav class="block next" aria-label="More">
-        <a class="btn" href={`${home}work/`}>Back to all work</a>
-        <a class="btn btn-line" href={`${home}#contact`}>Contact</a>
-      </nav>
     </div>
   </article>
 </div>
