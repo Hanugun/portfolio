@@ -33,7 +33,7 @@ export function productFor(key: ProductKey, lang: Lang) {
     role: c.work.nodamen.meta, body: [c.work.nodamen.patron.body], stack: c.work.nodamen.patron.stack,
     flowTitle: ko ? '두 화면을 잇는 백엔드' : 'The backend between two screens',
     flow: ko ? ['OAuth2로 사용자 인증', '웹·모바일 클라이언트에서 작품과 재생 명령 선택', 'WebSocket 서비스로 디스플레이 제어', 'CDN으로 작품 미디어 전송'] : ['Authenticate users with OAuth2', 'Choose artwork and playback commands on web or mobile', 'Control the display through the WebSocket service', 'Deliver artwork media through a CDN'],
-    review: ko ? '제 역할은 백엔드와 실시간 디스플레이 제어 개발이었습니다. 아래 UI는 제공된 제품 기획서에서 추출했습니다.' : 'My role was backend development and real-time display control. The UI shown here was extracted from the supplied product plans.',
+    review: ko ? '백엔드와 실시간 디스플레이 제어를 담당했습니다.' : 'I built the backend and the real-time display control.',
     screenNote: ko ? '제공된 Patron TV 및 웹모바일 기획서의 원본 UI 이미지입니다. 화면 선택은 이미지 탐색용이며 실제 TV 연결이나 재생 기능이 아닙니다.' : 'Original UI images extracted from the supplied Patron TV and Web/Mobile plans. Screen selection browses designs; it does not connect to a TV or control live playback.',
     screens: [
       { image: patronHome, label: ko ? 'TV 홈' : 'TV home', alt: ko ? 'Patron TV 홈: 바다 사진전 Beyond here와 감상한 작품 목록' : 'Patron TV home with the Beyond here seaside photography exhibition and recently viewed artworks', note: ko ? 'TV 홈에서 전시와 작품을 둘러봅니다. 제공된 TV 기획서의 원본 UI입니다.' : 'Browse exhibitions and artworks on the TV home screen. Original UI from the supplied TV plan.' },
