@@ -96,7 +96,7 @@ export const projectBriefs: Record<DeskKey, ProjectBrief> = {
       ['Story selection and production direction', '이야기 선정과 제작 지휘'],
       ['Finished-film review before publication', '공개 전 완성본 검토'],
     ],
-    evidence: ['Explore the production workflow alongside the published TenZ, Sacy and Crashies documentaries.', '리서치부터 공개까지 제작 흐름을 살펴보고 TenZ·Sacy·Crashies의 실제 다큐멘터리를 감상하세요.'],
+    evidence: ['Explore the production workflow alongside the published documentaries.', '리서치부터 공개까지 제작 흐름을 살펴보고 실제로 공개한 다큐멘터리를 감상하세요.'],
     action: ['Explore the filmmaking process and finished films', '제작 과정과 완성된 영화 살펴보기'],
     stack: 'AI agents · Python · FFmpeg · Local models',
   },

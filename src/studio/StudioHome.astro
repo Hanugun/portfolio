@@ -13,6 +13,7 @@ import { featuresCopy, systemsFor } from './features-copy';
 import { studioCopy, projectsFor, projectKeys } from './copy';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
+import SyncDemo from './SyncDemo.astro';
 import WorkShelf from './WorkShelf.astro';
 import { allWork, personalWork, workPath } from './work-data';
 import DeskSurface from './DeskSurface.astro';
@@ -115,10 +116,12 @@ const portraitScene = mobileRoom(scene, lang);
       <div class="room-view">
       <section class="site hello">
         <h1>{say('I’m Leonid. I build backends for shops, museums and TV screens.', '레오니드 최입니다. 매장, 미술관, TV를 위한 백엔드를 만듭니다.')}</h1>
-        <p>{say('Backend and product engineer in Seoul, five years in. My latest product, Orta, records 300+ sales on an average day and keeps selling when the internet drops.', '서울에서 일하는 5년 차 백엔드·프로덕트 엔지니어입니다. 최근 만든 Orta는 하루 평균 300건 이상의 판매를 기록하고, 인터넷이 끊겨도 판매를 이어갑니다.')}</p>
-        <div class="button-row">
-          <a class="site-button" href="#work">{say('See my work', '프로젝트 보기')}</a>
-          <a class="site-button quiet" href={links.resume[lang]}>{say('Open résumé', '이력서 열기')}</a>
+        <div>
+          <p>{say('Backend and product engineer in Seoul, five years in. My latest product, Orta, records 300+ sales on an average day and keeps selling when the internet drops.', '서울에서 일하는 5년 차 백엔드·프로덕트 엔지니어입니다. 최근 만든 Orta는 하루 평균 300건 이상의 판매를 기록하고, 인터넷이 끊겨도 판매를 이어갑니다.')}</p>
+          <div class="button-row">
+            <a class="site-button" href="#work">{say('See my work', '프로젝트 보기')}</a>
+            <a class="site-button quiet" href={links.resume[lang]}>{say('Open résumé', '이력서 열기')}</a>
+          </div>
         </div>
       </section>
       <div class="timber-scene" set:html={scene} />
@@ -154,6 +157,13 @@ const portraitScene = mobileRoom(scene, lang);
     <dialog class="desk-portal" id="desk-portal" aria-label={say('Project workbench', '프로젝트 작업대')}><DeskSurface lang={lang} embedded /></dialog>
 
     <div class="site site-width">
+      <section class="section trial" id="try" aria-labelledby="try-title">
+        <h2 id="try-title">{say('Try to lose a sale', '판매 기록을 한번 없애 보세요')}</h2>
+        <p class="section-lead">{say('Shops that use Orta keep selling when the internet drops. Pull the plug, keep selling, even cut the line halfway through a sale. Then plug it back in and count.', 'Orta를 쓰는 매장은 인터넷이 끊겨도 판매를 계속합니다. 연결을 끊고 계속 판매해 보세요. 전송 도중에 끊어도 됩니다. 다시 연결한 뒤 숫자를 확인해 보세요.')}</p>
+        <SyncDemo lang={lang} />
+        <a class="trial-more" href={`${workPath('orta', lang)}#notes`}>{say('How I built this for Orta', 'Orta에서 이 기능을 만든 방법')}</a>
+      </section>
+
       <section class="section" id="work" aria-labelledby="work-title">
         <h2 class="section-title" id="work-title">{say('Work', '프로젝트')}</h2>
         <WorkShelf lang={lang} />

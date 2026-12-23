@@ -1,20 +1,19 @@
 ---
+import StepAside from '../studio/demos/StepAside.astro';
+
 // The History of Esports case study: the film studio on Leonid's PC. English only for now.
-// Facts follow D:\EsportsStudio (channel/HistoryOfEsports.md, AGENTS.md, tools/, episodes/*/plan.md), checked 13 Dec 2026.
+// Facts follow D:\EsportsStudio (channel/HistoryOfEsports.md, AGENTS.md, tools/, episodes/*/plan.md), checked 23 Dec 2026.
 // No view counts or retention (single snapshots, not for publishing), no footage, no player photos.
 
 const channel = 'https://www.youtube.com/@TheHistoryOfEsports';
 
-// Public films, titles as YouTube shows them
+// Public films, titles and lengths as YouTube shows them (checked 23 Dec 2026)
 const films = [
-  { n: '01', player: 'TenZ', title: 'The Story of TenZ, Day One to T1', href: 'https://youtu.be/eQlKp99p5rg' },
-  {
-    n: '02',
-    player: 'Sacy',
-    title: 'The Story of Sacy, From League Substitute to VALORANT Champion',
-    href: 'https://youtu.be/orqD7ukqxwY',
-  },
-  { n: '03', player: 'Crashies', title: 'The Story of Crashies, Masters Champion With No Crowd', href: 'https://youtu.be/uqwVSIbaRqQ' },
+  { player: 'TenZ', title: 'Why TenZ Came Back After Retiring at 23', minutes: 18, href: 'https://youtu.be/eQlKp99p5rg' },
+  { player: 'Sacy', title: 'The Story of Sacy, From League Substitute to VALORANT Champion', minutes: 18, href: 'https://youtu.be/orqD7ukqxwY' },
+  { player: 'Crashies', title: 'Crashies: Masters Champion With No Crowd', minutes: 16, href: 'https://youtu.be/uqwVSIbaRqQ' },
+  { player: 'Zeus', title: 'Zeus: The League Champion T1 Lost and Won Back', minutes: 20, href: 'https://youtu.be/UTnrKXBLUb0' },
+  { player: 'Chovy', title: 'Why Praise Made Chovy Stop Taking Risks', minutes: 15, href: 'https://youtu.be/VMi59KNraz8' },
 ];
 
 const roles = [
@@ -45,18 +44,18 @@ const roles = [
 ];
 
 const line = [
-  ['Research', 'Web pages, wikis and video transcripts are collected. A local model pulls out dated events, each with a quote. An event whose quote isn’t found in its source is dropped.', 'Ollama, Whisper'],
-  ['Script', 'Claude writes the story. A local voice reads it first, so I can accept the script by ear before any paid narration.', 'Claude, VoxCPM2'],
-  ['Narration', 'The narrator reads the film once. Local Whisper flags misread lines, and only those are read again.', 'ElevenLabs, Whisper'],
+  ['Research', 'Web pages, wikis and video transcripts are collected. A local model pulls out dated events, each with the text it came from. An event that can’t be matched to its source is dropped.', 'Ollama, Whisper'],
+  ['Script', 'Claude writes the story. A fresh session that didn’t write it checks it against the research before the narration is recorded.', 'Claude'],
+  ['Narration', 'The narrator reads the film. Local Whisper flags possible misreads for my viewing, and a revision re-records only the paragraphs that changed.', 'ElevenLabs, Whisper'],
   ['Picture', 'A local vision model catalogues the footage shot by shot. FFmpeg renders the film from a plan written as text.', 'Gemma, FFmpeg'],
-  ['Sound', 'Every film gets its own music, a cue for each chapter, made locally. Sound effects are generated too, never taken from a library.', 'ACE-Step, Stable Audio'],
-  ['Review', 'An automated review checks every cut, every line of speech and the sound. A local "listener" describes what a clip sounds like.', '34 checks'],
+  ['Sound', 'Most music is generated on my GPU for each film. A licensed library track is used when it fits better.', 'ACE-Step, Stable Audio'],
+  ['Review', 'An automated review measures the finished file: picture, speech and sound. 21 of its 34 measurements can stop a film.', 'Python, FFmpeg'],
   ['Upload', 'Each film goes up unlisted first and turns public only once YouTube’s copyright check and claims page are clear.', 'YouTube Studio'],
 ];
 
 // A note from my viewing, and the check that now catches it on every film
 const notes = [
-  ['A shot flashed on screen for a split second.', 'Every cut in the film must be in the edit plan.'],
+  ['A shot flashed on screen for a split second.', 'A flash under four frames, or a stray cut at the edge of a shot, fails the review.'],
   ['A clip’s own voice played under the narrator.', 'No speech from a clip may sit under narration.'],
   ['The narrator’s pitch jumped between paragraphs.', 'Pitch, pace and loudness are measured on every paragraph.'],
   ['A name was pronounced wrong.', 'Every name in a script is checked against a pronunciation dictionary before recording.'],
@@ -71,8 +70,8 @@ const rules = [
     'One queue for the GPU',
     'Heavy jobs wait their turn in one queue, and the whole studio pauses when I need the PC for something else.',
   ],
-  ['Fixes become tools', 'A problem I find while watching becomes a check, a hook or a rule, so the next film can’t repeat it.'],
-  ['Nobody else’s voice', 'The narrators are a library voice and a voice designed from scratch. No real person’s voice is cloned.'],
+  ['Fixes become tools', 'A problem I find while watching becomes a check, a hook or a rule, so later films are tested for it.'],
+  ['Nobody else’s voice', 'Narration uses a licensed library voice. I clone no one’s voice.'],
 ];
 ---
 <div class="legacy-notes" lang="en">
@@ -84,7 +83,7 @@ const rules = [
           {films.map((f) => (
             <a class="slate" href={f.href}>
               <span class="slate-player">{f.player}</span>
-              <span class="slate-title">{f.title}</span>
+              <span class="slate-title">{f.title}, {f.minutes} min</span>
               <span class="slate-go">Watch on YouTube</span>
             </a>
           ))}
@@ -164,7 +163,12 @@ const rules = [
       <section class="block" aria-labelledby="rules-h">
         <div class="block-head">
           <h2 class="h-sub" id="rules-h">How it runs</h2>
+          <p>
+            My two video studios share one graphics card. A documentary can keep it busy while news is waiting, so long jobs
+            save each finished piece and give way.
+          </p>
         </div>
+        <StepAside lang="en" />
         <ul class="decisions">
           {rules.map(([title, text]) => (
             <li>
@@ -179,8 +183,8 @@ const rules = [
         <div>
           <h2 class="h-sub">Stack</h2>
           <p>
-            Python, FFmpeg, Ollama (gpt-oss, Gemma), Whisper, VoxCPM2, ElevenLabs, ACE-Step, Stable Audio, CLAP. Claude Code
-            and Codex, with hooks and skills for each step. A local web board shows each film’s progress on my phone.
+            Python, FFmpeg, Ollama (gpt-oss, Gemma), Whisper, ElevenLabs, ACE-Step, Stable Audio, CLAP. Claude Code
+            and Codex, with hooks and skills for each step.
           </p>
         </div>
         <div>

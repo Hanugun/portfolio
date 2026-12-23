@@ -5,6 +5,8 @@ import { Image } from 'astro:assets';
 
 import type { Lang } from './content';
 import { ortaCapture } from '../studio/orta-captures';
+import SyncDemo from '../studio/SyncDemo.astro';
+import LastShirt from '../studio/demos/LastShirt.astro';
 
 interface Props {
   lang?: Lang;
@@ -12,24 +14,6 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const [shotSale,shotToday,shotCustomer,shotCargo] = ['sale-3-two-packs','sale-6-done','app-customer','purchase-1-cargo'].map(key=>ortaCapture(key,lang));
 const label = (en:string,ko:string) => lang==='ko'?ko:en;
-
-const steps = [
-  ['A normal sale', 'While the shop is online, each sale goes straight to the server and into the ledger.'],
-  ['The internet drops', 'The app keeps working, because everything a seller needs is already on the phone.'],
-  [
-    'Sales are saved on the phone',
-    'Each sale becomes a command in a queue on the phone (IndexedDB). Every command carries its own idempotency key.',
-  ],
-  ['The connection returns', 'The phone sends the queue in order. The server applies the first sale and adds it to the ledger.'],
-  [
-    'The reply is lost, so the phone sends it again',
-    'The same command arrives twice with the same key. The server has already applied that key, so it skips the copy. Nothing is counted twice.',
-  ],
-  [
-    'Everything catches up',
-    'The second sale is applied. The phone then pulls the change log from its last position, a cursor, and matches the server.',
-  ],
-];
 
 const screens = [
   {
@@ -101,11 +85,11 @@ const decisions = [
   ],
   [
     'Append-only ledger',
-    'Finalized sales remain immutable; returns, voids and corrections create new or compensating records. Stock derives from movements and customer debt from sales and payments, so every balance can be traced. Database triggers enforce immutability on financial tables.',
+    'Finalized sales remain immutable; returns, voids and corrections create new or compensating records. Stock derives from movements and customer debt from sales and payments, so every balance can be traced. Database triggers stop the app from editing or deleting finalized records. A sale can only be marked void, once.',
   ],
   [
     'Safe releases',
-    'Tested database migration rules and a minimum app-version gate keep old clients compatible. Signed over-the-air updates ship through Cloudflare R2, with automatic rollback when a bundle fails its health check.',
+    'Tested database migration rules and a minimum app-version gate keep old clients compatible. Small interface updates can ship as signed over-the-air bundles through Cloudflare R2, with automatic rollback when a bundle fails its health check.',
   ],
   [
     'Cross-border purchasing',
@@ -113,7 +97,7 @@ const decisions = [
   ],
   [
     'Room for another business',
-    'Per-business currency and pricing configuration lets another business onboard without code changes.',
+    'Per-business settings let another shop that trades in Uzbek or Kyrgyz som join without code changes.',
   ],
 ];
 
@@ -121,10 +105,10 @@ const decisions = [
 const gates = [
   ['Typecheck', 'Eight TypeScript projects: the app, the server, the workers, the web apps and the release scripts.'],
   ['Dependency audit', 'Production dependencies are checked for known vulnerabilities.'],
-  ['Database gate', 'Integration tests run against a real PostgreSQL database before anything else.'],
+  ['Database gate', 'Integration tests run against a real PostgreSQL database before the larger test suite.'],
   ['Full test suite', 'Every test, in isolated workers.'],
-  ['Update on a real phone', 'An Android phone on the current release updates to the new one and must come up working.'],
-  ['Publish', 'Only now does the release go out. It becomes a required update only after the phone test has passed.'],
+  ['Update on Android', 'An Android emulator running the current release updates to the new one and must come up working.'],
+  ['Publish', 'Only now does the release go out. It becomes a required update only after the update test has passed.'],
 ];
 
 // The credit and debt bug, November 2026 (commits ad64958c and 8951a88a in the Orta repo)
@@ -132,12 +116,17 @@ const bug = [
   [
     '18 Nov',
     'Found',
-    "At checkout, a seller's screen offered to spend a customer's credit, while the customer's card showed a debt.",
+    "At checkout, a seller's screen offered to spend a customer's credit, while the customer's card showed a debt. Taking the credit would let the debt grow by the same amount.",
   ],
   [
     '18 Nov',
+    'First fix',
+    'A sale could spend only the credit left after every open debt. It shipped the same evening, but the credit and the debt still sat side by side in the records.',
+  ],
+  [
+    '19 Nov',
     'Cause',
-    'Unspent credit and open debt could sit side by side. A debt entered by hand did not use up earlier credit. The customer card netted the two, but other screens did not.',
+    'A debt entered by hand did not use up earlier credit. The customer card netted the two, but other screens did not.',
   ],
   [
     '19 Nov',
@@ -146,20 +135,15 @@ const bug = [
   ],
   [
     '19 Nov',
-    'Release',
-    'A required app update, right after the backend, because older apps would reject the new payment rows in their backups.',
-  ],
-  [
-    '20 Nov',
-    'Repair',
-    'A read-only dry run on the production database found one affected customer. The repair ran only after the owner approved it. It moved existing credit onto the debt and created no new debt or credit.',
+    'Old records',
+    'A repair command finds customers who already had both. It only shows its plan unless it is told to write, and it moves existing credit onto the debt without creating any new.',
   ],
 ];
 
 // One record from docs/multistore/DECISIONS.md in the Orta repo, shortened
 const record = {
   id: 'D3',
-  title: "Sellers see a customer's total debt, not other stores' sales",
+  title: "Sellers see a customer's total debt",
   rows: [
     ['Context', 'A seller needs to know what a customer owes across all stores, without receiving the other stores’ sales.'],
     [
@@ -168,6 +152,7 @@ const record = {
     ],
     ['Chosen', 'The second. The phone and the desktop app both read the same server-side total.'],
     ['Why', 'Hiding data in the interface is not authorization, and whatever sits in the phone’s offline database can leak.'],
+    ['Later', 'In November the owner asked for sellers to see a customer’s whole history. Their phones now also receive that customer’s sales from other stores, with prices but never the cost. Walk-in sales stay in their own store.'],
   ],
 };
 ---
@@ -196,62 +181,20 @@ const record = {
       <section class="block" aria-labelledby="replay-h">
         <div class="block-head">
           <h2 class="h-sub" id="replay-h">How a sale survives an outage</h2>
-          <p>Step through it. The phone is on the left, the server on the right.</p>
+          <p>Every sale is a command with its own idempotency key, saved in IndexedDB before it is sent. The server applies each key once. Cut the connection and watch both sides.</p>
         </div>
-        <div class="replay" data-replay data-step="0">
-          <div class="replay-stage">
-            <div class="lane">
-              <h3>
-                Seller's phone
-                <span class="state" data-show="0 3 4">Online</span>
-                <span class="state state-off" data-show="1 2">Offline</span>
-                <span class="state" data-show="5">In sync</span>
-              </h3>
-              <div class="slips device">
-                <p class="meta" data-show="0 1">Nothing is waiting to be sent.</p>
-                <div class="slip slip-wait" data-show="2"><b>Sale 1043</b><span>key 7f3a, waiting</span></div>
-                <div class="slip" data-show="3"><b>Sale 1043</b><span>key 7f3a, sent, no reply yet</span></div>
-                <div class="slip" data-show="4"><b>Sale 1043</b><span>key 7f3a, sent again</span></div>
-                <div class="slip slip-wait" data-show="2 3 4"><b>Sale 1044</b><span>key c21e, waiting</span></div>
-                <p class="meta" data-show="5">The queue is empty. The phone has every change up to 1044.</p>
-              </div>
-            </div>
-            <div class="wire" aria-hidden="true">
-              <i></i>
-              <span class="wire-label" data-show="0 3 4 5">Connected</span>
-              <span class="wire-label" data-show="1 2">No connection</span>
-            </div>
-            <div class="lane">
-              <h3>Server ledger</h3>
-              <div class="slips ledger">
-                <div class="slip"><b>Sale 1041</b><span>applied</span></div>
-                <div class="slip"><b>Sale 1042</b><span>applied</span></div>
-                <div class="slip" data-show="3 4 5"><b>Sale 1043</b><span>key 7f3a, applied</span></div>
-                <div class="slip slip-skip" data-show="4 5"><b>Sale 1043 again</b><span>key 7f3a seen before, skipped</span></div>
-                <div class="slip" data-show="5"><b>Sale 1044</b><span>key c21e, applied</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="replay-foot">
-            <div class="replay-text" aria-live="polite">
-              {steps.map(([title, text], i) => (
-                <p data-step-text hidden={i !== 0}>
-                  <b>{i + 1}. {title}</b>
-                  {text}
-                </p>
-              ))}
-            </div>
-            <div class="replay-controls">
-              <button type="button" class="btn btn-line" data-step-prev>Back</button>
-              <button type="button" class="btn" data-step-next>Next</button>
-              <button type="button" class="btn btn-line" data-step-play data-label-play="Play" data-label-pause="Pause">Play</button>
-            </div>
-          </div>
-          <div class="steps">
-            {steps.map(([title], i) => <button type="button" data-step-go aria-label={`Step ${i + 1}: ${title}`}></button>)}
-          </div>
+        <SyncDemo lang={lang} />
+      </section>
+
+      <section class="block" aria-labelledby="shirt-h">
+        <div class="block-head">
+          <h2 class="h-sub" id="shirt-h">Two phones sell the last shirt</h2>
+          <p>
+            Selling offline has a price: a phone can sell something that is already gone. So a phone only proposes a sale. The
+            server decides with its own stock, and one refused sale doesn’t hold up unrelated ones.
+          </p>
         </div>
-        <p class="replay-note">A simplified picture of the flow. Sale numbers and keys are made up.</p>
+        <LastShirt lang={lang} />
       </section>
 
       <section class="block" aria-labelledby="screens-h">
@@ -259,7 +202,7 @@ const record = {
           <h2 class="h-sub" id="screens-h">The app</h2>
           <p lang={lang}>{label('Screens from the demo version, translated into English for this page. Customer details are hidden.', '데모 버전의 화면을 이 페이지에 맞게 한국어로 옮겼습니다. 고객 정보는 가렸습니다.')}</p>
         </div>
-        <div class="shots">
+        <div class="shots" data-screen-set aria-label="App screens">
           {screens.map((s) => (
             <figure class="shot">
               <div class="shot-img">
@@ -355,15 +298,15 @@ const record = {
           ))}
         </ol>
         <p class="arch-extra gates-extra">
-          Database migrations only add, never drop or rename, so the database can change while the previous server is still
-          running. A test enforces it. The database goes first, then the server, then the app.
+          New migrations only add. Removing something waits for a later, marked release, so the previous server keeps
+          working while the database changes. A test enforces it. The database goes first, then the server, then the app.
         </p>
       </section>
 
       <section class="block" aria-labelledby="bug-h">
         <div class="block-head">
           <h2 class="h-sub" id="bug-h">One bug, start to finish</h2>
-          <p>A money bug from November 2026, from the first report to the repaired data.</p>
+          <p>A money bug from November 2026, from the first report to the fix.</p>
         </div>
         <ol class="bug">
           {bug.map(([when, title, text]) => (
@@ -382,8 +325,8 @@ const record = {
         <div>
           <h2 class="h-sub">Testing</h2>
           <p>
-            Vitest unit tests and integration tests against a real PostgreSQL database run in GitHub Actions, with a regression
-            test for each bug fix. Once a month a drill restores the production backup into a fresh database to prove it works.
+            Vitest unit tests and integration tests against a real PostgreSQL database run in GitHub Actions on every pull
+            request, and again on my PC before every release. Bug fixes come with regression tests.
           </p>
         </div>
         <div>

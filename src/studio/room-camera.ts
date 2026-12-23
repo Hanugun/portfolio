@@ -66,7 +66,7 @@ export function createRoomCamera(root:HTMLElement) {
       ? (state.style.opacity==='0'?(ko?'Patron TV 전원이 꺼져 있습니다.':'Patron TV is switched off.'):state.alt)
       : key==='bio'?(ko?'작업실 책상 위 액자 속 레오니드 최의 사진.':'Leonid Tsoy’s portrait, in its original frame on the studio desk.')
       : key==='codehelper'?(ko?'Python 편집기, 테스트, 힌트 비용이 있는 실제 CodeHelper 화면.':'Original CodeHelper screen with a Python editor, tests, and hint costs.')
-      : (ko?'선반 위에 놓인 공개 다큐멘터리 The Story of TenZ의 표지.':'The Story of TenZ documentary artwork, standing on the room’s shelf.');
+      : (ko?'선반 위에 놓인 공개된 TenZ 다큐멘터리의 표지.':'Artwork of the TenZ documentary, standing on the room’s shelf.');
   }
   function select(next:InspectionKey,animate=true) {
     key=next; root.dataset.project=next;

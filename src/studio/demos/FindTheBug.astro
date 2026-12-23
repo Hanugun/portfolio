@@ -1,0 +1,36 @@
+---
+// Pattern Table: one real pattern with choices that tests prove wrong, then a measured race.
+import type { Lang } from '../../ink/content';
+import './demos.css';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const copy = {
+  start: say('One of the three choices is wrong. Run the tests to see which text gives it away.', '세 곳 중 하나가 틀렸습니다. 테스트를 실행해 어떤 입력에서 드러나는지 확인해 보세요.'),
+  changed: say('Changed. Run the tests again.', '코드를 바꿨습니다. 테스트를 다시 실행하세요.'),
+  fail: say('{n} of {all} tests pass. For {text} the answer should be {expected}, and this code gives {got}.', '테스트 {all}개 중 {n}개 통과. 입력 {text}의 정답은 {expected}, 이 코드의 결과는 {got}입니다.'),
+  pass: say('All {all} tests pass. Any other choice, in any of the three places, fails at least one of them.', '테스트 {all}개를 모두 통과했습니다. 세 곳 중 어디든 다른 값을 고르면 하나 이상 실패합니다.'),
+  empty: say('an empty text', '빈 텍스트'), letters: say('{n} letters', '{n}글자'), steps: say('{n} steps', '{n}단계'),
+};
+---
+<div class="demo" data-demo="bug" data-copy={JSON.stringify(copy)}>
+  <p class="demo-text" data-demo-text>{say('On 700 letters, recounting for every position takes 490,701 steps. Counting once and then scanning takes 1,401.', '700글자에서 위치마다 다시 세면 490,701단계, 한 번 세고 순회하면 1,401단계가 걸립니다.')}</p>
+  <div data-demo-model hidden>
+    <p class="bug-task">{say('Find the first letter that appears only once and return its position. If there is none, return -1.', '한 번만 나오는 첫 글자의 위치를 반환하세요. 없으면 -1을 반환합니다.')}</p>
+    <div class="demo-stage bug-stage">
+      <pre class="bug-code"><code>{'function firstUniqueIndex(text) {\n  const counts = new Map();\n  for (const char of text) {\n    const seen = counts.get(char) ?? 0;\n    counts.set(char, seen'}<select data-pick="add" aria-label={say('What to add to the count', '개수에 더할 값')}><option value=" + 1">+ 1</option><option value=" - 1">- 1</option><option value="">{say('+ nothing', '+ 없음')}</option></select>{');\n  }\n  for (let i = '}<select data-pick="start" aria-label={say('Where the scan starts', '탐색 시작 위치')}><option value="0">0</option><option value="1" selected>1</option></select>{'; i < text.length; i++) {\n    if (counts.get(text[i]) '}<select data-pick="test" aria-label={say('Which count is the answer', '정답이 되는 개수')}><option value="=== 1">=== 1</option><option value="!== 1">!== 1</option><option value="=== 0">=== 0</option></select>{')\n      return i;\n  }\n  return -1;\n}'}</code></pre>
+      <div class="bug-tests">
+        <button type="button" class="demo-main" data-part="run">{say('Run the tests', '테스트 실행')}</button>
+        <ul class="bug-list" data-part="tests" aria-label={say('Tests', '테스트')}></ul>
+      </div>
+    </div>
+    <p class="demo-say" data-part="message" aria-live="polite"></p>
+    <div class="race">
+      <label for="race-size">{say('Now race it against the slow version on', '이제 느린 코드와 비교해 보세요. 텍스트 길이')} <output data-part="size" for="race-size"></output></label>
+      <input id="race-size" type="range" min="50" max="2000" step="50" value="700" data-part="slider" />
+      <div class="race-row"><span>{say('Recount for every position', '위치마다 다시 세기')}</span><b data-part="slow"></b><i class="race-bar" data-part="slow-bar" aria-hidden="true"></i></div>
+      <div class="race-row"><span>{say('Count once, then scan', '한 번 세고 순회하기')}</span><b data-part="fast"></b><i class="race-bar race-fast" data-part="fast-bar" aria-hidden="true"></i></div>
+    </div>
+    <p class="demo-note"><span>{say('Your browser runs both versions and counts every loop turn and call. The pattern comes from the course, retyped for this page.', '브라우저가 두 코드를 실제로 실행하고 반복과 호출을 모두 셉니다. 강좌에 있는 패턴을 이 페이지에 맞게 옮겼습니다.')}</span></p>
+  </div>
+</div>
+<script>import './demos';</script>

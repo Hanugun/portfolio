@@ -179,7 +179,7 @@ const en = {
     items: [
       {
         name: 'History of Esports, a film studio on my PC',
-        text: 'AI agents research, narrate, edit and check documentaries about pro esports players. Every fact has to quote its source. Local models on my own GPU do most of the work, and I review each finished film.',
+        text: 'AI agents research, narrate, edit and check documentaries about pro esports players. Extracted facts must match text in their source. Local models on my own GPU do most of the work, and I review each finished film.',
         href: '/work/history-of-esports/',
         cta: 'How the studio works',
       },
@@ -197,7 +197,7 @@ const en = {
       },
       {
         name: 'CodeHelper',
-        text: 'Interview practice that runs only on my PC: FastAPI, React, a Monaco editor and a local model through Ollama. A problem the AI writes is kept only when two separate solutions agree on every test.',
+        text: 'Interview practice that runs only on my PC: FastAPI, React, a Monaco editor and a local model through Ollama. A problem the AI writes is kept only when its fast solution and a brute force agree on every test.',
         href: '/work/codehelper/',
         cta: 'How it works',
       },
@@ -357,7 +357,7 @@ const ko: typeof en = {
     items: [
       {
         name: 'History of Esports, PC 한 대로 돌리는 영상 스튜디오',
-        text: 'AI 에이전트가 프로게이머 다큐멘터리의 리서치, 내레이션, 편집, 검수를 맡습니다. 모든 사실은 출처를 인용해야 합니다. 작업 대부분은 제 GPU의 로컬 모델이 처리하고, 완성된 영상은 제가 직접 검토합니다.',
+        text: 'AI 에이전트가 프로게이머 다큐멘터리의 리서치, 내레이션, 편집, 검수를 맡습니다. 추출한 사실은 출처의 문장과 대조합니다. 작업 대부분은 제 GPU의 로컬 모델이 처리하고, 완성된 영상은 제가 직접 검토합니다.',
         href: '/work/history-of-esports/',
         cta: '스튜디오 작동 방식 (영어)',
       },

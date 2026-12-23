@@ -137,8 +137,7 @@ const social = devices[0];
     <SiteFooter lang={lang} />
     <script>
       import './case-navigation';
-      import { startNoteReplays } from './notes-replay';
-      startNoteReplays(document.body);
+      import './screen-set';
       // The contents list starts closed on narrow screens, where it sits above the text.
       const contents = document.querySelector<HTMLDetailsElement>('.notes-contents details');
       const wide = matchMedia('(min-width: 1001px)');
