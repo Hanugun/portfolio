@@ -61,6 +61,11 @@
   .sync-opening .sync-message{min-height:5.6em}
   .sync.sync-opening .sync-note{padding-block:4px 14px}
 }
+/* The smallest phones: a wide sale code must not wrap and push the button down. */
+@container(max-width:320px){
+  .sync.sync-opening li{gap:0 4px;padding-inline:6px;font-size:.875rem;white-space:nowrap}
+  .sync.sync-opening .sync-ledger li{padding-inline:0}
+}
 
 /* Orta's real screens */
 .orta-real .site-width{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(36px,6vw,110px);align-items:center;padding-block:clamp(64px,7vw,116px)}
