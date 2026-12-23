@@ -2,7 +2,7 @@
    and the counter's front carries the count. */
 .home-page .site-header{background:#eebc5a;color:#2c170b}
 .home-page .site-header :is(a,button):focus-visible{outline-color:#2c170b}
-.opening{--counter:214px;position:relative;isolation:isolate;overflow:clip;min-height:max(660px,min(100svh - 64px,1000px));display:grid;color:var(--place-ink)}
+.opening{--counter:214px;position:relative;isolation:isolate;overflow:clip;min-height:max(584px,100svh - 64px);display:grid;color:var(--place-ink)}
 [data-place=orta].opening{background:linear-gradient(#0000 calc(100% - 112px),#8f5a22 0 calc(100% - 106px),#b97a33 0) var(--place)}
 .opening-grid{display:grid;grid-template-columns:minmax(0,.67fr) minmax(0,1fr);gap:clamp(36px,4.5vw,84px)}
 .opening-text{align-self:center;padding-block:24px 150px}
@@ -21,7 +21,7 @@
 .opening-shop::before{content:'';position:absolute;z-index:-1;left:-28px;width:100vw;bottom:0;height:var(--counter);background:linear-gradient(#f8ecd2 0 24px,#d9c391 24px 32px,#0000 32px),linear-gradient(90deg,#8b2f18 0 6px,#0000 6px),#a63d22}
 .opening-rail{position:absolute;z-index:-2;left:-28px;top:-92px;width:calc(100% + 28px);height:auto;overflow:visible}
 .opening-shutter{position:absolute;z-index:3;left:-28px;width:100vw;top:-20px;bottom:0;pointer-events:none;visibility:hidden;translate:0 -110%;background:repeating-linear-gradient(#86a0a4 0 3px,#4a6268 3px 9px,#5f7a80 9px 30px);border-bottom:22px solid #33474c}
-@media(prefers-reduced-motion:no-preference) and (min-width:1241px){
+@media(prefers-reduced-motion:no-preference) and (min-width:1161px){
   .opening-shutter{animation:open-shop 1s .25s cubic-bezier(.65,0,.25,1) backwards}
   @keyframes open-shop{from{translate:0 -38%;visibility:visible}to{visibility:visible}}
 }
@@ -78,7 +78,8 @@
 .orta-shelf li span{display:block;padding-top:14px;font-weight:600;line-height:1.35;text-align:center;text-wrap:balance}
 .orta-shelf>p{margin-top:14px;text-align:center;font-size:.9375rem;color:var(--soft)}
 
-@media(max-width:1240px){
+@media(min-width:1161px) and (max-width:1240px){.opening-grid{grid-template-columns:minmax(0,.6fr) minmax(0,1fr);gap:36px}}
+@media(max-width:1160px){
   .opening{min-height:0}
   .opening-grid{grid-template-columns:1fr;gap:0}
   .opening-text{padding-block:34px 0;align-self:start}

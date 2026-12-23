@@ -79,21 +79,14 @@
 .band-tools{margin-top:12px;color:var(--place-soft);font-size:.9375rem;line-height:1.45}
 .band .place-canvas{bottom:auto;top:calc(50cqh - var(--w)*.5625*var(--mid,.47))}
 
-/* Two places side by side, or one on a narrow screen: words first, drawing below. */
-.place-pair{display:grid;grid-template-columns:1fr 1fr}
-.place.stacked{display:flex;flex-direction:column;align-items:stretch;min-height:0}
-.place.stacked .place-text{padding:clamp(44px,5vw,72px) clamp(24px,4vw,64px) 28px}
-.place.stacked .place-text>*{max-width:32rem}
-.place.stacked .place-name{font-size:clamp(3.25rem,6vw,5.75rem)}
-.place.stacked .place-scene{position:relative;inset:auto;flex:none;height:clamp(420px,42vw,640px);order:2;margin-top:auto}
+/* On a narrow screen: words first, drawing below. */
 @media(max-width:1180px){
-  .place-pair{grid-template-columns:1fr}
   .place{display:flex;flex-direction:column;align-items:stretch;min-height:0}
-  .place-text,.place.stacked .place-text{padding:52px var(--gutter) 28px}
-  .place-text>*,.place.stacked .place-text>*{max-width:34rem}
-  .site .place-name,.place.stacked .place-name{font-size:clamp(3.25rem,17vw,6.5rem)}
+  .place-text{padding:52px var(--gutter) 28px}
+  .place-text>*{max-width:34rem}
+  .site .place-name{font-size:clamp(3.25rem,17vw,6.5rem)}
   .site .place-name.long{font-size:clamp(2.75rem,13.5vw,5.5rem)}
-  .place-scene,.place.stacked .place-scene{position:relative;inset:auto;flex:none;order:2;height:clamp(360px,104vw,600px);margin-top:auto}
+  .place-scene{position:relative;inset:auto;flex:none;order:2;height:clamp(360px,104vw,600px);margin-top:auto}
   .site .band .place-name{font-size:clamp(2.5rem,12vw,4.5rem)}
   .band .place-text{padding:36px var(--gutter) 20px}
   .band .place-scene{height:clamp(200px,56vw,420px)}
@@ -122,7 +115,7 @@
   :is(.opens,.arrives) :is(.tv,.monitor){animation-name:screen-on}
   :is(.opens,.arrives) :is(.tv-light,.screen-light,.spots,.lamp-light){animation-name:light-on}
   @supports(animation-timeline:view()){
-    .place.opens :is(.shutter-door,.curtain,.chart,.sun,.rise,.rise-phone,.tv,.tv-light,.monitor,.screen-light,.spots,.lamp-light){animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--place;animation-range:cover 18% cover 46%}
+    .place.opens :is(.shutter-door,.curtain,.chart,.sun,.rise,.rise-phone,.tv,.tv-light,.monitor,.screen-light,.spots,.lamp-light){animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--place;animation-range:entry 30% entry 92%}
   }
 }
 .shutter-door{transform:translateY(-100%)}

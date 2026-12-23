@@ -25,6 +25,7 @@ import './atmosphere.css';
 import './mobile-room.css';
 import './site.css';
 import './home.css';
+import './panels.css';
 import { mobileRoom } from './mobile-room';
 
 interface Props { lang: Lang }
@@ -120,15 +121,11 @@ const portraitScene = mobileRoom(scene, lang);
       <h2 class="sr-only" id="work-title">{say('Work', '프로젝트')}</h2>
       <OrtaScreens lang={lang} />
       <Place id="patron" lang={lang} org="Nodamen, 2021–2024" />
-      <div class="place-pair">
-        <Place id="curizm" lang={lang} org="Mesis, 2024–2025" stacked />
-        <Place id="mindsight" lang={lang} org="Nodamen, 2021–2024" stacked />
-      </div>
+      <Place id="curizm" lang={lang} org="Mesis, 2024–2025" />
+      <Place id="mindsight" lang={lang} org="Nodamen, 2021–2024" />
       <Place id="film" lang={lang} org={personal} />
-      <div class="place-pair">
-        <Place id="codehelper" lang={lang} org={personal} stacked />
-        <Place id="pattern-table" lang={lang} org={personal} stacked />
-      </div>
+      <Place id="codehelper" lang={lang} org={personal} />
+      <Place id="pattern-table" lang={lang} org={personal} />
       <Place id="vsya-korea" lang={lang} org={personal} />
     </section>
 
@@ -188,6 +185,6 @@ const portraitScene = mobileRoom(scene, lang);
     </div>
     </main>
     <SiteFooter lang={lang} />
-    <script>import './studio'; import './features'; import './atmosphere';</script>
+    <script>import './studio'; import './features'; import './atmosphere'; import { startPanels } from './panels'; startPanels();</script>
   </body>
 </html>
