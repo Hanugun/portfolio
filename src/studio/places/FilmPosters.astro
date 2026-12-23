@@ -1,0 +1,16 @@
+---
+// The published films with their real covers. Every cover opens the film on YouTube.
+import { getImage } from 'astro:assets';
+import type { Lang } from '../../ink/content';
+import { films } from '../films';
+const { lang } = Astro.props as { lang: Lang };
+const ko = lang === 'ko';
+const posters = await Promise.all(films.map(async film => ({ ...film, src: typeof film.cover === 'string' ? film.cover : (await getImage({ src: film.cover, width: 1120, format: 'webp' })).src })));
+---
+<ul class="film-posters">
+  {posters.map(film => <li><a href={film.href} target="_blank" rel="noopener noreferrer">
+    <img src={film.src} width="1120" height="630" alt="" loading="lazy" decoding="async" />
+    <strong lang="en">{film.title}</strong>
+    <span>{ko ? `${film.minutes}분, YouTube에서 보기` : `${film.minutes} min, watch on YouTube`}</span>
+  </a></li>)}
+</ul>

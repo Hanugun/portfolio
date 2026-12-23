@@ -1,0 +1,30 @@
+---
+// A classroom with the course's sixteen topics on a pull-down chart.
+// Symbols, names and order come from the course's own map.
+const topics = [
+  ['Hs', 'Arrays and hashing'], ['Tp', 'Two pointers'], ['Sw', 'Sliding window'], ['St', 'Stack'],
+  ['Bs', 'Binary search'], ['Ll', 'Linked lists'], ['Tr', 'Trees'], ['Ti', 'Tries'],
+  ['Hp', 'Heaps'], ['Bt', 'Backtracking'], ['Gr', 'Graphs'], ['Iv', 'Intervals'],
+  ['Gd', 'Greedy'], ['Dp', 'Dynamic programming'], ['Bi', 'Bits'], ['Ma', 'Math'],
+];
+const colors = ['#f7c844', '#f7c844', '#f7c844', '#ef7d57', '#ef7d57', '#fffaf0', '#5fb58a', '#5fb58a', '#5fb58a', '#e592b4', '#e592b4', '#fffaf0', '#fffaf0', '#8f9be8', '#8f9be8', '#8f9be8'];
+---
+<svg viewBox="0 0 1600 900" aria-hidden="true">
+  <rect x="-1200" y="-600" width="4000" height="1600" fill="#a9d4ee"/>
+  <rect x="-1200" y="742" width="4000" height="300" fill="#8dbfde"/><rect x="-1200" y="732" width="4000" height="12" fill="#f4fbff"/>
+  <path d="M1186-600V46M1114-600V46" stroke="#5b7d92" stroke-width="4"/>
+  <rect x="748" y="34" width="806" height="26" rx="13" fill="#8a4f2a"/><circle cx="748" cy="47" r="17" fill="#b9733f"/><circle cx="1554" cy="47" r="17" fill="#b9733f"/>
+  <g class="chart">
+    <path d="M768 58h766v640H768Z" fill="#fdf6e3"/><path d="M768 58h766v12H768Z" fill="#e6d8b4"/>
+    {topics.map(([symbol, name], i) => {
+      const x = 790 + (i % 4) * 182, y = 90 + Math.floor(i / 4) * 148;
+      return <g class="tile" transform={`translate(${x} ${y})`}><rect width="176" height="142" rx="5" fill={colors[i]}/><text x="14" y="30" font-size="19" font-weight="600">{i + 1}</text><text x="13" y="100" font-size="70" font-weight="800" letter-spacing="-3">{symbol}</text><text x="14" y="126" font-size={name.length > 16 ? 15 : 17} font-weight="600">{name}</text></g>;
+    })}
+    <rect x="752" y="694" width="798" height="22" rx="11" fill="#8a4f2a"/><path d="M1150 716v26" stroke="#5b7d92" stroke-width="4"/><circle cx="1150" cy="752" r="11" fill="none" stroke="#5b7d92" stroke-width="5"/>
+  </g>
+  <rect x="600" y="800" width="2400" height="26" fill="#d99a57"/><path d="M600 826h2400v300H600Z" fill="#b5763b"/><path d="M600 826h2400v10H600Z" fill="#97602c"/>
+  <g><path d="M660 770h190v30H660Z" fill="#c8472e"/><path d="M672 742h170v28H672Z" fill="#2f5a8a"/><path d="M664 716h180v26H664Z" fill="#f7c844"/><path d="M836 770h14v30h-14ZM828 742h14v28h-14Z" fill="#fdf6e3"/></g>
+  <g><path d="M754 712q-38 6-40-32 2-32 34-24 34-10 38 24-2 38-32 32Z" fill="#d8472b"/><path d="M750 656q-2-18 10-26" fill="none" stroke="#5c3120" stroke-width="6" stroke-linecap="round"/><path d="M758 642q18-18 32-6-14 18-32 6Z" fill="#4c8a5c"/></g>
+  <path d="M1360 796 1640 700" stroke="#6d4015" stroke-width="10" stroke-linecap="round"/>
+</svg>
+<slot />

@@ -49,7 +49,7 @@ const english: Record<KoreanNoteKey, CaseFacts> = {
     ['Role', 'I designed the pipeline and its rules and built it for the channel’s owner. AI coding agents wrote most of the code.'],
     ['Period', 'December 2026 to now'],
     ['Output', 'Russian-language Shorts (9:16) and longer videos (16:9) about news from South Korea'],
-    ['Runs on', 'One PC with an RTX 4080, shared with the History of Esports studio'],
+    ['Runs on', 'One PC with an RTX 4080'],
   ] },
 };
 

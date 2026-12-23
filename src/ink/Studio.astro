@@ -1,20 +1,11 @@
 ---
-import StepAside from '../studio/demos/StepAside.astro';
-
+import FilmPosters from '../studio/places/FilmPosters.astro';
 // The History of Esports case study: the film studio on Leonid's PC. English only for now.
 // Facts follow D:\EsportsStudio (channel/HistoryOfEsports.md, AGENTS.md, tools/, episodes/*/plan.md), checked 23 Dec 2026.
 // No view counts or retention (single snapshots, not for publishing), no footage, no player photos.
 
 const channel = 'https://www.youtube.com/@TheHistoryOfEsports';
 
-// Public films, titles and lengths as YouTube shows them (checked 23 Dec 2026)
-const films = [
-  { player: 'TenZ', title: 'Why TenZ Came Back After Retiring at 23', minutes: 18, href: 'https://youtu.be/eQlKp99p5rg' },
-  { player: 'Sacy', title: 'The Story of Sacy, From League Substitute to VALORANT Champion', minutes: 18, href: 'https://youtu.be/orqD7ukqxwY' },
-  { player: 'Crashies', title: 'Crashies: Masters Champion With No Crowd', minutes: 16, href: 'https://youtu.be/uqwVSIbaRqQ' },
-  { player: 'Zeus', title: 'Zeus: The League Champion T1 Lost and Won Back', minutes: 20, href: 'https://youtu.be/UTnrKXBLUb0' },
-  { player: 'Chovy', title: 'Why Praise Made Chovy Stop Taking Risks', minutes: 15, href: 'https://youtu.be/VMi59KNraz8' },
-];
 
 const roles = [
   {
@@ -79,15 +70,7 @@ const rules = [
     <div class="wrap">
       <section class="block" aria-labelledby="films-h">
         <h2 class="h-sub" id="films-h">The films</h2>
-        <div class="slates">
-          {films.map((f) => (
-            <a class="slate" href={f.href}>
-              <span class="slate-player">{f.player}</span>
-              <span class="slate-title">{f.title}, {f.minutes} min</span>
-              <span class="slate-go">Watch on YouTube</span>
-            </a>
-          ))}
-        </div>
+        <FilmPosters lang="en" />
         <p class="studio-channel"><a href={channel}>The channel: @TheHistoryOfEsports</a></p>
       </section>
     </div>
@@ -163,12 +146,7 @@ const rules = [
       <section class="block" aria-labelledby="rules-h">
         <div class="block-head">
           <h2 class="h-sub" id="rules-h">How it runs</h2>
-          <p>
-            My two video studios share one graphics card. A documentary can keep it busy while news is waiting, so long jobs
-            save each finished piece and give way.
-          </p>
         </div>
-        <StepAside lang="en" />
         <ul class="decisions">
           {rules.map(([title, text]) => (
             <li>

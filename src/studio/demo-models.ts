@@ -67,27 +67,6 @@ export function countSteps(run: (text: string, step: () => void) => number, text
   let steps = 0; run(text, () => { steps++; }); return steps;
 }
 
-/* ---- History of Esports: a long render gives way to urgent work ---- */
-export const FILM_PIECES = 12, NEWS_PIECES = 3;
-export interface CardState { film: number; news: number; using: 'none' | 'film' | 'news'; asked: boolean }
-export const cardStart = (): CardState => ({ film: 0, news: 0, using: 'none', asked: false });
-export const startRender = (state: CardState): CardState => state.using === 'none' && state.film < FILM_PIECES ? { ...state, using: 'film' } : state;
-/** An urgent request never stops a piece halfway. */
-export const askForCard = (state: CardState): CardState => state.using === 'film' ? { ...state, news: 0, asked: true } : state;
-/** One finished piece. Finished pieces are saved, so nothing is ever rendered twice. */
-export function finishPiece(state: CardState): CardState {
-  if (state.using === 'film') {
-    const film = state.film + 1;
-    if (state.asked) return { film, news: 0, using: 'news', asked: false };
-    return { ...state, film, using: film === FILM_PIECES ? 'none' : 'film' };
-  }
-  if (state.using === 'news') {
-    const news = state.news + 1;
-    return { ...state, news, using: news < NEWS_PIECES ? 'news' : state.film < FILM_PIECES ? 'film' : 'none' };
-  }
-  return state;
-}
-
 /* ---- CodeHelper: a problem a model wrote ---- */
 export interface Draft { fast: (text: string) => number; tests: [string, number][] }
 /** Tries every stretch of the text. Slow, and too simple to get wrong. */

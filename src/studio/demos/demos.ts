@@ -1,7 +1,6 @@
 // Puts the small models on the page. Their rules live in demo-models.ts.
 import * as m from '../demo-models';
 
-const PIECE_MS = 900;
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ''));
 const quote = (text: string) => `“${text}”`;
 const number = (n: number) => n.toLocaleString('en-US');
@@ -105,44 +104,6 @@ function bug(root: HTMLElement) {
   race();
 }
 
-function card(root: HTMLElement) {
-  const { part, tell } = open(root);
-  let state = m.cardStart(), timer = 0;
-  const start = part<HTMLButtonElement>('start'), ask = part<HTMLButtonElement>('ask'), stage = part('stage');
-  const render = () => {
-    stage.dataset.using = state.using;
-    stage.dataset.asked = String(state.asked);
-    for (const name of ['film', 'news'] as const) [...part(name).children].forEach((li, i) => {
-      (li as HTMLElement).dataset.piece = i < state[name] ? 'saved' : i === state[name] && state.using === name ? 'now' : 'todo';
-    });
-    part('film-count').textContent = `${state.film} / ${m.FILM_PIECES}`;
-    part('news-count').textContent = `${state.news} / ${m.NEWS_PIECES}`;
-    start.disabled = state.using !== 'none' || state.film === m.FILM_PIECES;
-    ask.disabled = state.using !== 'film' || state.asked;
-  };
-  const tick = () => {
-    const before = state;
-    state = m.finishPiece(state);
-    render();
-    if (before.using === 'film' && state.using === 'news') tell('news', { n: state.film });
-    if (before.using === 'news' && state.using === 'film') tell('back', { n: state.film + 1 });
-    if (state.using === 'none') tell('done');
-    else timer = window.setTimeout(tick, PIECE_MS);
-  };
-  start.addEventListener('click', () => {
-    state = m.startRender(state);
-    render();
-    tell('film');
-    clearTimeout(timer);
-    timer = window.setTimeout(tick, PIECE_MS);
-    ask.focus({ preventScroll: true });
-  });
-  ask.addEventListener('click', () => { state = m.askForCard(state); render(); tell('asked', { n: state.film + 1 }); });
-  part('reset').addEventListener('click', () => { clearTimeout(timer); state = m.cardStart(); render(); tell('start'); });
-  render();
-  tell('start');
-}
-
 function draft(root: HTMLElement) {
   const { copy, part, tell } = open(root);
   const go = part('go');
@@ -183,5 +144,5 @@ function draft(root: HTMLElement) {
   tell('start');
 }
 
-const kinds: Record<string, (root: HTMLElement) => void> = { shirt, bug, card, draft };
+const kinds: Record<string, (root: HTMLElement) => void> = { shirt, bug, draft };
 document.querySelectorAll<HTMLElement>('[data-demo]').forEach(root => kinds[root.dataset.demo!](root));

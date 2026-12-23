@@ -32,16 +32,6 @@ test('step counts match the ones the course measures', () => {
     assert.equal(m.countSteps((t, step) => m.firstUniqueIndex(t, m.rightPicks, step), text), fast);
   }
 });
-test('urgent work waits for the piece to finish, and no piece is rendered twice', () => {
-  let state = m.startRender(m.cardStart()), film = 0, news = 0;
-  for (let i = 0; i < 40 && state.using !== 'none'; i++) {
-    if (i === 4 || i === 11) state = m.askForCard(state);
-    const before = state; state = m.finishPiece(state);
-    if (before.using === 'film') film++; else news++;
-    assert.ok(state.film >= before.film);
-  }
-  assert.equal(film, m.FILM_PIECES); assert.equal(news, 2 * m.NEWS_PIECES); assert.equal(state.using, 'none');
-});
 test('the first draft is refused and the second is kept with the computed answer', () => {
   assert.equal(m.checkDraft(m.drafts[0]).kept, false);
   const second = m.checkDraft(m.drafts[1]);

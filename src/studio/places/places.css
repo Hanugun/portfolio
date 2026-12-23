@@ -1,0 +1,135 @@
+/* Every project is shown in the place where it is used. Each place brings its own
+   colours, and the project's page takes them over. */
+/* The surfaces that follow from a place's colours */
+[data-place]{--panel:color-mix(in srgb,var(--wall) 42%,var(--paper));--on-moss:#fff;background-color:var(--paper);color:var(--ink)}
+[data-place=orta]{--place:#eebc5a;--place-ink:#2c170b;--place-soft:#5b3a1d;--place-action:#8f2f18;--place-on-action:#fff;--focus:.71;
+  --paper:#fdf6e4;--ink:#2c170b;--soft:#6a4b32;--rule:#ead9b4;--moss:#8f2f18;--wall:#f5d797;--timber:#b97a33;--timber-edge:#8a531c;--lamp:#ffd977}
+[data-place=patron]{--place:#222a52;--place-ink:#fbf1df;--place-soft:#c9cdea;--place-action:#ee8a6b;--place-on-action:#1b1020;--focus:.68;--mid:.355;
+  --paper:#161b38;--ink:#f3efe6;--soft:#b9bedd;--rule:#343d6d;--moss:#ee8a6b;--on-moss:#1b1020;--wall:#2a3363;--timber:#a9674a;--timber-edge:#6f3c27;--lamp:#ffd98a}
+[data-place=curizm]{--place:#eba48d;--place-ink:#35120b;--place-soft:#61281b;--place-action:#7c2414;--place-on-action:#fff;--focus:.66;--mid:.42;
+  --paper:#fdf1eb;--ink:#35120b;--soft:#77473a;--rule:#f0cfc2;--moss:#7c2414;--wall:#f4c3b2;--timber:#c79a5c;--timber-edge:#8f6530;--lamp:#ffd9a8}
+[data-place=mindsight]{--place:#cdbef0;--place-ink:#291f4f;--place-soft:#4a3d7a;--place-action:#4b378f;--place-on-action:#fff;--focus:.7;--mid:.36;
+  --paper:#f6f2fd;--ink:#291f4f;--soft:#5d5286;--rule:#dbd1f1;--moss:#4b378f;--wall:#dccff6;--timber:#7b5a8f;--timber-edge:#5a3f6e;--lamp:#ffcf6b}
+[data-place=codehelper]{--place:#0f4146;--place-ink:#eef6ea;--place-soft:#b6d5cf;--place-action:#f7c844;--place-on-action:#14282b;--focus:.7;--mid:.42;
+  --paper:#ecf5f2;--ink:#0d2f33;--soft:#42666a;--rule:#c6dcd7;--moss:#0f4a4f;--wall:#b9dbd3;--timber:#d99a57;--timber-edge:#a86f36;--lamp:#f7c844}
+[data-place=film]{--place:#3c0d15;--place-ink:#ffeedd;--place-soft:#edcabd;--place-action:#ffc45c;--place-on-action:#2a080e;--focus:.69;--mid:.39;
+  --paper:#1f0a0e;--ink:#fbeadd;--soft:#d3aca2;--rule:#4d2128;--moss:#ffc45c;--on-moss:#2a080e;--wall:#4a131d;--timber:#b9733f;--timber-edge:#7c4524;--lamp:#ffd98a}
+[data-place=pattern-table]{--place:#a9d4ee;--place-ink:#0e2740;--place-soft:#294c68;--place-action:#17456e;--place-on-action:#fff;--focus:.72;
+  --paper:#f1f8fd;--ink:#0e2740;--soft:#446079;--rule:#cde1ee;--moss:#17456e;--wall:#c3e1f3;--timber:#d99a57;--timber-edge:#97602c;--lamp:#f7c844}
+[data-place=vsya-korea]{--place:#f0824f;--place-ink:#2f0f07;--place-soft:#5c2110;--place-action:#5e1a0d;--place-on-action:#fff;--focus:.66;--mid:.57;
+  --paper:#fdf2ea;--ink:#2f0f07;--soft:#75432f;--rule:#f2cfba;--moss:#8a2b14;--wall:#f8c09d;--timber:#b84a30;--timber-edge:#7c2c1b;--lamp:#ffd27a}
+
+/* The drawing covers its frame and keeps its subject in view. */
+.place-scene{position:absolute;inset:0;z-index:-1;container-type:size;overflow:clip}
+.place-canvas{--w:min(max(100cqw,177.78cqh),2480px);--slack:calc(100cqw - var(--w));position:absolute;bottom:0;left:clamp(min(var(--slack),var(--slack)/2),calc(50cqw - var(--focus)*var(--w)),max(0px,var(--slack)));width:var(--w);aspect-ratio:16/9}
+.place-canvas svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.site .place-screen{position:absolute;max-width:none;height:auto;object-fit:cover}
+.site .place-screen[hidden]{display:none}
+.place-screen.tv{border:.55cqw solid #0b0f22;border-radius:.5cqw;background:#0b0f22}
+.place-screen.monitor{border:.7cqw solid #16272b;border-radius:.8cqw;background:#16272b}
+.place-screen.phone{border:.4cqw solid #17161c;border-radius:12%/5.5%;background:#17161c}
+.place-screen.phone.small{z-index:1;border-width:.28cqw}
+.place-screen.plain{border-radius:10.5%/5.5%}
+.tile text{fill:#10263d;font-family:var(--sans)}
+.garment{transform-box:fill-box}
+.garment>g{transform-origin:0 0;transition:rotate .6s cubic-bezier(.3,1.6,.5,1)}
+
+/* A project as a full-width panel: words on the wall, the place around them. */
+.place{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(620px,56.25vw,980px);overflow:clip;background:var(--place);color:var(--place-ink);view-timeline:--place block}
+.place-text{padding-block:64px}
+.place-text>*{max-width:min(38%,520px)}
+.site .place-name{font-size:clamp(3.5rem,8.4vw,8.25rem);font-weight:800;line-height:.92;letter-spacing:-.05em}
+.site .place-name a{text-decoration:none}
+.place-name.long{font-size:clamp(3rem,6.4vw,6.25rem)}
+.place-org{margin-bottom:14px;color:var(--place-soft);font-weight:600}
+.site .place-what{margin-top:26px;font-size:clamp(1.1875rem,1.55vw,1.4375rem);line-height:1.45}
+.site .place-result{margin-top:16px;font-size:clamp(1.1875rem,1.55vw,1.4375rem);font-weight:750;line-height:1.35}
+.place .button-row{margin-top:30px}
+.site .place .site-button{border-color:var(--place-action);background:var(--place-action);color:var(--place-on-action)}
+.site .place .site-button:hover{border-color:var(--place-ink);background:var(--place-ink);color:var(--place)}
+.site .place .site-button.quiet{border-color:var(--place-ink);background:transparent;color:var(--place-ink)}
+.site .place .site-button.quiet:hover{background:var(--place-ink);color:var(--place)}
+.site .place :is(a,button):focus-visible{outline-color:var(--place-ink)}
+
+/* Which film is on the screen */
+.film-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;list-style:none}
+.film-list button{min-height:44px;padding:6px 14px;border:1.5px solid #ffffff4d;border-radius:6px;background:#2a080e99;color:var(--place-ink);font:650 1rem/1.3 var(--sans);cursor:pointer}
+.film-list button:hover{border-color:var(--place-ink)}
+.film-list button[aria-pressed=true]{border-color:var(--place-action);background:var(--place-action);color:var(--place-on-action)}
+
+/* A project page opens in its place. The menu is on the same wall. */
+.case-page .site-header{background:var(--place);color:var(--place-ink)}
+.case-page .site-header :is(a,button):focus-visible{outline-color:var(--place-ink)}
+.case-place{min-height:clamp(580px,min(56.25vw,100svh),1080px)}
+.case-place .place-text{padding-block:28px 64px}
+.site .case-headline{margin-top:24px;font-size:clamp(1.25rem,1.7vw,1.5rem);font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.site .case-headline+p{margin-top:12px;font-size:1.0625rem;line-height:1.55}
+
+/* A place as a strip */
+.band{min-height:clamp(270px,25vw,400px)}
+.band .place-text{padding-block:36px}
+.site .band .place-name{font-size:clamp(2.5rem,5vw,4.75rem)}
+.site .band .place-name a::after{content:'';position:absolute;inset:0}
+.site .band .place-name a:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.12em}
+.site .band .place-name a:focus-visible{outline:none}
+.site .band .place-name a:focus-visible::after{outline:4px solid var(--place-ink);outline-offset:-8px}
+.site .band .place-what{margin-top:14px;font-size:1.125rem}
+.site .band .place-result{margin-top:4px;font-size:1.125rem}
+.band-tools{margin-top:12px;color:var(--place-soft);font-size:.9375rem;line-height:1.45}
+.band .place-canvas{bottom:auto;top:calc(50cqh - var(--w)*.5625*var(--mid,.47))}
+
+/* Two places side by side, or one on a narrow screen: words first, drawing below. */
+.place-pair{display:grid;grid-template-columns:1fr 1fr}
+.place.stacked{display:flex;flex-direction:column;align-items:stretch;min-height:0}
+.place.stacked .place-text{padding:clamp(44px,5vw,72px) clamp(24px,4vw,64px) 28px}
+.place.stacked .place-text>*{max-width:32rem}
+.place.stacked .place-name{font-size:clamp(3.25rem,6vw,5.75rem)}
+.place.stacked .place-scene{position:relative;inset:auto;flex:none;height:clamp(420px,42vw,640px);order:2;margin-top:auto}
+@media(max-width:1180px){
+  .place-pair{grid-template-columns:1fr}
+  .place{display:flex;flex-direction:column;align-items:stretch;min-height:0}
+  .place-text,.place.stacked .place-text{padding:52px var(--gutter) 28px}
+  .place-text>*,.place.stacked .place-text>*{max-width:34rem}
+  .site .place-name,.place.stacked .place-name{font-size:clamp(3.25rem,17vw,6.5rem)}
+  .site .place-name.long{font-size:clamp(2.75rem,13.5vw,5.5rem)}
+  .place-scene,.place.stacked .place-scene{position:relative;inset:auto;flex:none;order:2;height:clamp(360px,104vw,600px);margin-top:auto}
+  .site .band .place-name{font-size:clamp(2.5rem,12vw,4.5rem)}
+  .band .place-text{padding:36px var(--gutter) 20px}
+  .band .place-scene{height:clamp(200px,56vw,420px)}
+  .case-place{min-height:0}
+  .case-place .place-text{padding:28px var(--gutter) 12px}
+}
+
+/* On a phone the strip moves closer to the product. */
+@media(max-width:620px){
+  .band .place-canvas{--w:178cqw}
+  .place-screen.small{display:none}
+}
+
+/* Each place opens as it comes into view; on its own page, as the page loads. */
+@media(prefers-reduced-motion:no-preference){
+  .garment:hover>g{rotate:5deg}
+  .arrives :is(.shutter-door,.curtain,.chart,.sun,.rise,.rise-phone){animation:1.1s .2s cubic-bezier(.6,0,.2,1) both}
+  .arrives :is(.tv,.tv-light,.monitor,.screen-light,.spots,.lamp-light){animation:.7s .35s ease-out both}
+  :is(.opens,.arrives) .shutter-door{animation-name:shutter}
+  :is(.opens,.arrives) .curtain-left{transform-box:fill-box;transform-origin:0 0;animation-name:curtain}
+  :is(.opens,.arrives) .curtain-right{transform-box:fill-box;transform-origin:100% 0;animation-name:curtain}
+  :is(.opens,.arrives) .chart{animation-name:chart}
+  :is(.opens,.arrives) .sun{animation-name:sunset}
+  :is(.opens,.arrives) .rise{animation-name:rise}
+  :is(.opens,.arrives) .rise-phone{animation-name:rise-phone}
+  :is(.opens,.arrives) :is(.tv,.monitor){animation-name:screen-on}
+  :is(.opens,.arrives) :is(.tv-light,.screen-light,.spots,.lamp-light){animation-name:light-on}
+  @supports(animation-timeline:view()){
+    .place.opens :is(.shutter-door,.curtain,.chart,.sun,.rise,.rise-phone,.tv,.tv-light,.monitor,.screen-light,.spots,.lamp-light){animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--place;animation-range:cover 18% cover 46%}
+  }
+}
+.shutter-door{transform:translateY(-100%)}
+@keyframes shutter{from{transform:translateY(0)}to{transform:translateY(-100%)}}
+@keyframes curtain{from{transform:scaleX(3.85)}to{transform:scaleX(1)}}
+@keyframes chart{from{clip-path:inset(0 0 92% 0)}to{clip-path:inset(0 0 -8% 0)}}
+@keyframes sunset{from{transform:translateY(230px)}to{transform:none}}
+@keyframes rise{from{transform:translateY(190px)}to{transform:none}}
+@keyframes rise-phone{from{transform:translateY(150px)}to{transform:none}}
+@keyframes screen-on{from{filter:brightness(.08)}to{filter:none}}
+@keyframes light-on{from{opacity:.08}to{opacity:1}}

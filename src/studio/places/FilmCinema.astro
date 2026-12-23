@@ -1,0 +1,25 @@
+---
+// A small cinema showing the published films. The curtain opens as you arrive.
+const pleats = Array.from({ length: 9 }, (_, i) => i);
+const seats = (y: number, size: number, offset: number) => Array.from({ length: 24 }, (_, i) => ({ x: -300 + offset + i * size, y }));
+const heads = [[1010, 694, 36, '#1d070b'], [1172, 702, 32, '#1d070b'], [1262, 690, 38, '#1d070b'], [836, 700, 33, '#1d070b']] as const;
+---
+<svg viewBox="0 0 1600 900" aria-hidden="true">
+  <defs><radialGradient id="film-glow"><stop stop-color="#ffd9a0" stop-opacity=".48"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient></defs>
+  <rect x="-1200" y="-600" width="4000" height="1700" fill="#3c0d15"/>
+  <path d="M-1200 640H2800v500H-1200Z" fill="#2a080e"/>
+  <path d="M-1200 628H2800v12H-1200Z" fill="#5a1722"/>
+  <ellipse cx="1130" cy="372" rx="600" ry="420" fill="url(#film-glow)"/>
+  <rect x="760" y="136" width="744" height="432" rx="6" fill="#120305"/>
+  <path d="M684 604h900v44H684Z" fill="#8a4f2a"/><path d="M684 604h900v12H684Z" fill="#b9733f"/>
+</svg>
+<slot />
+<svg class="over" viewBox="0 0 1600 900" aria-hidden="true">
+  <g class="curtain curtain-left">{pleats.map(i => <path d={`M${664 + i * 12} 40h14l${3 - i % 3} 564h-18Z`} fill={i % 2 ? '#a51d2b' : '#cf3140'}/>)}</g>
+  <g class="curtain curtain-right">{pleats.map(i => <path d={`M${1490 + i * 12} 40h14l${i % 3} 564h-18Z`} fill={i % 2 ? '#a51d2b' : '#cf3140'}/>)}</g>
+  <path d="M648-600h2040V64q-51 52-102 0q-51 52-102 0q-51 52-102 0q-51 52-102 0q-51 52-102 0q-51 52-102 0q-51 52-102 0q-51 52-102 0q-51 52-102 0q-51 52-102 0q-51 52-102 0q-51 52-102 0q-51 52-102 0q-51 52-102 0q-51 52-102 0q-51 52-102 0q-51 52-102 0q-51 52-102 0q-51 52-102 0q-51 52-102 0Z" fill="#b82534"/>
+  <path d="M648 64q51 52 102 0q51 52 102 0q51 52 102 0q51 52 102 0q51 52 102 0q51 52 102 0q51 52 102 0q51 52 102 0q51 52 102 0q51 52 102 0q51 52 102 0q51 52 102 0q51 52 102 0q51 52 102 0q51 52 102 0q51 52 102 0q51 52 102 0q51 52 102 0q51 52 102 0q51 52 102 0" fill="none" stroke="#f0b04a" stroke-width="9"/>
+  {heads.map(([x, y, r, color]) => <><circle cx={x} cy={y} r={r} fill={color}/><path d={`M${x - r * 1.5} ${y + 140}V${y + 84}q0-50 ${r * 1.5}-62t${r * 1.5} 50V${y + 140}Z`} fill={color}/></>)}
+  {seats(772, 96, 0).map(({ x, y }) => <path d={`M${x} ${y + 160}V${y + 26}q0-26 26-26h38q26 0 26 26v134Z`} fill="#8e1a26"/>)}
+  {seats(828, 116, 40).map(({ x, y }) => <><path d={`M${x} ${y + 200}V${y + 30}q0-30 30-30h48q30 0 30 30v170Z`} fill="#c12c3b"/><path d={`M${x + 12} ${y + 200}V${y + 36}q0-22 22-22h40q22 0 22 22v164Z`} fill="#a92231"/></>)}
+</svg>
