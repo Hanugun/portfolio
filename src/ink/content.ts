@@ -28,7 +28,7 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/leo-tsoy/',
   patternTable: 'https://pattern-table.pages.dev',
   email: 'hanugun@gmail.com',
-  // Résumé PDFs for download, built without the phone number (RESUME_PHONE="" python build_resume.py ...).
+  // Résumé PDFs for download, built without the phone number (python build_resumes.py --public website/public/resume).
   // A résumé button is hidden while its path is empty.
   resume: { en: '/resume/Leonid_Tsoy_Resume.pdf', ko: '/resume/Leonid_Tsoy_Resume_KR.pdf' } as Record<Lang, string>,
 };
@@ -44,7 +44,7 @@ const en = {
   hero: {
     role: 'Backend engineer',
     intro:
-      "I'm a backend engineer in South Korea. For five years I've built applications in TypeScript/Node.js and Java/Spring Boot, from requirements through deployment. Most recently I built Orta, a sales and inventory system that two wholesale clothing shops use every day.",
+      "I'm a backend engineer in South Korea. For five years I've built applications in TypeScript/Node.js and Java/Spring Boot, from requirements through deployment. Most recently I built Orta, a sales and inventory system that wholesale clothing shops in Tashkent use every day.",
     seeWork: 'See the work',
     resume: 'Résumé (PDF)',
     portraitAlt: 'Portrait of Leonid Tsoy',
@@ -66,11 +66,10 @@ const en = {
       name: 'Orta',
       kind: 'Offline-first sales and inventory system',
       meta: 'Product engineer, March 2026 to now. Independent product, in daily use in Tashkent, Uzbekistan.',
-      body: 'Two wholesale clothing shops kept sales, stock and customer debt on paper. I replaced the paper in three weeks. Sellers keep selling when the internet drops, and every balance can be traced back to the sales and payments behind it.',
+      body: 'Wholesale clothing shops kept sales, stock and customer debt on paper. I replaced the paper in three weeks. Sellers keep selling when the internet drops, and every balance can be traced back to the sales and payments behind it.',
       figures: [
         ['3 weeks', 'from the start to replacing paper records'],
-        ['2 shops', 'wholesale clothing, in daily use'],
-        ['150+', 'completed sales per shop on an average day'],
+        ['300+', 'completed sales on an average day'],
         ['1,000', 'sales per shop on a busy day'],
       ],
       stack: 'React, Capacitor, Fastify, PostgreSQL, Cloudflare',
@@ -102,14 +101,14 @@ const en = {
       meta: 'Software engineer at Nodamen, July 2021 to August 2024.',
       patron: {
         name: 'Patron',
-        kind: 'Digital art on display screens',
-        body: 'Backend in Java/Spring Boot with JPA/Hibernate, OAuth2 and CDN media delivery. A WebSocket service lets phones and web clients control what plays on the display screens.',
+        kind: 'Digital art for KT GiGA Genie TVs',
+        body: 'A digital art service for KT GiGA Genie TVs with about 100,000 users. I built the backend in Java/Spring Boot with JPA/Hibernate, OAuth2 and CDN media delivery. A WebSocket service lets phones and web clients control what plays on the TV.',
         stack: 'Java, Spring Boot, JPA/Hibernate, OAuth2, WebSocket',
       },
       mindsight: {
         name: 'Mindsight',
-        kind: 'Wellness app',
-        body: 'Backend built from scratch with NestJS and Prisma. Stripe handles subscriptions and one-time payments. The chat assistant runs on OpenAI behind a moderation filter and a per-user quota.',
+        kind: 'Wellness app for UNHCR',
+        body: 'A wellness platform built for UNHCR. I built the backend from scratch with NestJS and Prisma. Stripe handles subscriptions and one-time payments. The chat assistant runs on OpenAI behind a moderation filter and a per-user quota.',
         stack: 'NestJS, Prisma, Stripe, OpenAI',
         flow: ['Message', 'Filter', 'Quota', 'OpenAI', 'Reply'],
         flowAlt: 'A chat message passes a moderation filter and a per-user quota before it reaches OpenAI.',
@@ -135,7 +134,7 @@ const en = {
         when: 'Mar 2026 to now',
         where: 'Orta',
         role: 'Product engineer',
-        note: 'Shipped an offline-first Android app and PWA in three weeks, replacing paper records at two wholesale shops. Built offline sync, an append-only accounting ledger and signed OTA updates with rollback.',
+        note: 'Shipped an offline-first Android app and PWA in three weeks, replacing paper records at wholesale clothing shops. Now records 300+ sales on an average day. Built offline sync, an append-only accounting ledger and signed OTA updates with rollback.',
       },
       {
         id: 'mesis',
@@ -151,7 +150,7 @@ const en = {
         when: 'Jul 2021 to Aug 2024',
         where: 'Nodamen, Seoul',
         role: 'Software engineer',
-        note: 'Designed schemas, APIs and admin tools for Patron and Mindsight. Built real-time display playback control, Stripe subscriptions and payments, and an AI chat assistant with per-user quotas and moderation.',
+        note: 'Built the backends for Patron, a digital art service for KT GiGA Genie TVs with about 100,000 users, and Mindsight, a wellness platform for UNHCR. Reworked the core schema, tuned slow queries and added Redis caching. Built real-time display playback control, Stripe subscriptions and payments, and an AI chat assistant with per-user quotas and moderation.',
       },
       {
         id: 'vectorsis',
@@ -227,7 +226,7 @@ const ko: typeof en = {
   hero: {
     role: '백엔드 엔지니어',
     intro:
-      'TypeScript/Node.js와 Java/Spring Boot로 요구사항 정의부터 배포까지 애플리케이션을 개발해 온 5년 차 백엔드 엔지니어입니다. 의류 도매 매장 두 곳에서 매일 사용하는 판매·재고 관리 시스템 Orta를 개발했습니다.',
+      'TypeScript/Node.js와 Java/Spring Boot로 요구사항 정의부터 배포까지 애플리케이션을 개발해 온 5년 차 백엔드 엔지니어입니다. 타슈켄트 의류 도매 매장에서 매일 사용하는 판매·재고 관리 시스템 Orta를 개발했습니다.',
     seeWork: '프로젝트 보기',
     resume: '이력서 (PDF)',
     portraitAlt: 'Leonid Tsoy의 사진',
@@ -249,11 +248,10 @@ const ko: typeof en = {
       name: 'Orta',
       kind: '오프라인 우선 판매·재고 관리 시스템',
       meta: 'Product Engineer, 2026년 3월부터 현재. 개인 제품 개발, 우즈베키스탄 타슈켄트에서 매일 운영 중.',
-      body: '의류 도매 매장 두 곳이 판매, 재고, 고객 미수금을 종이로 관리하고 있었습니다. 3주 만에 종이 장부를 대체했습니다. 인터넷이 끊겨도 판매를 계속할 수 있고, 모든 잔액은 판매·수금 내역으로 추적할 수 있습니다.',
+      body: '의류 도매 매장들이 판매, 재고, 고객 미수금을 종이로 관리하고 있었습니다. 3주 만에 종이 장부를 대체했습니다. 인터넷이 끊겨도 판매를 계속할 수 있고, 모든 잔액은 판매·수금 내역으로 추적할 수 있습니다.',
       figures: [
         ['3주', '개발 시작부터 종이 장부 대체까지'],
-        ['2개 매장', '의류 도매, 매일 사용'],
-        ['150건+', '매장당 평소 판매 완료 건수'],
+        ['300건+', '평소 하루 판매 완료 건수'],
         ['1,000건', '바쁜 날 매장당 판매 건수'],
       ],
       stack: 'React, Capacitor, Fastify, PostgreSQL, Cloudflare',
@@ -281,14 +279,14 @@ const ko: typeof en = {
       meta: 'Nodamen의 Software Engineer, 2021년 7월부터 2024년 8월.',
       patron: {
         name: 'Patron',
-        kind: '디스플레이 화면으로 보는 디지털 아트',
-        body: 'Java/Spring Boot, JPA/Hibernate, OAuth2, CDN 미디어 전송 기반으로 백엔드를 구축했습니다. 휴대폰·웹 클라이언트에서 디스플레이 화면의 재생을 제어하는 WebSocket 서비스를 개발했습니다.',
+        kind: 'KT 기가지니 TV용 디지털 아트 서비스',
+        body: '이용자 약 10만 명 규모의 KT 기가지니 TV용 디지털 아트 서비스입니다. Java/Spring Boot, JPA/Hibernate, OAuth2, CDN 미디어 전송 기반으로 백엔드를 구축했습니다. 휴대폰·웹 클라이언트에서 TV 재생을 제어하는 WebSocket 서비스를 개발했습니다.',
         stack: 'Java, Spring Boot, JPA/Hibernate, OAuth2, WebSocket',
       },
       mindsight: {
         name: 'Mindsight',
-        kind: '웰니스 앱',
-        body: 'NestJS/Prisma로 백엔드를 처음부터 구축했습니다. Stripe 정기 구독·단건 결제를 연동하고, 사용자별 사용량 제한과 유해 콘텐츠 필터를 갖춘 OpenAI 채팅 어시스턴트를 개발했습니다.',
+        kind: '유엔난민기구(UNHCR) 웰니스 앱',
+        body: '유엔난민기구(UNHCR) 프로젝트로 개발한 웰니스 플랫폼입니다. NestJS/Prisma로 백엔드를 처음부터 구축했습니다. Stripe 정기 구독·단건 결제를 연동하고, 사용자별 사용량 제한과 유해 콘텐츠 필터를 갖춘 OpenAI 채팅 어시스턴트를 개발했습니다.',
         stack: 'NestJS, Prisma, Stripe, OpenAI',
         flow: ['메시지', '필터', '사용량 제한', 'OpenAI', '응답'],
         flowAlt: '채팅 메시지는 유해 콘텐츠 필터와 사용자별 사용량 제한을 거친 뒤 OpenAI로 전달됩니다.',
@@ -314,7 +312,7 @@ const ko: typeof en = {
         when: '2026.03 - 현재',
         where: 'Orta',
         role: 'Product Engineer',
-        note: '오프라인 우선 Android 앱과 PWA를 3주 만에 출시해 의류 도매 매장 두 곳의 종이 장부를 대체했습니다. 오프라인 동기화, 추가 전용 회계 원장, 롤백 가능한 서명된 OTA 업데이트를 구축했습니다.',
+        note: '오프라인 우선 Android 앱과 PWA를 3주 만에 출시해 의류 도매 매장의 종이 장부를 대체했습니다. 현재 하루 평균 300건 이상의 판매를 기록합니다. 오프라인 동기화, 추가 전용 회계 원장, 롤백 가능한 서명된 OTA 업데이트를 구축했습니다.',
       },
       {
         id: 'mesis',
@@ -330,7 +328,7 @@ const ko: typeof en = {
         when: '2021.07 - 2024.08',
         where: 'Nodamen, 서울',
         role: 'Software Engineer',
-        note: 'Patron과 Mindsight의 스키마, API, 관리자 도구를 설계했습니다. 디스플레이 실시간 재생 제어, Stripe 구독·결제, 사용자별 사용량 제한과 유해 콘텐츠 필터를 갖춘 AI 채팅 어시스턴트를 개발했습니다.',
+        note: '이용자 약 10만 명의 KT 기가지니 TV용 디지털 아트 서비스 Patron과 유엔난민기구(UNHCR) 웰니스 플랫폼 Mindsight의 백엔드를 개발했습니다. 핵심 스키마 재설계, 느린 쿼리·인덱스 튜닝, Redis 캐싱을 적용했습니다. TV 실시간 재생 제어, Stripe 구독·결제, 사용자별 사용량 제한과 유해 콘텐츠 필터를 갖춘 AI 채팅 어시스턴트를 개발했습니다.',
       },
       {
         id: 'vectorsis',

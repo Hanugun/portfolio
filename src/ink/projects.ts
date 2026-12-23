@@ -8,8 +8,8 @@ export const projects = [
     ink: 'gold',
     category: { en: 'Sales & inventory', ko: '판매·재고 관리' },
     summary: {
-      en: 'An offline-first sales and inventory system used every day by two wholesale clothing shops. Sales keep going when the internet drops; every balance traces back to its sales and payments.',
-      ko: '의류 도매점 두 곳에서 매일 사용하는 오프라인 우선 판매·재고 관리 시스템입니다. 인터넷이 끊겨도 판매를 계속하고, 모든 잔액을 판매와 결제 내역까지 추적할 수 있습니다.',
+      en: 'An offline-first sales and inventory system used every day by wholesale clothing shops in Tashkent. Sales keep going when the internet drops; every balance traces back to its sales and payments.',
+      ko: '타슈켄트 의류 도매 매장에서 매일 사용하는 오프라인 우선 판매·재고 관리 시스템입니다. 인터넷이 끊겨도 판매를 계속하고, 모든 잔액을 판매와 결제 내역까지 추적할 수 있습니다.',
     },
     evidence: { en: 'From paper to daily use in three weeks', ko: '3주 만에 종이 장부를 대체' },
     tools: ['React', 'Capacitor', 'Fastify', 'PostgreSQL', 'Cloudflare'],

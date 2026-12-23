@@ -7,7 +7,7 @@ interface KoreanNote { name: string; lead: string; facts: [string,string][]; fig
 export const koreanNotes: Record<KoreanNoteKey,KoreanNote> = {
   orta: {
     name:'Orta',lead:'인터넷이 끊겨도 판매를 이어가는 판매·재고 관리 시스템',
-    facts:[['역할','제품 엔지니어. 요구 사항 수집부터 설계·개발·테스트·배포와 운영 지원까지 담당했습니다.'],['기간','2026년 3월부터 현재'],['사용 현장','타슈켄트 의류 도매 매장 두 곳에서 매일 사용'],['주요 기술','React, TypeScript, Capacitor, Fastify, PostgreSQL, Cloudflare']],
+    facts:[['역할','제품 엔지니어. 요구 사항 수집부터 설계·개발·테스트·배포와 운영 지원까지 담당했습니다.'],['기간','2026년 3월부터 현재'],['사용 현장','타슈켄트 의류 도매 매장에서 매일 사용'],['주요 기술','React, TypeScript, Capacitor, Fastify, PostgreSQL, Cloudflare']],
     figures:[['3주','개발 시작부터 종이 장부 대체까지'],['2곳','매일 사용하는 의류 도매 매장'],['150건+','매장당 평균 하루 완료 판매'],['1,000건','바쁜 날의 매장당 판매']],
     sections:[
       {title:'해결한 문제',paragraphs:['두 의류 도매 매장은 판매·재고·고객 미수금을 종이에 기록했습니다. 판매자는 인터넷이 끊겨도 판매를 계속해야 했고, 운영자는 숫자가 어디에서 나온 것인지 확인할 수 있어야 했습니다.','동작하는 시제품을 운영자에게 전달하고 피드백을 반영하며 요구 사항을 구체화했습니다. Claude Code와 Codex를 개발 도구로 사용했고, 중요한 트레이드오프는 의사 결정 기록으로 남겼습니다.']},
