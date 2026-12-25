@@ -1,0 +1,150 @@
+---
+// The lab bench. One spot of real code is changed, seven tests run in the browser, and the tubes show which input proves it wrong.
+// Without JavaScript the page still shows the result of all twelve changes, worked out when the page is built.
+import type { Lang } from '../../lang';
+import { CHANGES, LINES, changedLine, runTests } from './wrong';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const minus = (n: number) => String(n).replace('-', '−');
+const FIRST = 4;
+const told = [
+  say('Line 4 now asks “has” instead of “get”.', '4번 줄에서 get 대신 has를 호출합니다.'),
+  say('Line 4 now starts every count at 1.', '4번 줄에서 개수를 1부터 셉니다.'),
+  say('Line 4 no longer adds 1.', '4번 줄에서 1을 더하지 않습니다.'),
+  say('Line 4 now takes 1 away.', '4번 줄에서 1을 더하지 않고 뺍니다.'),
+  say('Line 6 now starts at the second letter.', '6번 줄에서 두 번째 글자부터 읽습니다.'),
+  say('Line 6 now goes one step past the end.', '6번 줄에서 끝을 한 칸 넘어서까지 읽습니다.'),
+  say('Line 6 now stops one letter early.', '6번 줄에서 마지막 글자를 읽지 않습니다.'),
+  say('Line 7 now asks “has” instead of “get”.', '7번 줄에서 get 대신 has를 호출합니다.'),
+  say('Line 7 now looks at the letter before.', '7번 줄에서 하나 앞 글자를 봅니다.'),
+  say('Line 7 now takes any count but 1.', '7번 줄에서 개수가 1이 아닌 글자를 고릅니다.'),
+  say('Line 7 now looks for a count of 0.', '7번 줄에서 개수가 0인 글자를 찾습니다.'),
+  say('Line 9 now returns 0 when there is no such letter.', '9번 줄에서 답이 없을 때 0을 반환합니다.'),
+];
+const words = {
+  told,
+  right: say('This is the code that works. All seven tests pass.', '원래의 맞는 코드입니다. 테스트 7개를 모두 통과합니다.'),
+  fails: say('{n} of 7 tests fail. {text} proves it: the answer is {expected}, and this code says {got}. It stays as a wrong answer.', '테스트 7개 중 {n}개가 실패합니다. {text}의 정답은 {expected}인데 이 코드의 답은 {got}입니다. 틀렸다는 증거가 있으니 오답으로 남깁니다.'),
+  empty: say('An empty text', '빈 문자열'),
+  passes: {
+    0: say('All 7 tests pass. “has” gives true or false, and true + 1 is 2, so a letter seen once still ends at 1. Nothing proves this wrong, so it is thrown away.', '테스트 7개를 모두 통과합니다. has는 true나 false를 반환하는데, true + 1은 2이므로 한 번 나온 글자의 개수는 그대로 1입니다. 틀렸다는 증거가 없으니 버립니다.'),
+    5: say('All 7 tests pass. There is no letter past the end, so it is never counted and the answer stays the same. Nothing proves this wrong, so it is thrown away.', '테스트 7개를 모두 통과합니다. 끝을 지난 자리에는 글자가 없어 답이 바뀌지 않습니다. 틀렸다는 증거가 없으니 버립니다.'),
+  },
+  all: say('Ten changes failed a test, so they stay as wrong answers. Two passed every test and were thrown away. The course did this to all 481 problems and 60 patterns, and 9,794 changes stayed.', '10개는 테스트에 실패해 오답으로 남고, 2개는 테스트를 모두 통과해서 버렸습니다. 강좌의 문제 481개와 패턴 60개가 모두 이 과정을 거쳤고, 오답 9,794개가 남았습니다.'),
+  score: say('{tried} of 12 tried. {wrong} proved wrong, {thrown} thrown away.', '12개 중 {tried}개 시도. 오답 확인 {wrong}개, 버림 {thrown}개.'),
+  not: say('not {n}', '정답 {n}'),
+  tile: say('{told} {n} of 7 tests fail.', '{told} 테스트 7개 중 {n}개 실패.'),
+  untried: say('Not tried yet.', '아직 시도하지 않음.'),
+};
+const results = CHANGES.map(runTests);
+const failed = (n: number) => results[n].filter(result => !result.ok).length;
+const spot = changedLine(CHANGES[FIRST]);
+---
+<div class="bench" data-bench data-first={FIRST} data-words={JSON.stringify(words)}>
+  <div class="site-width bench-wall">
+    <div class="code-chart">
+      <p>{say('Find the first letter that appears only once and return its position. If there is none, return −1.', '한 번만 나오는 글자 중 맨 앞 글자의 위치를 반환합니다. 없으면 −1을 반환합니다.')}</p>
+      <pre tabindex="0" aria-label={say('The code', '코드')}><code>{LINES.map((line, n) => <span class:list={['code-line', n === CHANGES[FIRST].line - 1 && 'is-changed']} data-line={n + 1} style={`--in:${line.length - line.trimStart().length}ch`}>{n === CHANGES[FIRST].line - 1 ? <Fragment>{spot.before.trimStart()}<mark>{spot.mark}</mark>{spot.behind}</Fragment> : line.trimStart()}</span>)}</code></pre>
+    </div>
+    <div class="rack-side">
+    <p>{say('Seven tests. Read each tube from the top. The filled letter is the one the code picked, and the number is what it returned.', '유리관 하나가 테스트 하나입니다. 글자는 위에서 아래로 읽습니다. 색이 채워진 글자는 코드가 고른 글자, 숫자는 코드가 반환한 값입니다.')}</p>
+    <ol class="rack" aria-label={say('Seven tests', '테스트 7개')}>
+      {results[FIRST].map(({ text, expected, got, ok }) => <li class:list={['tube', ok ? 'is-ok' : 'is-bad']}>
+        <span class="tube-glass">{[...text].map((letter, i) => <i class:list={[i === got && 'is-got', i === expected && !ok && 'is-due']}>{letter}</i>)}{!text && <span class="sr-only">{words.empty}</span>}</span>
+        <b data-got>{minus(got)}</b><small data-not>{ok ? '' : words.not.replace('{n}', minus(expected))}</small>
+      </li>)}
+    </ol>
+    </div>
+  </div>
+  <div class="bench-front">
+    <div class="site-width">
+      <p class="bench-say" aria-live="polite" data-say>{told[FIRST]} {words.fails.replace('{n}', String(failed(FIRST))).replace('{text}', '“z”').replace('{expected}', '0').replace('{got}', '−1')}</p>
+      <ul class="change-tiles" aria-label={say('Twelve changes', '변경 12개')}>
+        {CHANGES.map(({ line, symbol, to, kept }, n) => <li><button type="button" class:list={['change-tile', kept ? 'is-wrong' : 'is-thrown', n === FIRST && 'is-tried']} aria-pressed={String(n === FIRST)} data-change={n} aria-label={words.tile.replace('{told}', told[n]).replace('{n}', String(failed(n)))}>
+          <span class="tile-n">{failed(n)}</span><b>{to ? symbol : <s>{symbol}</s>}</b><span class="tile-line">{say(`line ${line}`, `${line}번 줄`)}</span>
+        </button></li>)}
+      </ul>
+      <div class="bench-foot">
+        <p class="js-only" data-score></p>
+        <p class="no-js">{say('The number on a tile is how many of the seven tests that change fails.', '타일의 숫자는 그 변경 때문에 실패하는 테스트의 개수입니다.')}</p>
+        <div class="button-row js-only">
+          <button type="button" class="site-button" data-all>{say('Try all twelve', '12개 모두 시도하기')}</button>
+          <button type="button" class="site-button quiet" data-back>{say('Put the code back', '코드 되돌리기')}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  import { CHANGES, LINES, changedLine, runTests } from './wrong';
+  const minus = (n: number) => String(n).replace('-', '−');
+  for (const bench of document.querySelectorAll<HTMLElement>('[data-bench]')) {
+    const words = JSON.parse(bench.dataset.words!);
+    const lines = [...bench.querySelectorAll<HTMLElement>('.code-line')], tubes = [...bench.querySelectorAll<HTMLElement>('.tube')];
+    const tiles = [...bench.querySelectorAll<HTMLButtonElement>('.change-tile')], say = bench.querySelector<HTMLElement>('[data-say]')!;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tried = new Set<number>(), failed = CHANGES.map(change => runTests(change).filter(result => !result.ok).length);
+    let run = 0;
+    const wait = (ms: number) => new Promise(done => setTimeout(done, ms));
+
+    const name = (n: number) => tried.has(n) ? words.tile.replace('{told}', words.told[n]).replace('{n}', failed[n]) : `${words.told[n]} ${words.untried}`;
+    function showCode(n: number) {
+      const change = CHANGES[n];
+      lines.forEach((line, i) => {
+        const here = change?.line === i + 1;
+        line.classList.toggle('is-changed', here);
+        if (!here) { line.textContent = LINES[i].trimStart(); return; }
+        const { before, mark, behind } = changedLine(change), spot = document.createElement('mark');
+        spot.textContent = mark;
+        line.replaceChildren(before.trimStart(), spot, behind);
+      });
+    }
+    function fill(tube: HTMLElement, { got, expected, ok }: ReturnType<typeof runTests>[number]) {
+      tube.classList.remove('is-ok', 'is-bad');
+      tube.classList.add(ok ? 'is-ok' : 'is-bad');
+      tube.querySelectorAll('i').forEach((bead, i) => { bead.classList.toggle('is-got', i === got); bead.classList.toggle('is-due', !ok && i === expected); });
+      tube.querySelector('[data-got]')!.textContent = minus(got);
+      tube.querySelector('[data-not]')!.textContent = ok ? '' : words.not.replace('{n}', minus(expected));
+    }
+    function score() {
+      tiles.forEach((tile, i) => { tile.classList.toggle('is-tried', tried.has(i)); tile.setAttribute('aria-label', name(i)); });
+      const wrong = [...tried].filter(i => failed[i]).length;
+      bench.querySelector('[data-score]')!.textContent = words.score.replace('{tried}', tried.size).replace('{wrong}', wrong).replace('{thrown}', tried.size - wrong);
+    }
+    /** Puts one change in the code (or none), runs the seven tests on it and shows them one after another. */
+    async function test(n: number, gap: number) {
+      const mine = ++run, results = runTests(CHANGES[n]);
+      if (CHANGES[n]) tried.add(n); // counted even when the next press cuts the show short
+      tiles.forEach((tile, i) => tile.setAttribute('aria-pressed', String(i === n)));
+      showCode(n);
+      if (gap) for (const tube of tubes) tube.classList.remove('is-ok', 'is-bad');
+      for (const [i, tube] of tubes.entries()) {
+        if (gap) { await wait(gap); if (mine !== run) return false; }
+        fill(tube, results[i]);
+      }
+      score();
+      const proof = results.find(result => !result.ok);
+      say.textContent = !CHANGES[n] ? words.right : `${words.told[n]} ${proof
+        ? words.fails.replace('{n}', failed[n]).replace('{text}', proof.text ? `“${proof.text}”` : words.empty).replace('{expected}', minus(proof.expected)).replace('{got}', minus(proof.got))
+        : words.passes[n]}`;
+      return true;
+    }
+    /** A single press is read out. While all twelve run, only the last line is. */
+    const press = (n: number) => { say.setAttribute('aria-live', 'polite'); test(n, calm ? 0 : 55); };
+    tiles.forEach((tile, n) => tile.addEventListener('click', () => press(n)));
+    bench.querySelector('[data-back]')!.addEventListener('click', () => press(-1));
+    bench.querySelector('[data-all]')!.addEventListener('click', async () => {
+      say.removeAttribute('aria-live');
+      for (const n of CHANGES.keys()) {
+        if (!await test(n, 0)) return;
+        const mine = run;
+        if (!calm) await wait(240);
+        if (mine !== run) return;
+      }
+      say.setAttribute('aria-live', 'polite');
+      say.textContent = words.all;
+    });
+    tried.add(Number(bench.dataset.first));
+    score();
+  }
+</script>

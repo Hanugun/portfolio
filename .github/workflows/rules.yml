@@ -1,0 +1,50 @@
+name: The rules hold
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rules:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: lab
+          POSTGRES_HOST_AUTH_METHOD: trust # an empty database that lives for one run
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U lab"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: lab
+      PGDATABASE: lab
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check the types
+        run: npm run types
+      - name: Cross out every rule, alone and together, and search for a day that goes wrong
+        run: npm test
+      - name: Play the same days in PostgreSQL and compare
+        run: npm run test:postgres
+      - name: Build the site and look for dead links
+        run: npm run build && npm run check

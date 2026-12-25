@@ -1,6 +1,6 @@
 ---
 // Orta: two phones sell the same shirt while offline. The server's stock decides.
-import type { Lang } from '../../ink/content';
+import type { Lang } from '../lang';
 import './demos.css';
 const { lang } = Astro.props as { lang: Lang };
 const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
@@ -12,7 +12,7 @@ const copy = {
   sold: say('Phone {p} sold the shirt. The server doesn’t know yet.', '휴대폰 {p}에서 셔츠를 팔았습니다. 서버는 아직 모릅니다.'),
   both: say('One shirt, sold twice. Both sales looked right when they were made. Reconnect the phones in any order.', '한 장을 두 번 팔았습니다. 판매할 때는 둘 다 맞아 보였습니다. 원하는 순서로 다시 연결해 보세요.'),
   recordedSay: say('Phone {p} got there first. The server had one shirt, so it recorded the sale.', '휴대폰 {p}의 판매가 먼저 도착했습니다. 서버에 한 장이 있어 판매를 기록했습니다.'),
-  refusedSay: say('The server had no shirt left, so it refused phone {p}’s sale. The phone keeps that sale in view and stops resending it, so the seller can sort it out with the customer.', '서버에 남은 셔츠가 없어 휴대폰 {p}의 판매를 거절했습니다. 휴대폰은 이 판매를 계속 보여주되 다시 보내지 않으므로, 판매자가 고객과 해결할 수 있습니다.'),
+  refusedSay: say('The server had no shirt left, so it refused phone {p}’s sale. The phone keeps that sale in view and stops resending it, so the seller can sort it out with the customer.', '서버에 남은 셔츠가 없어 휴대폰 {p}의 판매를 거절했습니다. 휴대폰은 이 판매를 계속 보여 주되 다시 보내지 않으므로, 직원이 고객과 해결할 수 있습니다.'),
   connected: say('Phone {p} is online and has the server’s number.', '휴대폰 {p}가 연결되어 서버의 재고를 받았습니다.'),
   gone: say('Phone {p} already knows the shirt is gone, so it can’t sell it again.', '휴대폰 {p}는 셔츠가 팔린 것을 이미 알고 있어 다시 팔 수 없습니다.'),
 };
@@ -38,7 +38,7 @@ const phones = [{ id: 'a', name: say('Phone A', '휴대폰 A') }, { id: 'b', nam
       </div>
     </div>
     <p class="demo-say" data-part="message" aria-live="polite"></p>
-    <p class="demo-note"><span>{say('A model of the rule, not the app itself.', '규칙을 보여주는 모형이며 실제 앱은 아닙니다.')}</span> <button type="button" data-part="reset">{say('Start over', '처음부터')}</button></p>
+    <p class="demo-note"><span>{say('A simulation of the rule, not the app itself.', '규칙만 옮긴 시뮬레이션이며 실제 앱은 아닙니다.')}</span> <button type="button" data-part="reset">{say('Start over', '처음부터')}</button></p>
   </div>
 </div>
 <script>import './demos';</script>

@@ -1,0 +1,204 @@
+---
+// Orta: the shop's book. How a sale gets into it, how it stays right, and how a new version gets to the shops.
+import type { Lang } from '../../lang';
+import SyncDemo from '../../SyncDemo.astro';
+import TwoFixes from '../../TwoFixes.astro';
+import LastShirt from '../../demos/LastShirt.astro';
+import CasePage from '../CasePage.astro';
+import Arrival from './Arrival.astro';
+import Gates from './Gates.astro';
+import PowerCut from './PowerCut.astro';
+import Screens from './Screens.astro';
+import './orta.css';
+const { lang } = Astro.props as { lang: Lang };
+const ko = lang === 'ko';
+const say = (en: string, kr: string) => ko ? kr : en;
+
+const ledger: [time: string, what: string, note: string, shirts: string, owes: string][] = [
+  ['14:10', say('Sale', '판매'), say('void, 14:25', '14:25 취소됨'), '−8', '+400'],
+  ['14:25', say('Undoes the sale of 14:10', '14:10 판매 취소'), say('typed in by mistake', '입력 실수'), '+8', '−400'],
+  ['14:26', say('Sale', '판매'), '', '−6', '+300'],
+];
+const record: [string, string][] = [
+  [say('Context', '배경'), say('A seller needs to know what a customer owes in all stores, without getting the sales of the other stores.', '직원은 고객이 모든 매장에 갚을 금액을 알아야 하지만, 다른 매장의 판매 내역까지 받을 필요는 없었습니다.')],
+  [say('Options', '선택지'), say('Send every record to the phone and hide the other stores on the screen. Or send only this store’s records, plus a total worked out on the server.', '모든 기록을 휴대폰에 보내고 화면에서만 숨긴다. 아니면 해당 매장의 기록만 보내고, 총액은 서버에서 계산해 내려 준다.')],
+  [say('Chosen', '결정'), say('The second. The phone and the desktop app read the same total.', '두 번째 방법입니다. 휴대폰과 데스크톱 앱이 같은 총액을 읽습니다.')],
+  [say('Why', '이유'), say('Hiding data on a screen is not access control. Whatever is in the phone’s database can leak.', '화면에서 숨기는 것은 권한 제어가 아닙니다. 휴대폰 DB에 들어 있는 데이터는 유출될 수 있습니다.')],
+];
+---
+<CasePage
+  lang={lang} slug="orta" theme="#eebc5a"
+  headline={say('A sales app that also works offline.', '인터넷이 끊겨도 쓸 수 있는 판매 앱.')}
+  purpose={say('Wholesale clothing shops kept sales, stock and customer debt in a paper book. Orta replaced the book, and they keep selling when the internet is gone.', '의류 도매 매장들은 판매와 재고, 고객 미수금을 종이 장부에 적었습니다. Orta가 그 장부를 대체했고, 인터넷이 끊겨도 판매를 계속할 수 있습니다.')}
+  scene={say('A drawing of a clothing shop: garments on a rail, a red counter, and a phone with Orta’s sale screen on it.', '의류 매장 그림: 옷걸이에 걸린 옷들, 빨간 계산대, Orta 판매 화면이 켜진 휴대폰.')}
+  links={[{ href: '#offline', text: say('Read how it works', '작동 방식 보기') }, { href: `${ko ? '/ko' : ''}/work/orta/walkthrough/`, text: say('Click through the app', '앱 화면 넘겨 보기') }]}
+  mine={say('I built it, and I run it.', '제가 만들고, 직접 운영합니다.')}
+  facts={[
+    [say('Role', '역할'), say('Product engineer', '프로덕트 엔지니어')],
+    [say('Since', '기간'), say('March 2026', '2026년 3월~현재')],
+    [say('Used in', '사용처'), say('Wholesale clothing shops in Tashkent, every day', '타슈켄트의 의류 도매 매장에서 매일 사용')],
+    [say('Phone', '휴대폰'), say('React, Capacitor (Android) and PWA, IndexedDB', 'React, Capacitor(Android)와 PWA, IndexedDB')],
+    [say('Server', '서버'), say('Fastify, Zod, Drizzle, PostgreSQL, Cloudflare', 'Fastify, Zod, Drizzle, PostgreSQL, Cloudflare')],
+  ]}
+  parts={[
+    ['offline', say('No internet', '인터넷이 없을 때')], ['arrival', say('Inside the server', '서버 안에서')], ['last-shirt', say('The last shirt', '마지막 셔츠')], ['ink', say('Written in ink', '고치지 않는 장부')],
+    ['two-fixes', say('A bug that took two fixes', '두 번 만에 고친 버그')], ['power-cut', say('A power cut', '전원이 꺼져도')], ['decision', say('A decision', '설계 결정')], ['release', say('A new version', '새 버전')], ['app', say('The app', '앱 화면')],
+  ]}
+>
+  <Fragment slot="mine">
+    <p>{say('I put working prototypes in front of the shop owners and changed them until they fitted the work. What the shops need, how money and stock behave, and which design to take are my decisions.', '동작하는 프로토타입을 매장 사장님들께 먼저 드리고, 의견을 받아 실제 업무에 맞을 때까지 고쳤습니다. 매장에 무엇이 필요한지, 돈과 재고를 어떤 규칙으로 다룰지, 어떤 설계를 쓸지는 제가 정합니다.')}</p>
+    <p>{say('Claude Code and Codex wrote most of the code. I don’t take their word for it, so I need checks that don’t trust the code. That is what most of this page is about.', '코드는 대부분 Claude Code와 Codex가 작성했습니다. 에이전트의 말을 그대로 믿지 않기 때문에 코드를 따로 검증하는 장치가 필요합니다. 이 페이지는 대부분 그 이야기입니다.')}</p>
+  </Fragment>
+  <div slot="numbers" class="mine-numbers">
+    <dl>
+      <div><dt>{say('from the start to replacing the paper book', '개발을 시작해 종이 장부를 대체하기까지')}</dt><dd>{say('3 weeks', '3주')}</dd></div>
+      <div><dt>{say('sales on an average day', '하루 평균 판매 건수')}</dt><dd>{say('300+', '300건 이상')}</dd></div>
+      <div><dt>{say('the most one shop sells on a busy day', '바쁜 날 매장 한 곳의 최대 판매 건수')}</dt><dd>{say('1,000', '1,000건')}</dd></div>
+    </dl>
+    <p>{say('The load isn’t the hard part. Every record is money, and the connection can go at any moment.', '어려운 것은 처리량이 아닙니다. 기록 하나하나가 돈이고, 연결은 언제든 끊길 수 있습니다.')}</p>
+  </div>
+
+  <section class="part on-wall offline" id="offline" aria-labelledby="offline-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="offline-title">{say('Unplug the internet and keep selling', '인터넷이 끊겨도 판매가 사라지지 않는 이유')}</h2>
+        <p>{say('A sale is saved on the phone first, with a key of its own, and sent afterwards. If an answer gets lost, the phone sends the same sale again, and the server knows the key.', '판매 기록은 고유한 키와 함께 휴대폰에 먼저 저장한 다음 서버로 보냅니다. 응답이 유실되면 같은 기록을 다시 보내고, 서버는 키를 보고 이미 받은 기록임을 압니다.')}</p>
+      </div>
+      <SyncDemo lang={lang} />
+      <div class="part-notes">
+        <div>
+          <h3>{say('What it can’t save', '막지 못하는 것')}</h3>
+          <p>{say('A phone that is lost before it reconnects takes its unsent sales with it. Everything already sent comes back on a new phone.', '다시 연결되기 전에 휴대폰을 잃어버리면 아직 보내지 못한 판매 기록도 함께 사라집니다. 이미 보낸 기록은 새 휴대폰에서 그대로 복구됩니다.')}</p>
+        </div>
+        <div>
+          <h3>{say('When the battery dies', '배터리가 나가면')}</h3>
+          <p>{say('The sale has to be on the disk by then, and not only in memory. Getting that right took more than one try.', '그 전에 판매 기록이 메모리가 아니라 디스크에 저장돼 있어야 합니다. 이 문제는 한 번에 해결되지 않았습니다.')} <a href="#power-cut">{say('What went wrong', '무엇이 문제였나')}</a></p>
+        </div>
+        <div>
+          <h3>{say('The lines that do it', '이 동작을 구현한 코드')}</h3>
+          <p>{say('There is a small public simulation of this path. You can cross out a rule and see a day when the book goes wrong.', '이 과정을 작은 공개용 코드로 옮겨 두었습니다. 규칙을 하나 지우면 장부가 어떻게 어긋나는지 볼 수 있습니다.')} <a href={ko ? '/ko/rules/' : '/rules/'}>{say('Open the code', '코드 보기')}</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part arrival-part" id="arrival" aria-labelledby="arrival-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="arrival-title">{say('A phone comes back with four records', '다시 연결된 휴대폰이 기록 네\u00a0건을 보냅니다')}</h2>
+        <p>{say('It sends them in one request, up to 15 at a time. The server writes them in one transaction, and each record has a savepoint, so a bad one can’t spoil the others.', '최대 15건씩 한 요청에 담아 보냅니다. 서버는 이를 트랜잭션 하나로 처리하되 기록마다 세이브포인트를 둡니다. 그래서 하나가 잘못돼도 나머지에는 영향이 없습니다.')}</p>
+      </div>
+      <Arrival lang={lang} />
+      <div class="part-notes">
+        <div>
+          <h3>{say('Why one lock for the whole business', '왜 사업체마다 잠금을 하나만 쓰나')}</h3>
+          <p>{say('It settles three things at once: the same record arriving twice, two phones wanting the same stock, and the order in which changes appear to the other phones. The price is one writer at a time per business. That is cheap for a shop, and it would be wrong for one very busy customer.', '세 가지 문제가 한꺼번에 해결됩니다. 같은 기록이 두 번 도착하는 것, 휴대폰 두 대가 같은 재고를 파는 것, 변경 내역이 다른 휴대폰에 뒤바뀐 순서로 보이는 것입니다. 대신 사업체마다 쓰기를 한 번에 하나씩만 처리합니다. 매장에서는 부담이 없지만, 쓰기가 아주 많은 고객사라면 맞지 않는 방식입니다.')}</p>
+        </div>
+        <div>
+          <h3>{say('What happens to a refusal', '거절된 기록은 어떻게 되나')}</h3>
+          <p>{say('The phone never sends it again on its own. It stays in view until a person decides, and only the records that depend on it wait. The rest of the day goes on.', '휴대폰은 거절된 기록을 자동으로 다시 보내지 않습니다. 사람이 결정할 때까지 화면에 남겨 두고, 그 기록에 의존하는 기록만 대기시킵니다. 나머지 업무는 계속됩니다.')}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part last-shirt" id="last-shirt" aria-labelledby="last-shirt-title">
+    <div class="site-width side-by-side">
+      <div class="part-words">
+        <h2 id="last-shirt-title">{say('Two phones sell the last shirt', '휴대폰 두 대가 마지막 셔츠를 팔면')}</h2>
+        <p>{say('Selling offline has a price: a phone can sell something that is already gone. The server decides with its own stock. It records the first sale that reaches it and refuses the second.', '오프라인 판매에는 대가가 있습니다. 이미 팔린 물건을 또 팔 수 있습니다. 최종 결정은 서버에 있는 재고를 기준으로 서버가 내립니다. 먼저 도착한 판매를 기록하고, 두 번째는 거절합니다.')}</p>
+        <p>{say('By then the second customer may have left with the shirt. Software can’t take it back, so Orta keeps the refused sale in front of the seller until they settle it.', '그때쯤이면 두 번째 손님은 이미 셔츠를 들고 나갔을 수 있습니다. 소프트웨어가 셔츠를 되찾아 올 수는 없습니다. 그래서 직원이 해결할 때까지 거절된 판매를 화면에 남겨 둡니다.')}</p>
+      </div>
+      <LastShirt lang={lang} />
+    </div>
+  </section>
+
+  <section class="part on-wall ink" id="ink" aria-labelledby="ink-title">
+    <div class="site-width side-by-side">
+      <div class="part-words">
+        <h2 id="ink-title">{say('A finished sale is never edited', '확정된 판매는 고치지 않습니다')}</h2>
+        <p>{say('A mistake is undone by a new line, as in a paper book written in ink. The old line stays readable, so every balance can be traced back to the sales and payments behind it.', '잉크로 쓴 종이 장부처럼, 실수는 새 줄로 바로잡습니다. 원래 줄은 그대로 읽을 수 있습니다. 그래서 모든 잔액은 어떤 판매와 수금에서 나왔는지 추적할 수 있습니다.')}</p>
+        <p>{say('The database holds my code to it. Triggers on 12 accounting tables refuse edits and deletes, and the server’s own database user has no right to make them. An administrator still can, for repairs, and a test proves that too.', '제 코드도 예외가 아닙니다. 회계 테이블 12개의 트리거가 수정과 삭제를 막고, 서버가 쓰는 DB 계정에는 그 권한 자체가 없습니다. 복구가 필요할 때 관리자는 고칠 수 있으며, 그 점도 테스트로 확인합니다.')}</p>
+      </div>
+      <figure class="ink-page">
+        <table>
+          <caption>{say('One customer’s page. Made-up amounts.', '고객 한 명의 장부. 금액은 예시입니다.')}</caption>
+          <thead><tr><th scope="col">{say('Time', '시각')}</th><th scope="col">{say('What happened', '내용')}</th><th scope="col">{say('Shirts', '셔츠')}</th><th scope="col">{say('Owes', '미수금')}</th></tr></thead>
+          <tbody>{ledger.map(([time, what, note, shirts, owes], n) => <tr class:list={[!n && 'is-void']}><td>{time}</td><td>{n ? what : <s>{what}</s>}{note && <span>{note}</span>}</td><td>{n ? shirts : <s>{shirts}</s>}</td><td>{n ? owes : <s>{owes}</s>}</td></tr>)}</tbody>
+          <tfoot><tr><td></td><th scope="row">{say('Now', '현재')}</th><td>−6</td><td>300</td></tr></tfoot>
+        </table>
+      </figure>
+    </div>
+  </section>
+
+  <TwoFixes lang={lang} full />
+
+  <section class="part power-cut" id="power-cut" aria-labelledby="power-cut-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="power-cut-title">{say('A saved sale has to survive a power cut', '저장한 판매 기록은 전원이 꺼져도 남아야\u00a0합니다')}</h2>
+        <div>
+          <p>{say('The app runs in Android’s web view, which is Chrome inside. By default, Chrome reports a save as finished when the data may still be only in memory. If the battery dies right then, the sale is gone. So every save now asks for strict durability: it waits for the disk, a few milliseconds each time.', '앱은 Android 웹뷰에서 동작하고, 웹뷰는 Chrome 엔진을 씁니다. Chrome은 기본적으로 데이터가 아직 메모리에만 있을 때도 저장이 끝났다고 알립니다. 그 순간 배터리가 나가면 판매 기록이 사라집니다. 그래서 이제는 저장할 때마다 strict 옵션으로 디스크에 쓰일 때까지 몇 밀리초를 기다립니다.')} <a href={`https://developer.chrome.com/blog/indexeddb-durability-mode-now-defaults-to-relaxed${ko ? '?hl=ko' : ''}`} target="_blank" rel="noopener noreferrer">{say('Chrome’s note on this', 'Chrome 공식 문서')}</a></p>
+          <p>{say('That was only half of it. Cutting the power again and again showed the rest.', '그것만으로는 부족했습니다. 전원을 거듭 끊어 보니 문제가 하나 더 나왔습니다.')}</p>
+        </div>
+      </div>
+      <PowerCut lang={lang} />
+      <div class="part-notes">
+        <div>
+          <h3>{say('How the app knows where to cut', '어디를 자를지 아는 방법')}</h3>
+          <p>{say('The sales are in IndexedDB, and the web view keeps it in a LevelDB log. Every record there has a checksum, so the last whole one is easy to find. Chrome is moving new databases to SQLite, which has no such log. If the app doesn’t know a file’s format, it cuts nothing. One rare gap is left: when the power goes off during the very first save in a new file, that file can look like an unknown format too.', '판매 기록은 IndexedDB에 있고, 웹뷰는 이를 LevelDB 로그로 저장합니다. 기록마다 체크섬이 있어 마지막으로 온전한 기록을 찾을 수 있습니다. Chrome은 새 데이터베이스를 SQLite로 옮기고 있으며, SQLite에는 이런 로그가 없습니다. 모르는 형식의 파일은 자르지 않습니다. 드물게 남는 문제가 하나 있습니다. 새 파일에 처음 저장하는 순간 전원이 꺼지면, 그 파일도 모르는 형식처럼 보일 수 있습니다.')}</p>
+        </div>
+        <div>
+          <h3>{say('Found, fixed and released on 24 December 2026', '2026년 12월 24일에 찾아 고치고 바로 배포')}</h3>
+          <p>{say('I simulated 60,000 power cuts. Without the fix, 18,718 ended with the file deleted, and in 40,941 the next sale disappeared without an error. With the fix neither happened once. The power also went off six times on an Android emulator with unsent sales on it, and every sale was still there.', '전원이 꺼지는 상황을 60,000번 시뮬레이션했습니다. 고치기 전에는 파일이 지워진 경우가 18,718번, 그다음 판매 기록이 오류 없이 사라진 경우가 40,941번이었습니다. 고친 뒤에는 둘 다 한 번도 일어나지 않았습니다. 보내지 않은 판매 기록이 있는 Android 에뮬레이터의 전원도 여섯 번 끊었고, 기록은 모두 남아 있었습니다.')}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part decision" id="decision" aria-labelledby="decision-title">
+    <div class="site-width side-by-side">
+      <div class="part-words">
+        <h2 id="decision-title">{say('A decision, on paper', '글로 남긴 결정')}</h2>
+        <p>{say('Choices that are hard to undo get written down: the context, the options, the reason, and what changed later. Orta has 34 of these. This is one of them, shortened.', '되돌리기 어려운 결정은 문서로 남깁니다. 배경과 선택지, 이유, 나중에 바뀐 점을 적습니다. Orta에는 이런 기록이 34개 있습니다. 그중 하나를 줄여 옮겼습니다.')}</p>
+      </div>
+      <article class="record">
+        <h3>{say('Sellers see a customer’s total debt', '직원에게 고객의 총미수금을 보여 준다')}</h3>
+        <dl>
+          {record.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+          <div class="record-later"><dt>{say('Later', '이후')}</dt><dd>{say('In November the owner wanted sellers to see a customer’s whole history. Those sales now reach the phone too, with prices and never with the cost. The change was made on the server, not by showing what had been hidden.', '11월에 사장님이 직원도 고객의 전체 거래 이력을 볼 수 있게 해 달라고 했습니다. 이제 다른 매장의 판매도 휴대폰으로 내려갑니다. 판매가는 보내고 원가는 보내지 않습니다. 숨겨 둔 것을 보여 준 게 아니라, 서버가 보내는 내용을 바꿨습니다.')}</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="part release" id="release" aria-labelledby="release-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="release-title">{say('Six shutters before a new version gets out', '새 버전이 나가기까지 열려야 할 셔터 여섯 개')}</h2>
+        <p>{say('One command makes a release. It opens these in order and stops at the first one that fails.', '배포는 명령 하나로 합니다. 한 단계를 통과할 때마다 셔터가 하나씩 열리고, 하나라도 실패하면 거기서 멈춥니다.')}<span class="js-only gates-hint">{say('Press one to make it fail.', '하나를 눌러 실패시켜 보세요.')}</span></p>
+      </div>
+      <Gates lang={lang} />
+      <div class="part-notes">
+        <div>
+          <h3>{say('The database only grows', 'DB에는 추가만 합니다')}</h3>
+          <p>{say('During a release the old server still runs for a while against the new database. So a migration may only add. Removing something waits for a later release, and a test enforces it. The order is database, server, app.', '배포 중에는 이전 버전의 서버가 한동안 변경된 DB로 계속 동작합니다. 그래서 마이그레이션은 추가만 할 수 있고, 삭제는 다음 릴리스로 미룹니다. 이 규칙은 테스트로 강제합니다. 배포 순서는 DB, 서버, 앱입니다.')}</p>
+        </div>
+        <div>
+          <h3>{say('5,861 tests', '테스트 5,861개')}</h3>
+          <p>{say('That was the count in the release of 2 December 2026. A bug fix comes with a test for that bug.', '2026년 12월 2일 배포에서 실행한 개수입니다. 버그를 고칠 때는 그 버그를 잡는 테스트를 함께 넣습니다.')}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part on-wall app-part" id="app" aria-labelledby="app-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="app-title">{say('What the sellers see', '직원이 보는 화면')}</h2>
+        <p>{say('Screens from the demo version, translated into English for this page. Customer details are hidden.', '데모 버전의 실제 화면입니다. 화면 속 글자는 이 페이지에 맞춰 한국어로 옮겼고, 고객 정보는 가렸습니다.')}</p>
+      </div>
+      <Screens lang={lang} />
+    </div>
+  </section>
+</CasePage>

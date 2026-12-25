@@ -1,0 +1,94 @@
+---
+// Patron: digital art on KT GiGA Genie TVs. The page is the living room, lit by whatever is on the screen.
+import { getImage } from 'astro:assets';
+import type { Lang } from '../../lang';
+import { workPath } from '../../work-data';
+import CasePage from '../CasePage.astro';
+import Remote from './Remote.astro';
+import connect from '../../../assets/patron-mobile-connect.jpg';
+import './patron.css';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const phone = (await getImage({ src: connect, width: 360, format: 'webp' })).src;
+
+const needs: [need: string, did: string][] = [
+  [say('Stop storing the same thing twice', '같은 데이터가 두 번 저장되지 않게 하기'), say('I redesigned the core database schema, which is mapped with JPA. There were fewer duplicates, and fewer records that disagreed.', 'JPA로 매핑한 핵심 DB 스키마를 다시 설계했습니다. 중복된 데이터와 서로 맞지 않는 데이터가 줄었습니다.')],
+  [say('Make slow APIs fast', '느린 API를 빠르게 하기'), say('I tuned the slow queries and their indexes, and put the data that is read most into Redis. The key APIs got faster.', '느린 쿼리와 인덱스를 튜닝하고, 자주 읽는 데이터는 Redis에 캐싱했습니다. 주요 API의 응답이 빨라졌습니다.')],
+  [say('Know who is holding the remote', '누가 리모컨을 쥐고 있는지 확인하기'), say('I built the sign-in with OAuth2. A signed-in user connects a TV with the code on its screen.', 'OAuth2 로그인을 개발했습니다. 로그인한 사용자가 TV 화면의 코드로 TV를 연결합니다.')],
+  [say('Change the TV from a phone or a web page', '휴대폰이나 웹에서 TV 화면을 바로 바꾸기'), say('I built a WebSocket service. The phone or the web page sends the order, and the TV follows it.', 'WebSocket 서비스를 개발했습니다. 휴대폰이나 웹에서 명령을 보내면 TV 화면이 바뀝니다.')],
+];
+---
+<CasePage
+  lang={lang} slug="patron" theme="#222a52"
+  headline={say('You choose a picture on your phone, and it plays on the TV.', '휴대폰에서 고른 그림이 TV에 나옵니다.')}
+  purpose={say('A digital art service for KT GiGA Genie TVs. Its backend is in Java and Spring Boot.', 'KT 기가지니 TV용 디지털 아트 서비스입니다. 백엔드는 Java와 Spring Boot로 개발했습니다.')}
+  scene={say('A living room at night with a cat on the sofa. The TV on the wall shows Patron’s home screen, and a phone on the sofa is its remote.', '밤의 거실. 소파에는 고양이가 있고, 벽의 TV에는 Patron 홈 화면이, 소파 위 휴대폰에는 리모컨이 떠 있습니다.')}
+  links={[{ href: '#remote', text: say('Try the remote', '리모컨 써 보기') }, { href: `${workPath('patron', lang)}walkthrough/`, text: say('Click through the screens', '화면 넘겨 보기') }]}
+  mine={say('I built the backend.', '백엔드를 직접 개발했습니다.')}
+  facts={[
+    [say('Role', '역할'), say('Software engineer at Nodamen, Seoul', 'Nodamen 소프트웨어 엔지니어, 서울')],
+    [say('At Nodamen', '재직 기간'), say('July 2021 to August 2024, 3 years 2 months', '2021년 7월~2024년 8월, 3년\u00a02개월')],
+    [say('Used on', '사용 환경'), say('KT GiGA Genie TVs, phones and the web', 'KT 기가지니 TV, 휴대폰, 웹')],
+    [say('Built with', '사용 기술'), 'Java, Spring Boot, JPA/Hibernate, OAuth2, WebSocket, Redis, AWS'],
+  ]}
+  parts={[['remote', say('The remote', '리모컨')], ['backend', say('The backend', '백엔드')], ['screens', say('The screens', '제품 화면')]]}
+>
+  <Fragment slot="mine">
+    <p>{say('The database and the AWS infrastructure were mine too. I worked with frontend developers and designers, and told them early what a design would mean for development.', '데이터베이스와 AWS 인프라도 맡았습니다. 프론트엔드 개발자, 디자이너와 함께 일하며, 디자인 단계에서 개발에 어떤 영향이 있는지 미리 알렸습니다.')}</p>
+    <p>{say('The next project was ', '다음 프로젝트인 ')}<a href={workPath('mindsight', lang)}>Mindsight</a>{say(', for the UN Refugee Agency. Our new CTO chose TypeScript, so I built that backend in NestJS.', '는 유엔난민기구(UNHCR)를 위한 앱입니다. 새 CTO의 결정으로 TypeScript를 도입해 NestJS로 백엔드를 개발했습니다.')}</p>
+  </Fragment>
+  <section class="part remote-part" id="remote" aria-labelledby="remote-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="remote-title">{say('Tap a picture, and two things go to the TV', '그림을 고르면 두\u00a0가지가 TV로 갑니다')}</h2>
+        <p>{say('A short order goes through the backend. The picture is large, so the TV takes it from the CDN.', '짧은 명령은 백엔드를 거쳐 갑니다. 그림은 용량이 커서 TV가 CDN에서 직접 받습니다.')}</p>
+      </div>
+      <Remote lang={lang} />
+      <div class="part-notes">
+        <div>
+          <h3>{say('Why the backend sits in the middle', '왜 백엔드를 거치나')}</h3>
+          <p>{say('A TV can’t trust every phone that calls it. The backend knows who signed in and which TV they connected, so it can stop an order from anyone else.', 'TV가 아무 휴대폰의 명령이나 받아들이면 안 됩니다. 백엔드는 누가 로그인했고 어떤 TV를 연결했는지 압니다. 그래서 다른 사람의 명령을 여기서 막을 수 있습니다.')}</p>
+        </div>
+        <div>
+          <h3>{say('Why the picture takes another road', '왜 그림은 다른 길로 가나')}</h3>
+          <p>{say('An order is a few words and has to arrive at once. A picture is heavy and the same for everybody, which is exactly what a CDN is for.', '명령은 몇 글자면 되고 바로 도착해야 합니다. 그림은 용량이 크지만 누구에게나 같은 파일입니다. 이런 파일을 보내는 데는 CDN이 알맞습니다.')}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="backend" aria-labelledby="backend-title">
+    <div class="site-width">
+      <h2 id="backend-title">{say('What the service needed, and what I did', '서비스에 필요했던\u00a0것과 제가 한\u00a0일')}</h2>
+      <dl class="needs">{needs.map(([need, did]) => <div><dt>{need}</dt><dd>{did}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="part on-wall screens" id="screens" aria-labelledby="screens-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="screens-title">{say('The same evening, in the real design', '실제 디자인으로 보면')}</h2>
+        <p>{say('These screens come from the product plan. The product speaks Korean.', '제품 기획서에 담긴 화면입니다.')}</p>
+      </div>
+      <div class="moment moment-code">
+        <img class="is-phone" src={phone} width="360" height="800" alt={say('Phone screen for typing in the TV’s code', 'TV 코드를 입력하는 휴대폰 화면')} loading="lazy" decoding="async" />
+        <img class="is-tv" src="/screens/patron-tv-code.webp" width="1251" height="703" alt={say('TV screen with a nine-digit code', '아홉 자리 코드가 뜬 TV 화면')} loading="lazy" decoding="async" />
+        <div>
+          <h3>{say('The code, once', '코드는 처음 한 번')}</h3>
+          <p>{say('The phone is signed in, the TV isn’t. Nine digits connect the two.', '휴대폰은 이미 로그인되어 있고, TV는 아직 로그인 전입니다. 숫자 아홉 자리로 둘을 연결합니다.')}</p>
+        </div>
+      </div>
+      <div class="moment moment-play">
+        <img class="is-phone" src="/screens/patron-phone-playing.webp" width="360" height="800" alt={say('Phone screen with a picture, pause and next', '작품과 일시 정지, 다음 버튼이 있는 휴대폰 화면')} loading="lazy" decoding="async" />
+        <img class="is-tv" src="/screens/patron-tv-queue.webp" width="1228" height="691" alt={say('TV screen with a painting and a row of the next pictures', '작품과 다음 감상 목록이 있는 TV 화면')} loading="lazy" decoding="async" />
+        <div class="moment-words">
+          <div>
+            <h3>{say('The pictures, every evening', '감상 중에도 휴대폰으로')}</h3>
+            <p>{say('The phone shows what is playing and moves the TV to the next picture.', '재생 중인 작품을 휴대폰에서 확인하고, TV를 다음 작품으로 넘깁니다.')}</p>
+          </div>
+          <a class="site-button" href={`${workPath('patron', lang)}walkthrough/`}>{say('Click through the screens', '화면 넘겨 보기')}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</CasePage>

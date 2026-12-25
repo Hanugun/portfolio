@@ -1,0 +1,74 @@
+---
+import { getImage } from 'astro:assets';
+import type { Lang } from './lang';
+import { links } from './links';
+import portrait from '../assets/portrait.jpg';
+import { person } from './person';
+import CopyNote from './CopyNote.astro';
+import OrtaOpening from './OrtaOpening.astro';
+import OrtaScreens from './OrtaScreens.astro';
+import PageHead from './PageHead.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import TwoFixes from './TwoFixes.astro';
+import Street from './places/Street.astro';
+import RuleBoard from './rules/RuleBoard.astro';
+import './site.css';
+import './home.css';
+import './panels.css';
+
+const { lang } = Astro.props as { lang: Lang };
+const ko = lang === 'ko';
+const say = (en: string, kr: string) => ko ? kr : en;
+const me = person[lang];
+const photo = await getImage({ src: portrait, width: 480, format: 'webp' });
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <PageHead lang={lang} path="/" title={me.title} description={me.description} theme="#eebc5a" />
+    <script is:inline>
+      // The illustrated room used to be on this page, and old links to its objects still end here.
+      if (/^#(orta|art|curizm|patron|mindsight|code|codehelper|film|history-of-esports)$/.test(location.hash)) location.replace((document.documentElement.lang === 'ko' ? '/ko' : '') + '/room/' + location.hash);
+    </script>
+  </head>
+  <body class:list={['site-page', 'home-page', ko && 'korean']}>
+    <a class="skip-link" href="#work">{say('Skip to my work', '프로젝트로 건너뛰기')}</a>
+    <SiteHeader lang={lang} other={ko ? '/' : '/ko/'} current="home" />
+    <main>
+      <OrtaOpening lang={lang} />
+      <OrtaScreens lang={lang} />
+      <Street id="at-work" lang={lang} houses={['patron', 'curizm', 'mindsight']} org={{ patron: 'Nodamen, 2021–2024', curizm: 'Mesis, 2024–2025', mindsight: 'Nodamen, 2021–2024' }}>
+        <Fragment slot="title">{say('Backends I built for employers', '회사에서 만든 백엔드')}</Fragment>
+        <Fragment slot="lead">{say('Three products, in Java and in Node.js.', 'Java와 Node.js로 만든 서비스 세 가지입니다.')} <a href={links.resume[lang]}>{say('Résumé (PDF)', '이력서 (PDF)')}</a></Fragment>
+      </Street>
+      <RuleBoard lang={lang} />
+      <TwoFixes lang={lang} />
+      <Street id="own-projects" lang={lang} houses={['film', 'codehelper', 'pattern-table', 'vsya-korea']}>
+        <Fragment slot="title">{say('My other projects', '그 밖의 개인 프로젝트')}</Fragment>
+        <Fragment slot="lead">{say('AI agents did much of this work too. I set the rules and the tests it has to pass.', '이 프로젝트들도 많은 부분을 AI가 만들었습니다. 어떤 검사를 통과해야 하는지는 제가 정합니다.')}</Fragment>
+      </Street>
+
+      <section class="site about" id="career" aria-labelledby="career-title">
+        <div class="site-width about-grid">
+          <div class="about-me" id="bio">
+            <h2>{say('About me', '소개')}</h2>
+            <div class="about-words">
+              <div class="portrait"><img src={photo.src} width={photo.attributes.width} height={photo.attributes.height} alt={say('Leonid Tsoy', '레오니드 최')} loading="lazy" /></div>
+              <div>{me.about.map(text => <p>{text}</p>)}</div>
+            </div>
+            <dl class="fact-list">{me.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          </div>
+          <div class="about-work">
+            <span class="about-spot" id="experience"></span>
+            <h2 id="career-title">{say('Experience', '경력')}</h2>
+            <ol class="career-list">{me.career.map(row => <li><p class="career-when">{row.when}<span>{row.length}</span></p><div><h3>{row.role}</h3>{row.note && <p>{row.note}</p>}</div></li>)}</ol>
+          </div>
+          <dl class="tools-list" aria-label={say('What I work with', '사용하는 기술')}>{me.tools.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        </div>
+      </section>
+    </main>
+    <SiteFooter lang={lang}><CopyNote lang={lang} open /></SiteFooter>
+    <script>import { startPanels } from './panels'; startPanels();</script>
+  </body>
+</html>

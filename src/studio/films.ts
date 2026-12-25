@@ -1,8 +1,8 @@
 // The published films: titles and lengths as YouTube shows them, with their public covers (checked 23 Dec 2026).
-import chovy from '../ink/assets/films/chovy.jpg';
-import crashies from '../ink/assets/films/crashies.jpg';
-import tenz from '../ink/assets/films/tenz.jpg';
-import zeus from '../ink/assets/films/zeus.jpg';
+import chovy from '../assets/films/chovy.jpg';
+import crashies from '../assets/films/crashies.jpg';
+import tenz from '../assets/films/tenz.jpg';
+import zeus from '../assets/films/zeus.jpg';
 
 export const films: { id: string; player: string; title: string; minutes: number; href: string; cover: ImageMetadata | string }[] = [
   { id: 'tenz', player: 'TenZ', title: 'Why TenZ Came Back After Retiring at 23', minutes: 18, href: 'https://youtu.be/eQlKp99p5rg', cover: tenz },

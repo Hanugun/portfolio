@@ -1,0 +1,31 @@
+---
+// From a post to a video: what lies on the belt after each of the seven steps.
+import type { Lang } from '../../lang';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const steps: [name: string, text: string, tools: string][] = [
+  [say('A new post', '새 게시물'), say('A bot sees a new post on the channel and offers buttons: which kind of video to make, or skip it.', '봇이 채널의 새 게시물을 감지하고 버튼을 보냅니다. 어떤 영상으로 만들지 고르거나 건너뜁니다.'), 'Telethon, Telegram Bot API'],
+  [say('The plan', '제작 계획'), say('A language model writes the narration, the words on the screen, a picture for every sentence, the title and the cover.', '언어 모델이 내레이션, 화면에 넣을 글자, 문장마다 보여 줄 그림, 제목과 썸네일을 계획합니다.'), say('Claude, with Gemini in reserve', 'Claude, 대체 모델은 Gemini')],
+  [say('The fact check', '팩트 체크'), say('The other model family compares every line with the post. What fails is rewritten and checked again.', '다른 계열의 모델이 모든 문장을 원문과 대조합니다. 틀린 문장은 고쳐 쓰고 다시 확인합니다.'), say('Gemini, or Claude if Gemini wrote', 'Gemini. Gemini가 썼다면 Claude')],
+  [say('The voice', '음성'), say('Code settles the Russian stress first. Then the narration is recorded.', '코드가 러시아어 강세를 먼저 정리한 다음, 내레이션을 녹음합니다.'), 'ElevenLabs'],
+  [say('The pictures', '화면'), say('A local vision model checks that free photos from Wikimedia Commons fit the sentence. Missing scenes are drawn and set in motion on the same PC.', 'Wikimedia Commons에서 사용이 허가된 사진을 찾고, 로컬 비전 모델이 문장과 맞는지 확인합니다. 맞는 사진이 없으면 같은 PC에서 그림을 만들고 움직임을 넣습니다.'), say('Gemma checks. MOSS-Image and Qwen-Image draw. Wan 2.2 and LTX animate.', '확인은 Gemma, 그림은 MOSS-Image와 Qwen-Image, 움직임은 Wan 2.2와 LTX')],
+  [say('The render', '렌더링'), say('Voice, pictures and captions become one video. Prices in other currencies get their value in won.', '음성, 화면, 자막을 영상 하나로 합칩니다. 외화 금액 옆에는 원화 금액을 함께 보여 줍니다.'), 'Remotion'],
+  [say('Publishing', '게시'), say('A vision model looks through every shot. Then the video goes to YouTube with its cover, its subtitles and its playlists.', '비전 모델이 모든 장면을 확인합니다. 그런 다음 영상, 썸네일, 자막, 재생목록을 YouTube에 등록합니다.'), 'Claude, YouTube Data API'],
+];
+---
+<ol class="belt">
+  {steps.map(([name, text, tools], n) => <li>
+    <div class="belt-thing" aria-hidden="true">
+      {n === 0 && <svg viewBox="20 0 170 130"><path fill="#fff8ea" d="M20 8h130v96H44l-24 20z"/><path fill="#6aa39a" d="M32 20h40v34H32z"/><path stroke="#b9a584" stroke-width="6" d="M82 24h56M82 37h56M82 50h36M32 66h106"/><rect x="32" y="78" width="48" height="16" rx="3" fill="#d8472b"/><rect x="88" y="78" width="50" height="16" rx="3" fill="#e9c696"/></svg>}
+      {n === 1 && <svg viewBox="28 0 170 130"><path fill="#fff8ea" d="M28 4h114v126H28z"/><path fill="#8f3322" d="M40 14h90v9H40z"/>{['#6aa39a', '#f0a05a', '#2b5fa8'].map((c, i) => <><rect x="40" y={34 + i * 31} width="30" height="23" fill={c}/><path stroke="#b9a584" stroke-width="5" d={`M78 ${39 + i * 31}h52M78 ${51 + i * 31}h36`}/></>)}</svg>}
+      {n === 2 && <svg viewBox="28 0 170 130"><path fill="#fff8ea" d="M28 4h114v126H28z"/><path stroke="#b9a584" stroke-width="6" d="M42 24h60M42 46h66M42 68h52M42 90h64M42 112h48"/><path fill="none" stroke="#1f4f8f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M116 23l6 7 11-14M116 45l6 7 11-14M116 89l6 7 11-14M116 111l6 7 11-14"/><path stroke="#c22a1c" stroke-width="5" stroke-linecap="round" d="M38 70l62-6M118 62l14 13M132 62l-14 13"/></svg>}
+      {n === 3 && <svg viewBox="4 0 170 130"><rect x="4" y="26" width="162" height="104" rx="6" fill="#24504c"/><path stroke="#fff3dc" stroke-width="7" stroke-linecap="round" d="M22 78v6M36 68v26M50 50v62M64 64v34M78 74v14M92 42v78M106 58v46M120 70v22M134 54v54M148 74v14"/><path stroke="#d8472b" stroke-width="7" stroke-linecap="round" d="M88 18l14-14"/></svg>}
+      {n === 4 && <svg viewBox="0 0 170 130"><g transform="rotate(-6 60 80)"><path fill="#fff8ea" d="M8 34h100v84H8z"/><path fill="#7cc3e8" d="M16 42h84v62H16z"/><path fill="#4c8a72" d="M16 86l24-24 18 16 16-22 26 28v20H16z"/></g><g transform="rotate(5 120 70)"><path fill="#fff8ea" d="M72 20h90v100H72z"/><path fill="#f0a05a" d="M80 28h74v78H80z"/><path fill="#8f3322" d="M88 92V66h12l17-16 17 16h12v26z"/><path fill="#fff3dc" d="M106 74h22v18h-22z"/></g></svg>}
+      {n === 5 && <svg viewBox="0 0 170 130"><rect x="2" y="30" width="166" height="100" rx="6" fill="#2f0f07"/><path fill="#7cc3e8" d="M12 42h46v24H12z"/><path fill="#f0a05a" d="M61 42h32v24H61z"/><path fill="#6aa39a" d="M96 42h62v24H96z"/><path fill="#ffd34d" d="M12 74h30v14H12zM50 74h54v14H50zM112 74h38v14h-38z"/><path stroke="#fff3dc" stroke-width="4" d="M14 108h144" stroke-dasharray="3 5"/><path stroke="#fff3dc" stroke-width="16" d="M14 108h144" stroke-dasharray="4 15"/><path stroke="#d8472b" stroke-width="5" d="M78 18v108"/><path fill="#d8472b" d="M68 14h20v12l-10 8-10-8z"/></svg>}
+      {n === 6 && <svg viewBox="46 0 170 130"><rect x="46" y="0" width="78" height="150" rx="13" fill="#1c1110"/><path fill="#7cc3e8" d="M52 14q0-8 8-8h50q8 0 8 8v66H52z"/><path fill="#4c8a72" d="M52 62l20-24 14 16 16-26 16 26v28H52z"/><path fill="#fff3dc" d="M58 80V66l12-7 12 7v14zM98 80V48h12v32z"/><path fill="#33464f" d="M54 67q15-4 16-13 1 9 16 13z"/><path fill="#2b5fa8" d="M52 80h66v50H52z"/><path fill="#fff" d="M58 90h54v11H58z"/><path fill="#ffd34d" d="M65 106h40v11H65z"/></svg>}
+    </div>
+    <h3>{name}</h3>
+    <p>{text}</p>
+    <p class="belt-tools">{tools}</p>
+  </li>)}
+</ol>

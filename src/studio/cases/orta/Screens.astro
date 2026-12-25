@@ -1,0 +1,87 @@
+---
+// Four screens of the app with notes on them. One is shown at a time; without scripts they are all listed.
+import type { Lang } from '../../lang';
+import { ortaCapture } from '../../orta-captures';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+// A pin sits at the left or right edge, and its line goes to x, y (percent of the screen).
+type Pin = [side: 'l' | 'r', x: number, y: number];
+const screens: { id: string; image: string; title: string; alt: string; pins: Pin[]; notes: [string, string][] }[] = [
+  {
+    id: 'sale', image: 'sale-3-two-packs', title: say('A sale', '판매'),
+    alt: say('Orta sale screen with a wholesale order of eight shirts for one customer', 'Orta 판매 화면: 한 고객에게 셔츠 8장을 도매로 판매하는 주문'),
+    pins: [['r', 89, 10.25], ['r', 77.5, 24.4], ['r', 90.5, 77.8]],
+    notes: [
+      [say('Wholesale / Retail', '도매 / 소매'), say('Every sale is marked as one or the other.', '판매마다 둘 중 하나로 구분합니다.')],
+      [say('No debt', '미수금 없음'), say('The seller sees what the customer owes before the sale, not after it.', '고객이 갚을 돈을 판매 전에 먼저 보여 줍니다.')],
+      [say('Checkout', '결제 진행'), say('After this the sale is final. A return or a correction becomes a new record.', '이 단계를 마치면 판매가 확정됩니다. 반품이나 정정은 새 기록으로 남깁니다.')],
+    ],
+  },
+  {
+    id: 'today', image: 'sale-6-done', title: say('The day so far', '오늘의 판매'),
+    alt: say('Orta today screen with the total sold, cash received, new debt and the list of sales', 'Orta ‘오늘’ 화면: 판매 합계, 받은 현금, 신규 미수금과 판매 목록'),
+    pins: [['l', 11.6, 27.4], ['r', 88.5, 39.3], ['l', 10.6, 58.4]],
+    notes: [
+      [say('Sold', '판매액'), say('Three sales, 3,960,000 UZS.', '판매 3건, 3,960,000 UZS입니다.')],
+      [say('New debt', '신규 미수금'), say('Nobody types this number in. It comes from the sales and the payments.', '아무도 이 숫자를 직접 입력하지 않습니다. 판매와 수금 기록에서 계산됩니다.')],
+      [say('Debt, cash', '미수금, 현금'), say('This sale was paid in part: 800,000 in cash, 1,160,000 still owed.', '이 판매는 일부만 결제했습니다. 현금 800,000, 남은 미수금 1,160,000입니다.')],
+    ],
+  },
+  {
+    id: 'customer', image: 'app-customer', title: say('What a customer owes', '고객별 미수금'),
+    alt: say('Orta customer screen with the balance and the sale it comes from', 'Orta 고객 화면: 현재 잔액과 그 잔액이 생긴 판매'),
+    pins: [['l', 10.6, 33], ['r', 89.5, 42.5], ['l', 10.6, 68.25]],
+    notes: [
+      [say('Current balance', '현재 잔액'), say('This customer owes 600,000 UZS.', '이 고객이 갚을 돈은 600,000 UZS입니다.')],
+      [say('Record payment', '수금 기록'), say('A payment is a new record. It never edits the sale.', '수금은 새 기록입니다. 판매 기록을 고치지 않습니다.')],
+      [say('Sales debt', '판매 미수금'), say('1,500,000 sold, 900,000 paid, 600,000 owed. Every balance can be traced like this.', '판매 1,500,000, 수금 900,000, 남은 금액 600,000. 모든 잔액은 이렇게 추적할 수 있습니다.')],
+    ],
+  },
+  {
+    id: 'cargo', image: 'purchase-1-cargo', title: say('Goods on the way', '운송 중인 상품'),
+    alt: say('Orta purchasing screen with one cargo shipment on the way', 'Orta 매입 화면: 운송 중인 화물 1건'),
+    pins: [['l', 6.8, 17.85], ['l', 11.2, 48.65], ['l', 11.2, 69.5]],
+    notes: [
+      [say('1 cargo shipment', '운송 중인 화물 1건'), say('Goods come from suppliers in China and Kyrgyzstan.', '상품은 중국과 키르기스스탄 공급처에서 들어옵니다.')],
+      ['96 USD', say('Cargo is charged in dollars, goods in yuan or som. The exchange rate of that day is saved with them.', '운송비는 달러, 상품값은 위안이나 솜으로 냅니다. 그날의 환율을 함께 저장합니다.')],
+      [say('Receive', '입고'), say('The goods become stock when the shop receives them, not before.', '매장에서 입고 처리를 해야 재고로 잡힙니다.')],
+    ],
+  },
+];
+---
+<div class="app-screens" data-app-screens>
+  <div class="app-tabs js-only" role="tablist" aria-label={say('App screens', '앱 화면')}>
+    {screens.map(({ id, title }, n) => <button type="button" role="tab" id={`tab-${id}`} aria-controls={`screen-${id}`} aria-selected={String(n === 0)} tabindex={n ? -1 : 0}>{title}</button>)}
+  </div>
+  <div class="app-stage">
+    {screens.map(({ id, image, title, alt, pins, notes }) => <figure id={`screen-${id}`} data-screen>
+      <div class="app-phone">
+        <img src={ortaCapture(image, lang)} width="800" height="1516" alt={alt} loading="lazy" decoding="async" />
+        {pins.map(([side, x, y], n) => <span class={`app-pin pin-${side}`} style={`--x:${x};--y:${y}%`} aria-hidden="true">{n + 1}</span>)}
+      </div>
+      <figcaption>
+        <h3>{title}</h3>
+        <ol>{notes.map(([label, text]) => <li><b>{label}</b>{text}</li>)}</ol>
+      </figcaption>
+    </figure>)}
+  </div>
+</div>
+<script>
+  for (const set of document.querySelectorAll<HTMLElement>('[data-app-screens]')) {
+    const tabs = [...set.querySelectorAll<HTMLButtonElement>('[role=tab]')], screens = [...set.querySelectorAll<HTMLElement>('[data-screen]')];
+    const show = (index: number, focus = false) => {
+      tabs.forEach((tab, n) => { tab.ariaSelected = String(n === index); tab.tabIndex = n === index ? 0 : -1; screens[n].classList.toggle('is-shown', n === index); });
+      if (focus) tabs[index].focus();
+    };
+    tabs.forEach((tab, n) => {
+      tab.addEventListener('click', () => show(n));
+      tab.addEventListener('keydown', event => {
+        const to = { ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: tabs.length - 1 }[event.key];
+        if (to === undefined) return;
+        event.preventDefault(); show((to + tabs.length) % tabs.length, true);
+      });
+    });
+    screens.forEach((screen, n) => { screen.role = 'tabpanel'; screen.setAttribute('aria-labelledby', tabs[n].id); });
+    set.classList.add('is-set'); show(0);
+  }
+</script>

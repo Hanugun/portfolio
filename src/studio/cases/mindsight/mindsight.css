@@ -1,0 +1,111 @@
+/* Mindsight's page is a lake. A message comes down the stream, and the phones stand in the water. */
+.stream-part{--water:#8b74cc;--foam:#a794e2;--wood:#5a3f6e;isolation:isolate;overflow:clip;background:#dccff6}
+.stream{margin-top:clamp(26px,3vw,46px)}
+.stream-board{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:clamp(24px,3vw,52px);align-items:end}
+
+/* The chat, on the bank */
+.chat{position:relative;z-index:2;display:grid;grid-template-rows:auto 1fr auto;gap:14px;min-height:430px;padding:16px 16px 18px;border:8px solid #1d1636;border-radius:30px;background:#eef3f8;color:#1b1633}
+.chat-top{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid #cfd8e4;font-size:1.0625rem;line-height:1.3}
+.chat-top span{font-size:.9375rem;font-variant-numeric:tabular-nums}
+.chat-lines{display:flex;flex-direction:column;gap:9px}
+.bubble{align-self:flex-start;max-width:92%;padding:9px 13px 10px;border-radius:14px 14px 14px 3px;background:#fff;font-size:1rem;line-height:1.4}
+.bubble[hidden]{display:none}
+.bubble.mine-bubble{align-self:flex-end;border-radius:14px 14px 3px 14px;background:#39c8f5}
+.bubble.is-harmful{background:repeating-linear-gradient(-45deg,#4b2a5c 0 9px,#33163f 9px 18px);color:#fff;font-weight:600}
+.bubble.is-notice{align-self:center;padding:4px 0;border-radius:0;background:none;color:#4b4364;font-weight:600;text-align:center}
+.chat-send{display:grid;gap:8px}
+.stream .chat .site-button{width:100%;padding-inline:10px}
+
+/* The stream */
+.stations{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.stations>li{display:grid;grid-template-rows:subgrid;grid-row:span 2}
+.stations::before{content:'';position:absolute;z-index:-1;inset:auto -50vw 0 -60vw;height:240px;border-block:9px solid #7a62bd;background:
+  linear-gradient(var(--foam) 0 0) 5% 26%/150px 8px no-repeat,linear-gradient(var(--foam) 0 0) 17% 78%/90px 8px no-repeat,linear-gradient(var(--foam) 0 0) 31% 20%/84px 8px no-repeat,linear-gradient(var(--foam) 0 0) 60% 82%/150px 8px no-repeat,linear-gradient(var(--foam) 0 0) 79% 84%/90px 8px no-repeat,linear-gradient(var(--foam) 0 0) 88% 72%/190px 8px no-repeat,var(--water)}
+.station-words{align-self:start;padding:0 14px 26px 0}
+.case-page main .station-words h3{font-size:clamp(1.25rem,1.7vw,1.5rem);font-weight:800;line-height:1.2;letter-spacing:-.03em}
+.station-words p{margin-top:5px;line-height:1.45}
+.station-count{display:flex;align-items:baseline;gap:7px;height:1.45em;white-space:nowrap}
+.station-count b{font-size:1.5rem;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.station-toggle{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:650 1rem/1.3 var(--sans);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em;cursor:pointer}
+.station-toggle:hover{color:#4b378f}
+.station-water{position:relative;display:grid;place-items:center;height:240px}
+.art{display:block;height:100%;width:auto;overflow:visible}
+.net{width:60px}
+.gate{width:60px}
+.gate-door{transform-origin:30px 10px;rotate:-83deg}
+.is-shut .gate-door{rotate:0deg}
+.net-mesh{transform-origin:30px 10px}
+.lantern{width:150px;height:150px}
+.is-out :is(.net-mesh,.gate-door){scale:1 0;opacity:0}
+.book{display:flex;flex-wrap:wrap;align-content:flex-start;gap:5px;width:min(152px,92%);height:164px;padding:13px 12px;border:solid #5a3f6e;border-width:0 0 0 11px;border-radius:4px;background:linear-gradient(#e6dfcf 0 0) 0 40px/100% 2px repeat-y,#fff8ec;background-size:100% 100%;overflow:hidden}
+.book i{width:22px;height:22px}
+.book svg,.float svg{display:block;width:100%;height:100%}
+.float{position:absolute;z-index:3;left:0;top:0;width:44px;height:44px;pointer-events:none}
+.float[hidden]{display:none}
+
+.stream-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px var(--gap);align-items:start;margin-top:26px}
+.stream-say{min-height:3em;max-width:62ch;font-size:1.1875rem;font-weight:650;line-height:1.5}
+.stream-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.stream-reset{min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 1rem/1.3 var(--sans);text-decoration:underline;text-underline-offset:.3em;cursor:pointer}
+
+@media(prefers-reduced-motion:no-preference){
+  .net-mesh,.gate-door{transition:rotate .5s cubic-bezier(.4,0,.2,1),scale .5s cubic-bezier(.4,0,.2,1),opacity .2s .3s}
+  .stations>li:not(.is-out) :is(.net-mesh,.gate-door){transition-delay:0s}
+  .lantern-glow{transform-origin:80px 80px;transition:scale .3s,opacity .3s}
+  .is-lit .lantern-glow{scale:1.28;opacity:.6}
+}
+
+/* What I built */
+.built{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr);gap:clamp(26px,3vw,44px) var(--gap)}
+.built dl{border-top:2px solid var(--ink)}
+.built dl>div{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);gap:4px 28px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.built dt{font-size:clamp(1.25rem,1.7vw,1.5rem);font-weight:800;line-height:1.2;letter-spacing:-.03em}
+.built dd{font-size:1.0625rem;line-height:1.5}
+
+/* The phones stand in the lake */
+.shore{--line:84px;position:relative;padding-bottom:64px;isolation:isolate;overflow:clip;background:linear-gradient(#f3cbdc,#e0c3ee)}
+.phones{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(22px,3.2vw,52px);margin:clamp(26px,3vw,46px) 0 0;padding:0;list-style:none}
+.phones li{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;height:clamp(420px,38vw,560px)}
+.site .phones img{position:absolute;inset:0 0 auto;width:100%;border:7px solid #1d1636;border-radius:30px;background:#eef3f8}
+.phones li:nth-child(even) img{top:34px}
+.phones::after{content:'';position:absolute;z-index:1;inset:auto -50vw -400px;height:calc(400px + var(--line));border-top:9px solid #6a52ae;background:#7a62bd}
+.case-page main .phones h3{position:relative;z-index:2;grid-row:2;height:var(--line);padding-top:26px;color:#fff;font-size:1.25rem;font-weight:750;line-height:1.3;letter-spacing:-.02em}
+.shore .button-row{position:relative;z-index:2;margin-top:0}
+.site .shore .button-row .site-button{border-color:#fff;background:#fff;color:#291f4f}
+.site .shore .button-row .site-button:hover{background:#e9e1fb}
+.shore .button-row :focus-visible{outline-color:#fff}
+
+@media(max-width:1000px){
+  .built{grid-template-columns:minmax(0,1fr);gap:34px}
+  .stream-board{grid-template-columns:minmax(0,1fr);gap:26px}
+  .chat{min-height:0;width:100%;max-width:420px}
+  .chat-lines{min-height:148px}
+  .stream-foot{position:sticky;z-index:5;bottom:0;grid-template-columns:minmax(0,1fr);gap:0;margin:26px calc(-1*var(--gutter)) 0;padding:12px var(--gutter) 8px;background:#291f4f;color:#fff}
+  .stream-say{min-height:3em;font-size:1.0625rem}
+  .stream .stream-tools .site-button{min-height:44px;padding:0;border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:.3em}
+  .stream-foot :focus-visible{outline-color:#ffcf6b}
+}
+@media(min-width:701px) and (max-width:1000px){.chat{justify-self:center}.stream-say{min-height:1.5em}}
+@media(max-width:700px){
+  /* The stream turns and runs down the page */
+  .stream-board{gap:0}
+  .stations{grid-template-columns:minmax(0,1fr);padding-block:46px 20px}
+  .stations>li{grid-template-rows:none;grid-template-columns:104px minmax(0,1fr);grid-row:auto;gap:24px;align-items:center;min-height:128px}
+  .stations::before{inset:0 auto -26px 0;width:104px;height:auto;border-block:0;border-inline:7px solid #7a62bd;background:var(--water)}
+  .station-water{order:-1;height:104px;width:104px}
+  .station-words{align-self:center;padding:0}
+  .net,.gate{width:26px;height:104px;rotate:90deg}
+  .lantern{width:88px;height:88px}
+  .book{width:88px;height:100px;gap:3px;padding:9px 7px;border-left-width:8px}
+  .book i{width:15px;height:15px}
+
+  .built dl>div{grid-template-columns:minmax(0,1fr);padding:18px 0}
+  .phones{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;row-gap:0}
+  .phones li{height:clamp(330px,96vw,520px)}
+  .phones li:nth-child(even) img{top:22px}
+  .shore{--line:96px}
+  .site .phones img{border-width:5px;border-radius:22px}
+  .phones li::after{content:'';position:absolute;z-index:1;inset:auto -50vw 0;height:var(--line);border-top:7px solid #6a52ae;background:#7a62bd}
+  .phones::after{height:400px;border:0;background:#7a62bd}
+  .case-page main .phones h3{padding-top:18px;font-size:1.0625rem}
+}

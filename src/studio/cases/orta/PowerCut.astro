@@ -1,0 +1,42 @@
+---
+// 24 December 2026: what a power cut does to the file with the sales, drawn as the tape of a till.
+import type { Lang } from '../../lang';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+
+type Cell = { text: string; kind?: 'blank' | 'new' };
+const saved: Cell[] = [{ text: say('2 shirts', '셔츠 2') }, { text: say('1 coat', '코트 1') }, { text: say('1 dress', '원피스 1') }];
+const blank: Cell = { text: say('blank', '빈 부분'), kind: 'blank' };
+const next: Cell = { text: say('1 belt', '벨트 1'), kind: 'new' };
+type Step = { name: string; text: string; tape: Cell[]; cut?: boolean; gone?: boolean };
+const off: Step = {
+  name: say('The power goes off', '전원이 꺼졌을 때'),
+  text: say('Three sales are on the disk. After them the web view was still writing a small note of its own, so the end stays blank.', '판매 기록 세 건은 디스크에 저장됐습니다. 그 뒤에 웹뷰가 자체 기록을 쓰던 중이라 끝부분이 비어 있습니다.'),
+  tape: [...saved, blank],
+};
+const ways: { id: 'was' | 'now'; name: string; steps: Step[] }[] = [
+  { id: 'was', name: say('Before', '고치기 전'), steps: [
+    { name: say('First start', '첫 번째 실행'), text: say('The phone keeps writing after the blank part. Nothing looks wrong.', '빈 부분 뒤에 이어서 씁니다. 겉으로는 아무 문제가 없습니다.'), tape: [...saved, blank, next] },
+    { name: say('Second start', '두 번째 실행'), text: say('The web view skips what comes after the gap. Or it takes the gap for damage and deletes the file, with every sale that wasn’t sent yet.', '웹뷰가 빈 부분 뒤의 기록을 건너뜁니다. 아니면 파일이 손상됐다고 보고 통째로 지웁니다. 그러면 아직 보내지 않은 판매 기록이 모두 사라집니다.'), tape: [], gone: true },
+  ] },
+  { id: 'now', name: say('Now', '지금'), steps: [
+    { name: say('First start', '첫 번째 실행'), text: say('Before the file is opened, the app cuts the blank end off.', '파일을 열기 전에 앱이 빈 끝부분을 잘라 냅니다.'), tape: [...saved, blank], cut: true },
+    { name: say('Second start', '두 번째 실행'), text: say('No gap, no damage. Every sale is still there.', '빈 부분이 없으니 손상도 없습니다. 판매 기록이 모두 남아 있습니다.'), tape: [...saved, next] },
+  ] },
+];
+---
+<div class="tapes">
+  {[{ id: 'off', name: '', steps: [off] }, ...ways].map(way => <div class={`tape-way is-${way.id}`}>
+    {way.name && <h3>{way.name}</h3>}
+    {way.steps.map(({ name, text, tape, cut, gone }) => <figure>
+      <div class:list={['tape', cut && 'is-cut', gone && 'is-gone']} aria-hidden="true">
+        {gone
+          ? <svg class="tape-bin" viewBox="0 0 120 92"><path d="M34 40 27 24l13-15 21-5 20 9 11 14-5 13z" fill="#fffefa" /><path d="M40 9l9 14-22 1m22-1 12-19m-12 19 18 9 14-19m-14 19 25-4M49 23l-9 17m27-8 3 8" fill="none" stroke="#b9a98f" stroke-width="2.5" stroke-linejoin="round" /><path d="M22 38h76l-9 52H31z" fill="#7b8d92" fill-opacity=".34" /><path d="M22 38h76l-9 52H31zM38 38l5 52M54 38l2 52M70 38l-3 52M85 38l-7 52M25 55h70M28 72h64" fill="none" stroke="#c9d4d4" stroke-width="3" stroke-linejoin="round" /></svg>
+          : <><svg class="tape-roll" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#fffefa" /><path d="M32 32m-7 0a7 7 0 1 1 14 0 11 11 0 1 1-22 0 15 15 0 1 1 30 0 19 19 0 1 1-38 0 23 23 0 0 1 46 0" fill="none" stroke="#cdbfa3" stroke-width="2.2" /><circle cx="32" cy="32" r="6.5" fill="#8a6a45" /></svg>
+            <div class="tape-paper">{tape.map(({ text: cell, kind }) => <span class={kind}>{cell}</span>)}</div>
+            {cut && <svg class="tape-cut" viewBox="0 0 60 84"><path d="M26 4 38 52l-7 2zM36 4 24 52l7 2z" fill="#c9d4d4" /><circle cx="19" cy="65" r="11.5" fill="none" stroke="#e5633f" stroke-width="7" /><circle cx="43" cy="65" r="11.5" fill="none" stroke="#e5633f" stroke-width="7" /><circle cx="31" cy="46" r="3" fill="#3a4b52" /></svg>}</>}
+      </div>
+      <figcaption><b>{name}</b> <span>{text}</span></figcaption>
+    </figure>)}
+  </div>)}
+</div>

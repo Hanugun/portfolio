@@ -1,0 +1,26 @@
+/* A short note about me, on a sheet of paper, for whoever decides. */
+.note-sheet{padding:16px 18px;border-radius:6px;background:#fffefa;color:#2c170b}
+.note-sheet[hidden]{display:none}
+/* on the first screen it lies over the words, so that all of it is in the window */
+.copy-note:not(.is-open) .note-sheet{position:absolute;z-index:6;left:0;top:0;width:min(460px,calc(100vw - 2*var(--gutter)));box-shadow:0 12px 34px #2c170b59}
+@media(min-width:761px) and (max-width:1000px){.copy-note:not(.is-open) .note-sheet{left:auto;right:0}}
+.note-status{font-weight:700}
+.note-status:empty{display:none}
+.site .note-sheet pre{margin:10px 0 6px;font:inherit;font-size:.9375rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.note-sheet pre span{display:block;min-height:.6em;text-wrap:pretty}
+.note-sheet pre span+span{margin-top:.3em}
+.note-sheet pre b{display:inline-block;font-weight:inherit}
+.note-close{min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 .9375rem/1.3 var(--sans);text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.site .note-sheet :focus-visible{outline-color:#2c170b}
+
+/* at the end of the page */
+.is-open .note-sheet{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:clamp(18px,2vw,28px);border-radius:2px;box-shadow:0 3px 0 #0000002e,0 16px 40px #0000002e;rotate:.5deg}
+.is-open h3{font-size:1.25rem}
+.is-open .note-status{grid-column:1/-1;grid-row:3}
+.site .is-open pre{grid-column:1/-1;margin:8px 0 0;padding-top:12px;border-top:1px solid #ead9b4;font-size:1rem;line-height:1.55}
+.is-open .site-button{grid-area:1/2;min-height:44px}
+@media(max-width:620px){
+  .is-open .note-sheet{rotate:none}
+  .site .is-open pre{font-size:.9375rem}
+  .note-sheet pre b{font-size:.875rem;letter-spacing:-.01em}
+}

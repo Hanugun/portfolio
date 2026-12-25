@@ -1,0 +1,97 @@
+---
+// Vsya Korea: a news kiosk. One news post goes in, one video comes out, and the page is about the word "one".
+import type { Lang } from '../../lang';
+import CasePage from '../CasePage.astro';
+import Corrections from './Corrections.astro';
+import Line from './Line.astro';
+import Proof from './Proof.astro';
+import Twice from './Twice.astro';
+import './vsya-korea.css';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+---
+<CasePage
+  lang={lang} slug="vsya-korea" theme="#f0824f"
+  headline={say('One news post goes in. One finished video comes out.', '뉴스 글 하나를 넣으면, 완성된 영상 하나가 나옵니다.')}
+  purpose={say('A Russian-language news channel about South Korea wanted its posts as videos too. This pipeline writes a script from a post, checks it, records the voice, makes the pictures and publishes the video.', '한국 소식을 러시아어로 전하는 뉴스 채널이 게시물을 영상으로도 내고 싶어 했습니다. 그래서 게시물로 대본을 쓰고 확인한 뒤, 녹음하고 그림을 입혀 영상으로 게시하는 파이프라인을 만들었습니다.')}
+  scene={say('A drawing of a news kiosk in Seoul with newspapers in its window, and a phone that plays a vertical news video.', '서울 거리의 신문 가판대 그림. 창에는 신문이 걸려 있고, 앞에 놓인 휴대폰에서 세로 뉴스 영상이 나옵니다.')}
+  links={[{ href: '#twice', text: say('Break an upload', '업로드 중단시켜 보기') }]}
+  mine={say('I set the rules. AI agents wrote most of the code.', '규칙은 제가 정했고, 코드는 대부분 AI가 썼습니다.')}
+  facts={[
+    [say('Role', '역할'), say('Designed the pipeline and its rules, built it for the channel’s owner', '파이프라인과 규칙 설계, 채널 운영자용으로 제작')],
+    [say('Since', '기간'), say('December 2026', '2026년 12월~현재')],
+    [say('Makes', '결과물'), say('Shorts (9:16) and longer videos (16:9) in Russian', '러시아어 쇼츠(9:16)와 긴 영상(16:9)')],
+    [say('Runs on', '실행 환경'), say('One PC with an RTX 4080', 'RTX 4080이 달린 PC 한 대')],
+    [say('Built with', '사용 기술'), 'Python, TypeScript, Remotion, ComfyUI, Ollama'],
+  ]}
+  parts={[
+    ['twice', say('Break an upload', '업로드 중단시켜 보기')], ['corrections', say('Corrections', '바로잡습니다')], ['checks', say('Who checks the writer', '누가 검증하나')],
+    ['line', say('From a post to a video', '게시물에서 영상까지')], ['runs', say('How it runs', '운영 방식')],
+  ]}
+>
+  <Fragment slot="mine">
+    <p>{say('I designed every step from a post to an upload, and the Telegram bot where a person picks, checks and publishes a video. The coding agents work from rules that I keep in the repository.', '게시물부터 업로드까지의 전체 흐름과, 사람이 영상을 고르고 확인하고 게시하는 텔레그램 봇을 직접 설계했습니다. 코딩 에이전트는 제가 저장소에 정리해 둔 규칙에 따라 코드를 작성합니다.')}</p>
+    <p>{say('Models make mistakes, and so do programs. My work is to find where each mistake can get through and to put a check there. This page shows the mistakes too.', '모델도 틀리고 프로그램도 틀립니다. 실수가 어디로 새어 나가는지 찾아 그 자리에 검사를 두는 것이 제 일입니다. 그래서 이 페이지에는 실수도 그대로 적었습니다.')}</p>
+  </Fragment>
+
+  <section class="part twice-part" id="twice" aria-labelledby="twice-title">
+    <div class="awning" aria-hidden="true"></div>
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="twice-title">{say('One crash could upload a video twice', '한 번 중단되면 같은 영상이 두 번 올라갈 수 있었습니다')}</h2>
+        <div>
+          <p>{say('The program could die after an upload and leave no record of it. The bot then offered the Publish button again, and a second tap would send the same video once more. The record was saved too late.', '업로드 직후에 프로그램이 종료되면 기록이 남지 않았습니다. 그러면 봇이 게시 버튼을 다시 보여 주고, 한 번 더 누르면 같은 영상이 또 올라가는 구조였습니다. 기록을 너무 늦게 저장한 것이 원인이었습니다.')}</p>
+          <p class="js-only twice-hint">{say('Tap a step to make the program die there. Then publish again.', '단계를 누르면 프로그램이 거기서 종료됩니다. 그다음 다시 게시해 보세요.')}</p>
+        </div>
+      </div>
+      <Twice lang={lang} />
+    </div>
+  </section>
+
+  <section class="part corrections" id="corrections" aria-labelledby="corrections-title">
+    <Corrections lang={lang} />
+  </section>
+
+  <section class="part checks" id="checks" aria-labelledby="checks-title">
+    <div class="site-width checks-grid">
+      <div class="part-words">
+        <h2 id="checks-title">{say('The writer’s own check doesn’t count', '대본을 쓴 모델의 확인은 검증으로 치지 않습니다')}</h2>
+        <p>{say('When Claude writes the script, Gemini compares every line with the post. When Gemini writes it, Claude does the checking.', 'Claude가 대본을 쓰면 Gemini가 모든 문장을 원문과 대조합니다. Gemini가 쓰면 Claude가 확인합니다.')}</p>
+        <p>{say('A separate pass reads the script as an impatient viewer and marks where it would swipe away. Both lists go back for one revision, and the new version is checked again.', '성격 급한 시청자의 눈으로 한 번 더 읽고, 어디서 넘겨 버릴지 표시하는 단계도 따로 있습니다. 양쪽의 지적을 모아 한 번에 고치고, 고친 대본을 다시 확인합니다.')}</p>
+        <p>{say('If the other model can’t be reached, the writer’s own family does the check. The video then carries a warning, and the program may not publish it on its own.', '다른 계열의 모델을 쓸 수 없으면 같은 계열이 대신 확인합니다. 이때는 영상에 경고가 붙고, 프로그램이 그 영상을 자동으로 게시하지 못합니다.')}</p>
+      </div>
+      <Proof lang={lang} />
+    </div>
+  </section>
+
+  <section class="part on-wall line-part" id="line" aria-labelledby="line-title">
+    <div class="site-width">
+      <h2 id="line-title">{say('Seven steps from a post to a video', '게시물이 영상이 되기까지 일곱 단계')}</h2>
+      <Line lang={lang} />
+    </div>
+  </section>
+
+  <section class="part runs" id="runs" aria-labelledby="runs-title">
+    <div class="site-width">
+      <h2 id="runs-title">{say('One PC, and only what changed is recorded again', 'PC 한 대로 돌리고, 바뀐\u00a0부분만 다시 녹음합니다')}</h2>
+      <div class="part-notes">
+        <div>
+          <h3>{say('A recording is kept by its content', '녹음은 내용을 기준으로 캐시합니다')}</h3>
+          <p>{say('The key is made from the text, the voice, its settings and the words next to it. If none of that changed, the old recording is used again.', '캐시 키는 문장과 목소리, 음성 설정, 앞뒤 문맥으로 만듭니다. 바뀐 것이 없으면 이미 만든 녹음을 그대로 씁니다.')}</p>
+        </div>
+        <div>
+          <h3>{say('One graphics card, one queue', 'GPU 하나, 대기열 하나')}</h3>
+          <p>{say('Drawing, animating and checking all need the same card, so they wait in one line. A short news video goes ahead of a long one.', '그림 생성, 움직임 생성, 검사가 모두 같은 GPU를 쓰므로 한 줄로 차례를 기다립니다. 짧은 뉴스 영상은 긴 영상보다 먼저 처리합니다.')}</p>
+        </div>
+        <div>
+          <h3>{say('A complaint becomes a rule', '지적은 규칙이 됩니다')}</h3>
+          <p>{say('When the channel’s owner or a viewer finds a fault, I turn it into a rule or a check, with the date and the reason next to it.', '채널 운영자나 시청자가 문제를 찾으면 규칙이나 검사로 만들고, 날짜와 이유를 함께 적어 둡니다.')}</p>
+        </div>
+        <div>
+          <h3>{say('What I can’t show', '보여 드릴 수 없는 것')}</h3>
+          <p>{say('The channel belongs to its owner and the code is private. So this page has drawings and simulations instead of the videos.', '채널은 제 것이 아니고 코드는 비공개입니다. 그래서 이 페이지에는 실제 영상 대신 그림과 시뮬레이션을 실었습니다.')}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</CasePage>

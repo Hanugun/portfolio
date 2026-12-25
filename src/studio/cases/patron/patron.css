@@ -1,0 +1,145 @@
+/* Patron's page is one living room. The light in it comes from the TV. */
+@property --glow{syntax:'<color>';inherits:true;initial-value:#3a4a92}
+.remote-part{--glow:#3a4a92;overflow:clip;background:radial-gradient(56% 64% at 71% 40%,color-mix(in srgb,var(--glow) 74%,#0000),#0000 100%),#1c2347;transition:--glow .9s ease}
+
+.remote{margin-top:clamp(26px,3vw,46px)}
+.remote-room{position:relative;display:grid;grid-template-columns:minmax(0,272px) minmax(200px,1fr) minmax(0,610px);gap:clamp(14px,1.6vw,28px);align-items:end;padding-bottom:16px}
+/* the long low cabinet under the TV */
+.remote-room::after{content:'';position:absolute;inset:auto calc(-50vw + 50%) 0;height:16px;background:linear-gradient(var(--timber) 0 10px,var(--timber-edge) 0)}
+
+.remote-phone{position:relative;z-index:1;display:grid;min-height:460px;padding:26px 16px 18px;border:9px solid #0b0f22;border-bottom:0;border-radius:36px 36px 0 0;background:#f7f1e6;color:#1b1f3b}
+.case-page main .remote-phone h3{font-size:1.1875rem;font-weight:750;letter-spacing:-.02em}
+.remote-code{display:grid;grid-template-rows:auto 1fr auto;gap:18px}
+.remote-code[hidden],.remote-list[hidden]{display:none}
+.remote-digits{align-self:center;padding:16px 0;border-block:2px solid #1b1f3b;font-size:1.75rem;font-weight:750;line-height:1.2;letter-spacing:.06em;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.remote .remote-code .site-button{border-color:#1b1f3b;background:#1b1f3b;color:#fff}
+.remote .remote-code .site-button:hover{background:#39406f}
+.remote-list{display:grid;grid-template-rows:auto 1fr auto;gap:14px}
+.remote-list ul{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:14px 12px;margin:0;padding:0;list-style:none}
+.remote-list li button{display:grid;gap:6px;width:100%;height:100%;padding:0 0 4px;border:0;background:none;color:inherit;font:600 .9375rem/1.3 var(--sans);text-align:left;cursor:pointer}
+.remote-list svg{display:block;width:100%;height:auto;aspect-ratio:.96;border-radius:6px}
+@media(hover:hover){.remote-list li button:hover svg{outline:3px solid #1b1f3b55;outline-offset:2px}}
+.remote-list li button[aria-pressed=true] svg{outline:4px solid #d2553a;outline-offset:2px}
+.remote-list li button[aria-pressed=true]{color:#a8371f}
+.remote-keys{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.remote-keys button{min-height:48px;border:0;border-radius:24px;background:#1b1f3b;color:#fff;font:650 1rem/1.2 var(--sans);cursor:pointer}
+.remote-keys button:hover:not(:disabled){background:#39406f}
+.remote-keys button:disabled{background:#d9d2c4;color:#6b6659;cursor:default}
+.remote-phone button:focus-visible{outline:3px solid #1b1f3b;outline-offset:3px}
+
+/* Two roads to the TV */
+.remote-roads{align-self:stretch;display:grid;align-content:center;gap:clamp(20px,2.6vw,44px);padding-block:20px 60px}
+.road p{font-size:1rem;font-weight:600;line-height:1.35;text-align:center}
+.road-way{display:flex;align-items:center;margin-inline:calc(-1*clamp(14px,1.6vw,28px))}
+.road-order p{margin-bottom:10px}
+.road-file p{margin-top:10px}
+.road-way>i{position:relative;flex:1 1 0;min-width:22px;height:4px;background:#ffd98a}
+.road-file .road-way{padding-left:clamp(14px,1.6vw,28px)}
+.road-file .road-way>i{height:14px;background:#8fb9d9}
+.road-stop{flex:none;padding:10px 14px 12px;border-radius:6px;background:#0f1430;color:#f3efe6;line-height:1.35}
+.road-end{display:none}
+.road-stop b{display:block;font-size:1.0625rem;font-weight:750}
+.road-stop span{position:relative;display:block;margin-top:5px;padding-left:24px;font-size:.9375rem;color:#c5cae8}
+.road-stop span::before{content:'';position:absolute;left:0;top:.2em;width:15px;height:15px;border:2px solid #7f87b8;border-radius:3px}
+.road-stop [data-ok=true]{color:#fff}
+.road-stop [data-ok=true]::before{border-color:#8be0a4;background:#8be0a4}
+.road-stop [data-ok=true]::after{content:'';position:absolute;left:5px;top:calc(.2em + 2px);width:5px;height:9px;border:solid #0f1430;border-width:0 2.5px 2.5px 0;rotate:40deg}
+.road-stop [data-ok=false]{color:#ffb3a3}
+.road-stop [data-ok=false]::before{border-color:#ff7d66;background:linear-gradient(45deg,#0000 42%,#ff7d66 0 58%,#0000 0),linear-gradient(-45deg,#0000 42%,#ff7d66 0 58%,#0000 0)}
+.road-slip{margin-top:7px;padding:3px 9px 4px;border:1.5px dashed #7f87b8;border-radius:4px;color:#c5cae8;font-size:.9375rem;font-weight:650;white-space:nowrap}
+.road-slip[data-state]{border:1.5px solid #ffd98a;background:#ffd98a;color:#1b1020}
+.road-slip[data-state=stopped]{border-color:#ff9d8a;background:#ff9d8a}
+.remote-roads{position:relative;z-index:0}
+.road-stop{position:relative;z-index:1}
+.road-load{position:absolute;z-index:0;left:0;top:50%;width:26px;height:16px;border-radius:3px;background:#ffd98a}
+.road-file .road-load{width:74px;height:42px;overflow:hidden;border:2px solid #cfe6f6}
+.road-load .tv-art{visibility:visible}
+
+.remote-tv{position:relative;align-self:center;aspect-ratio:16/9;margin-bottom:76px;border:11px solid #0b0f22;border-radius:7px;background:#0b0f22;box-shadow:0 0 110px 12px color-mix(in srgb,var(--glow) 60%,#0000);color:#f3efe6;overflow:hidden}
+.remote-tv::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff1f;pointer-events:none}
+.tv-off{position:absolute;inset:0;display:grid;place-content:center;gap:6px;padding:20px;text-align:center;font-size:1.0625rem;line-height:1.4}
+.tv-off[hidden],.tv-bar[hidden]{display:none}
+.tv-digits{font-size:clamp(2.25rem,4.4vw,4.25rem);font-weight:800;line-height:1.15;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tv-art{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.tv-art.is-on{z-index:1;visibility:visible}
+.tv-bar{position:absolute;z-index:2;inset:auto 0 0;display:flex;align-items:center;gap:18px;padding:10px 16px;background:#0b0f22d9;font-size:1rem;line-height:1.3}
+.tv-bar b{white-space:nowrap}
+.tv-bar>i{flex:1;height:5px;border-radius:3px;background:#ffffff40;overflow:hidden}
+.tv-bar i i{display:block;width:38%;height:100%;background:#fff}
+.remote-cat{position:absolute;z-index:1;right:clamp(8px,2vw,34px);bottom:16px;width:clamp(96px,9vw,136px);height:auto;color:#0b0f22;overflow:visible}
+
+.remote-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px var(--gap);align-items:start;margin-top:22px}
+.remote-say{min-height:3em;max-width:60ch;font-size:1.125rem;font-weight:600;line-height:1.5}
+.remote-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.remote .remote-tools .site-button{border-color:#f3efe6;color:#f3efe6}
+.remote .remote-tools .site-button:hover:not(:disabled){background:#f3efe6;color:#1b1f3b}
+.remote-tools .site-button:disabled{opacity:.5;cursor:default}
+.remote-reset{min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 1rem/1.3 var(--sans);text-decoration:underline;text-underline-offset:.3em;cursor:pointer}
+.remote-part :is(a,button):focus-visible{outline-color:#ffd98a}
+.remote-phone :is(a,button):focus-visible{outline-color:#1b1f3b}
+
+@media(prefers-reduced-motion:no-preference){
+  .is-new .tv-art.is-on{animation:arrive .7s cubic-bezier(.3,0,.2,1)}
+  .tv-bar i i{width:100%;transform-origin:0 0;animation:evening 24s linear infinite}
+  [data-playing=false] .tv-bar i i{animation-play-state:paused}
+  .cat-tail{transform-origin:140px 150px}
+  .is-new .cat-tail{animation:tail .8s ease-in-out}
+}
+@keyframes arrive{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes evening{from{transform:scaleX(0)}to{transform:none}}
+@keyframes tail{30%{rotate:-9deg}55%{rotate:-2deg}78%{rotate:-7deg}}
+
+/* What it needed, what I did */
+.needs{margin-top:clamp(24px,2.6vw,42px);border-top:2px solid var(--lamp)}
+.needs>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px var(--gap);padding-block:clamp(18px,1.9vw,28px);border-bottom:1px solid var(--rule)}
+.needs dt{color:var(--lamp);font-size:clamp(1.25rem,1.75vw,1.625rem);font-weight:750;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.needs dd{font-size:1.125rem;line-height:1.6;text-wrap:pretty}
+
+/* The product's own screens: the phone on the left, the TV on the right, as in the model above */
+.moment{display:grid;gap:clamp(20px,2.6vw,44px);align-items:center;margin-top:clamp(26px,3vw,46px)}
+.moment-code{grid-template-columns:minmax(0,150px) minmax(0,592px) minmax(0,1fr)}
+.moment-play{grid-template-columns:minmax(0,230px) minmax(0,1fr);margin-top:clamp(40px,4.6vw,72px)}
+.site .moment img{width:100%;background:#0b0f22}
+.site .moment .is-phone{border:7px solid #0b0f22;border-radius:24px}
+.site .moment-code .is-phone{border-width:6px;border-radius:19px}
+.site .moment .is-tv{border:10px solid #0b0f22;border-radius:7px}
+.case-page main .moment h3{font-size:clamp(1.375rem,1.9vw,1.75rem);font-weight:800;line-height:1.2;letter-spacing:-.03em}
+.moment p{max-width:46ch;margin-top:10px;font-size:1.0625rem;line-height:1.6}
+.moment-words{grid-column:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px var(--gap);align-items:end}
+
+@media(max-width:1180px){
+  .remote-room{grid-template-columns:minmax(0,264px) minmax(0,1fr);gap:26px clamp(20px,3vw,34px)}
+  .remote-tv{grid-column:1/-1;order:-1;width:min(100%,760px);justify-self:center;margin-bottom:0}
+  .remote-roads{padding-block:0 40px}
+  .road-way{margin-inline:0}
+  .road-file .road-way{padding-left:0}
+  .road-end{position:relative;z-index:1;display:block;flex:none;padding:10px 14px;border-radius:6px;background:#0b0f22;font-size:1.0625rem;font-weight:750;line-height:1.35}
+  .remote-cat{bottom:16px}
+  .moment-code,.moment-play{grid-template-columns:minmax(0,1fr) minmax(0,3.9fr)}
+  .moment-code>div{grid-column:2}
+}
+@media(max-width:760px){
+  .remote-foot{grid-template-columns:minmax(0,1fr)}
+  .needs>div{grid-template-columns:minmax(0,1fr)}
+  .moment,.moment-words{grid-template-columns:minmax(0,1fr);gap:18px}
+  .moment-code,.moment-play{grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:16px}
+  .moment>div,.moment-words{grid-column:1/-1}
+  .site .moment .is-phone{border-width:4px;border-radius:13px}
+  .site .moment .is-tv{border-width:6px;border-radius:5px}
+}
+@media(max-width:620px){
+  /* TV, what happened, phone: all three fit on one screen */
+  .remote{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  .remote-room,.remote-foot{display:contents}
+  .remote-room::after,.remote-cat{display:none}
+  .remote-tv{order:1;justify-self:stretch;width:auto;margin-inline:calc(-1*var(--gutter));border-width:7px 0;border-radius:0}
+  .remote-say{order:2;min-height:3em;font-size:1.0625rem}
+  .remote-phone{order:3;min-height:0;padding:18px 16px;border:0;border-radius:14px}
+  .remote-roads{order:4;gap:18px;padding:6px 0 0}
+  .remote-tools{order:5}
+  .remote>.model-note{order:6;margin:0}
+  .road p{margin:0 0 8px;font-size:1rem;text-align:left}
+  .road-file{display:flex;flex-direction:column-reverse}
+  .remote-list svg{aspect-ratio:1.78}
+  .remote-digits{font-size:1.875rem}
+}

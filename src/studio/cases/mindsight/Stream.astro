@@ -1,0 +1,147 @@
+---
+// A message floats down the stream to the AI. The visitor can take out the two checks and see what gets through.
+// The rules are in stream-model.ts.
+import type { Lang } from '../../lang';
+import { LIMIT } from './stream-model';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const words = {
+  start: say('Send a message and see how far it gets.', '메시지를 보내고 어디까지 가는지 보세요.'),
+  passed: say('It passed both checks, OpenAI answered, and the conversation is saved. {n} left today.', '검사 두 개를 통과해 OpenAI가 답했고, 대화도 저장됐습니다. 오늘 {n}회 남았습니다.'),
+  filter: say('The filter caught it. It used nothing of the daily limit, and OpenAI never saw it.', '필터가 막았습니다. 하루 한도도 줄지 않았고, OpenAI에는 전달되지 않았습니다.'),
+  limit: say('All {n} messages of today are used. This one stops here until tomorrow.', '오늘 쓸 수 있는 {n}회를 다 썼습니다. 이 메시지는 여기서 멈춥니다. 내일 다시 보낼 수 있습니다.'),
+  harmful: say('Nobody looked at it. The harmful message reached OpenAI, and now it is in the history too.', '아무도 확인하지 않았습니다. 유해한 메시지가 OpenAI까지 갔고, 대화 이력에도 남았습니다.'),
+  over: say('That was message {n} today, and nothing stops the next one. Every answer is a paid call.', '오늘 {n}번째 메시지입니다. 다음 메시지를 막는 장치도 없습니다. 답변 하나하나가 유료 호출입니다.'),
+  filterOut: say('The filter is out. Send a harmful message now.', '필터를 뺐습니다. 이제 유해한 메시지를 보내 보세요.'),
+  filterIn: say('The filter is back.', '필터를 다시 넣었습니다.'),
+  limitOut: say('The limit is out. One person can now send as many messages as they like.', '한도를 뺐습니다. 이제 한 사람이 메시지를 끝없이 보낼 수 있습니다.'),
+  limitIn: say('The limit is back.', '한도를 다시 넣었습니다.'),
+  last: say('Nine messages are used. One is left today.', '아홉 번 보냈습니다. 오늘 한 번 남았습니다.'),
+  takeOut: say('Take it out', '빼기'), putBack: say('Put it back', '다시 넣기'),
+  leftToday: say('left today', '회 남음'), usedToday: say('sent today, no limit', '회 사용, 한도 없음'),
+  chat: [[say('I slept badly.', '어젯밤에 잠을 잘 못 잤어요.'), say('That sounds tiring. What kept you awake?', '피곤하시겠어요. 무엇 때문에 잠이 안 왔나요?')], [say('Work was a lot today.', '오늘 일이 정말 많았어요.'), say('What was the hardest part?', '어떤 점이 가장 힘들었나요?')], [say('I went for a walk.', '산책을 다녀왔어요.'), say('Good. How do you feel now?', '잘하셨어요. 지금 기분은 어때요?')]],
+  bad: say('a harmful message', '유해한 메시지'), badAnswer: say('an answer that should not exist', '나오면 안 되는 답변'),
+  refused: say('Not sent to the AI', 'AI에 전달하지 않음'), tomorrow: say('No messages left until tomorrow', '내일 다시 보낼 수 있습니다'),
+};
+const mesh = Array.from({ length: 13 }, (_, n) => `M17 ${8 + n * 17}l26 17M43 ${8 + n * 17}l-26 17`).join('');
+---
+<div class="stream" data-stream data-limit={LIMIT} data-words={JSON.stringify(words)}>
+  <div class="stream-board js-only">
+    <div class="chat">
+      <p class="chat-top"><b>Jia</b><span data-left-chat>{LIMIT}/{LIMIT}</span></p>
+      <div class="chat-lines"><p class="bubble">{say('How can I help you today?', '오늘은 무엇을 도와드릴까요?')}</p><p class="bubble mine-bubble" data-mine hidden></p><p class="bubble" data-reply hidden></p></div>
+      <div class="chat-send"><button type="button" class="site-button" data-send="ordinary">{say('Send a message', '메시지 보내기')}</button><button type="button" class="site-button quiet" data-send="harmful">{say('Send a harmful one', '유해한 메시지 보내기')}</button></div>
+    </div>
+
+    <ol class="stations">
+      <li data-station="filter">
+        <div class="station-words"><h3>{say('Filter', '필터')}</h3><p>{say('Stops harmful messages.', '유해한 메시지를 막습니다.')}</p><button type="button" class="station-toggle" data-toggle="filter">{words.takeOut}</button></div>
+        <div class="station-water" data-cell="filter"><svg class="art net" viewBox="0 0 60 240" aria-hidden="true"><g class="net-mesh"><path d={mesh} stroke="#fff8ec" stroke-width="3" fill="none"/><path d="M17 8v222M43 8v222" stroke="#fff8ec" stroke-width="4"/></g><circle cx="30" cy="10" r="15" fill="#5a3f6e"/><circle cx="30" cy="230" r="15" fill="#5a3f6e"/><circle cx="30" cy="10" r="7" fill="#7b5a8f"/><circle cx="30" cy="230" r="7" fill="#7b5a8f"/></svg></div>
+      </li>
+      <li data-station="limit">
+        <div class="station-words"><h3>{say('Daily limit', '하루 한도')}</h3><p class="station-count"><b data-left>{LIMIT}</b><span data-left-words>{words.leftToday}</span></p><button type="button" class="station-toggle" data-toggle="limit">{words.takeOut}</button></div>
+        <div class="station-water" data-cell="limit"><svg class="art gate" viewBox="0 0 60 240" aria-hidden="true"><g class="gate-door"><path d="M21 12h18v212H21Z" fill="#7b5a8f"/><path d="M21 12h7v212h-7Z" fill="#94739f"/><path d="M21 64h18M21 118h18M21 172h18" stroke="#482f5b" stroke-width="4"/></g><circle cx="30" cy="10" r="15" fill="#482f5b"/><circle cx="30" cy="230" r="15" fill="#482f5b"/></svg></div>
+      </li>
+      <li data-station="ai">
+        <div class="station-words"><h3>OpenAI</h3><p>{say('Writes the answer.', '답변을 작성합니다.')}</p></div>
+        <div class="station-water" data-cell="ai"><svg class="art lantern" viewBox="0 0 160 160" aria-hidden="true"><circle class="lantern-glow" cx="80" cy="80" r="76" fill="#ffcf6b" opacity=".28"/><circle cx="80" cy="80" r="52" fill="#ffcf6b"/><circle cx="80" cy="80" r="34" fill="#fff1c9"/></svg></div>
+      </li>
+      <li data-station="history">
+        <div class="station-words"><h3>{say('History', '대화 이력')}</h3><p>{say('Saves the conversation.', '대화를 저장합니다.')}</p></div>
+        <div class="station-water" data-cell="history"><div class="book" data-marks></div></div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="stream-foot js-only">
+    <p class="stream-say" data-say aria-live="polite">{words.start}</p>
+    <div class="stream-tools"><button type="button" class="site-button quiet" data-last>{say('Skip to the last message', '마지막 한 번만 남기기')}</button><button type="button" class="stream-reset" data-reset>{say('Start over', '처음부터')}</button></div>
+  </div>
+  <p class="no-js">{say('A message goes through the filter first and the daily limit second. Only then does OpenAI write an answer, and the conversation is saved. A harmful message stops at the filter. After the tenth message, the next one waits until tomorrow.', '메시지는 먼저 필터를, 그다음 하루 한도를 거칩니다. 그 뒤에야 OpenAI가 답변을 작성하고 대화가 저장됩니다. 유해한 메시지는 필터에서 멈춥니다. 하루 열 번을 다 쓰면 다음 메시지는 내일 보낼 수 있습니다.')}</p>
+  <p class="model-note">{say('A simulation of the order, not the product. The messages are my examples, and no AI is called. The limit of ten comes from the app’s design.', '순서만 옮긴 시뮬레이션이며 실제 제품은 아닙니다. 메시지는 직접 만든 예시이고 AI를 호출하지 않습니다. 하루 10회는 앱 디자인에 나온 값입니다.')}</p>
+</div>
+<script>
+  import { left, LIMIT, morning, send, type Message, type Stop } from './stream-model';
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const shapes: Record<Message, string> = {
+    ordinary: '<svg viewBox="0 0 48 48"><path d="M5 40C2 18 18 4 43 5c1 25-13 41-35 38Z" fill="#6fcf97"/><path d="M5 43C13 31 22 21 35 13" stroke="#1f5b42" stroke-width="3" stroke-linecap="round" fill="none"/></svg>',
+    harmful: '<svg viewBox="0 0 48 48"><path d="M24 1l4 10 9-6-2 11 11-1-8 8 9 7-11 1 5 10-11-4-1 11-6-9-8 7 1-11-11 2 7-9-10-6 11-2-5-10 10 4Z" fill="#33163f"/><circle cx="24" cy="24" r="7" fill="#ff7d8c"/></svg>',
+  };
+  for (const root of document.querySelectorAll<HTMLElement>('[data-stream]')) {
+    const words = JSON.parse(root.dataset.words!), find = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
+    const board = root.querySelector<HTMLElement>('.stations')!, cell = (name: string) => root.querySelector<HTMLElement>(`[data-cell=${name}]`)!, station = (name: string) => root.querySelector<HTMLElement>(`[data-station=${name}]`)!;
+    const mine = find('mine'), reply = find('reply'), marks = find('marks');
+    let day = morning(), turn = 0, count = 0, rest = '', finish: (() => void) | null = null;
+    const float = document.createElement('span'); float.className = 'float'; float.hidden = true; float.setAttribute('aria-hidden', 'true'); board.append(float);
+
+    const tell = (name: string, n: number | string = '') => { find('say').textContent = String(words[name]).replace('{n}', String(n)); };
+    function render() {
+      const over = !day.limit;
+      find('left').textContent = String(over ? day.used : left(day)); find('left-words').textContent = over ? words.usedToday : words.leftToday;
+      find('left-chat').textContent = `${left(day)}/${LIMIT}`;
+      for (const name of ['filter', 'limit'] as const) {
+        station(name).classList.toggle('is-out', !day[name]);
+        const button = root.querySelector<HTMLButtonElement>(`[data-toggle=${name}]`)!; button.textContent = day[name] ? words.takeOut : words.putBack;
+      }
+      station('limit').classList.toggle('is-shut', day.limit && left(day) === 0);
+      marks.replaceChildren(...day.history.slice(-24).map(message => { const mark = document.createElement('i'); mark.innerHTML = shapes[message]; return mark; }));
+    }
+    function chat(message: Message, stop?: Stop) {
+      const [text, answer] = words.chat[(count - 1) % words.chat.length], bad = message === 'harmful';
+      mine.hidden = false; mine.textContent = bad ? words.bad : text; mine.classList.toggle('is-harmful', bad);
+      reply.hidden = false; reply.className = 'bubble'; reply.textContent = '…';
+      if (!stop) return;
+      if (stop === 'history') { reply.textContent = bad ? words.badAnswer : answer; reply.classList.toggle('is-harmful', bad); }
+      else { reply.textContent = stop === 'filter' ? words.refused : words.tomorrow; reply.classList.add('is-notice'); }
+    }
+
+    /** Where the message floats when it is at this place: the middle of the water, or just in front of a check. */
+    function spot(name: string, before = false) {
+      const box = board.getBoundingClientRect(), water = cell(name === 'start' ? 'filter' : name).getBoundingClientRect(), down = cell('limit').getBoundingClientRect().top > cell('filter').getBoundingClientRect().top + 20;
+      const x = water.left - box.left + water.width / 2, y = water.top - box.top + water.height / 2, back = name === 'start' ? (down ? water.height : water.width) / 2 + 30 : before ? 38 : 0;
+      return `${Math.round(down ? x : x - back) - 22}px ${Math.round(down ? y - back : y) - 22}px`;
+    }
+    async function move(to: string, ms: number) {
+      const from = float.style.translate || to; float.style.translate = to;
+      if (still.matches || from === to) return;
+      await float.animate([{ translate: from, rotate: '-14deg' }, { rotate: '12deg', offset: .5 }, { translate: to, rotate: '0deg' }], { duration: ms, easing: 'ease-in-out' }).finished.catch(() => {});
+    }
+
+    async function go(message: Message) {
+      finish?.();
+      const run = ++turn, before = day, result = send(day, message); day = result.day; count++;
+      const passed = result.stop === 'history';
+      chat(message);
+      finish = () => {
+        finish = null; float.getAnimations().forEach(motion => motion.cancel());
+        float.hidden = passed; rest = passed ? '' : result.stop; if (rest) float.style.translate = spot(rest, true);
+        station('ai').classList.remove('is-lit'); render(); chat(message, result.stop);
+        if (!passed) tell(result.stop, LIMIT);
+        else if (message === 'harmful') tell('harmful');
+        else if (day.used > LIMIT) tell('over', day.used);
+        else tell('passed', left(day));
+      };
+      float.innerHTML = shapes[message]; float.hidden = false; float.style.translate = spot('start');
+      if (still.matches) { finish(); return; }
+      for (const name of ['filter', 'limit', 'ai', 'history'] as const) {
+        const stops = name === result.stop && !passed;
+        await move(spot(name, stops), name === 'filter' ? 560 : 480); if (run !== turn || !finish) return;
+        if (stops) break;
+        if (name === 'ai') { station('ai').classList.add('is-lit'); await new Promise(done => setTimeout(done, 340)); if (run !== turn || !finish) return; }
+        if (name === 'limit' && before.limit) { find('left').textContent = String(left(day)); }
+      }
+      finish();
+    }
+
+    root.querySelectorAll<HTMLButtonElement>('[data-send]').forEach(button => button.addEventListener('click', () => void go(button.dataset.send as Message)));
+    root.querySelectorAll<HTMLButtonElement>('[data-toggle]').forEach(button => button.addEventListener('click', () => {
+      finish?.(); turn++; const name = button.dataset.toggle as 'filter' | 'limit';
+      day = { ...day, [name]: !day[name] }; float.hidden = true; render(); tell(`${name}${day[name] ? 'In' : 'Out'}`);
+    }));
+    find('last').addEventListener('click', () => { finish?.(); turn++; day = { ...day, limit: true, used: LIMIT - 1 }; float.hidden = true; render(); tell('last'); });
+    find('reset').addEventListener('click', () => { finish?.(); turn++; day = morning(); count = 0; float.hidden = true; mine.hidden = reply.hidden = true; render(); tell('start'); });
+    addEventListener('resize', () => { if (finish) finish(); else if (rest && !float.hidden) float.style.translate = spot(rest, true); });
+    render();
+  }
+</script>

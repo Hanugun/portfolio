@@ -1,0 +1,7 @@
+---
+import { ruleNames } from '../../../lab/rules';
+import RulesPage from '../../../studio/rules/RulesPage.astro';
+export const getStaticPaths = () => ruleNames.map(rule => ({ params: { rule } }));
+const rule = Astro.params.rule as (typeof ruleNames)[number];
+---
+<RulesPage lang="ko" crossedOut={rule} />

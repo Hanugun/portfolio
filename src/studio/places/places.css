@@ -39,7 +39,7 @@
 .place-text{padding-block:64px}
 .place-text>*{max-width:min(38%,520px)}
 @media(min-width:1181px){[data-place=vsya-korea]:not(.band) .place-text>p{max-width:min(33%,440px)}}
-.site .place-name{font-size:clamp(3.5rem,8.4vw,8.25rem);font-weight:800;line-height:.92;letter-spacing:-.05em}
+.site .place-name{overflow-wrap:normal;font-size:clamp(3.5rem,8.4vw,8.25rem);font-weight:800;line-height:.92;letter-spacing:-.05em}
 .site .place-name a{text-decoration:none}
 .place-name.long{font-size:clamp(3rem,6.4vw,6.25rem)}
 .place-org{margin-bottom:14px;color:var(--place-soft);font-weight:600}
@@ -61,9 +61,11 @@
 /* A project page opens in its place. The menu is on the same wall. */
 .case-page .site-header{background:var(--place);color:var(--place-ink)}
 .case-page .site-header :is(a,button):focus-visible{outline-color:var(--place-ink)}
-.case-place{min-height:clamp(580px,min(56.25vw,100svh),1080px)}
+.case-place{min-height:clamp(580px,min(56.25vw,100svh - 64px),1240px)}
+/* The whole drawing fits under the menu: a wide, low window shows more of the wall beside it instead of cutting its top. */
+.case-place .place-canvas{--w:min(max(100cqw,177.78cqh),185cqh,2480px);left:max(var(--slack),min(0px,50cqw - var(--focus)*var(--w)))}
 .case-place .place-text{padding-block:28px 64px}
-.site .case-headline{margin-top:24px;font-size:clamp(1.25rem,1.7vw,1.5rem);font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.site .case-headline{text-wrap:balance;margin-top:24px;font-size:clamp(1.25rem,1.7vw,1.5rem);font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .site .case-headline+p{margin-top:12px;font-size:1.0625rem;line-height:1.55}
 
 /* A place as a strip */
@@ -77,7 +79,7 @@
 .site .band .place-what{margin-top:14px;font-size:1.125rem}
 .site .band .place-result{margin-top:4px;font-size:1.125rem}
 .band-tools{margin-top:12px;color:var(--place-soft);font-size:.9375rem;line-height:1.45}
-.band .place-canvas{bottom:auto;top:calc(50cqh - var(--w)*.5625*var(--mid,.47))}
+.band .place-canvas{--w:min(max(100cqw,177.78cqh),440cqh,2480px);bottom:auto;top:calc(50cqh - var(--w)*.5625*var(--mid,.47))}
 
 /* On a narrow screen: words first, drawing below. */
 @media(max-width:1180px){
@@ -91,6 +93,8 @@
   .band .place-text{padding:36px var(--gutter) 20px}
   .band .place-scene{height:clamp(200px,56vw,420px)}
   .case-place{min-height:0}
+  /* the notes and the lamp stand at the right edge of the desk */
+  :is(.place,.case-page)[data-place=codehelper]{--focus:.73}
   .case-place .place-text{padding:28px var(--gutter) 12px}
 }
 
@@ -127,3 +131,20 @@
 @keyframes rise-phone{from{transform:translateY(150px)}to{transform:none}}
 @keyframes screen-on{from{filter:brightness(.08)}to{filter:none}}
 @keyframes light-on{from{opacity:.08}to{opacity:1}}
+
+/* From a strip to the project's own page and back, the drawing moves over and grows; the rest of the page fades (PageHead.astro). */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .case-place .place-text{view-transition-name:place-text}
+  .carried .arrives *{animation:none!important}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+  ::view-transition-group(place){animation-duration:.5s;animation-timing-function:cubic-bezier(.5,0,.1,1)}
+  ::view-transition-old(place),::view-transition-new(place){height:100%;object-fit:cover;object-position:62% 50%;animation-duration:.3s}
+  ::view-transition-group(place-text){animation:none}
+  ::view-transition-new(place-text){animation:.3s .2s ease-out both light-on}
+  ::view-transition-old(place-text){display:none}
+  ::view-transition-old(place-text):only-child{display:block;animation-duration:.14s;animation-fill-mode:both}
+}
+
+/* Topic names on the wall chart can't be read in a small drawing, so only the symbols stay. */
+@container(max-width:700px){.tile text:last-child{display:none}}

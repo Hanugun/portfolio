@@ -1,9 +1,0 @@
-/* All projects: one strip of each place */
-.home-page .site-header{background:var(--moss);color:#fff}
-.home-page .site-header :is(a,button):focus-visible{outline-color:var(--lamp)}
-.work-page{background:var(--moss)}
-.work-page>header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 48px;align-items:end;padding-block:clamp(28px,4vw,56px) clamp(36px,4.5vw,64px);color:#f4efdc}
-.work-page h1{font-size:clamp(3.5rem,9vw,8.25rem);font-weight:800;line-height:.92;letter-spacing:-.05em}
-.work-page>header p{max-width:46ch;font-size:1.25rem;line-height:1.5}
-.work-page .band{scroll-margin-top:0}
-@media(max-width:760px){.work-page>header{grid-template-columns:minmax(0,1fr)}.work-page>header p{font-size:1.0625rem}}

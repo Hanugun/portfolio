@@ -1,0 +1,144 @@
+---
+// The visitor makes the publishing program die in one of its steps and taps "Publish" again.
+// Everything shown, the table too, comes from publish.ts.
+import type { Lang } from '../../lang';
+import { allSteps, drawCopies, drawSteps, kept, orders, sayAgain, story, type Order, type Step, type Words } from './publish';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+
+const names: [id: Order, name: string, when: string][] = [
+  ['last', say('Record last', '기록을 맨 나중에'), say('until 13 December', '12월 13일까지')],
+  ['after', say('Record right after the upload', '업로드 직후에 기록'), say('the fix of 13 December', '12월 13일에 고친 순서')],
+  ['note', say('A note first, then the record', '메모부터 남기고, 업로드 직후에 기록'), say('how it works now', '지금 쓰는 순서')],
+];
+const words: Words = {
+  steps: {
+    note: say('Note down: an upload is starting', '업로드 시작 메모 저장'), upload: say('Send the video to YouTube', 'YouTube로 영상 전송'), record: say('Save a record of the video', '영상 기록 저장'),
+    cover: say('Set the cover', '썸네일 등록'), subtitles: say('Add the subtitles', '자막 등록'), playlists: say('Add it to the playlists', '재생목록에 추가'),
+  },
+  done: say('done', '완료'), died: say('died here', '여기서 종료'), never: say('never ran', '실행 안 됨'),
+  knows: { nothing: say('Nothing', '없음'), note: say('A note that an upload began', '업로드를 시작했다는 메모'), record: say('The record of the video', '영상 기록') },
+  crashed: {
+    'up-nothing': say('The video is on YouTube, and the program doesn’t know it.', '영상은 이미 YouTube에 있는데, 프로그램은 그 사실을 모릅니다.'),
+    'up-note': say('The video is on YouTube. The program only knows that an upload began.', '영상은 이미 YouTube에 있습니다. 프로그램은 업로드를 시작했다는 것만 압니다.'),
+    'up-record': say('The video is on YouTube, and the record says so.', '영상은 YouTube에 있고, 기록에도 남아 있습니다.'),
+    'none-nothing': say('Nothing reached YouTube, and nothing was written down.', 'YouTube에 올라간 것도, 남은 기록도 없습니다.'),
+    'none-note': say('Nothing reached YouTube. The program only knows that an upload began.', 'YouTube에 올라간 영상은 없습니다. 프로그램은 업로드를 시작했다는 것만 압니다.'),
+  },
+  again: {
+    nothing: say('It found nothing, so it did every step from the start.', '남은 기록이 없으니 모든 단계를 처음부터 다시 했습니다.'),
+    record: say('It found the record and sent nothing.', '기록이 있으니 아무것도 보내지 않았습니다.'),
+    note: say('It found a note without a record. It can’t tell whether YouTube has the video, so it stopped and asked a person to look.', '메모는 있는데 기록이 없습니다. YouTube에 영상이 있는지 알 수 없으므로, 멈추고 사람에게 확인을 요청했습니다.'),
+  },
+  later: say('The cover is set later, by an hourly retry.', '썸네일은 한 시간마다 다시 시도해 나중에 등록합니다.'),
+  copies: [say('copy on the channel', '채널에 올라간 영상 수'), say('copies on the channel', '채널에 올라간 영상 수')],
+  cover: say('With its cover', '썸네일 있음'), noCover: say('No cover yet', '썸네일 없음'), twice: say('Twice', '중복'),
+  publish: say('Publish again', '다시 게시'), back: say('Back to the crash', '종료 직후로 돌아가기'),
+};
+const start: { order: Order; dies: Step } = { order: 'last', dies: 'cover' };
+const now = story(start.order, start.dies);
+const label: Record<Step, string> = {
+  note: say('writing the note', '메모를 남기다가'), upload: say('sending the video', '영상을 보내다가'), record: say('saving the record', '기록을 저장하다가'),
+  cover: say('setting the cover', '썸네일을 등록하다가'), subtitles: say('adding the subtitles', '자막을 등록하다가'), playlists: say('adding it to playlists', '재생목록에 넣다가'),
+};
+---
+<div class="twice" data-twice data-words={JSON.stringify(words)}>
+  <div class="twice-orders js-only" role="group" aria-label={say('Order of the steps', '단계 순서')}>
+    {names.map(([id, name, when]) => <button type="button" data-order={id} aria-pressed={String(id === start.order)}><b>{name}</b><span>{when}</span></button>)}
+  </div>
+  <div class="twice-stage">
+    <div class="twice-first">
+      <h3>{say('The first try', '첫 번째 시도')}</h3>
+      <ol class="tape" data-steps set:html={drawSteps(start.order, start.dies, words, false)} />
+    </div>
+    <div class="twice-middle">
+      <h3>{say('What it left on the disk', '디스크에 남은 것')}</h3>
+      <p class="twice-kept" data-kept data-kind={kept(now.first.after)}>{words.knows[kept(now.first.after)]}</p>
+      <button type="button" class="twice-publish js-only" data-publish>{words.publish}</button>
+      <p class="no-js">{say('Then somebody tapped Publish again.', '그다음 누군가 게시 버튼을 다시 눌렀습니다.')}</p>
+      <p class="twice-say" data-say>{sayAgain(now, words)}</p>
+    </div>
+    <div class="kiosk">
+      <h3>{say('The channel', '채널')}</h3>
+      <ul data-copies set:html={drawCopies(now.second.after.copies, words, false)} />
+      <p class="kiosk-count" data-count data-n={now.copies}><b>{now.copies}</b> <span>{words.copies[now.copies === 1 ? 0 : 1]}</span></p>
+    </div>
+  </div>
+  <p class="model-note">{say('A simulation of the order of the steps, not the product itself. Subtitles are only added to the longer videos.', '단계의 순서만 옮긴 시뮬레이션이며, 실제 제품은 아닙니다. 자막은 긴 영상에만 등록합니다.')}</p>
+
+  <div class="every">
+    <table>
+      <caption><b>{say('Every place it can die', '프로그램이 종료될 수 있는 모든 지점')}</b> <span>{say('Copies on the channel after the second tap. The simulation above runs the same code.', '다시 게시를 누른 뒤 채널에 있는 영상 수입니다. 위 시뮬레이션과 같은 코드로 계산합니다.')}</span></caption>
+      <thead><tr><th scope="col">{say('It dies while', '종료 시점')}</th>{names.map(([, name]) => <th scope="col">{name}</th>)}</tr></thead>
+      <tbody>
+        {allSteps.map(step => <tr><th scope="row">{label[step]}</th>{names.map(([order]) => {
+          if (!orders[order].includes(step)) return <td><span class="sr-only">{say('no such step', '해당 단계 없음')}</span></td>;
+          const { copies, asks } = story(order, step);
+          return <td class:list={[copies > 1 && 'is-twice', asks && 'is-ask']} data-cell={`${order}-${step}`}><b>{copies}</b>{asks && <span>{say('and it asks', '사람이 확인')}</span>}</td>;
+        })}</tr>)}
+      </tbody>
+    </table>
+    <div class="every-notes">
+      <div>
+        <h3>{say('What is left', '남은 한계')}</h3>
+        <p>{say('One small gap stayed open after the first fix: YouTube has said yes, and the record isn’t saved yet. Now a note is written before the upload. The program no longer uploads twice on its own, but a person has to look at YouTube first, even when nothing got there.', '처음 고친 뒤에도 작은 틈이 하나 남았습니다. YouTube가 영상을 받았지만 기록은 아직 저장되지 않은 순간입니다. 그래서 이제는 업로드 전에 메모를 남깁니다. 프로그램이 스스로 두 번 올리는 일은 없지만, 사람이 먼저 YouTube를 확인해야 합니다. 실제로는 아무것도 올라가지 않았을 때도 그렇습니다.')}</p>
+      </div>
+      <div>
+        <h3>{say('How it is tested', '테스트 방법')}</h3>
+        <p>{say('Two tests break the upload at the worst moments: before YouTube answers, and before the answer is saved. YouTube is a stand-in there. Both expect the next try to be refused and the video to be sent once.', '테스트 두 개는 가장 위험한 순간에 업로드를 중단시킵니다. YouTube가 답하기 전과, 그 답을 저장하기 전입니다. YouTube는 목(mock) 객체로 대신합니다. 두 테스트 모두 다음 시도가 거부되고 영상은 한 번만 전송되어야 통과합니다.')}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  import { drawCopies, drawSteps, kept, sayAgain, sayCrash, story, type Order, type Step, type Words } from './publish';
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const box of document.querySelectorAll<HTMLElement>('[data-twice]')) {
+    const w: Words = JSON.parse(box.dataset.words!);
+    const find = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!;
+    const list = find('steps'), button = find<HTMLButtonElement>('publish'), count = find('count'), left = find('kept');
+    let order: Order = 'last', dies: Step = 'cover', again = false;
+
+    const show = () => {
+      const now = story(order, dies), studio = again ? now.second.after : now.first.after;
+      left.dataset.kind = kept(now.first.after); left.textContent = w.knows[kept(now.first.after)];
+      find('say').textContent = again ? sayAgain(now, w) : sayCrash(now, w);
+      find('copies').innerHTML = drawCopies(studio.copies, w, again && now.copies > now.first.after.copies.length);
+      count.dataset.n = String(studio.copies.length);
+      count.firstElementChild!.textContent = String(studio.copies.length);
+      count.lastElementChild!.textContent = w.copies[studio.copies.length === 1 ? 0 : 1];
+      button.textContent = again ? w.back : w.publish;
+      box.classList.toggle('is-again', again);
+      for (const cell of box.querySelectorAll<HTMLElement>('[data-cell]')) cell.classList.toggle('is-now', again && cell.dataset.cell === `${order}-${dies}`);
+      for (const other of box.querySelectorAll<HTMLElement>('[data-order]')) other.setAttribute('aria-pressed', String(other.dataset.order === order));
+    };
+    // The rows are drawn again only when the order or the crash changes, and they slide to their new places.
+    const steps = () => {
+      const was = new Map([...list.children].map(row => [(row as HTMLElement).dataset.row, row.getBoundingClientRect().top - list.getBoundingClientRect().top]));
+      const focused = list.contains(document.activeElement);
+      list.innerHTML = drawSteps(order, dies, w, true);
+      if (focused) list.querySelector<HTMLElement>('[aria-pressed=true]')?.focus({ preventScroll: true });
+      if (still.matches) return;
+      for (const row of list.children) {
+        const from = was.get((row as HTMLElement).dataset.row), to = row.getBoundingClientRect().top - list.getBoundingClientRect().top;
+        if (from !== undefined && Math.abs(from - to) > 1) row.animate([{ translate: `0 ${from - to}px` }, { translate: '0' }], { duration: 320, easing: 'cubic-bezier(.3,.8,.3,1)' });
+      }
+    };
+    box.addEventListener('click', event => {
+      const hit = (event.target as HTMLElement).closest<HTMLElement>('[data-step],[data-order],[data-publish]');
+      if (!hit) return;
+      if (hit === button) again = !again;
+      else {
+        again = false;
+        if (hit.dataset.order) { order = hit.dataset.order as Order; if (dies === 'note' && order !== 'note') dies = 'upload'; }
+        else dies = hit.dataset.step as Step;
+        steps();
+      }
+      show();
+      // On a phone the window hangs below the button.
+      if (hit === button && again && innerWidth < 700) box.querySelector('.kiosk')!.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'instant' : 'smooth' });
+    });
+    steps(); show();
+    find('say').setAttribute('aria-live', 'polite');
+  }
+</script>

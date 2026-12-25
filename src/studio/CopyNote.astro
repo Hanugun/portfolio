@@ -1,0 +1,78 @@
+---
+// A short text about me that can be copied and pasted into a chat.
+// `open` shows the note from the start; otherwise it appears when it is copied.
+import type { Lang } from './lang';
+import { links } from './links';
+import './copy-note.css';
+interface Props { lang: Lang; open?: boolean }
+const { lang, open = false } = Astro.props;
+const ko = lang === 'ko';
+const full = (path: string) => new URL(path, Astro.site).href;
+const note = ko ? [
+  '레오니드 최(Leonid Tsoy), 백엔드 엔지니어, 경력 5년',
+  'Java/Spring Boot, Node.js/TypeScript(NestJS, Fastify), PostgreSQL, AWS',
+  'Nodamen에서 3년 2개월: KT 기가지니 TV용 디지털 아트 서비스(Java/Spring Boot)와 유엔난민기구(UNHCR) 웰니스 앱(NestJS)의 백엔드 개발',
+  'Mesis에서 11개월: 미술관 오디오 가이드 Curizm의 백엔드와 AWS 인프라 담당',
+  '현재: 직접 만든 판매 관리 앱 Orta 운영. 타슈켄트의 의류 도매 매장이 매일 사용(하루 평균 판매 300건 이상)',
+  '서울 거주, F-4 비자(회사의 비자 지원 불필요), 바로 근무 가능. 한국어 중급(B1), 영어 유창',
+  '',
+  `이메일: ${links.email}`,
+  `이력서: ${full('/ko/resume')}`,
+  `포트폴리오: ${full('/ko/')}`,
+] : [
+  'Leonid Tsoy, backend engineer, five years',
+  'Node.js/TypeScript (NestJS, Fastify), Java/Spring Boot, PostgreSQL, AWS',
+  'Three years at Nodamen: the backends of an art service on KT GiGA Genie TVs (Java/Spring Boot) and of a wellness app for UNHCR (NestJS)',
+  '11 months at Mesis: the backend and AWS of Curizm, an audio guide for museums',
+  'Now: Orta, my own sales app. Wholesale clothing shops in Tashkent use it every day, 300+ sales on an average day',
+  'In Seoul on an F-4 visa, no sponsorship, can start right away. Fluent English, intermediate Korean',
+  '',
+  `Email: ${links.email}`,
+  `Résumé: ${full('/resume')}`,
+  `Portfolio: ${full('/')}`,
+];
+const words = { done: ko ? '복사했습니다. 메신저에 붙여 넣으세요.' : 'Copied. Paste it into your team’s chat.', byHand: ko ? '선택된 글을 복사해 주세요.' : 'Copy the selected text.' };
+---
+<div class:list={['copy-note', open && 'is-open']} data-copy-note data-words={JSON.stringify(words)}>
+  {!open && <div class="button-row">
+    <a class="site-button" href={links.resume[lang]}>{ko ? '이력서' : 'Résumé'}</a>
+    <button type="button" class="site-button quiet js-only" data-copy aria-expanded="false">{ko ? '팀에 보낼 소개글 복사' : 'Copy a note for your team'}</button>
+  </div>}
+  <div class="note-sheet" data-sheet hidden={!open}>
+    {open && <h3>{ko ? '팀에 보낼 소개글' : 'A note for your team'}</h3>}
+    <p class="note-status" role="status" data-status></p>
+    <pre data-note>{note.map((line, n) => {
+      const [words, address] = line.split(/(?=https:)/);
+      return <span>{words}{address && <b>{address}</b>}{n < note.length - 1 && '\n'}</span>;
+    })}</pre>
+    {open
+      ? <button type="button" class="site-button js-only" data-copy>{ko ? '소개글 복사' : 'Copy the note'}</button>
+      : <button type="button" class="note-close" data-close>{ko ? '닫기' : 'Close'}</button>}
+  </div>
+</div>
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-copy-note]')) {
+    const find = (name: string) => box.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const [button, sheet, note, status, close] = ['copy', 'sheet', 'note', 'status', 'close'].map(find);
+    const words = JSON.parse(box.dataset.words!);
+    const opens = !!close; // the note at the end of the page is always there
+    const show = (yes: boolean) => { sheet.hidden = !yes; button.setAttribute('aria-expanded', String(yes)); };
+    button.addEventListener('click', async () => {
+      if (opens) show(true);
+      try {
+        await navigator.clipboard.writeText(note.textContent!);
+        status.textContent = words.done;
+      } catch {
+        // No access to the clipboard: the note is selected, so that one key copies it.
+        getSelection()!.selectAllChildren(note);
+        status.textContent = words.byHand;
+      }
+      if (opens) close.focus({ preventScroll: true });
+    });
+    if (!opens) continue;
+    const shut = () => { show(false); button.focus(); };
+    close.addEventListener('click', shut);
+    box.addEventListener('keydown', event => { if (event.key === 'Escape' && !sheet.hidden) shut(); });
+    document.addEventListener('click', event => { if (!sheet.hidden && !box.contains(event.target as Node)) show(false); });
+  }
+</script>

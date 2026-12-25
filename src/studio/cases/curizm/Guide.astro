@@ -1,0 +1,171 @@
+---
+// The visitor is the museum's admin: make the guide in three steps, then find the two words that are wrong.
+// The rules are in guide-model.ts, the example text in guide-text.ts.
+import type { Lang } from '../../lang';
+import Harbour from './Harbour.astro';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const words = {
+  start: say('The label next to the picture is still empty. Start with step 1.', '그림 옆 라벨이 아직 비어 있습니다. 1단계부터 시작해 보세요.'),
+  written: say('The text is ready. Step 2 turns it into a voice.', '해설이 나왔습니다. 2단계에서 음성으로 만듭니다.'),
+  spoken: say('The voice is ready. Step 3 listens to it and writes the subtitles.', '음성이 나왔습니다. 3단계에서 이 음성을 듣고 자막을 만듭니다.'),
+  review: say('Your turn. One word in the text doesn’t match the picture. One word in the subtitles doesn’t match the text that was read. Pick the wrong ones.', '이제 검수할 차례입니다. 해설에는 그림과 다른 단어가, 자막에는 음성과 다른 단어가 하나씩 있습니다. 틀린 단어를 눌러 보세요.'),
+  picture: say('This word is right. Look at the picture again.', '맞는 단어입니다. 그림을 다시 살펴보세요.'),
+  voice: say('This word is right. The voice says it too.', '맞는 단어입니다. 음성도 그렇게 읽었습니다.'),
+  cat: say('Yes, it is a cat. Step 2 can read the corrected text now.', '네, 고양이입니다. 이제 고친 해설을 음성으로 만들 수 있습니다.'),
+  catOld: say('Yes, it is a cat. But the voice still says “dog”, so it has to be made again.', '네, 고양이입니다. 그런데 음성은 아직 ‘강아지’라고 읽습니다. 다시 만들어야 합니다.'),
+  spokenAgain: say('The voice says “cat” now. The subtitles still belong to the old voice.', '이제 음성도 ‘고양이’라고 읽습니다. 자막은 아직 예전 음성으로 만든 것입니다.'),
+  heardAgain: say('New subtitles, and “beer” is back. A fix at the end of the line is lost when something earlier changes.', '자막을 새로 만들었더니 ‘구두’가 다시 나왔습니다. 앞 단계가 바뀌면 뒤에서 고친 것은 사라집니다.'),
+  heard: say('New subtitles. One word still doesn’t match what the voice says.', '자막을 새로 만들었습니다. 아직 음성과 다른 단어가 하나 있습니다.'),
+  source: say('The voice really does say “dog”. The mistake is in the text, so fix it there.', '음성이 실제로 ‘강아지’라고 읽습니다. 잘못은 해설에 있으니 해설에서 고쳐야 합니다.'),
+  again: say('These subtitles come from the old voice. Make them again.', '예전 음성으로 만든 자막입니다. 자막을 다시 만들어 주세요.'),
+  pier: say('Yes, “pier”. The subtitles match the voice. One word in the text is still wrong.', '네, ‘부두’입니다. 이제 자막이 음성과 일치합니다. 해설에는 아직 틀린 단어가 하나 있습니다.'),
+  ready: say('The picture, the text, the voice and the subtitles agree. This guide can open. Press play.', '그림, 해설, 음성, 자막이 모두 일치합니다. 이제 공개해도 됩니다. 재생해 보세요.'),
+  play: say('Play', '재생'), stop: say('Stop', '정지'),
+};
+---
+<div class="guide" data-guide data-lang={lang} data-words={JSON.stringify(words)}>
+  <div class="guide-board js-only">
+    <div class="guide-frame">
+      <Harbour label={say('A harbour at dusk with two boats. A cat sits at the end of the pier.', '해 질 녘의 항구에 배 두 척이 있고, 부두 끝에 고양이 한 마리가 앉아 있습니다.')} />
+      <p class="guide-subtitle" data-now hidden></p>
+    </div>
+    <div class="guide-label">
+      <h3>{say('Harbour, evening', '저녁 항구')}</h3>
+      <p class="guide-by">{say('Drawn for this page', '이 페이지를 위해 그린 그림')}</p>
+      <p class="guide-text" data-text hidden></p>
+      <div class="guide-do" data-step="write"><button type="button" class="site-button" data-do="write"><b>1</b>{say('Write the text', '해설 쓰기')}</button><p>{say('On Curizm, OpenAI writes it from the picture, the title and the artist’s name.', 'Curizm에서는 OpenAI가 작품 이미지와 제목, 작가명을 보고 씁니다.')}</p></div>
+    </div>
+    <div class="guide-voice">
+      <button type="button" class="guide-play" data-play disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5Z" data-icon="play"/><path d="M6 5h4.5v14H6ZM13.5 5H18v14h-4.5Z" data-icon="stop"/></svg><span class="sr-only" data-play-name>{words.play}</span></button>
+      <div class="guide-wave" data-wave aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path data-bars /></svg><svg viewBox="0 0 100 100" preserveAspectRatio="none" data-played><path data-bars /></svg></div>
+      <div class="guide-do" data-step="speak"><button type="button" class="site-button" data-do="speak"><b>2</b><span data-name>{say('Read it aloud', '음성으로 읽기')}</span></button><p>{say('CLOVA is the voice.', '음성은 CLOVA가 만듭니다.')}</p></div>
+    </div>
+    <div class="guide-file">
+      <div data-file hidden></div>
+      <div class="guide-do" data-step="listen"><button type="button" class="site-button" data-do="listen"><b>3</b><span data-name>{say('Make subtitles', '자막 만들기')}</span></button><p>{say('OpenAI listens to the voice and writes a VTT file with the times.', 'OpenAI가 음성을 듣고 시간이 표시된 VTT 파일을 만듭니다.')}</p></div>
+    </div>
+  </div>
+  <div class="guide-foot js-only">
+    <p class="guide-say" data-say aria-live="polite">{words.start}</p>
+    <button type="button" class="guide-reset" data-reset>{say('Start over', '처음부터')}</button>
+  </div>
+  <p class="no-js">{say('OpenAI writes the text from the picture, CLOVA reads it aloud, and OpenAI listens to the voice and writes timed subtitles. If the text says dog where the picture shows a cat, the voice and the subtitles say dog too. That is why a person reads everything at the end.', 'OpenAI가 그림을 보고 해설을 쓰고, CLOVA가 읽고, OpenAI가 그 음성을 듣고 시간이 표시된 자막을 만듭니다. 그림에는 고양이가 있는데 해설에 강아지라고 쓰여 있으면 음성과 자막에도 강아지가 나옵니다. 그래서 마지막에는 사람이 모두 확인합니다.')}</p>
+  <p class="model-note">{say('A simulation of the steps, not the product. The picture and the text were made for this page, and two words are wrong on purpose. It plays without sound.', '단계만 옮긴 시뮬레이션이며 실제 제품은 아닙니다. 그림과 해설은 이 페이지를 위해 만들었고, 단어 두 개는 일부러 틀리게 넣었습니다. 소리는 나지 않습니다.')}</p>
+</div>
+<script>
+  import { check, empty, listen, ready, speak, stamp, times, write, type Slot, type Words } from './guide-model';
+  import { guideText, sentences } from './guide-text';
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const root of document.querySelectorAll<HTMLElement>('[data-guide]')) {
+    const lang = root.dataset.lang as 'en' | 'ko', words: Record<string, string> = JSON.parse(root.dataset.words!);
+    const find = <T extends Element = HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
+    const step = (name: string) => root.querySelector<HTMLElement>(`[data-step=${name}]`)!, does = (name: string) => root.querySelector<HTMLButtonElement>(`[data-do=${name}]`)!;
+    const text = find('text'), file = find('file'), wave = find('wave'), now = find('now'), play = find<HTMLButtonElement>('play');
+    const again = { speak: lang === 'ko' ? '다시 읽기' : 'Read it aloud again', listen: lang === 'ko' ? '자막 다시 만들기' : 'Make subtitles again' };
+    const first = { speak: step('speak').querySelector('[data-name]')!.textContent!, listen: step('listen').querySelector('[data-name]')!.textContent! };
+    const perLetter = lang === 'ko' ? 130 : 58;
+    let guide = empty(), pierFixed = false, timer = 0, playing = false;
+
+    const tell = (name: string) => { find('say').textContent = words[name]; };
+    const spoken = () => sentences(lang, guide.voice!), cues = () => times(spoken(), perLetter);
+
+    /** One sentence, with the words a reviewer can point at. A corrected word keeps the old one crossed out. */
+    function sentence(n: number, where: 'text' | 'subtitles', wordsNow: Words) {
+      const box = document.createElement('span'); box.dataset.line = String(n);
+      let count = n * 9;
+      for (const piece of guideText[lang][n]) {
+        if (typeof piece === 'string') for (const part of piece.match(/[^ ]* |[^ ]+$/g) ?? []) { const word = document.createElement('span'); word.className = 'ink'; word.style.setProperty('--n', String(count++)); word.textContent = part; box.append(word); }
+        else {
+          const [slot, wrong, good] = piece, button = document.createElement('button');
+          button.type = 'button'; button.className = 'guide-word ink'; button.style.setProperty('--n', String(count++)); button.dataset.slot = slot;
+          const corrected = wordsNow[slot] && wrong && fixed[where].has(slot);
+          if (corrected) { const old = document.createElement('del'); old.textContent = wrong; button.append(old, ' '); button.classList.add('is-fixed'); }
+          button.append(wordsNow[slot] ? good : wrong);
+          button.addEventListener('click', () => point(where, slot));
+          box.append(button);
+        }
+      }
+      return box;
+    }
+    const fixed = { text: new Set<Slot>(), subtitles: new Set<Slot>() };
+
+    function drawWave() {
+      const letters = [...spoken().join('  ')], gap = 100 / letters.length / (lang === 'ko' ? 2 : 1);
+      let path = '';
+      letters.forEach((letter, n) => { for (let k = 0; k < (lang === 'ko' ? 2 : 1); k++) {
+        const loud = letter === ' ' ? 5 : /[.,]/.test(letter) ? 9 : 24 + (letter.charCodeAt(0) * (37 + k * 11)) % 66;
+        path += `M${((n * (lang === 'ko' ? 2 : 1) + k + .5) * gap).toFixed(2)} ${(50 - loud / 2).toFixed(1)}v${loud}`;
+      } });
+      root.querySelectorAll('[data-bars]').forEach(bars => bars.setAttribute('d', path));
+    }
+
+    function render(fresh?: 'text' | 'voice' | 'subtitles') {
+      const { old } = guide;
+      root.dataset.fresh = fresh ?? '';
+      step('write').hidden = !!guide.text; text.hidden = !guide.text;
+      if (guide.text) text.replaceChildren(...guideText[lang].flatMap((_, n) => [sentence(n, 'text', guide.text!), ' ']));
+      step('speak').hidden = !!guide.voice && !old.voice; does('speak').disabled = !guide.text;
+      step('speak').querySelector('[data-name]')!.textContent = old.voice ? again.speak : first.speak;
+      wave.classList.toggle('is-old', old.voice); wave.classList.toggle('is-empty', !guide.voice);
+      if (guide.voice) drawWave(); else root.querySelectorAll('[data-bars]').forEach(bars => bars.removeAttribute('d'));
+      const oldFile = old.subtitles || old.voice && !!guide.subtitles;
+      step('listen').hidden = !!guide.subtitles && !oldFile; does('listen').disabled = !guide.voice || old.voice;
+      step('listen').querySelector('[data-name]')!.textContent = oldFile ? again.listen : first.listen;
+      file.hidden = !guide.subtitles; file.classList.toggle('is-old', oldFile);
+      if (guide.subtitles) {
+        const at = cues(), head = document.createElement('p'); head.textContent = 'WEBVTT';
+        file.replaceChildren(head, ...at.map(({ from, to }, n) => { const cue = document.createElement('p'), time = document.createElement('span'); time.className = 'guide-time'; time.textContent = `${stamp(from)} --> ${stamp(to)}`; cue.dataset.cue = String(n); cue.append(time, sentence(n, 'subtitles', guide.subtitles!)); return cue; }));
+      }
+      play.disabled = !guide.voice || !guide.subtitles || old.voice || oldFile;
+      root.classList.toggle('is-ready', ready(guide));
+    }
+
+    function point(where: 'text' | 'subtitles', slot: Slot) {
+      halt();
+      const found = check(guide, where, slot); guide = found.guide;
+      if (found.verdict === 'fixed') fixed[where].add(slot);
+      if (where === 'subtitles' && found.verdict === 'fixed') pierFixed = true;
+      render();
+      root.querySelector<HTMLElement>(`${where === 'text' ? '[data-text]' : '[data-file]'} [data-slot=${slot}]`)?.focus({ preventScroll: true });
+      if (found.verdict === 'right') tell(where === 'text' ? 'picture' : 'voice');
+      else if (found.verdict !== 'fixed') tell(found.verdict);
+      else if (ready(guide)) tell('ready');
+      else if (where === 'text') tell(guide.voice ? 'catOld' : 'cat');
+      else tell('pier');
+    }
+
+    function halt() {
+      clearTimeout(timer); playing = false; now.hidden = true; root.classList.remove('is-playing');
+      find('play-name').textContent = words.play;
+      find('played').getAnimations().forEach(move => move.cancel());
+      root.querySelectorAll('.is-now').forEach(line => line.classList.remove('is-now'));
+    }
+    function run() {
+      const at = cues(), lines = sentences(lang, guide.subtitles!);
+      playing = true; root.classList.add('is-playing'); find('play-name').textContent = words.stop;
+      const all = at.at(-1)!.to, played = find('played');
+      played.animate(still.matches ? at.map(({ to }) => ({ clipPath: `inset(0 ${100 - to / all * 100}% 0 0)`, offset: Math.min(1, to / all), easing: 'step-start' })) : [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: all, fill: 'both' });
+      const show = (n: number) => {
+        root.querySelectorAll('.is-now').forEach(line => line.classList.remove('is-now'));
+        if (n === lines.length) { halt(); return; }
+        now.hidden = false; now.textContent = lines[n];
+        root.querySelectorAll(`[data-cue="${n}"],[data-text] [data-line="${n}"]`).forEach(line => line.classList.add('is-now'));
+        timer = window.setTimeout(show, at[n].to - at[n].from, n + 1);
+      };
+      show(0);
+    }
+
+    does('write').addEventListener('click', () => { guide = write(); render('text'); tell('written'); does('speak').focus({ preventScroll: true }); });
+    does('speak').addEventListener('click', () => { const before = guide.old.voice; guide = speak(guide); render('voice'); tell(before && guide.subtitles ? 'spokenAgain' : 'spoken'); does('listen').focus({ preventScroll: true }); });
+    does('listen').addEventListener('click', () => {
+      const before = guide.old.subtitles; guide = listen(guide); fixed.subtitles.clear(); render('subtitles');
+      tell(before ? pierFixed ? 'heardAgain' : 'heard' : guide.text!.animal ? 'heard' : 'review');
+      play.focus({ preventScroll: true });
+    });
+    play.addEventListener('click', () => { if (playing) halt(); else run(); });
+    find('reset').addEventListener('click', () => { halt(); guide = empty(); pierFixed = false; fixed.text.clear(); fixed.subtitles.clear(); render(); tell('start'); });
+    render();
+  }
+</script>

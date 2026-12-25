@@ -19,6 +19,7 @@ function shirt(root: HTMLElement) {
   let state = m.shirtStart();
   const box = (id: m.PhoneId) => root.querySelector<HTMLElement>(`[data-phone="${id}"]`)!;
   const render = () => {
+    const pressed = document.activeElement;
     for (const id of m.PHONES) {
       const phone = state.phones[id], el = box(id);
       el.dataset.online = String(phone.online);
@@ -31,6 +32,9 @@ function shirt(root: HTMLElement) {
     }
     root.dataset.stock = String(state.stock);
     part('server').textContent = fill(copy.stock, { n: state.stock });
+    // A button that has nothing left to do gives the keyboard's focus to the next one that has.
+    const buttons = [...root.querySelectorAll('button')], at = buttons.findIndex(button => button === pressed);
+    if (buttons[at]?.disabled) [...buttons.slice(at), ...buttons].find(button => !button.disabled)?.focus({ preventScroll: true });
   };
   for (const id of m.PHONES) {
     const p = id.toUpperCase(), other = id === 'a' ? 'b' : 'a';

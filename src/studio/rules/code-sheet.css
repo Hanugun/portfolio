@@ -1,0 +1,31 @@
+/* A sheet of code: yellow marker for the lines of a rule, a red pen to cross them out. */
+.code-sheet{--pen:#d01f2e;--marker:#ffe08a}
+.site .code-sheet{margin:14px 0 0;padding:18px 0;overflow-x:auto;background:#fffefa;box-shadow:0 3px 0 #2c170b1f,0 12px 34px #6a4b3220;font:500 .8125rem/1.72 var(--code);color:#3b2413;tab-size:2}
+.code-sheet code{display:block;font:inherit}
+.code-sheet .line{position:relative;display:block;padding:0 20px 0 calc(20px + (var(--in,0) + 4)*1ch);text-indent:-4ch;white-space:pre-wrap;overflow-wrap:anywhere}
+.code-sheet .is-rule{background:linear-gradient(90deg,#0000 8px,var(--marker) 8px calc(100% - 8px),#0000 0);cursor:pointer}
+.line-text{position:relative;display:inline-block;max-width:100%;text-indent:0;transition:color .25s .1s}
+.line-rule{position:absolute;right:16px;top:0;text-indent:0;font:600 .8125rem/1.72 var(--sans);color:#7a4a12}
+.is-rule.is-crossed{background:none}
+.code-sheet .strike{position:absolute;inset:calc(50% - .55em) -6px auto -4px;width:calc(100% + 10px);height:1.1em;overflow:visible;pointer-events:none}
+.code-sheet .strike path{fill:none;stroke:var(--pen);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:700;stroke-dashoffset:700;visibility:hidden}
+.is-crossed .strike path{visibility:visible;stroke-dashoffset:0;transition:stroke-dashoffset .34s linear}
+/* the colours of the code, dark enough on white and on the marker */
+.code-sheet .hljs-comment{color:#75624e}
+.code-sheet .hljs-keyword{color:#8f2f18;font-weight:650}
+.code-sheet .hljs-string{color:#1f5f45}
+.code-sheet .hljs-subst{color:#3b2413}
+.code-sheet :is(.hljs-type,.hljs-built_in,.hljs-literal,.hljs-number){color:#23456b}
+.code-sheet .hljs-title{font-weight:650}
+.code-sheet .is-crossed :is(.line-text,.line-text *){color:#7d6b58}
+.code-sheet .is-crossed .line-rule{color:var(--soft)}
+/* the longest line reaches the rule's name here */
+@media(min-width:1001px) and (max-width:1200px){.line-rule{display:none}}
+@media(max-width:720px){
+  .site .code-sheet{margin-inline:calc(-1*var(--gutter));font-size:.75rem}
+  .line-rule{display:none}
+  .line-text{display:inline;text-indent:inherit}
+  /* a long line wraps here, so the pen's stroke would miss a part of it */
+  .code-sheet .strike{display:none}
+  .is-crossed .line-text{text-decoration:line-through;text-decoration-color:var(--pen);text-decoration-thickness:2px}
+}

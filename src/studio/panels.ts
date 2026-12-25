@@ -12,7 +12,8 @@ export function restsFor(boxes: Box[], view: number, limit: number): Rest[] {
     const last = clamp(box.bottom - view);
     if (box.end) return { from: last, to: last };
     const from = clamp(box.top);
-    return { from, to: Math.max(from, last) };
+    // A few pixels over the edge are only the space under a part: not worth a turn of the wheel.
+    return { from, to: last - from > 10 ? last : from };
   }).sort((a, b) => a.from - b.from);
 }
 
@@ -39,13 +40,13 @@ export function isNewPush(delta: number, last: number, quiet: number): boolean {
 }
 
 export function startPanels() {
-  const calm = matchMedia('(prefers-reduced-motion:reduce)'), touch = matchMedia('(hover:none) and (pointer:coarse)');
-  const parts = [...document.querySelectorAll<HTMLElement>('.opening,.orta-real,.place,.about-room,.room-camera-frame,#career,.site-footer')];
+  const calm = matchMedia('(prefers-reduced-motion:reduce)'), touch = matchMedia('(pointer:coarse)');
+  const parts = [...document.querySelectorAll<HTMLElement>('.opening,.rule-board,.orta-real,.two-fixes,.street,.about,.site-footer')];
   const off = () => calm.matches || touch.matches || (visualViewport?.scale ?? 1) > 1.01 || !!document.querySelector('dialog[open]');
   const limit = () => document.documentElement.scrollHeight - innerHeight;
   const rests = () => restsFor(parts.map((part, i) => {
     const box = part.getBoundingClientRect();
-    return { top: i ? box.top + scrollY : 0, bottom: box.bottom + scrollY, end: part.matches('.room-camera-frame,.site-footer') };
+    return { top: i ? box.top + scrollY : 0, bottom: box.bottom + scrollY, end: part.matches('.site-footer') };
   }), innerHeight, limit());
 
   let frame = 0, pushed = 0, lastDelta = 0, lastTime = 0, spent = false;
@@ -127,20 +128,38 @@ export function startPanels() {
       return;
     }
     if (frame) { event.preventDefault(); return; }
-    const to = nextRest(rests(), scrollY, down);
-    if (to !== null) { event.preventDefault(); glide(to); }
+    const all = rests(), y = scrollY, to = nextRest(all, y, down);
+    if (to !== null) { event.preventDefault(); glide(to); return; }
+    if (event.key.startsWith('Arrow')) return;
+    // A page down inside a tall part stops at its edge. The browser would run past it and leave its last lines unread.
+    const here = all.find(rest => y >= rest.from - 2 && y <= rest.to + 2)!, page = innerHeight * .875;
+    event.preventDefault();
+    glide(down ? Math.min(here.to, y + page) : Math.max(here.from, y - page));
   });
   addEventListener('pointerdown', stop); addEventListener('touchstart', stop, { passive: true });
+  addEventListener('touchstart', () => document.documentElement.classList.add('is-touched'), { once: true, passive: true });
 
-  addEventListener('scrollend', settle);
+  // Safari before version 26 doesn’t say when scrolling has ended. A short quiet after the last step means the same.
+  const whenStill = (run: () => void) => {
+    if (Reflect.has(window, 'onscrollend')) { addEventListener('scrollend', run); return; }
+    let quiet = 0;
+    addEventListener('scroll', () => { clearTimeout(quiet); quiet = window.setTimeout(run, 200); }, { passive: true });
+  };
+  whenStill(settle);
   // A resized window keeps the same part in place.
   let part = 0;
   const remember = () => { const middle = innerHeight / 2; part = Math.max(0, parts.findIndex(item => { const box = item.getBoundingClientRect(); return box.top <= middle && box.bottom > middle; })); };
-  addEventListener('scrollend', remember); remember();
+  whenStill(remember); remember();
+  let wide = innerWidth;
   addEventListener('resize', () => {
-    if (off() || !scrollY) return;
+    // On a touch screen only the address bar has come or gone, unless the width has changed too.
+    const turned = innerWidth !== wide;
+    wide = innerWidth;
+    if (off() || !scrollY || (!turned && navigator.maxTouchPoints)) return;
     stop();
-    const box = parts[part]!.getBoundingClientRect(), tall = box.height > innerHeight + 2;
-    if (!tall) scrollTo({ top: part ? box.top + scrollY : 0, behavior: 'instant' });
+    const box = parts[part]!.getBoundingClientRect();
+    // In a part taller than the window the reader stays where they were, as long as that is still in the same part.
+    const reading = box.height > innerHeight + 2 && box.top <= 2 && box.bottom >= innerHeight - 2;
+    if (!reading) scrollTo({ top: part ? box.top + scrollY : 0, behavior: 'instant' });
   });
 }

@@ -19,14 +19,19 @@ export default function ProblemPage({problem,onNext}:{problem:StudyProblem;onNex
     if(document.hasFocus()&&document.activeElement===document.body) title.current?.focus({preventScroll:true});
   },[]);
   const [notice,setNotice]=useState('');
-  const explain=(kind:'clarify'|'syntax'|'approach'|'solution'|'run'|'submit')=>setNotice({
-    clarify:s('Clarify is free: ask the local AI to clarify the problem before choosing an approach. The model runs in the local app; no reply is generated here.','문제 명확화 질문은 무료입니다. 풀이 방향을 정하기 전 로컬 AI에 질문할 수 있습니다. 모델은 실제 로컬 앱에서만 실행되며 이곳에서는 답변을 생성하지 않습니다.'),
-    syntax:s('Syntax help costs 5 points per question. It targets a language issue without giving away the approach. This walkthrough does not run the local AI.','문법 도움은 질문당 5점입니다. 풀이 방향을 알려 주지 않고 언어 문제를 돕습니다. 이 체험에서는 로컬 AI를 실행하지 않습니다.'),
-    approach:s('Approach help costs 20 points per question: a deliberate trade-off between guidance and solving it yourself. Local AI is not connected here.','접근법 도움은 질문당 20점입니다. 힌트를 받는 것과 스스로 푸는 것 사이의 선택을 유도합니다. 이곳에는 로컬 AI가 연결되어 있지 않습니다.'),
-    solution:s('The local app can reveal and explain the reference solution. Solutions are intentionally excluded from this public walkthrough.','실제 앱에서는 기준 풀이와 설명을 볼 수 있습니다. 공개 체험에는 풀이 코드를 포함하지 않습니다.'),
-    run:s('The local app runs your Python against the public examples for free. This static portfolio does not execute code or invent a run result.','실제 앱은 공개 예제로 Python 코드를 무료 실행합니다. 이 정적 포트폴리오는 코드를 실행하거나 실행 결과를 만들어 내지 않습니다.'),
-    submit:s('The local app checks hidden tests and reviews complexity after an accepted solution. No hidden tests, submission results or personal scores are included here.','실제 앱은 숨겨진 테스트를 검사하고 정답의 복잡도를 검토합니다. 이곳에는 숨겨진 테스트·제출 결과·개인 점수가 포함되지 않습니다.'),
-  }[kind]);
+  const results=useRef<HTMLElement>(null);
+  const explain=(kind:'clarify'|'syntax'|'approach'|'solution'|'run'|'submit')=>{
+    // On a phone the answer is far below the button that asked for it.
+    requestAnimationFrame(()=>results.current?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+    setNotice({
+    clarify:s('Clarify is free: ask the local AI to clarify the problem before choosing an approach. The model runs in the local app; no reply is generated here.','문제의 뜻을 묻는 것은 무료입니다. 풀이 방향을 정하기 전에 로컬 AI에 물어볼 수 있습니다. 이 체험판에서는 답변이 나오지 않습니다.'),
+    syntax:s('Syntax help costs 5 points per question. It targets a language issue without giving away the approach. This walkthrough does not run the local AI.','문법 도움을 받으면 질문마다 5점이 깎입니다. 풀이 방향은 알려 주지 않고 Python 문법만 도와줍니다. 이 체험판에서는 로컬 AI가 실행되지 않습니다.'),
+    approach:s('Approach help costs 20 points per question: a deliberate trade-off between guidance and solving it yourself. Local AI is not connected here.','접근법 도움을 받으면 질문마다 20점이 깎입니다. 힌트를 받을지 스스로 풀지 한 번 더 생각하게 하려고 크게 깎습니다. 이 체험판에는 로컬 AI가 연결되어 있지 않습니다.'),
+    solution:s('The local app can reveal and explain the reference solution. Solutions are intentionally excluded from this public walkthrough.','실제 앱에서는 정답 풀이와 설명을 볼 수 있습니다. 이 체험판에는 풀이 코드를 넣지 않았습니다.'),
+    run:s('The local app runs your Python against the public examples for free. This static portfolio does not execute code or invent a run result.','실제 앱에서는 작성한 Python 코드를 공개 예제로 실행해 볼 수 있고, 점수는 깎이지 않습니다. 이 체험판에서는 코드가 실행되지 않습니다.'),
+    submit:s('The local app checks hidden tests and reviews complexity after an accepted solution. No hidden tests, submission results or personal scores are included here.','실제 앱은 숨은 테스트로 채점하고, 통과한 풀이의 복잡도를 리뷰합니다. 이 체험판에는 숨은 테스트, 제출 결과, 개인 점수가 없습니다.'),
+    }[kind]);
+  };
   return <div className="problem-page">
     <header className="problem-header"><div className="ph-title"><h1 ref={title} tabIndex={-1} lang="en">{problem.title}</h1><div className="ph-meta"><span className={`badge diff-${problem.difficulty}`}>{difficultyLabel(problem.difficulty)}</span><span className="badge topic">{topicLabel(TOPICS.find(topic=>topic.id===problem.topic)!)}</span><Stars value={problem.interview_weight}/></div></div>
       <div className="ph-side"><div className="ph-actions">
@@ -45,7 +50,7 @@ export default function ProblemPage({problem,onNext}:{problem:StudyProblem;onNex
         <button type="button" className="btn secondary small" onClick={()=>explain('run')}><PlayIcon size={13}/>{s('Run','실행')}</button>
         <button type="button" className="btn submit small" onClick={()=>explain('submit')}><SubmitIcon size={14}/>{s('Submit','제출')}</button>
       </div></div><div className="editor-host"><Suspense fallback={<div className="editor-loading">{s('Loading editor…','편집기 불러오는 중…')}</div>}><CodeEditor ref={editor} problemId={problem.id} initialValue={drafts.get(problem.id)??problem.starter_code} onChange={value=>drafts.set(problem.id,value)} onRun={()=>explain('run')} onSubmit={()=>explain('submit')} errorLine={null} errorMessage={null}/></Suspense></div></div>
-      <section className="results"><div className="results-head"><strong>{s('Test cases','테스트 케이스')}</strong></div><div className="results-body" role="status" aria-live="polite">{notice?<p>{notice}</p>:<p className="muted">{s('Edit the genuine starter code above. Execution and AI run in my local app; select an action to see how it works. No results are simulated.','실제 초기 코드를 위에서 편집할 수 있습니다. 실행과 AI는 제 로컬 앱에서 동작합니다. 버튼을 선택하면 기능을 설명하며, 결과를 만들어 내지 않습니다.')}</p>}</div></section>
+      <section className="results" ref={results}><div className="results-head"><strong>{s('Test cases','테스트 케이스')}</strong></div><div className="results-body" role="status" aria-live="polite">{notice?<p>{notice}</p>:<p className="muted">{s('Edit the genuine starter code above. Execution and AI run in my local app; select an action to see how it works. No results are simulated.','위의 시작 코드는 실제 앱과 같으며 직접 고쳐 쓸 수 있습니다. 코드 실행과 AI는 제 PC의 앱에서만 동작합니다. 여기서는 버튼을 누르면 어떤 기능인지 설명만 나옵니다.')}</p>}</div></section>
       </div>
     </div></div>
   </div>;

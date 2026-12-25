@@ -1,0 +1,23 @@
+---
+// A made-up script on a galley: the checker's blue pencil and the impatient viewer's red pen.
+import type { Lang } from '../../lang';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const lines: { was: string; is: string; who: 'check' | 'viewer'; note: string }[] = [
+  { was: say('Big changes are coming to the city’s transport.', '대중교통에 큰 변화가 찾아옵니다.'), is: say('City buses get more expensive on 2 January.', '1월 2일부터 시내버스 요금이 오릅니다.'), who: 'viewer', note: say('This says nothing. I would swipe here.', '내용이 없습니다. 저라면 여기서 넘깁니다.') },
+  { was: say('A ride costs 2,000 won more.', '한 번 탈 때 2,000원을 더 냅니다.'), is: say('A ride costs 200 won more.', '한 번 탈 때 200원을 더 냅니다.'), who: 'check', note: say('The post says 200.', '원문은 200원입니다.') },
+  { was: say('So does the metro.', '지하철도 마찬가지입니다.'), is: say('The metro fare stays the same.', '지하철 요금은 그대로입니다.'), who: 'check', note: say('The post says the opposite.', '원문과 반대입니다.') },
+];
+const who = { check: say('Fact checker', '팩트 체크'), viewer: say('Impatient viewer', '성격 급한 시청자') };
+---
+<figure class="galley">
+  <figcaption>{say('A made-up example.', '예시로 만든 글입니다.')}</figcaption>
+  <div class="galley-post"><b>{say('The post', '원문')}</b><p>{say('From 2 January, city buses cost 200 won more per ride. The metro fare does not change.', '1월 2일부터 시내버스 요금이 200원 오릅니다. 지하철 요금은 바뀌지 않습니다.')}</p></div>
+  <ol>
+    {lines.map(({ was, is, who: by, note }) => <li>
+      <p><span class="sr-only">{say('First draft: ', '초안: ')}</span><s>{was}</s><span class="galley-new"><span class="sr-only">{say('Revised: ', '수정: ')}</span>{is}</span></p>
+      <p class={`galley-note by-${by}`}><b>{who[by]}</b>{note}</p>
+    </li>)}
+  </ol>
+  <p class="galley-stamp">{say('Checked again. Now it can be recorded.', '다시 확인했습니다. 이제 녹음합니다.')}</p>
+</figure>

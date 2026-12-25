@@ -1,0 +1,35 @@
+---
+// The app's own frontend, in a frame so that its styles and this site's never meet.
+import type { Lang } from '../../lang';
+import PageHead from '../../PageHead.astro';
+import SiteHeader from '../../SiteHeader.astro';
+import { workPath } from '../../work-data';
+import '../../site.css';
+import '../../places/places.css';
+import './practice.css';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const say = (en: string, kr: string) => ko ? kr : en;
+const title = say('Try a practice question', '연습 문제 풀어 보기');
+const home = workPath('codehelper', lang);
+---
+<!doctype html>
+<html lang={lang}>
+  <head><PageHead lang={lang} path="/work/codehelper/practice/" original="/work/codehelper/" index={false} title={`CodeHelper: ${title} — ${say('Leonid Tsoy', '레오니드 최')}`} description={say('Draw one of the app’s 75 problems and write a solution.', '내장 문제 75개 중 하나를 뽑아 풀이를 써 볼 수 있습니다.')} theme="#0f4044" /></head>
+  <body class:list={['site-page', 'practice-page', ko && 'korean']} data-place="codehelper">
+    <a class="skip-link" href="#practice">{say('Skip to the question', '문제로 건너뛰기')}</a>
+    <SiteHeader lang={lang} other={`${workPath('codehelper', ko ? 'en' : 'ko')}practice/`} footer={false} />
+    <main class="site practice">
+      <div class="site-width practice-head">
+        <div>
+          <p><a href={home}>{say('Back to CodeHelper', 'CodeHelper 페이지로 돌아가기')}</a></p>
+          <h1>{title}</h1>
+        </div>
+        <p>{say('This is the app’s real frontend with its 75 built-in problems. Running code and asking the AI need the program on my PC, so here those buttons only say what they would do.', '앱의 실제 프론트엔드이며 내장 문제 75개가 들어 있습니다. 코드 실행과 AI 질문에는 제 PC의 프로그램이 필요해서, 여기서는 버튼을 누르면 원래 어떤 일을 하는지만 알려 줍니다.')}</p>
+      </div>
+      <iframe id="practice" src={`/codehelper-preview/?lang=${lang}`} title={say('CodeHelper: draw a problem and write a solution', 'CodeHelper: 문제를 뽑아 풀이 작성하기')} allow="clipboard-write"></iframe>
+      <noscript><p class="site-width practice-off">{say('The practice app needs JavaScript.', '연습 앱을 사용하려면 JavaScript가 필요합니다.')}</p></noscript>
+    </main>
+  </body>
+</html>

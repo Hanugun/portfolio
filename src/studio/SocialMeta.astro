@@ -1,22 +1,27 @@
 ---
-import { getImage } from 'astro:assets';
-import portrait from '../ink/assets/portrait.jpg';
-interface Props { title: string; description: string; path: string; lang: 'en' | 'ko'; image?: string; imageWidth?: number; imageHeight?: number; imageAlt?: string }
-const {title,description,path,lang,image,imageWidth,imageHeight,imageAlt}=Astro.props;
-const photo=await getImage({src:portrait,width:640,format:'jpg'});
+// The preview that a chat or a social network shows for a link.
+import type { Lang } from './lang';
+interface Props { title: string; description: string; path: string; lang: Lang; picture?: { src: string; width: number; height: number; alt: string } }
+const { title, description, path, lang, picture } = Astro.props;
+const ko = lang === 'ko';
+const shown = picture ?? {
+  src: `/og/home-${lang}.jpg`, width: 1200, height: 630,
+  alt: ko ? '빨간 펜으로 지운 코드 한 줄과, 셔츠 한 장이 두 번 적힌 매장 장부' : 'A line of code crossed out in red pen, and a shop’s book with one shirt written twice',
+};
+const image = new URL(shown.src, Astro.site);
 ---
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="Leonid Tsoy — Portfolio" />
+<meta property="og:site_name" content={ko ? '레오니드 최' : 'Leonid Tsoy'} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={new URL(path,Astro.site)} />
-<meta property="og:locale" content={lang==='ko'?'ko_KR':'en_US'} />
-<meta property="og:locale:alternate" content={lang==='ko'?'en_US':'ko_KR'} />
-<meta property="og:image" content={new URL(image??photo.src,Astro.site)} />
-<meta property="og:image:width" content={imageWidth??photo.attributes.width} />
-<meta property="og:image:height" content={imageHeight??photo.attributes.height} />
-<meta property="og:image:alt" content={imageAlt??(lang==='ko'?'레오니드 최의 사진':'Portrait of Leonid Tsoy')} />
-<meta name="twitter:card" content="summary" />
+<meta property="og:url" content={new URL(path, Astro.site)} />
+<meta property="og:locale" content={ko ? 'ko_KR' : 'en_US'} />
+<meta property="og:locale:alternate" content={ko ? 'en_US' : 'ko_KR'} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content={String(shown.width)} />
+<meta property="og:image:height" content={String(shown.height)} />
+<meta property="og:image:alt" content={shown.alt} />
+<meta name="twitter:card" content={shown.width > shown.height ? 'summary_large_image' : 'summary'} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={new URL(photo.src,Astro.site)} />
+<meta name="twitter:image" content={image} />

@@ -1,0 +1,79 @@
+---
+// Mindsight: a wellness app for UNHCR. The page is the lake, and every chat message has to come down the stream.
+import type { Lang } from '../../lang';
+import { workPath } from '../../work-data';
+import CasePage from '../CasePage.astro';
+import Stream from './Stream.astro';
+import './mindsight.css';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const tour = `${workPath('mindsight', lang)}walkthrough/`;
+const phones: [file: string, title: string, alt: string][] = [
+  ['jia', say('Talking to Jia', 'Jia와의 대화'), say('Chat with Jia, waiting for a reply, with 9 of 10 messages left', '답변을 기다리는 Jia와의 대화, 남은 메시지 10회 중 9회')],
+  ['history', say('Earlier conversations', '지난 대화'), say('List of earlier conversations', '지난 대화 목록')],
+  ['changes-positive', say('What changed today', '오늘 달라진 점 기록'), say('A list of changes to choose from, with two selected', '달라진 점 목록에서 두 개를 고른 화면')],
+  ['insight', say('A sticker for resting', '휴식 스티커'), say('Insight screen with a “Rest” sticker', '‘Rest’ 스티커가 있는 Insight 화면')],
+];
+---
+<CasePage
+  lang={lang} slug="mindsight" theme="#cdbef0"
+  headline={say('An AI to talk to, with a filter and a daily limit.', '유해한 내용은 거르고, 하루\u00a0한도는 지키는 AI 대화.')}
+  purpose={say('A wellness app for UNHCR, the UN Refugee Agency. People talk to Jia, an AI companion, and note how they feel.', '유엔난민기구(UNHCR)를 위해 만든 웰니스 앱입니다. AI 대화 상대 Jia와 이야기하고 그날의 기분을 기록합니다.')}
+  scene={say('A person on a pier by a quiet lake turns the mood wheel on a tall phone. The sun behind it is the same wheel.', '고요한 호숫가 선착장에 앉은 사람이 커다란 휴대폰의 감정 휠을 돌리고 있습니다. 뒤에 뜬 해도 같은 모양의 휠입니다.')}
+  links={[{ href: '#stream', text: say('Send a message', '메시지 보내 보기') }, { href: tour, text: say('Click through the screens', '화면 넘겨 보기') }]}
+  mine={say('I built the whole backend.', '백엔드 전체를 개발했습니다.')}
+  facts={[
+    [say('Role', '역할'), say('Software engineer at Nodamen, Seoul', 'Nodamen 소프트웨어 엔지니어, 서울')],
+    [say('At Nodamen', '재직 기간'), say('July 2021 to August 2024, 3 years 2 months', '2021년 7월~2024년 8월, 3년\u00a02개월')],
+    [say('Client', '고객'), say('UNHCR, the UN Refugee Agency', '유엔난민기구(UNHCR)')],
+    [say('Built with', '사용 기술'), say('NestJS, Prisma, OpenAI, Stripe, AWS', 'NestJS, Prisma, OpenAI, Stripe, AWS')],
+  ]}
+  parts={[['stream', say('A message on its way', '메시지가 가는 길')], ['built', say('What I built', '제가 만든 것')], ['screens', say('The screens', '제품 화면')]]}
+>
+  <Fragment slot="mine">
+    <p>{say('I started it from an empty project with NestJS and Prisma. The database and the AWS infrastructure were mine too.', 'NestJS와 Prisma로 처음부터 만들었습니다. 데이터베이스와 AWS 인프라도 맡았습니다.')}</p>
+    <p>{say('Before it I had built ', 'Nodamen에서 먼저 개발한 ')}<a href={workPath('patron', lang)}>Patron</a>{say(' in Java. For Mindsight our new CTO asked for TypeScript, so I learned NestJS within a month.', '은 Java 서비스였습니다. Mindsight를 시작할 때 새로 온 CTO가 TypeScript로 개발하자고 했고, 한 달 안에 NestJS를 익혔습니다.')}</p>
+  </Fragment>
+
+  <section class="part stream-part" id="stream" aria-labelledby="stream-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="stream-title">{say('Two checks stand before the AI. Take one out.', 'AI\u00a0앞의\u00a0검사\u00a0두\u00a0개. 하나를\u00a0빼\u00a0보세요.')}</h2>
+        <p>{say('A message to Jia comes down this stream. A wellness app must not answer everything, and it must not answer forever.', 'Jia에게 보낸 메시지는 이 물길을 따라갑니다. 웰니스 앱은 모든 말에 답해서도, 끝없이 답해서도 안 됩니다.')}</p>
+      </div>
+      <Stream lang={lang} />
+      <div class="part-notes">
+        <div>
+          <h3>{say('Why the filter comes first', '왜 필터가 먼저인가')}</h3>
+          <p>{say('In this order a refused message costs nothing. It doesn’t touch the user’s daily limit, and it doesn’t become a call to OpenAI.', '이 순서라면 거절된 메시지에는 아무 비용도 들지 않습니다. 사용자의 하루 한도도 줄지 않고, OpenAI 호출로도 이어지지 않습니다.')}</p>
+        </div>
+        <div>
+          <h3>{say('Why every user has a limit', '왜 사용자마다 한도가 있나')}</h3>
+          <p>{say('Every answer is a paid call. With a limit for each user, one person can’t run up the bill for everybody.', '답변 하나하나가 유료 호출입니다. 사용자별 한도가 있으면 한 사람 때문에 전체 비용이 불어나는 일을 막을 수 있습니다.')}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="built" aria-labelledby="built-title">
+    <div class="site-width built">
+      <h2 id="built-title">{say('What I built', '제가 만든 것')}</h2>
+      <dl>
+        <div><dt>{say('The chat', '채팅')}</dt><dd>{say('The filter, a daily limit for each user, the calls to OpenAI, and a history that people can open again.', '유해 콘텐츠 필터, 사용자별 하루 한도, OpenAI 연동, 그리고 다시 열어 볼 수 있는 대화 이력.')}</dd></div>
+        <div><dt>{say('The payments', '결제')}</dt><dd>{say('Stripe, in two ways: a subscription that renews and a single payment.', 'Stripe로 처리하는 정기 구독과 단건 결제.')}</dd></div>
+        <div><dt>{say('Data, APIs and servers', '데이터, API, 서버')}</dt><dd>{say('The data model in Prisma, the NestJS APIs and the AWS servers.', 'Prisma 데이터 모델, NestJS API, AWS 서버.')}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="part shore" id="screens" aria-labelledby="screens-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="screens-title">{say('What people see', '사용자가 보는 화면')}</h2>
+        <p>{say('From the app’s own design, with its sample data.', '앱의 원본 디자인이며, 화면 속 내용은 예시 데이터입니다. 앱은 영어로 되어 있습니다.')}</p>
+      </div>
+      <ul class="phones">{phones.map(([file, title, alt]) => <li><img src={`/screens/mindsight-${file}.webp`} width="393" height="852" alt={alt} loading="lazy" decoding="async" /><h3>{title}</h3></li>)}</ul>
+      <div class="button-row"><a class="site-button" href={tour}>{say('Click through the screens', '화면 넘겨 보기')}</a></div>
+    </div>
+  </section>
+</CasePage>

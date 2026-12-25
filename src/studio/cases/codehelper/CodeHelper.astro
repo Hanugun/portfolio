@@ -1,0 +1,158 @@
+---
+// CodeHelper: practice for coding interviews. Help costs points, and what the local AI writes is run before anyone believes it.
+import type { Lang } from '../../lang';
+import CasePage from '../CasePage.astro';
+import AnswerSheet from './AnswerSheet.astro';
+import PriceTags from './PriceTags.astro';
+import './codehelper.css';
+const { lang } = Astro.props as { lang: Lang };
+const ko = lang === 'ko';
+const say = (en: string, kr: string) => ko ? kr : en;
+const practice = `${ko ? '/ko' : ''}/work/codehelper/practice/`;
+
+// The eight briefs in docs/briefs, and who built each side (README and commit messages).
+const briefs: [day: number, what: string, back: string, front: string][] = [
+  [13, say('The backend and the first 19 problems', '백엔드와 첫 문제 19개'), 'Codex', 'Claude'],
+  [13, say('56 more problems', '문제 56개 추가'), 'Codex', ''],
+  [13, say('Checks for the problems the AI writes', 'AI가 만든 문제를 검사하는 기능'), 'Codex', ''],
+  [13, say('An AI review of every solution you submit', '정답을 제출할 때마다 받는 AI 리뷰'), 'Codex', 'Claude'],
+  [14, say('A chat about what the question means', '문제의 뜻을 묻는 채팅'), 'Codex', 'Claude'],
+  [15, say('Shorter answers in every chat', '모든 채팅의 답변을 더 짧게'), 'Codex', 'Claude'],
+  [16, say('A chat for studying the solution', '정답 풀이를 공부하는 채팅'), 'Claude', 'Claude'],
+  [17, say('19 solutions rewritten without library shortcuts', '라이브러리 없이 다시 쓴 풀이 19개'), 'Codex', 'Claude'],
+];
+// The instructions for Syntax help from top to bottom. The numbers are how many grey lines stand for the text.
+const facts = say('Facts about Python 3.12', 'Python 3.12 사실 정리');
+const prompt: ([what: string, lines: number] | 'middle' | 'end')[] = [
+  [say('The problem on the screen', '화면에 있는 문제'), 3],
+  [say('What Syntax help may explain', '문법 도움말이 설명해도 되는 범위'), 4],
+  'middle',
+  [say('How short an answer has to be', '답변을 얼마나 짧게 쓸지'), 5],
+  [say('What to leave for “More details”', '‘More details’로 넘길 내용'), 3],
+  'end',
+];
+---
+<CasePage
+  lang={lang} slug="codehelper" theme="#0f4146"
+  headline={say('Coding interview practice that scores you and checks its own AI.', '내 풀이도, AI가 쓴 답도 채점하는 코딩 면접 연습.')}
+  purpose={say('It draws a question and gives you 100 points. Hints cost some of them. When the local AI writes a new question, code checks its answers before you see it.', '문제를 하나 뽑아 100점에서 시작합니다. 힌트를 받으면 점수가 깎입니다. 로컬 AI가 새 문제를 만들면, 코드로 답을 확인한 뒤에만 보여 줍니다.')}
+  scene={say('A drawing of a desk on a rainy night: a monitor with CodeHelper’s question and editor, a rubber duck, a lamp, and two notes saying minus 5 and minus 20.', '비 오는 밤의 책상 그림: CodeHelper의 문제와 에디터가 켜진 모니터, 고무 오리, 스탠드, −5와 −20이 적힌 메모 두 장.')}
+  links={[{ href: '#answers', text: say('Find the AI’s mistake', 'AI의 오답 찾아보기') }, { href: practice, text: say('Try a practice question', '연습 문제 풀어 보기') }]}
+  mine={say('I set the rules. Two AI agents wrote the code.', '규칙은 제가 정하고, 코드는 AI 에이전트 둘이 썼습니다.')}
+  facts={[
+    [say('Role', '역할'), say('Product design, spec, API contract, briefs', '제품 설계, 명세, API 계약, 작업 지시서')],
+    [say('Built', '기간'), say('November 2026', '2026년 11월')],
+    [say('Runs on', '실행 환경'), say('My PC only. No account, nothing sent online.', '제 PC에서만 실행. 계정 없음, 외부 전송 없음.')],
+    [say('App', '앱'), 'React, TypeScript, Monaco, FastAPI, SQLite, Python 3.12'],
+    [say('Local AI', '로컬 AI'), say('gpt-oss:20b on Ollama', 'Ollama의 gpt-oss:20b')],
+  ]}
+  parts={[
+    ['answers', say('Checking the AI', 'AI의 답 검사')], ['prices', say('Help has a price', '도움과 점수')], ['fact', say('Fixing a wrong fact', '틀린 사실 고치기')],
+    ['briefs', say('Who built what', '누가 무엇을 만들었나')], ['off', say('With the AI off', 'AI가 꺼지면')],
+  ]}
+>
+  <Fragment slot="mine">
+    <p>{say('I wanted practice that feels like an interview. You can ask what the question means, a hint costs you something, and someone looks at your solution at the end. I also wanted all of it to run on my own graphics card.', '실제 면접처럼 연습하고 싶었습니다. 문제가 모호하면 물어볼 수 있고, 힌트를 받으면 점수가 깎이고, 다 풀면 누군가 풀이를 리뷰해 주는 방식입니다. 그리고 이 모든 것을 제 GPU에서 돌리고 싶었습니다.')}</p>
+    <p>{say('I decided the rules and the prices. I wrote the spec, the API contract and eight briefs with Claude’s help. From the briefs, Codex built most of the backend. Claude built the frontend and one backend feature.', '규칙과 감점 기준은 제가 정했습니다. 명세와 API 계약, 작업 지시서 8개는 Claude의 도움을 받아 썼습니다. 이 지시서로 Codex가 백엔드 대부분을, Claude가 프론트엔드 전체와 백엔드 기능 하나를 만들었습니다.')}</p>
+  </Fragment>
+  <div slot="numbers" class="mine-numbers">
+    <dl>
+      <div><dt>{say('built-in problems, and every solution has to pass its tests', '내장 문제. 정답 풀이는 모두 테스트를 통과해야 합니다')}</dt><dd>{say('75', '75개')}</dd></div>
+      <div><dt>{say('backend tests on 17 November 2026', '2026년 11월 17일 기준 백엔드 테스트')}</dt><dd>{say('543', '543개')}</dd></div>
+      <div><dt>{say('new problems from the AI got through after the fix below, up from 1 of 4', '아래 수정 뒤 검사를 통과한 AI 문제. 수정 전에는 4개 중 1개')}</dt><dd>{say('5 of 5', '5개 중 5개')}</dd></div>
+    </dl>
+  </div>
+
+  <section class="part answers-part" id="answers" aria-labelledby="answers-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="answers-title">{say('Find the model’s mistake before the code does', '코드보다 먼저 AI의\u00a0오답을 찾아보세요')}</h2>
+        <p>{say('The local AI writes a problem, its answers and two solutions. The app runs both solutions and believes only what they agree on. Count for yourself first.', '로컬 AI는 문제와 정답, 풀이 두 개를 함께 만듭니다. 앱은 두 풀이를 모두 실행하고, 결과가 같을 때만 믿습니다. 먼저 아래 삼각형 안의 점을 직접 세어 보세요.')}</p>
+      </div>
+      <AnswerSheet lang={lang} />
+      <div class="part-notes">
+        <div>
+          <h3>{say('Why it works this way', '이렇게 바꾼 이유')}</h3>
+          <p>{say('At first the app marked the model’s code against the model’s own answers. In a test, only 1 of 4 new problems got through. In two of the three failed drafts the code was right and the answer was wrong.', '처음에는 모델이 쓴 답을 기준으로 모델의 코드를 채점했습니다. 시험해 보니 새 문제 4개 중 1개만 통과했습니다. 실패한 초안 3개 중 2개는 코드가 맞고 답이 틀린 경우였습니다.')}</p>
+        </div>
+        <div>
+          <h3>{say('Three tries, then it stops', '시도는 세 번까지')}</h3>
+          <p>{say('The third failed draft was cut off in the middle, so the model also got more room to write. If three drafts in a row fail, the app says so and shows no problem.', '실패한 초안 중 나머지 하나는 중간에 잘려 있었습니다. 그래서 모델이 쓸 수 있는 길이도 늘렸습니다. 초안이 세 번 연속 실패하면 문제를 내지 않고 실패했다고 알립니다.')}</p>
+        </div>
+        <div>
+          <h3>{say('What it can’t catch', '잡지 못하는 것')}</h3>
+          <p>{say('If both solutions make the same mistake, they agree and the problem gets through. The app refuses a brute force that is a plain copy of the fast solution. It can’t prove that the two are independent.', '두 풀이가 똑같은 실수를 하면 결과가 같아서 그대로 통과합니다. 빠른 풀이를 그대로 베낀 완전 탐색은 거절하지만, 두 풀이가 정말 독립적인지까지 증명하지는 못합니다.')}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part prices-part" id="prices" aria-labelledby="prices-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="prices-title">{say('Help has a price', '도움을 받으면 점수가 깎입니다')}</h2>
+        <p>{say('The price of a question is on its button, so you think once more before you ask. The score can’t go below zero. Once you solve the question it is locked, and all help is free.', '질문 버튼에 깎일 점수가 적혀 있어서, 누르기 전에 한 번 더 생각하게 됩니다. 점수는 0점 아래로 내려가지 않습니다. 문제를 풀면 점수가 고정되고 모든 도움이 무료가 됩니다.')}</p>
+      </div>
+      <PriceTags lang={lang} />
+    </div>
+  </section>
+
+  <section class="part fact-part" id="fact" aria-labelledby="fact-title">
+    <div class="site-width fact-grid">
+      <div class="part-words">
+        <h2 id="fact-title">{say('The correction only worked at the end of the prompt', '올바른 정보는 프롬프트 맨 끝에 넣어야 통했습니다')}</h2>
+        <h3>{say('Found', '발견')}</h3>
+        <p>{say('In tests with the real model, Syntax help sometimes said that Python dicts have no order. Since Python 3.7 they keep the order you put things in.', '실제 모델로 시험하던 중, 문법 도움말이 Python 딕셔너리에는 순서가 없다고 답할 때가 있었습니다. Python 3.7부터는 넣은 순서가 유지됩니다.')}</p>
+        <h3>{say('Tried', '시도')}</h3>
+        <p>{say('More thinking time. The answers were no more accurate, and each one took about a second longer.', '추론 강도를 높여 봤습니다. 정확도는 그대로였고, 답변마다 약 1초씩 느려졌습니다.')}</p>
+        <h3>{say('Fixed', '해결')}</h3>
+        <p>{say('A short block of facts about Python 3.12. In the middle of the prompt it didn’t help. At the very end, it fixed the answer in 4 of 4 runs. That is a small test, but it settled where the block goes.', 'Python 3.12 기준으로 맞는 사실만 짧게 정리해 프롬프트에 넣었습니다. 중간에 두었을 때는 효과가 없었습니다. 맨 끝에 두자 4번 모두 맞게 답했습니다. 횟수는 적지만, 위치를 정하는 데는 충분했습니다.')}</p>
+      </div>
+      <figure class="prompt">
+        <figcaption>{say('The prompt for Syntax help, from top to bottom. The pale lines stand for its text.', '문법 도움말의 프롬프트를 위에서 아래로 그렸습니다. 연한 줄은 본문을 나타냅니다.')}</figcaption>
+        <ol>
+          {prompt.map(row => typeof row === 'string'
+            ? <li class:list={['prompt-facts', `is-${row}`]}><b>{row === 'middle' ? <s>{facts}</s> : facts}</b> <span>{row === 'middle' ? say('Here it didn’t help', '여기서는 효과 없음') : say('Here, right 4 of 4', '여기서는 4번 모두 맞음')}</span></li>
+            : <li><span>{row[0]}</span><i aria-hidden="true">{Array.from({ length: Number(row[1]) }, () => <b></b>)}</i></li>)}
+        </ol>
+      </figure>
+    </div>
+  </section>
+
+  <section class="part on-wall briefs-part" id="briefs" aria-labelledby="briefs-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="briefs-title">{say('Eight briefs, and who built each one', '작업 지시서 여덟 개, 각각 누가 구현했나')}</h2>
+        <p>{say('Each brief says what to build and which tests have to pass. The API contract came first, so Claude and Codex could build the first version at the same time.', '지시서마다 무엇을 만들고 어떤 테스트를 통과해야 하는지 적었습니다. API 계약을 먼저 정해 두어서, Claude와 Codex가 첫 버전을 동시에 만들 수 있었습니다.')}</p>
+      </div>
+      <table class="briefs">
+        <thead><tr><th scope="col">{say('November', '11월')}</th><th scope="col">{say('Brief', '작업 지시서')}</th><th scope="col">{say('Backend', '백엔드')}</th><th scope="col">{say('Frontend', '프론트엔드')}</th></tr></thead>
+        <tbody>{briefs.map(([day, what, back, front]) => <tr><td>{ko ? `${day}일` : day}</td><th scope="row">{what}</th>{[back, front].map((who, n) => <td data-side={n ? say('frontend', '프론트엔드') : say('backend', '백엔드')}>{who ? <span class={`by-${who.toLowerCase()}`}>{who}</span> : <span class="by-none">{say('no change', '변경 없음')}</span>}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="part off-part" id="off" aria-labelledby="off-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="off-title">{say('With the AI off, you can still practise', 'AI가 꺼져도 연습은 계속됩니다')}</h2>
+        <p>{say('Tests decide whether your solution is right, never the AI. Its hints and reviews are advice, and they can be wrong.', '풀이가 맞는지는 AI가 아니라 테스트가 정합니다. AI의 힌트와 리뷰는 조언이며, 틀릴 수 있습니다.')}</p>
+      </div>
+      <div class="off-lists">
+        <div><h3>{say('Still works', '계속 쓸 수 있는 기능')}</h3><ul>{[say('Drawing one of the 75 problems', '문제 75개 중 하나 뽑기'), say('Running and submitting code', '코드 실행과 제출'), say('Solutions and the score', '정답 풀이와 점수'), say('Past attempts', '지난 풀이 기록')].map(text => <li>{text}</li>)}</ul></div>
+        <div class="is-waiting"><h3>{say('Waits for the AI', 'AI가 필요한 기능')}</h3><ul>{[say('Questions and hints', '질문과 힌트'), say('The review after a solve', '풀이 리뷰'), say('New problems', '새 문제 만들기')].map(text => <li>{text}</li>)}</ul></div>
+      </div>
+      <div class="part-notes">
+        <div>
+          <h3>{say('Ten seconds for your code', '코드 실행은 10초까지')}</h3>
+          <p>{say('It runs in a process of its own, and the app ends it after 10 seconds. That protects against an endless loop, not against hostile code.', '제출한 코드는 별도 프로세스에서 실행하고 10초가 지나면 종료합니다. 무한 루프를 막는 장치이며, 악의적인 코드까지 막지는 못합니다.')}</p>
+        </div>
+        <div>
+          <h3>{say('Traces come from a real run', '변수 값은 실제 실행 결과')}</h3>
+          <p>{say('Ask for a trace and the app runs the solution and records its variables. For function problems the model gets that record, and is told never to work out a value itself.', '풀이를 예제로 한 단계씩 보여 달라고 하면, 앱이 풀이를 실행해 변수 값을 기록합니다. 함수를 구현하는 문제에서는 이 기록을 모델에 넘기고, 값을 직접 계산하지 말라고 지시합니다.')}</p>
+        </div>
+      </div>
+      <p class="off-end">{say('The app and its code are private. You can still draw one of its 75 problems on this site.', '앱과 코드는 비공개입니다. 대신 이 사이트에서 75개 문제 중 하나를 뽑아 볼 수 있습니다.')} <a href={practice}>{say('Draw a problem', '문제 뽑기')}</a></p>
+    </div>
+  </section>
+</CasePage>

@@ -1,0 +1,57 @@
+---
+// The calendar of one pattern: the first write from memory, then the reviews. Press one to fail it.
+import type { Lang } from '../../lang';
+import { reviews } from './reviews';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const DAYS = 56, plan = reviews();
+const words = {
+  good: say('Every review passed, on days {days}. After the last one the pattern counts as mastered.', '{days}일째 복습을 모두 통과했습니다. 마지막 복습까지 통과한 패턴은 완전히 익힌 것으로 봅니다.'),
+  bad: say('Failed on day {day}. It is back the next day{lower}. The last review moves from day 32 to day {last}{off}.', '{day}일째 복습에서 틀렸습니다. {lower}바로 다음 날 다시 나옵니다. 마지막 복습은 32일째에서 {last}일째로 밀립니다{off}.'),
+  lower: say(', one step lower', '한 단계 내려가 '),
+  off: say(', past the end of this calendar', '. 이 달력에는 다 들어가지 않습니다'),
+  plain: say('Day {day}', '{day}일째'),
+  and: say(' and ', ', '),
+  clean: say('Day {day}: review. Press to fail it.', '{day}일째 복습. 누르면 틀린 것으로 바뀝니다.'),
+  failed: say('Day {day}: review failed. Press to pass it.', '{day}일째 복습 실패. 누르면 통과로 바뀝니다.'),
+  first: say('First write', '첫 작성'),
+};
+const list = (days: number[]) => days.slice(0, -1).join(', ') + words.and + days.at(-1);
+---
+<div class="reviews" data-reviews data-words={JSON.stringify(words)}>
+  <ol class="calendar" aria-label={say('Eight weeks after the first write from memory', '코드를 보지 않고 처음 작성한 날부터 8주')}>
+    {Array.from({ length: DAYS }, (_, day) => {
+      const due = plan.some(review => review.day === day);
+      return <li class:list={[!day && 'is-first', due && 'is-review']} data-day={day}>{day ? <button type="button" aria-label={(due ? words.clean : words.plain).replace('{day}', String(day))} disabled={!due}>{day}</button> : <span>{words.first}</span>}</li>;
+    })}
+  </ol>
+  <p class="reviews-say" aria-live="polite" data-say>{words.good.replace('{days}', list(plan.map(review => review.day)))}</p>
+</div>
+<script>
+  import { reviews } from './reviews';
+  for (const box of document.querySelectorAll<HTMLElement>('[data-reviews]')) {
+    const words = JSON.parse(box.dataset.words!), days = [...box.querySelectorAll<HTMLElement>('[data-day]')];
+    let failed: number[] = [];
+    const show = () => {
+      const plan = reviews(failed), all = plan.map(review => review.day), last = all.at(-1);
+      for (const cell of days) {
+        const day = Number(cell.dataset.day), review = plan.find(item => item.day === day), button = cell.querySelector('button');
+        cell.classList.toggle('is-review', !!review); cell.classList.toggle('is-failed', review?.clean === false);
+        if (!button) continue;
+        button.disabled = !review;
+        button.setAttribute('aria-label', (!review ? words.plain : review.clean ? words.clean : words.failed).replace('{day}', cell.dataset.day));
+      }
+      box.querySelector('[data-say]')!.textContent = failed.length
+        ? words.bad.replace('{day}', failed.at(-1)).replace('{last}', last)
+          .replace('{lower}', plan.find(item => item.day === failed.at(-1))!.stage ? words.lower : '').replace('{off}', last! >= days.length ? words.off : '')
+        : words.good.replace('{days}', all.slice(0, -1).join(', ') + words.and + last);
+    };
+    // Changing a day changes everything after it, so later failures are dropped.
+    for (const cell of days) cell.querySelector('button')?.addEventListener('click', () => {
+      const day = Number(cell.dataset.day);
+      failed = [...failed.filter(other => other < day), ...failed.includes(day) ? [] : [day]];
+      show();
+    });
+    show();
+  }
+</script>
