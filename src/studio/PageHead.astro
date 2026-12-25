@@ -1,0 +1,46 @@
+---
+// What every page has in its head. `path` is the English address; the Korean page is the same one under /ko/.
+// `original` is the page to list in search instead, when this one is a variation of it.
+import type { Lang } from './lang';
+import SocialMeta from './SocialMeta.astro';
+interface Props { lang: Lang; path: string; original?: string; title: string; description: string; theme?: string; index?: boolean; picture?: { src: string; width: number; height: number; alt: string } }
+const { lang, path, original = path, title, description, theme = '#f4f6ef', index = true, picture } = Astro.props;
+const en = new URL(original, Astro.site), ko = new URL(`/ko${original}`, Astro.site);
+const here = lang === 'ko' ? ko : en;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="theme-color" content={theme} />
+{!index && <meta name="robots" content="noindex,follow" />}
+<script is:inline>
+  document.documentElement.classList.add('js');
+  // Between the list and a project's own page, the drawing of its place moves over and grows (places.css).
+  // The browser needs the same name for it on both pages; a page can show several places, so only the one that moves gets it.
+  (() => {
+    const place = url => { const slug = /^\/(?:ko\/)?work\/([^/]+)\/$/.exec(new URL(url).pathname)?.[1]; return slug && document.querySelector(`.place-scene[data-slug="${slug}"]`); };
+    let named;
+    const name = (event, other) => {
+      if (named) named.style.viewTransitionName = '';
+      named = event.viewTransition && other && (place(other) || place(location.href));
+      if (named) named.style.viewTransitionName = 'place';
+    };
+    addEventListener('pageswap', event => name(event, event.activation?.entry?.url));
+    addEventListener('pagereveal', event => {
+      const from = window.navigation?.activation?.from?.url;
+      name(event, from);
+      // It was already open there, so it doesn't open a second time.
+      if (named && /^\/(ko\/)?(work\/.*)?$/.test(new URL(from).pathname)) document.documentElement.classList.add('carried');
+    });
+  })();
+</script>
+<link rel="canonical" href={here} />
+<link rel="alternate" hreflang="en" href={en} />
+<link rel="alternate" hreflang="ko" href={ko} />
+<link rel="alternate" hreflang="x-default" href={en} />
+<SocialMeta title={title} description={description} path={lang === 'ko' ? `/ko${path}` : path} lang={lang} picture={picture} />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="stylesheet" href="/fonts/wanted-sans.css" />

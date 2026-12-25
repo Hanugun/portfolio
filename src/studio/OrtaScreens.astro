@@ -1,29 +1,29 @@
 ---
 // Orta itself: three real screens on the shop's shelf.
-import type { Lang } from '../ink/content';
+import type { Lang } from './lang';
 import { ortaCapture } from './orta-captures';
-import { allWork, workPath } from './work-data';
+import { workPath } from './work-data';
 const { lang } = Astro.props as { lang: Lang };
 const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
-const item = allWork.find(work => work.key === 'orta')!, i = lang === 'ko' ? 1 : 0, href = workPath('orta', lang);
+const href = workPath('orta', lang);
 const screens = [
-  ['sale-3-two-packs', 1516, say('A seller adds two packs', '두 묶음을 담은 판매')],
+  ['sale-3-two-packs', 1516, say('A seller adds two packs', '상품 두 묶음 담기')],
   ['sale-5-part', 1516, say('Part paid, the rest on credit', '일부 결제, 나머지는 외상')],
-  ['owner-report', 1520, say('The owner sees the day', '사장이 보는 하루 매출')],
+  ['owner-report', 1520, say('The owner sees the day', '사장님이 보는 하루 매출')],
 ] as const;
 ---
-<article class="orta-real" data-place="orta" id="place-orta">
+<section class="site orta-real" data-place="orta" id="work" aria-labelledby="orta-title">
   <div class="site-width">
     <div class="orta-words">
-      <p class="place-org">{say('My own product, 2026', '개인 제품, 2026')}</p>
-      <h3 class="place-name"><a href={href}>{item.name}</a></h3>
-      <p class="place-what">{item.what[i]}</p>
-      <p class="place-result">{item.result[i]}</p>
-      <div class="button-row"><a class="site-button" href={href} data-enter>{say('See how Orta works', 'Orta 자세히 보기')}</a></div>
+      <p class="place-org">{say('My own product, since March 2026, built with Claude Code and Codex', 'Claude Code, Codex와 함께 만들어 2026년 3월부터 운영하는 제품')}</p>
+      <h2 class="place-name" id="orta-title"><a href={href}>Orta</a></h2>
+      <p class="place-what">{say('This is the app that rule comes from. Wholesale clothing shops in Tashkent sell with it every day, even when the internet drops.', '앞의 규칙이 쓰이는 실제 앱입니다. 타슈켄트의 의류 도매 매장이 매일 사용하고, 인터넷이 끊겨도 판매를 계속합니다.')}</p>
+      <p class="place-result">{say('It replaced their paper books in three weeks. Now it records 300+ sales on an average day, and up to 1,000 in one shop on a busy one.', '3주 만에 종이 장부를 대체했습니다. 지금은 하루 평균 300건 이상, 바쁜 날에는 매장 한\u00a0곳에서 최대 1,000건의 판매를 기록합니다.')}</p>
+      <div class="button-row"><a class="site-button" href={href}>{say('Read how it works', '작동 방식 보기')}</a></div>
     </div>
     <div class="orta-shelf">
       <ul>{screens.map(([key, height, caption]) => <li><div><img src={ortaCapture(key, lang)} width="800" height={height} alt="" loading="lazy" decoding="async" /></div><span>{caption}</span></li>)}</ul>
       <p>{say('Real screens with sample data.', '예시 데이터를 넣은 실제 화면입니다.')}</p>
     </div>
   </div>
-</article>
+</section>

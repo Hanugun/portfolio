@@ -15,6 +15,8 @@
   --page-width:clamp(1160px,80.5vw,1720px);
   --gutter:clamp(18px,4.5vw,56px);
   --sans:'Wanted Sans Variable','Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;
+  /* the page's own font comes in only for Korean: Android and Linux are named before it */
+  --code:ui-monospace,'Cascadia Mono','SF Mono',Menlo,Consolas,'Roboto Mono','sans-serif-monospace','DejaVu Sans Mono','Liberation Mono','Wanted Sans Variable',monospace;
 }
 /* Shared rules sit in a layer so that each page's own stylesheet always wins,
    whatever order the bundler loads them in. */
@@ -26,6 +28,8 @@
 :where(.site) :where(h1,h2,h3,h4){font-weight:750;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
 .site p{text-wrap:pretty}
 .site img{display:block;max-width:100%;height:auto}
+/* two quick presses are two presses, not a zoom */
+.site :is(button,summary){touch-action:manipulation}
 .site a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 .site :is(a,button,summary):focus-visible{outline:3px solid var(--timber-edge);outline-offset:3px;border-radius:3px}
 .site-width{width:100%;max-width:calc(var(--page-width) + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
@@ -33,10 +37,14 @@
 :where(.site:lang(ko)) :where(h1,h2,h3,h4){line-height:1.3}
 .skip-link{position:fixed;z-index:100;left:12px;top:12px;padding:12px 18px;border-radius:4px;background:var(--moss);color:var(--on-moss);font:600 1rem/1.4 var(--sans);translate:0 -200%}
 .skip-link:focus{translate:0 0}
+html:not(.js) .js-only,.js .no-js{display:none!important}
+.unbroken{white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
 /* Header */
 .site-header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-inline:max(var(--gutter),calc((100% - var(--page-width))/2));background:var(--paper)}
-.site-name{font-size:1.125rem;font-weight:750;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.site-name{display:inline-flex;align-items:center;min-height:44px;font-size:1.125rem;font-weight:750;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.site-name span{margin-left:.5em;font-size:.875em;font-weight:500;letter-spacing:0}
 .site-header nav{display:flex;align-items:center;gap:clamp(2px,1vw,12px)}
 .site-header nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-size:.9375rem;font-weight:500;text-decoration:none;white-space:nowrap}
 .site-header nav a:hover,.site-header nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
@@ -44,7 +52,7 @@
 .site-header nav .site-button:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
 
 /* Buttons */
-.site-button,.site .site-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 18px;border:1.5px solid var(--moss);border-radius:6px;background:var(--moss);color:var(--on-moss);font-weight:600;line-height:1.3;text-decoration:none;text-align:center}
+.site-button,.site .site-button{display:inline-flex;text-wrap:balance;align-items:center;justify-content:center;min-height:46px;padding:8px 18px;border:1.5px solid var(--moss);border-radius:6px;background:var(--moss);color:var(--on-moss);font:600 1rem/1.3 var(--sans);text-decoration:none;text-align:center;cursor:pointer}
 .site .site-button:hover{background:color-mix(in srgb,var(--moss),var(--ink) 45%);border-color:color-mix(in srgb,var(--moss),var(--ink) 45%);text-decoration:none}
 .site .site-button.quiet{background:transparent;color:var(--ink)}
 .site .site-button.quiet:hover{background:var(--panel);border-color:var(--moss)}
@@ -68,17 +76,17 @@
 
 /* Footer */
 .site-footer{background:var(--place,var(--moss));color:var(--place-ink,#eef3e8)}
-.site-footer .site-width{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:36px 64px;padding-block:clamp(56px,8vw,96px)}
+.site-footer .site-width{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:center;gap:36px clamp(40px,6vw,104px);padding-block:clamp(56px,8vw,96px)}
 .site-footer h2{max-width:18ch;font-size:clamp(1.75rem,3.6vw,2.75rem)}
 .site-footer:lang(ko) h2,.site-footer h2:lang(ko){max-width:20ch}
 .site-footer p{margin-top:16px;color:var(--place-soft,#cfdccb)}
 .site-email,.site .site-email{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-size:1.25rem;font-weight:600}
-.site-footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:8px}
 .site-footer nav a{display:inline-flex;align-items:center;min-height:44px}
 .site-footer :is(a,button):focus-visible{outline-color:currentColor}
 
 @media(max-width:640px){
-  .site-header .wide-only{display:none}
+  .site-header .wide-only,.site-name span{display:none}
   .site-header{min-height:60px;gap:8px}
   .site-header nav{gap:0}
   .site-header nav a{padding-inline:9px}
@@ -88,4 +96,6 @@
   .site-header nav a{padding-inline:6px;font-size:.875rem}
   .site-name{font-size:1rem}
 }
+/* the smallest phones: the contact link is at the end of the page */
+@media(max-width:345px){.site-header nav a[href$="#experience"],.site-header:not(:lang(ko)) nav a[href$="#contact"]{display:none}}
 }

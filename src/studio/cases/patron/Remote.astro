@@ -1,0 +1,166 @@
+---
+// The living room. Tap a picture on the phone: the order goes through the backend, the picture comes from the CDN,
+// and the light in the room changes with it. The rules are in remote-model.ts.
+import type { Lang } from '../../lang';
+import { pictures } from './pictures';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const names = pictures.map(({ name }) => name[lang === 'ko' ? 1 : 0]);
+const words = {
+  code: say('The TV shows a code. Enter it on the phone.', 'TV에 코드가 떴습니다. 휴대폰에 입력해 보세요.'),
+  paired: say('Connected. This phone may control this TV now. Pick a picture.', '연결됐습니다. 이제 이 휴대폰으로 이 TV를 조작할 수 있습니다. 그림을 골라 보세요.'),
+  play: say('Two things travelled: a short order through the backend, and the picture from the CDN.', '두 가지가 TV로 갔습니다. 짧은 명령은 백엔드를 거쳤고, 그림은 CDN에서 왔습니다.'),
+  same: say('Only the order travelled. The TV has this picture already.', '명령만 갔습니다. 이 그림은 이미 TV에 있습니다.'),
+  pause: say('Only a short order this time. The TV stops where it is.', '이번에는 짧은 명령만 갔습니다. TV가 그 자리에서 멈춥니다.'),
+  resume: say('Another short order, and the TV goes on.', '짧은 명령 하나로 TV가 이어서 재생합니다.'),
+  stranger: say('That phone was never connected to this TV. The backend stops the order, and nothing in the room changes.', '이 TV에 연결한 적 없는 휴대폰입니다. 백엔드가 명령을 막아서 방 안에는 아무 변화가 없습니다.'),
+  none: say('no order yet', '아직 명령 없음'), orderCode: say('code', '코드'), orderPlay: say('play', '재생'), orderPause: say('pause', '일시 정지'), orderResume: say('go on', '이어서 재생'),
+  pauseKey: say('Pause', '일시 정지'), resumeKey: say('Go on', '이어서 재생'),
+};
+---
+<div class="remote" data-remote data-names={JSON.stringify(names)} data-words={JSON.stringify(words)}>
+  <div class="remote-room js-only">
+    <div class="remote-phone">
+      <div class="remote-code" data-view="code">
+        <h3>{say('Connect a TV', 'TV 연결')}</h3>
+        <p class="remote-digits" data-digits aria-hidden="true">{'·········'}</p>
+        <button type="button" class="site-button" data-enter>{say('Enter the code', '코드 입력하기')}</button>
+      </div>
+      <div class="remote-list" data-view="list" hidden>
+        <h3>{say('My pictures', '내 그림')}</h3>
+        <ul>{pictures.map(({ art }, n) => <li><button type="button" data-play={n} aria-pressed="false"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={art} /><span>{names[n]}</span></button></li>)}</ul>
+        <div class="remote-keys"><button type="button" data-hold disabled>{words.pauseKey}</button><button type="button" data-next>{say('Next', '다음')}</button></div>
+      </div>
+    </div>
+
+    <div class="remote-roads" aria-hidden="true">
+      <div class="road road-order" data-road="order">
+        <p>{say('The order, over WebSocket', '명령: WebSocket')}</p>
+        <div class="road-way"><i></i><div class="road-stop"><b>{say('Backend', '백엔드')}</b><div class="road-slip" data-slip>{say('no order yet', '아직 명령 없음')}</div><span data-check="who">{say('Signed in', '로그인 확인')}</span><span data-check="tv">{say('Paired with this TV', '연결된 TV 확인')}</span></div><i></i><b class="road-end">TV</b></div>
+      </div>
+      <div class="road road-file" data-road="file">
+        <div class="road-way"><div class="road-stop"><b>CDN</b></div><i></i><b class="road-end">TV</b></div>
+        <p>{say('The picture itself', '그림 파일')}</p>
+      </div>
+    </div>
+
+    <div class="remote-tv" role="img" aria-label={say('The TV', 'TV')} data-tv>
+      <div class="tv-off" data-tv-code>
+        <p>{say('Enter this code on your phone', '휴대폰에 이 코드를 입력하세요')}</p>
+        <p class="tv-digits" data-shown></p>
+        <p>{say('It changes every three minutes', '3분마다 바뀝니다')}</p>
+      </div>
+      <div class="tv-off" data-tv-ready hidden><p>{say('Pick a picture on your phone', '휴대폰에서 그림을 골라 주세요')}</p></div>
+      {pictures.map(({ art }) => <svg class="tv-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-art set:html={art} />)}
+      <div class="tv-bar" data-tv-bar hidden><b data-tv-name></b><i><i></i></i></div>
+    </div>
+    <svg class="remote-cat" viewBox="0 0 240 160" aria-hidden="true"><path class="cat-tail" d="M140 150h48c26 0 36-14 31-38" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/><path fill="currentColor" d="M2 160c-6-66 14-104 48-118L44 2l30 22h28l30-22-4 42c30 20 44 60 38 116Z"/><path fill="#dd6b50" d="M58 28l2-14 10 10ZM118 28l-2-14-10 10Z"/></svg>
+  </div>
+
+  <div class="remote-foot js-only">
+    <p class="remote-say" data-say aria-live="polite">{words.code}</p>
+    <div class="remote-tools"><button type="button" class="site-button quiet" data-stranger disabled>{say('Try a phone that isn’t connected', '연결하지 않은 휴대폰으로 눌러 보기')}</button><button type="button" class="remote-reset" data-reset>{say('Start over', '처음부터')}</button></div>
+  </div>
+  <p class="no-js">{say('You enter the code from the TV on your phone. From then on every tap sends a short order through the backend to that TV, and the TV fetches the picture from the CDN.', 'TV에 뜬 코드를 휴대폰에 입력합니다. 그다음부터는 누를 때마다 짧은 명령이 백엔드를 거쳐 그 TV로 가고, TV는 그림을 CDN에서 받습니다.')}</p>
+  <p class="model-note">{say('A simulation of the path, not the product. The four pictures were drawn for this page.', '전송 경로만 옮긴 시뮬레이션이며 실제 제품은 아닙니다. 그림 네 점은 이 페이지를 위해 그렸습니다.')}</p>
+</div>
+<script>
+  import { pictures } from './pictures';
+  import { pair, send, start, type Order } from './remote-model';
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const wait = (ms: number) => new Promise<void>(done => setTimeout(done, still.matches ? 0 : ms));
+  const group = (digits: string) => digits.replace(/(\d{3})(?=\d)/g, '$1 ');
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-remote]')) {
+    const find = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
+    const words: Record<string, string> = JSON.parse(root.dataset.words!), names: string[] = JSON.parse(root.dataset.names!);
+    const room = root.closest<HTMLElement>('.remote-part')!;
+    const hold = find<HTMLButtonElement>('hold'), stranger = find<HTMLButtonElement>('stranger'), enter = find<HTMLButtonElement>('enter');
+    const plays = [...root.querySelectorAll<HTMLButtonElement>('[data-play]')], arts = [...root.querySelectorAll<SVGElement>('[data-art]')];
+    const view = (name: string) => root.querySelector<HTMLElement>(`[data-view=${name}]`)!, road = (name: string) => root.querySelector<HTMLElement>(`[data-road=${name}]`)!;
+    let state = start(), shown = '', busy = false, waiting: [string, Order] | null = null, turn = 0;
+
+    const tell = (name: string) => { find('say').textContent = words[name]; };
+    function render() {
+      const { phone, picture, playing } = state;
+      view('code').hidden = !!phone; view('list').hidden = !phone;
+      find('tv-code').hidden = !!phone; find('tv-ready').hidden = !phone || picture !== null;
+      plays.forEach((button, n) => button.setAttribute('aria-pressed', String(n === picture)));
+      hold.disabled = picture === null; hold.textContent = playing || picture === null ? words.pauseKey : words.resumeKey;
+      stranger.disabled = !phone;
+      find('tv-bar').hidden = picture === null; root.dataset.playing = String(playing);
+      if (picture !== null) find('tv-name').textContent = names[picture];
+      find('tv').setAttribute('aria-label', picture === null ? 'TV' : `TV: ${names[picture]}`);
+      room.style.setProperty('--glow', picture === null ? '#3a4a92' : pictures[picture].glow);
+    }
+
+    /** Something small crosses one stretch of a road: an order, or the picture itself. */
+    async function cross(line: HTMLElement, ms: number, picture?: number) {
+      if (still.matches) return;
+      const load = document.createElement('span'); load.className = 'road-load';
+      if (picture !== undefined) load.append(arts[picture].cloneNode(true));
+      line.append(load);
+      await load.animate([{ translate: `${-load.offsetWidth}px -50%` }, { translate: `${line.clientWidth}px -50%` }], { duration: ms, easing: 'cubic-bezier(.4,0,.5,1)' }).finished.catch(() => {});
+      load.remove();
+    }
+    const lines = (name: string) => [...road(name).querySelectorAll<HTMLElement>('.road-way > i')];
+    const checks = [...root.querySelectorAll<HTMLElement>('[data-check]')];
+    async function travel(text: string, allowed: boolean, mine: number) {
+      checks.forEach(check => delete check.dataset.ok);
+      await cross(lines('order')[0], 340); if (mine !== turn) return false;
+      const slip = find('slip'); slip.textContent = text; slip.dataset.state = 'here';
+      for (const check of checks) { check.dataset.ok = String(allowed || check.dataset.check === 'who'); await wait(150); if (mine !== turn) return false; }
+      if (!allowed) { slip.dataset.state = 'stopped'; return false; }
+      await cross(lines('order')[1], 340);
+      return mine === turn;
+    }
+
+    async function order(phone: string, what: Order) {
+      if (busy) { waiting = [phone, what]; return; }
+      busy = true; const mine = turn, next = send(state, phone, what);
+      const text = what.kind === 'play' ? `${words.orderPlay}: ${names[what.picture]}` : words[what.kind === 'pause' ? 'orderPause' : 'orderResume'];
+      const arrived = await travel(text, next.passed, mine);
+      if (mine !== turn) return;
+      if (!next.passed) tell('stranger');
+      else if (arrived) {
+        if (what.kind === 'play') {
+          if (next.file) await cross(lines('file')[0], 620, what.picture); if (mine !== turn) return;
+          state = next.state; render();
+          arts.forEach((art, n) => art.classList.toggle('is-on', n === what.picture));
+          root.classList.remove('is-new'); void root.offsetWidth; root.classList.add('is-new');
+          tell(next.file ? 'play' : 'same');
+        } else { state = next.state; render(); tell(what.kind); }
+      }
+      busy = false;
+      if (waiting) { const [who, then] = waiting; waiting = null; void order(who, then); }
+    }
+
+    async function connect() {
+      const mine = turn; enter.disabled = true;
+      for (let n = 1; n <= shown.length; n++) { find('digits').textContent = group(shown.slice(0, n).padEnd(9, '·')).replace(/(···)(?=·)/g, '$1 '); await wait(70); if (mine !== turn) return; }
+      if (!await travel(`${words.orderCode} ${group(shown)}`, true, mine)) return;
+      state = pair(state, 'mine', shown, shown); render(); tell('paired');
+      plays[0].focus({ preventScroll: true });
+    }
+    function reset() {
+      turn++; busy = false; waiting = null; state = start(); enter.disabled = false;
+      shown = Array.from(crypto.getRandomValues(new Uint8Array(9)), n => n % 10).join('');
+      find('shown').textContent = group(shown); find('digits').textContent = '··· ··· ···';
+      arts.forEach(art => art.classList.remove('is-on')); checks.forEach(check => delete check.dataset.ok);
+      root.querySelectorAll('.road-load').forEach(load => load.remove());
+      const slip = find('slip'); slip.textContent = words.none; delete slip.dataset.state;
+      render(); tell('code');
+    }
+    // The product's plan gives a code three minutes. This one keeps to that too.
+    setInterval(() => { if (!state.phone && !enter.disabled) reset(); }, 180_000);
+
+    enter.addEventListener('click', () => void connect());
+    plays.forEach((button, n) => button.addEventListener('click', () => void order('mine', { kind: 'play', picture: n })));
+    hold.addEventListener('click', () => void order('mine', { kind: state.playing ? 'pause' : 'resume' }));
+    find('next').addEventListener('click', () => void order('mine', { kind: 'play', picture: ((state.picture ?? -1) + 1) % pictures.length }));
+    stranger.addEventListener('click', () => void order('stranger', { kind: 'play', picture: ((state.picture ?? -1) + 2) % pictures.length }));
+    find('reset').addEventListener('click', reset);
+    reset();
+  }
+</script>

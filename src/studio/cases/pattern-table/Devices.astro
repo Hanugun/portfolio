@@ -1,0 +1,140 @@
+---
+// A phone, a laptop and the one shared copy between them. Solve on either, sync in any order.
+import type { Lang } from '../../lang';
+import { start, type DeviceId } from './progress';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const topics: [string, string][] = [['Hs', say('Arrays and hashing', '배열과 해시')], ['Tp', say('Two pointers', '투 포인터')], ['Sw', say('Sliding window', '슬라이딩 윈도')], ['St', say('Stack', '스택')], ['Bs', say('Binary search', '이진 탐색')], ['Ll', say('Linked lists', '연결 리스트')], ['Tr', say('Trees', '트리')], ['Dp', say('Dynamic programming', '동적 계획법')]];
+const world = start();
+const names: Record<DeviceId, string> = { phone: say('Phone', '휴대폰'), laptop: say('Laptop', '노트북') };
+const words = {
+  names,
+  begin: say('Both devices hold work that the other one doesn’t have. Sync them in any order.', '두 기기에 서로에게 없는 진도가 있습니다. 순서에 상관없이 동기화해 보세요.'),
+  beginReplace: say('Now the copy sent last wins. Sync the phone, then the laptop, then the phone again.', '이제 마지막에 보낸 사본만 남습니다. 휴대폰, 노트북, 다시 휴대폰 순서로 동기화해 보세요.'),
+  solved: say('{topic} is solved on the {device}. The other device doesn’t know yet.', '{device}에서 {topic} 문제를 풀었습니다. 다른 기기에는 아직 반영되지 않았습니다.'),
+  already: say('{topic} is already solved here. It stays solved.', '{topic}: 이미 푼 문제입니다. 풀이 기록은 지워지지 않습니다.'),
+  sent: say('The shared copy now has everything the {device} has.', '이제 공유 사본에 {device}의 진도가 모두 들어 있습니다.'),
+  merged: say('The {device} was behind, so its copy was refused. It took in the newer one, merged the two and sent the result.', '{device}의 사본은 이전 버전을 기준으로 만든 것이라 거절됐습니다. 새 사본을 받아 병합한 뒤 다시 보냈습니다.'),
+  took: say('The {device} took in {topics}.', '{device}이 새로 받은 주제는 {topics}입니다.'),
+  both: say('Both had solved {topics}. The earlier time stays.', '{topics}: 양쪽 모두 푼 문제입니다. 먼저 푼 시각을 남깁니다.'),
+  nothing: say('Nothing new for the {device}.', '{device}에 새로 받을 것이 없습니다.'),
+  same: say('All three copies are the same, and nothing was lost.', '세 사본이 모두 같고, 유실된 진도는 없습니다.'),
+  wiped: say('The {device} sent its whole copy over the shared one. {topics} disappeared from it.', '{device}이 자기 사본으로 공유 사본을 덮어썼습니다. 공유 사본에서 {topics} 기록이 사라졌습니다.'),
+  lost: say('{topics} is gone everywhere. An older copy overwrote newer work.', '{topics} 기록이 모든 곳에서 사라졌습니다. 오래된 사본이 새 진도를 덮어썼습니다.'),
+  lostMany: say('{topics} are gone everywhere. An older copy overwrote newer work.', '{topics} 기록이 모든 곳에서 사라졌습니다. 오래된 사본이 새 진도를 덮어썼습니다.'),
+  and: say(' and ', ', '),
+  put: say('sends its copy, based on {rev}', '버전 {rev} 기준 사본 전송'), putBlind: say('sends its copy', '사본 전송'), get: say('asks for anything after {rev}', '버전 {rev} 이후 사본 요청'),
+  s200put: say('200, now {now}', '200, 이제 버전 {now}'), s200get: say('200, here is {now}', '200, 버전 {now}'), s204: say('204, nothing new', '204, 새 사본 없음'), s409: say('409, it is at {now}', '409, 현재 버전 {now}'),
+  quiet: say('No requests yet.', '아직 요청이 없습니다.'),
+  unsent: say('Has unsent work', '보내지 않은 진도 있음'), sentAll: say('Nothing to send', '보낼 진도 없음'),
+  tile: { on: say('{topic}, solved', '{topic}, 풀었음'), off: say('{topic}, not solved', '{topic}, 풀지 않음'), gone: say('{topic}, lost', '{topic}, 유실') },
+};
+const rule: ['merge' | 'replace', string][] = [['merge', say('Merge the copies', '사본 병합하기')], ['replace', say('Keep the copy sent last', '마지막에 보낸 사본만 남기기')]];
+const devices: DeviceId[] = ['phone', 'laptop'];
+---
+<div class="devices" data-devices data-words={JSON.stringify(words)}>
+  <div class="rule-switch js-only" role="group" aria-label={say('What happens when two copies meet', '두 사본이 다를 때')}>
+    {rule.map(([id, text]) => <button type="button" data-rule={id} aria-pressed={String(id === 'merge')}>{text}</button>)}
+  </div>
+  <div class="devices-row">
+    {devices.map(id => <section class={`device-box is-${id}`} data-device={id} aria-label={names[id]}>
+      <div class="device-face">
+        <h3>{names[id]}</h3>
+        <ul class="mini-tiles">{topics.map(([topic, name], n) => <li><button type="button" class:list={['mini-tile', topic in world.devices[id].copy && 'is-on']} data-topic={topic} data-name={name} aria-label={words.tile[topic in world.devices[id].copy ? 'on' : 'off'].replace('{topic}', name)}><span>{n < 7 ? n + 1 : 14}</span>{topic}</button></li>)}</ul>
+        <p data-unsent>{words.unsent}</p>
+      </div>
+      <button type="button" class="site-button js-only" data-sync>{id === 'phone' ? say('Sync the phone', '휴대폰 동기화') : say('Sync the laptop', '노트북 동기화')}</button>
+    </section>)}
+    <section class="shared-box" aria-label={say('The shared copy', '공유 사본')}>
+      <h3>{say('Shared copy', '공유 사본')} <span>{say('revision', '버전')} <b data-rev>1</b></span></h3>
+      <ul class="mini-tiles is-small" data-shared>{topics.map(([topic, name]) => <li class:list={['mini-tile', topic in world.shared.copy && 'is-on']} data-topic={topic} data-name={name}>{topic}</li>)}</ul>
+      <ol class="requests" data-requests aria-label={say('The last requests', '최근 요청')}><li>{words.quiet}</li></ol>
+      <p class="devices-say" aria-live="polite" data-say>{say('Each device sends its copy with the revision it is based on. If that revision is old, the server refuses it, and the device merges first.', '기기는 사본을 보낼 때 어느 버전을 기준으로 했는지 함께 알립니다. 오래된 버전이면 서버가 거절하고, 기기는 먼저 병합합니다.')}</p>
+    </section>
+  </div>
+  <div class="devices-foot">
+    <dl><div><dt>{say('Solved', '푼 문제')}</dt><dd data-solved>5</dd></div><div data-lost-box><dt>{say('Lost', '유실')}</dt><dd data-lost>0</dd></div></dl>
+    <p class="model-note">{say('A simulation with one problem for each topic. Merging follows the merge rule and the revision check of the real course.', '주제마다 문제를 하나씩만 둔 시뮬레이션입니다. 병합은 실제 강좌의 병합 규칙과 버전 검사를 그대로 따릅니다.')} <span class="js-only">{say('The other choice is here only to compare.', '마지막 사본만 남기는 방식은 비교용입니다.')}</span></p>
+    <button type="button" class="link-button js-only" data-again>{say('Start over', '처음부터 다시')}</button>
+  </div>
+</div>
+<script>
+  import { DEVICES, gone, lost, settled, solve, start, sync, type DeviceId, type Rule } from './progress';
+  for (const box of document.querySelectorAll<HTMLElement>('[data-devices]')) {
+    const words = JSON.parse(box.dataset.words!), get = (name: string) => box.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const device = (id: DeviceId) => box.querySelector<HTMLElement>(`[data-device=${id}]`)!;
+    const shared = [...get('shared').querySelectorAll<HTMLElement>('[data-topic]')];
+    const nameOf = Object.fromEntries(shared.map(tile => [tile.dataset.topic, tile.dataset.name]));
+    const list = (topics: string[]) => topics.map(topic => nameOf[topic]).join(words.and);
+    let world = start();
+    const put = (text: string, id?: DeviceId, topics: string[] = []) => {
+      const name = id ? words.names[id] : '';
+      return text.replace('{device}', document.documentElement.lang === 'en' ? name.toLowerCase() : name).replace(/\{topics?\}/, list(topics));
+    };
+    function paint(place: { copy: Record<string, number>; had: string[] }, tiles: HTMLElement[], fresh: string[]) {
+      const missing = gone(place);
+      for (const tile of tiles) {
+        const topic = tile.dataset.topic!, on = topic in place.copy, away = missing.includes(topic);
+        tile.classList.toggle('is-on', on); tile.classList.toggle('is-gone', away); tile.classList.toggle('is-new', fresh.includes(topic));
+        if (tile.matches('button')) tile.setAttribute('aria-label', words.tile[on ? 'on' : away ? 'gone' : 'off'].replace('{topic}', tile.dataset.name));
+      }
+    }
+    function show(text: string, before = world) {
+      const news = (now: Record<string, number>, then: Record<string, number>) => before === world ? [] : Object.keys(now).filter(topic => !(topic in then));
+      for (const id of DEVICES) {
+        paint(world.devices[id], [...device(id).querySelectorAll<HTMLElement>('[data-topic]')], news(world.devices[id].copy, before.devices[id].copy));
+        device(id).querySelector('[data-unsent]')!.textContent = world.devices[id].unsent ? words.unsent : words.sentAll;
+        device(id).classList.toggle('has-unsent', world.devices[id].unsent);
+      }
+      paint(world.shared, shared, news(world.shared.copy, before.shared.copy));
+      get('rev').textContent = String(world.shared.rev);
+      get('requests').replaceChildren(...world.requests.map(({ from, kind, rev, status, now }) => {
+        const row = document.createElement('li'), answer = document.createElement('b');
+        const what = kind === 'get' ? words.get : world.rule === 'merge' ? words.put : words.putBlind;
+        answer.textContent = words[status === 200 ? `s200${kind}` : `s${status}`].replace('{now}', now);
+        if (status === 409) answer.className = 'is-no';
+        row.append(`${words.names[from]} ${what.replace('{rev}', rev)}`, answer);
+        return row;
+      }));
+      if (!world.requests.length) { const row = document.createElement('li'); row.textContent = words.quiet; get('requests').append(row); }
+      const missing = lost(world);
+      get('solved').textContent = String(new Set(DEVICES.flatMap(id => world.devices[id].had)).size);
+      get('lost').textContent = String(missing.length);
+      get('lost-box').classList.toggle('is-bad', missing.length > 0);
+      get('say').textContent = text;
+    }
+    function syncOne(id: DeviceId) {
+      const before = world, lostBefore = lost(world).length;
+      world = sync(world, id);
+      const took = world.requests.find(request => request.took)?.took ?? [], missing = lost(world);
+      const wiped = Object.keys(before.shared.copy).filter(topic => !(topic in world.shared.copy));
+      const parts = [];
+      if (missing.length > lostBefore) parts.push(put(missing.length > 1 ? words.lostMany : words.lost, id, missing));
+      else if (wiped.length) parts.push(put(words.wiped, id, wiped));
+      else if (world.requests.some(request => request.status === 409)) parts.push(put(words.merged, id));
+      else if (world.requests[0].status === 204) parts.push(put(words.nothing, id));
+      else if (took.length) parts.push(put(words.took, id, took));
+      else parts.push(put(words.sent, id));
+      if (world.both.length) parts.push(put(words.both, id, world.both));
+      if (settled(world) && !missing.length) parts.push(words.same);
+      show(parts.join(' '), before);
+    }
+    for (const id of DEVICES) {
+      device(id).querySelector('[data-sync]')!.addEventListener('click', () => syncOne(id));
+      for (const tile of device(id).querySelectorAll<HTMLElement>('[data-topic]')) tile.addEventListener('click', () => {
+        const before = world, topic = tile.dataset.topic!;
+        world = { ...solve(world, id, topic), requests: [], both: [] };
+        show(put(topic in before.devices[id].copy ? words.already : words.solved, id, [topic]), before);
+      });
+    }
+    const rules = [...box.querySelectorAll<HTMLElement>('[data-rule]')];
+    const begin = (rule: Rule) => {
+      world = start(rule);
+      rules.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.rule === rule)));
+      show(rule === 'merge' ? words.begin : words.beginReplace);
+    };
+    rules.forEach(button => button.addEventListener('click', () => begin(button.dataset.rule as Rule)));
+    get('again').addEventListener('click', () => begin(world.rule));
+    begin('merge');
+  }
+</script>

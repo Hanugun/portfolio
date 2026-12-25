@@ -1,30 +1,25 @@
 ---
-// The first screen: who I am, beside a shop that is selling while you read.
-import { links, type Lang } from '../ink/content';
-import SyncDemo from './SyncDemo.astro';
-import OrtaRail from './places/OrtaRail.astro';
+// The first screen: who I am, beside a shop where one line of code can be crossed out.
+import type { Lang } from './lang';
+import CopyNote from './CopyNote.astro';
+import OpeningRule from './rules/OpeningRule.astro';
 import './opening.css';
 const { lang } = Astro.props as { lang: Lang };
-const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const ko = lang === 'ko';
 ---
 <section class="site opening" data-place="orta">
   <div class="site-width opening-grid">
     <div class="opening-text">
-      <h1>{say('I’m Leonid. I build software that keeps working when things go wrong.', '레오니드 최입니다. 문제가 생겨도 멈추지 않는 소프트웨어를 만듭니다.')}</h1>
-      <p>{say('I’m a backend engineer in Seoul, and I like building the whole product myself. My latest is Orta: when the internet drops, clothing shops in Tashkent keep selling. In my own time I make documentaries about esports players.', '서울에서 일하는 백엔드 엔지니어이고, 제품 전체를 직접 만드는 것을 좋아합니다. 최근 만든 Orta 덕분에 타슈켄트의 의류 매장은 인터넷이 끊겨도 계속 판매합니다. 개인 시간에는 e스포츠 선수들의 다큐멘터리를 만듭니다.')}</p>
-      <div class="button-row">
-        <a class="site-button" href="#work">{say('See my work', '프로젝트 보기')}</a>
-        <a class="site-button quiet" href={links.resume[lang]}>{say('Open résumé', '이력서 열기')}</a>
-      </div>
+      <h1>{ko ? <><span>레오니드 최입니다.</span> 문제가 생겨도 멈추지 않는 소프트웨어를 만듭니다.</> : <><span>I’m Leonid.</span> I build software that keeps working when things go wrong.</>}</h1>
+      {ko ? <div class="opening-facts">
+        <p>경력 5년의 백엔드 엔지니어입니다. Java/Spring Boot, Node.js/TypeScript, PostgreSQL, AWS를 사용합니다.</p>
+        <p>서울에 거주하며, <span class="unbroken">F-4</span> 비자가 있어 회사의 비자 지원 없이 바로 근무할 수 있습니다. 한국어는 중급(B1), 영어는 유창한 수준이고, 모국어는 러시아어입니다.</p>
+      </div> : <div class="opening-facts">
+        <p>Backend engineer, five years. Node.js/TypeScript, Java/Spring Boot, PostgreSQL, AWS.</p>
+        <p>In Seoul on an <span class="unbroken">F-4</span> visa: no sponsorship, and I can start right away. Fluent English, intermediate Korean, native Russian.</p>
+      </div>}
+      <CopyNote lang={lang} />
     </div>
-    <div class="opening-shop">
-      <svg class="opening-rail" viewBox="650 0 930 560" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-        <g stroke="#6d4015" stroke-width="7"><path d="M700-900V214M1130-900V214M1560-900V214"/></g>
-        <rect x="650" y="208" width="4000" height="13" rx="6" fill="#6d4015"/>
-        <OrtaRail />
-      </svg>
-      <SyncDemo lang={lang} opening />
-      <div class="opening-shutter" aria-hidden="true"></div>
-    </div>
+    <OpeningRule lang={lang} />
   </div>
 </section>

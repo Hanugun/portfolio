@@ -1,6 +1,6 @@
 ---
 // A project as a wide strip of its place: the /work/ list and "Next project".
-import type { Lang } from '../../ink/content';
+import type { Lang } from '../lang';
 import { workPath, type allWork } from '../work-data';
 import Scene from './Scene.astro';
 interface Props { item: (typeof allWork)[number]; lang: Lang; kicker?: string; tools?: string; level?: 'h2' | 'h3'; eager?: boolean; id?: string }

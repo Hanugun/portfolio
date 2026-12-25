@@ -1,0 +1,19 @@
+---
+// The picture the guide is about: a harbour at dusk, two boats, and a cat (not a dog) at the end of the pier.
+const { label } = Astro.props as { label: string };
+const boat = (x: number, y: number, size: number, hull: string) => `<g transform="translate(${x} ${y}) scale(${size})"><path d="M-74 0H78L60 34H-54Z" fill="${hull}"/><path d="M-74 0H78l-5 9H-69Z" fill="#fff0c9"/><path d="M-40 0v-30h40V0Z" fill="#fff0c9"/><path d="M-32-23h24v13h-24Z" fill="#7d2f4e"/><path d="M-46-30H6v-7h-52Z" fill="#d8472b"/><path d="M26 0V-92" stroke="#3b1b2b" stroke-width="5" stroke-linecap="round"/><path d="M29-88 64-20H29Z" fill="#f7d9a0"/></g>`;
+---
+<svg viewBox="0 0 640 440" role="img" aria-label={label}>
+  <path fill="#a8333f" d="M0 0h640v440H0z"/><path fill="#cf4f3f" d="M0 74c90-22 170 14 280 0s210-26 360 2v364H0z"/><path fill="#ea7d43" d="M0 134c120 18 190-16 320-6s220 22 320-4v316H0z"/><path fill="#f7b35a" d="M0 194c130-14 230 14 360 4s190-14 280 2v240H0z"/>
+  <circle cx="286" cy="252" r="66" fill="#fff0c2"/>
+  <path fill="#7d2f4e" d="M0 214c50-26 92-22 138 2s74 26 104 36v8H0zM470 252c40-26 90-34 170-22v30H470z"/>
+  <g fill="#5a2140"><path d="M14 252v-46l22-18 22 18v46ZM58 252v-32h34v32ZM92 252v-54l18-16 18 16v54ZM128 252v-26h30v26Z"/></g>
+  <g fill="#ffd27a"><path d="M28 212h12v12H28ZM68 230h10v10H68ZM102 204h10v12h-10ZM102 226h10v10h-10ZM138 234h9v9h-9Z"/></g>
+  <path fill="#8a2f4a" d="M0 252h640v188H0z"/><path fill="#732543" d="M0 330c80-10 150 10 240 2s170-14 400 4v104H0z"/><path fill="#5a1c3a" d="M0 398c100-12 200 10 320 2s200-8 320 0v40H0z"/>
+  <g stroke-width="7" stroke-linecap="round"><path stroke="#fff0c2" d="M246 268h80M262 284h52"/><path stroke="#f0904f" d="M226 300h112M250 318h64M216 346h70M288 368h58M18 286h54M96 306h40M8 354h70M118 384h64M392 282h38"/><path stroke="#c64a43" d="M30 326h48M178 412h70M300 420h44M20 418h60"/></g>
+  <Fragment set:html={boat(130, 314, .92, '#27305c')} />
+  <Fragment set:html={boat(366, 338, 1.12, '#1f5f63')} />
+  <path stroke="#f0904f" stroke-width="7" stroke-linecap="round" d="M76 356h112M300 388h128"/>
+  <g fill="#2c1220"><path d="M462 348h178v16H462ZM474 364h13v76h-13ZM536 364h13v76h-13ZM600 364h13v76h-13Z"/></g><path fill="#4a2234" d="M462 348h178v5H462Z"/>
+  <g transform="translate(470 262) scale(.54)"><path d="M40 156c-34 8-44 34-30 58 6 12 24 8 20-6-6-18 2-24 22-28Z" fill="#160b17"/><path fill="#160b17" d="M2 160c-6-66 14-104 48-118L44 2l30 22h28l30-22-4 42c30 20 44 60 38 116Z"/><path fill="#d8472b" d="M58 28l2-14 10 10ZM118 28l-2-14-10 10Z"/></g>
+</svg>

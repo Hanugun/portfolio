@@ -3,11 +3,17 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22.22.0"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --experimental-strip-types --test src/studio/*.test.ts",
+    "check": "node scripts/check-site.mjs",
+    "test": "node --experimental-strip-types --test src/studio/*.test.ts src/studio/cases/*/*.test.ts src/lab/*.test.ts",
+    "types": "tsc",
+    "test:postgres": "node --experimental-strip-types --test --test-reporter=spec src/lab/postgres.check.ts",
     "astro": "astro"
   },
   "dependencies": {
@@ -20,5 +26,9 @@
     "react-markdown": "10.1.0",
     "rehype-highlight": "7.0.2",
     "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
   }
 }

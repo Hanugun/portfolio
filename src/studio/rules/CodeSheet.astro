@@ -1,0 +1,34 @@
+---
+// A part of the model's source as it is on the disk. Lines that belong to a rule are marked, and can be crossed out.
+import hljs from 'highlight.js/lib/core';
+import typescript from 'highlight.js/lib/languages/typescript';
+import pgsql from 'highlight.js/lib/languages/pgsql';
+import type { Lang } from '../lang';
+import { readLines, type Rule } from '../../lab/rules';
+import Strike from './Strike.astro';
+import { pick, ruleWords } from './words';
+import './code-sheet.css';
+// `names` is for code whose rules are not among the shop's four.
+interface Props { source: string; language: 'typescript' | 'pgsql'; lang: Lang; crossedOut?: Rule; names?: Record<string, string> }
+const { source, language, lang, crossedOut, names } = Astro.props;
+const say = pick(lang);
+hljs.registerLanguage('typescript', typescript);
+hljs.registerLanguage('pgsql', pgsql);
+
+const lines = readLines(source.trim());
+// The colours come as spans. One that goes over a line break is closed there and opened again on the next line.
+const open: string[] = [];
+const coloured = hljs.highlight(lines.map(line => line.text).join('\n'), { language }).value.split('\n').map(line => {
+  const start = open.join('');
+  for (const [tag] of line.matchAll(/<span[^>]*>|<\/span>/g)) if (tag === '</span>') open.pop(); else open.push(tag);
+  return start + line + '</span>'.repeat(open.length);
+});
+const rows = lines.map(({ text, rule }, n) => {
+  const indent = text.length - text.trimStart().length;
+  // The rule's name stands once beside each run of its lines.
+  return { html: coloured[n].replace(/^((?:<span[^>]*>)*) +/, '$1'), indent, rule, named: rule && lines[n - 1]?.rule !== rule };
+});
+---
+<pre class="code-sheet" translate="no" tabindex="0"><code>{rows.map(({ html, indent, rule, named }, n) => rule
+  ? <span class:list={['line', 'is-rule', rule === crossedOut && 'is-crossed']} data-rule={rule} style={`--in:${indent}`}><span class="line-text"><Fragment set:html={html} /><Strike n={n} /></span>{named && <i class="line-rule" aria-hidden="true">{names?.[rule] ?? say(ruleWords[rule].short)}</i>}</span>
+  : <span class="line" style={indent ? `--in:${indent}` : undefined} set:html={html || '&#8203;'} />)}</code></pre>

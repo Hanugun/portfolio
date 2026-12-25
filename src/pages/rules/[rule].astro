@@ -1,0 +1,8 @@
+---
+// The rules page with one rule already crossed out, so that a link can show that day.
+import { ruleNames } from '../../lab/rules';
+import RulesPage from '../../studio/rules/RulesPage.astro';
+export const getStaticPaths = () => ruleNames.map(rule => ({ params: { rule } }));
+const rule = Astro.params.rule as (typeof ruleNames)[number];
+---
+<RulesPage lang="en" crossedOut={rule} />

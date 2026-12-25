@@ -1,0 +1,171 @@
+/* One sale on the shop's counter. The red pen's strokes are the only bright red here. */
+.rule-shop{--pen:#d01f2e;--front:#a63d22;--front-edge:#8b2f18;--cream:#fff3dd;position:relative;display:grid;grid-template-rows:1fr auto;min-width:0}
+.rule-shop [hidden]{display:none!important}
+.shop-rail{position:absolute;z-index:-2;left:-28px;top:-92px;width:calc(100% + 28px);height:auto;overflow:visible}
+.shop-rail .garment:first-of-type{transition:opacity .3s,translate .45s cubic-bezier(.5,0,.8,.4)}
+
+/* What stands on the counter */
+.shop-things{position:relative;z-index:1;margin-bottom:-5px;display:grid;grid-template-columns:minmax(0,33fr) minmax(90px,28fr) minmax(0,39fr);align-self:end;align-items:end}
+.thing-name{font-size:.9375rem;font-weight:700;line-height:1.3}
+.thing-name span{color:var(--soft);font-weight:500}
+/* One line, always: the red ring counts on it. Without room the second half moves to a line nobody sees. */
+.shop-book .thing-name{display:flex;flex-wrap:wrap;column-gap:.3em;height:1.3em;overflow:hidden;white-space:nowrap}
+.shop-phone{position:relative;z-index:1;display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;height:clamp(254px,38svh,356px);padding:16px 14px 34px;border:9px solid #1d2c24;border-bottom:0;border-radius:32px 32px 0 0;background:#fff;text-align:center}
+.shop-phone .thing-name{justify-self:start;padding-left:4px}
+.phone-shirt{width:auto;height:100%;min-height:0;max-height:176px;padding-block:8px;opacity:0;scale:.86;translate:0 -14px}
+.is-sold .phone-shirt{opacity:1;scale:1;translate:0 0}
+.phone-sale{display:flex;justify-content:space-between;width:100%;padding:6px 4px;font-size:.9375rem;line-height:1.4;visibility:hidden}
+.is-sold .phone-sale{visibility:visible}
+.phone-sale span,.book-rows span{color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.phone-sale i,.book-rows i{font-style:normal}
+.phone-sale b,.book-rows b{white-space:nowrap}
+.phone-state{width:100%;padding:8px;border-radius:8px;background:#2f6b4f;color:#fff;font-weight:650;line-height:1.35;transition:background .2s}
+.phone-state[data-kind=ready]{background:#efe4cc;color:#6a4b32}
+.phone-state[data-kind=sold]{background:#2c170b}
+.phone-state[data-kind=sending]{background:#5b3a1d}
+.phone-state[data-kind=waiting]{background:#ffd977;color:#2c170b}
+.shop-cable{position:relative;align-self:end;height:46px;margin-bottom:clamp(84px,13svh,126px)}
+.shop-cable i{position:absolute;inset:auto -8px 20px;height:5px;background:#8f2f18}
+.slip{position:absolute;z-index:3;left:0;top:4px;padding:3px 9px;border-radius:3px;background:#fffefa;box-shadow:0 2px 5px #2c170b4d;color:var(--ink);font-size:.9375rem;font-weight:650;line-height:26px;white-space:nowrap}
+.slip.is-answer{background:#2f6b4f;color:#fff}
+.shop-book{position:relative;z-index:1;display:grid;grid-template-rows:auto 1fr auto;height:clamp(228px,34svh,312px);padding:16px 18px 34px 34px;border-radius:3px 7px 0 0;background:linear-gradient(90deg,#0000 21px,#e2b9a4 21px 22px,#0000 22px),#fffefa;box-shadow:-7px 0 0 #8f2f18}
+.rule-shop .book-rows{margin-top:8px;padding:0;list-style:none}
+.book-rows li{display:flex;justify-content:space-between;gap:8px;height:40px;padding:8px 2px;border-bottom:1px solid var(--rule);font-size:1rem;line-height:24px}
+.book-sums{align-self:end}
+.book-sums div{display:flex;justify-content:space-between;gap:8px;padding:5px 2px;font-size:.9375rem}
+.book-sums dd{font-weight:750;font-variant-numeric:tabular-nums}
+.is-twice .book-sums dd{color:var(--pen)}
+/* the pen marks the row that shouldn't be there */
+.book-ring{position:absolute;left:18px;top:calc(16px + 1.22rem + 8px + 40px - 6px);width:calc(100% - 22px);height:54px;overflow:visible;pointer-events:none}
+.book-ring path{fill:none;stroke:var(--pen);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1600;stroke-dashoffset:1600;visibility:hidden}
+[data-state=bad] .book-ring path{visibility:visible;stroke-dashoffset:0;transition:stroke-dashoffset .9s .15s ease-out}
+
+/* Two paper tags on the counter's edge: what was sold, and what the book says */
+.count{z-index:2;grid-row:2;justify-self:center;display:flex;align-items:baseline;gap:7px;margin-top:-26px;translate:0 5px;padding:3px 14px 5px;border-radius:3px;background:#ffd977;box-shadow:0 2px 0 #2c170b4d;font-size:1.0625rem;font-weight:600;line-height:1.2;white-space:nowrap}
+.count b{font-size:1.875rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.count-sold{grid-column:1;rotate:-1.2deg}
+.count-book{grid-column:3;rotate:1deg}
+.is-twice .count-book{background:var(--pen);color:#fff}
+:lang(ko) .count{gap:3px}
+
+/* The front of the counter: the rule on a sheet of paper, and what happened */
+.shop-front{position:relative;display:grid;grid-template-columns:minmax(0,61fr) minmax(0,39fr);gap:0 30px;margin-top:-16px;padding:50px 0 14px;color:var(--cream)}
+.shop-front::before{content:'';position:absolute;z-index:-1;inset:0 auto 0 -28px;width:100vw;background:linear-gradient(#f8ecd2 0 20px,#d9c391 20px 27px,#0000 27px),linear-gradient(90deg,var(--front-edge) 0 6px,#0000 6px),var(--front)}
+.rule-note{container-type:inline-size;position:relative;align-self:start;padding:16px 18px 18px;background:#fffefa;color:#2c170b;box-shadow:0 3px 0 #2c170b38,0 10px 24px #2c170b30;rotate:-.7deg}
+.rule-from{margin-bottom:4px;color:#6a4b32;font-size:.875rem;font-weight:550;line-height:1.35}
+.rule-says{font-size:1.1875rem;font-weight:750;line-height:1.28;letter-spacing:-.012em;text-wrap:balance}
+.site .rule-code{margin:10px 0 0;overflow:hidden}
+.code-line{position:relative;display:block;width:fit-content;max-width:100%;font:500 .8125rem/1.8 var(--code);color:#5b3a1d;white-space:pre-wrap;transition:color .3s .3s}
+/* The pen crosses out one row, so the line may not wrap: Apple's code letters are the widest, .62em each. */
+.rule-shop .code-line{font-size:min(.8125rem,3.45cqw)}
+.strike{position:absolute;inset:calc(50% - .55em) -6px auto -4px;width:calc(100% + 10px);height:1.1em;overflow:visible;pointer-events:none}
+.strike path{fill:none;stroke:var(--pen,#d01f2e);stroke-width:3.2;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:460;stroke-dashoffset:460;visibility:hidden}
+.is-crossed .strike path{visibility:visible;stroke-dashoffset:0;transition:stroke-dashoffset .28s .2s linear}
+.is-crossed .code-line:nth-of-type(2) .strike path{transition-delay:.6s}
+.is-crossed .code-line{color:#7d6b58}
+.pen-button{min-height:46px;margin-top:12px;padding:8px 20px;border:0;border-radius:6px;background:#2c170b;color:#fff3dd;font:650 1.0625rem/1.25 var(--sans);cursor:pointer}
+/* a pen on the sheet, its point at the left */
+.pen{position:absolute;z-index:2;right:16px;bottom:30px;width:112px;height:21px;rotate:-8deg;transform-origin:0 50%;filter:drop-shadow(0 2px 1px #2c170b4d);pointer-events:none}
+.pen-button:hover{background:var(--front-edge)}
+.site .rule-note :is(a,button):focus-visible{outline-color:#2c170b}
+.shop-said{align-self:start;padding-top:4px}
+.said-step{font-size:1.125rem;font-weight:550;line-height:1.4;text-wrap:balance}
+.end-title{font-size:clamp(1.25rem,1.6vw,1.5rem);font-weight:780;line-height:1.22;letter-spacing:-.015em;text-wrap:balance}
+.end-title+p{margin-top:8px;font-size:1.0625rem;line-height:1.42}
+.end-more{margin-top:8px;font-size:.9375rem;line-height:1.4;color:#f8dcc0}
+.shop-label{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:4px 24px;min-height:44px;margin-top:8px;font-size:.875rem;line-height:1.35;color:#f8dcc0}
+.shop-label span{margin-right:auto}
+.shop-label :is(a,button){display:inline-flex;flex:none;align-items:center;min-width:44px;min-height:44px;padding:0;border:0;background:none;color:var(--cream);font:600 .9375rem/1.3 var(--sans);text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.site .shop-front>:not(.rule-note) :is(a,button):focus-visible{outline-color:var(--cream)}
+.shop-shutter{position:absolute;z-index:4;left:-28px;width:100vw;top:-20px;bottom:0;pointer-events:none;visibility:hidden;translate:0 -110%;background:repeating-linear-gradient(#86a0a4 0 3px,#4a6268 3px 9px,#5f7a80 9px 30px);border-bottom:22px solid #33474c}
+
+@media(prefers-reduced-motion:no-preference){
+  .phone-shirt{transition:opacity .25s,scale .35s cubic-bezier(.3,1.5,.5,1),translate .35s cubic-bezier(.3,1.5,.5,1)}
+  .is-sold .shop-rail .garment:first-of-type{opacity:0;translate:0 60px}
+  .book-rows .is-new{animation:row-in .3s ease-out}
+  @keyframes row-in{from{opacity:0;translate:0 -10px}}
+  @media(min-width:1001px){
+    .shop-shutter{animation:open-shop 1s .25s cubic-bezier(.65,0,.25,1) backwards}
+    @keyframes open-shop{from{translate:0 -38%;visibility:visible}to{visibility:visible}}
+  }
+}
+
+/* a low window: everything on the counter is a little shorter */
+@media(min-width:1001px) and (max-height:700px),(min-width:661px) and (max-width:1000px) and (max-height:900px){
+  /* under the clothes, not through them */
+  .shop-cable{margin-bottom:18px}
+  .shop-phone{height:clamp(198px,35svh,254px);padding-top:12px}
+  .shop-book{height:clamp(186px,32svh,228px);padding-top:12px}
+  .book-ring{top:calc(12px + 1.22rem + 8px + 40px - 6px)}
+  .phone-shirt{padding-block:4px}
+  .shop-front{padding:44px 0 6px}
+  .rule-note{padding:12px 18px 14px}
+  .site .rule-code{margin-top:6px}
+  .pen-button{min-height:44px;margin-top:8px}
+  .pen{bottom:24px}
+  .shop-label{margin-top:2px}
+}
+
+@media(min-width:1001px) and (max-width:1160px){
+  .shop-front{grid-template-columns:minmax(0,68fr) minmax(0,32fr);gap:0 22px}
+  .rule-note{padding-inline:16px}
+  .shop-book{padding-left:30px}
+  .phone-sale i:first-child{display:none}
+}
+/* Narrow windows: the shop stands under the words. */
+@media(max-width:1000px){
+  .shop-rail{left:calc(-1*var(--gutter));top:-10.5vw;width:100vw}
+  .shop-rail>g:first-child{display:none}
+  .shop-shutter{display:none}
+  .shop-things{max-width:720px;width:100%;margin-inline:auto;padding-top:clamp(96px,15.5vw,170px)}
+  .shop-front{margin-inline:calc(-1*var(--gutter));padding-inline:max(var(--gutter),calc((100vw - 720px)/2))}
+  .shop-front::before{left:0;background:linear-gradient(#f8ecd2 0 20px,#d9c391 20px 27px,#0000 27px),var(--front)}
+}
+/* Upright tablets and half windows: the sale, the rule and what happened share the first screen.
+   The shop grows with the window, and the clothes always hang a little above the phone. */
+@media(min-width:661px) and (max-width:1000px){
+  .rule-shop{--wall:clamp(52px,16svh - 78px,170px)}
+  .shop-rail{top:calc(var(--wall) - 26vw)}
+  .shop-things{padding-top:var(--wall)}
+  .shop-phone{height:clamp(196px,44svh - 190px,356px)}
+  .shop-book{height:clamp(188px,40svh - 178px,312px)}
+}
+@media(max-width:620px){
+  .shop-things{grid-template-columns:minmax(0,1fr) 34px minmax(0,1.12fr);padding-top:88px}
+  .shop-rail{top:-66px}
+  .thing-name{font-size:.875rem}
+  .shop-phone{height:188px;padding:10px 9px 26px;border-width:7px;border-bottom-width:0;border-radius:24px 24px 0 0}
+  .phone-shirt{padding-block:3px}
+  .phone-sale{gap:4px;padding:3px 2px;font-size:.875rem}
+  .phone-sale i:first-child,.book-rows i:first-child{display:none}
+  .phone-state{padding:5px;font-size:.9375rem}
+  .shop-book{height:166px;padding:10px 10px 26px 22px;background:linear-gradient(90deg,#0000 12px,#e2b9a4 12px 13px,#0000 13px),#fffefa;box-shadow:-5px 0 0 #8f2f18}
+  .rule-shop .book-rows{margin-top:3px}
+  .book-rows li{height:34px;padding:5px 1px;font-size:.9375rem}
+  .book-sums div{gap:4px;padding:3px 1px;font-size:.875rem}
+  .book-sums dt{white-space:nowrap}
+  .book-ring{left:8px;top:calc(10px + 1.14rem + 3px + 34px - 5px);width:calc(100% - 10px);height:46px}
+  .shop-cable{margin-bottom:66px}
+  .slip{left:-26px;font-size:.875rem;padding-inline:7px}
+  .count{margin-top:-19px;padding:2px 11px 4px;font-size:.9375rem}.count b{font-size:1.5rem}
+  .shop-front{grid-template-columns:1fr;gap:12px;margin-top:-14px;padding-block:40px 6px}
+  .shop-front::before{background:linear-gradient(#f8ecd2 0 16px,#d9c391 16px 22px,#0000 22px),var(--front)}
+  .rule-note{padding:12px 14px 14px;margin-inline:-4px}
+  .rule-says{font-size:1.0625rem}
+  .site .rule-code{margin-top:6px}
+  .pen-button{margin-top:10px}
+  .pen{right:10px;bottom:24px}
+  /* room for the longest ending, so that nothing below it moves */
+  .shop-said{min-height:6.4rem}
+  .said-step{font-size:1.0625rem}
+  .end-title{font-size:1.1875rem}.end-title+p{margin-top:4px;font-size:1rem}
+  .end-more{margin-top:4px}
+  .shop-label{flex-wrap:wrap;gap:0 24px;margin-top:0;font-size:.8125rem}
+  .shop-label span{order:1;flex-basis:100%;margin:0}
+}
+/* small phones: shorter names, so that every line of the book stays one line */
+@media(max-width:389px){.book-sums dt span{display:none}.book-sums dt::first-letter{text-transform:uppercase}}
+@media(max-width:380px){.phone-sale{padding-inline:0;font-size:.8125rem}}
+@media(max-width:345px){.shop-said{min-height:7.9rem}.shop-book .thing-name{font-size:.8125rem;letter-spacing:-.02em}.phone-sale i,.book-rows i{display:none}}
+/* no room beside the button */
+@media(max-width:345px){.pen{display:none}}

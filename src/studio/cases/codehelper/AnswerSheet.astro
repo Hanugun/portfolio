@@ -1,0 +1,136 @@
+---
+// A problem, as the local model wrote it, with its own answers. The visitor puts the red pen on the one
+// they don't believe. Then two programs count, and the draft goes back to the model or is kept.
+import type { Lang } from '../../lang';
+import { across, check, down, drafts, drawing } from './drafts';
+import source from './programs.ts?raw';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const { rows } = check(drafts[0]);
+const corners = (shape: number[][]) => shape.map(point => `(${point.join(', ').replaceAll('-', '−')})`).join(' ');
+const listing = source.slice(source.indexOf('const gcd')).trimEnd();
+const words = {
+  start: say('One answer on this sheet is wrong. Press the one you don’t believe.', '이 답안지에는 틀린 답이 하나 있습니다. 의심스러운 답을 눌러 보세요.'),
+  marked: say('The pen is on {claimed}. Now let the code decide.', '{claimed}에 표시했습니다. 이제 코드로 확인해 보세요.'),
+  try: say('Try {n} of 3', '시도 {n}/3'),
+  found: say('You found it.', '정확히 찾으셨습니다.'), missed: say('The mistake was in another one.', '틀린 답은 다른 곳에 있었습니다.'),
+  example: say('Both programs count {fast} where the model wrote {claimed}. People would read this example, so the draft goes back to the model with the reason.', '모델이 쓴 답은 {claimed}, 두 프로그램이 센 답은 모두 {fast}입니다. 사용자에게 보이는 예제이므로, 이유를 적어 모델에 돌려보냅니다.'),
+  disagree: say('The fast solution counts {fast} and the brute force counts {slow}. One of them has a bug, and the app can’t tell which. So it believes neither, and the draft goes back.', '빠른 풀이는 {fast}, 완전 탐색은 {slow}입니다. 한쪽에 버그가 있지만 어느 쪽인지 앱은 알 수 없습니다. 그래서 둘 다 믿지 않고 초안을 돌려보냅니다.'),
+  kept: say('The programs agree on every test, and both examples are right. The {claimed} in the hidden test is thrown out. The test will expect {fast}, because that is what the code counted.', '모든 테스트에서 두 프로그램의 답이 같고 예제도 모두 맞습니다. 숨은 테스트에 모델이 쓴 답 {claimed}는 버리고, 코드로 센 {fast}를 정답으로 씁니다.'),
+  total: say('You found {found} of 3 mistakes.', '틀린 답 3개 중 {found}개를 찾으셨습니다.'),
+  back: say('Sent back', '반려'), stays: say('Kept', '통과'),
+  noteExample: say('Note to the model: Example 1 says {claimed}, the code says {fast}. Correct the answer and its explanation.', '모델에 보낸 메모: 예제 1의 답은 {claimed}인데 코드로 세면 {fast}입니다. 답과 설명을 고치세요.'),
+  noteDisagree: say('Note to the model: on Example 2 the fast solution gives {fast} and the brute force gives {slow}. Correct the algorithms.', '모델에 보낸 메모: 예제 2에서 빠른 풀이는 {fast}, 완전 탐색은 {slow}입니다. 알고리즘을 고치세요.'),
+  run: say('Let the code decide', '코드로 확인하기'), next: say('Send it back with the reason', '이유를 적어 돌려보내기'), again: say('Start again', '처음부터 다시'),
+};
+const names = [say('Example 1', '예제 1'), say('Example 2', '예제 2'), say('Hidden test', '숨은 테스트')];
+const grid = Array.from({ length: across + 1 }, (_, x) => `M${x} 0V${down}`).join('') + Array.from({ length: down + 1 }, (_, y) => `M0 ${y}H${across}`).join('');
+---
+<div class="answers" data-answers data-words={JSON.stringify(words)}>
+  <div class="answers-paper" data-paper data-result="example">
+    <header>
+      <div>
+        <h3>{say('How many grid points are inside the triangle?', '삼각형 안에 격자점이 몇 개 있을까요?')}</h3>
+        <p>{say('Points on an edge don’t count.', '변 위의 점은 세지 않습니다.')}</p>
+      </div>
+      <p class="answers-try js-only" data-try>{words.try.replace('{n}', '1')}</p>
+      <p class="answers-stamp" data-stamp>{words.back}</p>
+    </header>
+    <p class="answers-note js-only" data-note hidden></p>
+    <ol>
+      {rows.map((row, n) => <li class:list={[!n && 'is-wrong']}>
+        <h4>{names[n]} <code data-corners>{corners(row.shape)}</code></h4>
+        <svg viewBox={`-.02 -.02 ${across + .04} ${down + .04}`} aria-hidden="true"><path class="grid" d={grid}/><g data-drawing set:html={drawing(row.shape)} /></svg>
+        <div class="answers-lines">
+          <button type="button" aria-pressed="false" data-claim><span>{say('The model’s answer', '모델의 답')}</span> <b data-claimed>{row.claimed}</b></button>
+          <p><span>{say('Fast solution', '빠른 풀이')}</span> <b data-fast>{row.fast}</b></p>
+          <p><span>{say('Brute force', '완전 탐색')}</span> <b data-slow>{row.slow}</b></p>
+        </div>
+      </li>)}
+    </ol>
+  </div>
+  <div class="answers-foot">
+    <p class="answers-say" role="status" data-say>{words.example.replaceAll('{fast}', String(rows[0].fast)).replaceAll('{claimed}', String(rows[0].claimed))}</p>
+    <button type="button" class="site-button js-only" data-go>{words.run}</button>
+  </div>
+  <div class="answers-small">
+    <p class="model-note">{say('A simulation of the app’s check, not the app. The first triangle and its answer, 11, come from a real draft. The rest is made for this page, and both programs really run in your browser. A real draft has 2 or 3 examples and 8 to 12 hidden tests.', '앱의 검사 과정을 옮긴 시뮬레이션이며 실제 앱은 아닙니다. 첫 번째 삼각형과 11이라는 답은 실제 초안에서 나온 것입니다. 나머지는 이 페이지용 예시이고, 두 프로그램은 브라우저에서 실제로 실행됩니다. 실제 초안에는 예제 2~3개와 숨은 테스트 8~12개가 있습니다.')}</p>
+    <details>
+      <summary>{say('Read the two programs', '두 프로그램의 코드 보기')}</summary>
+      <pre tabindex="0"><code>{listing}</code></pre>
+    </details>
+  </div>
+</div>
+<script>
+  import { check, drafts, drawing } from './drafts';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const root of document.querySelectorAll<HTMLElement>('[data-answers]')) {
+    const words: Record<string, string> = JSON.parse(root.dataset.words!);
+    const one = (name: string, from: Element = root) => from.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const paper = one('paper'), items = [...root.querySelectorAll('li')], go = one('go'), note = one('note'), stamp = one('stamp');
+    const fill = (text: string, values: object) => text.replace(/\{(\w+)\}/g, (_, key) => String((values as Record<string, unknown>)[key]));
+    let attempt = 0, guess = -1, found = 0, done = false, counting = false;
+
+    const lay = () => {
+      const { rows } = check(drafts[attempt]);
+      done = false; guess = -1;
+      paper.dataset.result = '';
+      stamp.textContent = '';
+      items.forEach((item, n) => {
+        const { shape, claimed } = rows[n];
+        item.className = '';
+        one('corners', item).textContent = shape.map(point => `(${point.join(', ').replaceAll('-', '−')})`).join(' ');
+        one('drawing', item).innerHTML = drawing(shape);
+        one('claimed', item).textContent = String(claimed);
+        one('fast', item).textContent = one('slow', item).textContent = '';
+        const claim = one('claim', item);
+        claim.setAttribute('aria-pressed', 'false'); claim.removeAttribute('aria-disabled');
+      });
+      one('try').textContent = fill(words.try, { n: attempt + 1 });
+      const last = attempt ? check(drafts[attempt - 1]) : null;
+      note.hidden = !last;
+      if (last) note.textContent = fill(last.result === 'example' ? words.noteExample : words.noteDisagree, last.rows[last.at]);
+      one('say').textContent = words.start;
+      go.textContent = words.run;
+    };
+
+    items.forEach((item, n) => one('claim', item).addEventListener('click', () => {
+      if (done || counting) return;
+      guess = guess === n ? -1 : n;
+      items.forEach((each, i) => one('claim', each).setAttribute('aria-pressed', String(i === guess)));
+      one('say').textContent = guess < 0 ? words.start : fill(words.marked, drafts[attempt].tests[guess]);
+    }));
+
+    go.addEventListener('click', async event => {
+      // The second half of a double click would skip the result.
+      if (counting || event.detail > 1) return;
+      if (done) {
+        if (attempt === drafts.length - 1) found = 0;
+        attempt = (attempt + 1) % drafts.length;
+        lay();
+        // On a phone the button is far below the sheet, so go back up to the new one.
+        if (paper.getBoundingClientRect().top < 0) paper.scrollIntoView({ block: 'start', behavior: calm.matches ? 'instant' : 'smooth' });
+        return;
+      }
+      const { rows, result, at } = check(drafts[attempt]);
+      counting = true;
+      items.forEach((item, n) => { item.classList.add('is-run'); one('fast', item).textContent = String(rows[n].fast); one('claim', item).setAttribute('aria-disabled', 'true'); });
+      // The brute force visits the points one by one, and the number grows with them.
+      const most = Math.max(...rows.map(row => row.slow));
+      if (!calm.matches) for (let n = 1; n <= most; n++) {
+        items.forEach((item, i) => { one('slow', item).textContent = String(Math.min(n, rows[i].slow)); });
+        await new Promise(next => setTimeout(next, 55));
+      }
+      items.forEach((item, n) => { one('slow', item).textContent = String(rows[n].slow); });
+      counting = false; done = true;
+      items[at].classList.add('is-wrong');
+      paper.dataset.result = result;
+      stamp.textContent = result === 'kept' ? words.stays : words.back;
+      if (guess === at) found++;
+      const end = attempt === drafts.length - 1;
+      one('say').textContent = [guess < 0 ? '' : guess === at ? words.found : words.missed, fill(words[result], rows[at]), end ? fill(words.total, { found }) : ''].filter(Boolean).join(' ');
+      go.textContent = end ? words.again : words.next;
+    });
+    lay();
+  }
+</script>

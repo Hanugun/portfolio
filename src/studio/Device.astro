@@ -1,6 +1,0 @@
----
-// A product screen standing on the shelf. `framed` captures already include a phone body.
-interface Props { src: string; width: number | string; height: number | string; alt: string; kind: 'framed' | 'phone' | 'screen'; eager?: boolean }
-const { src, width, height, alt, kind, eager = false } = Astro.props;
----
-<span class:list={['device', `device-${kind}`]}><img src={src} width={width} height={height} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" /></span>

@@ -1,0 +1,161 @@
+/* The drawing. The room's switches are classes on .world: evening, lamp, rain, music, still, systems. */
+@font-face{font-family:DM;src:url('/fonts/dm-sans-regular.ttf');font-display:swap}
+@font-face{font-family:Instrument;src:url('/fonts/instrument-serif-regular.ttf');font-display:swap}
+@font-face{font-family:Instrument;src:url('/fonts/instrument-serif-italic.ttf');font-display:swap;font-style:italic}
+.world{--mono:'Courier New','Wanted Sans Variable',monospace;--personal-note:#ded0a2;position:relative;display:flex;flex-direction:column;height:calc(100svh - 64px);min-height:min(560px,100svh);overflow:hidden;isolation:isolate;background:var(--wall);color:var(--ink)}
+.world.evening{--personal-note:#dfcb95}
+.room-scene{position:relative;flex:1;min-height:0;overflow:hidden}
+/* The drawing is a little taller than its frame, so the bare floor is what gets cropped. */
+.room-scene>svg{position:absolute;inset:0 0 auto;display:block;width:100%;height:112%;font-family:DM,'Wanted Sans Variable',Arial,sans-serif}
+
+/* Objects */
+.object{cursor:pointer;outline:none;transition:filter .25s,translate .3s cubic-bezier(.2,.75,.2,1)}
+.object:is(:hover,.is-near,:focus-visible){translate:0 -3px;filter:drop-shadow(0 6px 4px #233c3a30) brightness(1.035)}
+.object:is(.wall-tv,[data-project=curizm]):is(:hover,.is-near,:focus-visible){translate:none;filter:drop-shadow(0 0 5px #f2da9d70) brightness(1.04)}
+.object:active{translate:0 0}
+.object:focus-visible{outline:3px solid #1f3529;outline-offset:5px;filter:drop-shadow(0 0 3px #f3ce6b)}
+.room-name{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s}
+.room-name.is-near{opacity:1;visibility:visible}
+.room-name rect{fill:#f3e9d4f5;stroke:#71826688;stroke-width:.7}
+.room-name text{fill:#1f3529;font:650 14px 'Wanted Sans Variable',sans-serif}
+.evening .room-name rect{fill:#263f33f2;stroke:#abac7c99}
+.evening .room-name text{fill:#efe3c0}
+
+/* Light and weather */
+.night-only{display:none}
+.evening .night-only{display:block}
+.evening .day-only{display:none}
+.room-screen{filter:sepia(.13) saturate(.82) brightness(.96)}
+.documentary-screen{filter:sepia(.22) saturate(.68) contrast(.9) brightness(.94)}
+.room-photo{filter:sepia(.13) saturate(.8) contrast(.94)}
+.screen-warmth{fill:#efd08d;opacity:.07;pointer-events:none}
+.museum-glass{opacity:.65}
+.evening .room-screen{filter:sepia(.22) saturate(.75) brightness(.72)}
+.evening .documentary-screen{filter:sepia(.26) saturate(.64) contrast(.88) brightness(.78)}
+.evening .room-photo{filter:sepia(.2) saturate(.7) brightness(.82)}
+.evening .screen-warmth{opacity:.16}
+.evening .museum-glass{opacity:.3}
+.desk-lamp{outline:none}
+.lamp-shade{transform-box:fill-box;transform-origin:center bottom;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.lamp-light{transition:opacity .55s;pointer-events:none}
+.world:not(.lamp) .lamp-light{opacity:0}
+.world:not(.lamp) .lamp-shade>ellipse:not(.lamp-light){fill:var(--lamp-highlight)}
+.window-weather{opacity:0;transition:opacity .8s}
+.rain .window-weather{opacity:1}
+.rain-haze{opacity:.18}
+.evening .rain-haze{opacity:.32}
+.rain-glass{stroke-width:1.2;opacity:.45}
+.rain-fall{opacity:.6}
+.world.rain{--sky-top:#839f9e;--sky-bottom:#c7cbb4}
+.world.rain.evening{--sky-top:#263e4b;--sky-bottom:#7e9291}
+.rain .day-only,.world.rain .window-moon{display:none}
+.steam{opacity:.4}
+
+/* The record player */
+.turntable{outline:none}
+.vinyl-disc{transform-box:fill-box;transform-origin:center}
+.tonearm{transform-origin:218px 397px;transition:rotate .8s cubic-bezier(.2,.8,.2,1)}
+.music .tonearm{rotate:8deg}
+
+/* The lamp and the record player only work with JavaScript. */
+.js :is(.desk-lamp,.turntable){cursor:pointer}
+html:not(.js) :is(.desk-lamp,.turntable){pointer-events:none}
+.js .desk-lamp:is(:hover,:focus-visible) .lamp-shade{transform:rotate(-3deg)}
+.js .desk-lamp:active .lamp-shade{transform:rotate(1deg)}
+.js .desk-lamp:focus-visible .lamp-hit-area{stroke:#1f3529;stroke-width:4}
+.turntable:focus-visible{outline:3px solid #f3ce6b;outline-offset:4px}
+
+/* How each system works */
+.systems-view{display:none}
+.systems .systems-view{display:block}
+.systems .room-scene{background:#173a40}
+.systems .room-art{pointer-events:none}
+.systems-title{fill:#f4f6ef;font:750 30px 'Wanted Sans Variable',sans-serif;letter-spacing:-.6px}
+.systems-hint{fill:#d5e4d6;font:16px 'Wanted Sans Variable',sans-serif}
+.system-card{outline:none}
+.system-card>rect{fill:#21464c;stroke:#92bca7;stroke-opacity:.7;stroke-width:1}
+.system-card:is(:hover,.is-near,:focus-visible)>rect{fill:#305952;stroke:#f3ce6b;stroke-width:2.5}
+.system-name{fill:#d5e4d6;font:600 14px 'Wanted Sans Variable',sans-serif}
+.system-title{fill:#fff;font:700 16px 'Wanted Sans Variable',sans-serif}
+.system-step{fill:#dfeade;font:14.5px 'Wanted Sans Variable',sans-serif}
+.signal{stroke:#f0df9a;stroke-dasharray:4 16}
+.systems-list{display:none}
+
+/* Motion: only the steam moves by itself. */
+@media(prefers-reduced-motion:no-preference){
+  .steam{animation:steam 5s ease-in-out infinite}
+  .steam-late{animation-delay:-2.5s}
+  .rain .rain-fall{animation:rain-fall 1.3s linear infinite}
+  .music .vinyl-disc{animation:turn 5s linear infinite}
+  .systems .signal{animation:signal 2s linear infinite}
+  .still :is(.steam,.rain-fall,.vinyl-disc,.signal){animation-play-state:paused}
+}
+@keyframes steam{0%,100%{opacity:.15;transform:translateY(0)}50%{opacity:.5;transform:translateY(-5px)}}
+@keyframes rain-fall{to{transform:translateY(150px)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes signal{to{stroke-dashoffset:-40}}
+@media(prefers-reduced-motion:reduce){
+  .world *{transition:none!important}
+  .object:is(:hover,.is-near,:focus-visible){translate:none}
+}
+
+/* The bar under the room */
+.room-page .site-header{background:var(--wall)}
+.room-bar{--ink:#1f3529;--soft:#4f6355;position:relative;z-index:4;display:flex;align-items:center;gap:8px 28px;min-height:64px;padding-inline:max(var(--gutter),calc((100% - var(--page-width))/2));background:var(--moss);color:#eef3e8}
+.room-hint{flex:0 1 auto;color:#cfdccb;font-size:.9375rem}
+.room-index{display:flex;flex-wrap:wrap;gap:0 4px;margin-left:auto}
+.room-index a{display:inline-flex;align-items:center;min-height:44px;padding-inline:11px;border-radius:4px;font-size:.9375rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.room-index a:is(:hover,:focus-visible){background:#ffffff1f}
+.room-settings{position:relative;flex:none}
+.room-settings summary{display:flex;align-items:center;min-height:44px;padding-inline:14px;border:1.5px solid #ffffff59;border-radius:6px;font-size:.9375rem;font-weight:600;cursor:pointer;list-style:none;white-space:nowrap}
+.room-settings summary::-webkit-details-marker{display:none}
+.room-settings summary:hover{background:#ffffff1f}
+.room-switches{position:absolute;right:0;bottom:calc(100% + 12px);display:grid;gap:6px;width:270px;padding:12px;border-radius:8px;background:#f4f6ef;color:var(--ink);box-shadow:0 10px 34px #16281d59}
+.room-switches button{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:8px 14px;border:0;border-radius:6px;background:#e3e9dc;color:var(--ink);font:500 .9375rem/1.3 var(--sans);text-align:left;cursor:pointer}
+.room-switches button:hover{background:#d6dfcd}
+.room-switches button::after{content:'';width:34px;height:20px;border-radius:10px;background:radial-gradient(circle at 10px 50%,#fff 7px,#0000 7.5px),#8b9a8b}
+.room-switches button[aria-pressed=true]{background:var(--moss);color:#fff}
+.room-switches button[aria-pressed=true]::after{background:radial-gradient(circle at 24px 50%,#1f3529 7px,#0000 7.5px),#f3ce6b}
+.room-bar :is(a,summary):focus-visible{outline-color:#f3ce6b}
+
+/* The upright room of a phone */
+.phone-scene{display:none}
+.phone-label{display:inline-flex;align-items:center;padding:5px 9px;border-radius:5px;background:var(--panel);color:#1f3529;font:650 26px/28px 'Wanted Sans Variable',sans-serif;white-space:nowrap}
+.evening .phone-label{color:#f2e6c3}
+.phone-name.at-right{text-align:right}
+/* only the name plate can be tapped, not the empty wall beside it */
+.phone-scene foreignObject,.phone-name{pointer-events:none}
+.phone-label{pointer-events:auto}
+
+@media(min-width:1101px) and (max-width:1320px){.room-hint{display:none!important}.room-index{margin-left:-11px;margin-right:auto}}
+@media(max-width:1100px){
+  .world{height:auto;min-height:calc(100svh - 64px);overflow:visible}
+  .room-scene{min-height:280px}
+  .room-hint{display:none!important}
+  .room-bar{flex-wrap:wrap;padding-block:10px}
+  .room-index{margin-left:-11px;margin-right:auto}
+  .room-settings{margin-left:auto}
+  .systems-view :is(.system-card,.systems-title,.systems-hint){display:none}
+  .systems .systems-list{display:block;padding:32px var(--gutter);background:#1c4046;color:#e4eedb}
+  .systems-list button{min-height:44px;margin-bottom:20px;padding:8px 16px;border:1.5px solid #ffffff59;border-radius:6px;background:none;color:inherit;font:600 1rem/1.3 var(--sans);cursor:pointer}
+  .systems-list button:focus-visible{outline-color:#f3ce6b}
+  .systems-list h2{font-size:1.75rem;line-height:1.2}
+  .systems-list>p{margin:10px 0 24px;color:#c6d8c8}
+  .systems-list>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .systems-list a{display:block;padding:18px;border-radius:6px;background:#285055;text-decoration:none}
+  .systems-list small{font-size:.875rem;color:#c6d8c8}
+  .systems-list h3{margin:4px 0 8px;font-size:1.0625rem;line-height:1.35}
+  .systems-list ol{padding-left:20px;font-size:.9375rem;line-height:1.6}
+}
+@media(max-width:760px){
+  .world{min-height:calc(100svh - 60px)}
+  .room-scene,.room-index{display:none}
+  .phone-scene{display:block;aspect-ratio:10/13;overflow:hidden}
+  .phone-scene>svg{display:block;width:100%;height:100%;font-family:DM,'Wanted Sans Variable',sans-serif}
+  .phone-scene .object:focus-visible{outline-width:4px}
+  .rain .phone-scene .window-weather{opacity:.6}
+  .systems .phone-scene{display:none}
+  .room-hint{display:block!important;flex:1 1 150px}
+  .room-bar{flex:1;align-content:center}
+  .room-switches{width:min(290px,calc(100vw - 2*var(--gutter)))}
+}

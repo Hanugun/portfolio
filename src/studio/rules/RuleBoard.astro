@@ -1,0 +1,68 @@
+---
+// The rules that keep the shop's book right. Cross out any of them and the browser finds a day that goes wrong.
+import type { Lang } from '../lang';
+import { badRun, sales } from '../../lab/day';
+import { linesOf, situations } from '../../lab/facts';
+import { ruleNames, type Rule } from '../../lab/rules';
+import { shop, shopLines } from '../../lab/source';
+import { tell } from '../../lab/story';
+import { drawLanes } from './lanes';
+import { shorten } from './scene';
+import Strike from './Strike.astro';
+import { pick, ruleWords } from './words';
+import './day-sheet.css';
+import './rule-board.css';
+
+const { lang } = Astro.props as { lang: Lang };
+const ko = lang === 'ko';
+const say = pick(lang);
+// One rule is crossed out from the start, so the damage is there before anybody presses anything.
+const first: Rule = 'one-at-a-time';
+const run = (await badRun(shop([first]), [first]))!;
+const key = sales[0].key.slice(0, 4);
+const total = (await situations()).toLocaleString('en-US');
+const count = (ko ? ['네', '다섯', '여섯'] : ['Four', 'Five', 'Six'])[ruleNames.length - 4];
+const words = {
+  cross: say(['Cross out', '지우기']), back: say(['Put back', '되돌리기']), key, total,
+  without: Object.fromEntries(ruleNames.map(rule => [rule, say(ruleWords[rule].without)])), withoutMany: say(['Without these {n} rules the book goes wrong like this.', '규칙 {n}개를 지우면 장부가 이렇게 어긋납니다.']),
+  withAll: say(['The rule is back, and the same day ends well.', '규칙을 되돌리니 같은 시나리오가 문제없이 끝납니다.']),
+  lost: say(['Every rule is in place, and the phone is lost.', '규칙은 모두 있지만 휴대폰을 잃어버렸습니다.']),
+  searching: say(['{n} situations searched', '{n}가지 상황 확인 중']),
+  clean: say(['{n} situations searched just now, in your browser. No bad ending. A lost phone isn’t among them, because no rule covers that.', '방금 이 브라우저에서 {n}가지 상황을 확인했습니다. 잘못 끝난 경우는 없습니다. 규칙으로 막을 수 없는 휴대폰 분실은 빼고 확인했습니다.']),
+  dirty: say(['{n} situations searched just now, in your browser. Some of them end badly.', '방금 이 브라우저에서 {n}가지 상황을 확인했습니다. 잘못 끝난 경우가 있습니다.']),
+};
+---
+<section class="site rule-board" data-place="orta" id="rules" aria-labelledby="rules-title" data-rule-board data-lang={lang} data-words={JSON.stringify(words)} data-lines={JSON.stringify(shopLines())} data-first={first}>
+  <div class="site-width board">
+    <header>
+      <h2 id="rules-title">{ko ? <><span>장부를 지키는 규칙 {count} 가지.</span> <span>아무거나 지워 보세요.</span></> : <><span>{count} rules keep the book right.</span> <span>Cross out any of them.</span></>}</h2>
+      <p>{say(['A small simulation of how Orta handles a sale. Cross out a rule, and your browser runs the rest and shows a day when the book goes wrong.', 'Orta가 판매를 처리하는 방식을 작은 코드로 옮겼습니다. 규칙을 지우면 브라우저가 남은 코드를 실행해 장부가 어긋나는 시나리오를 보여 줍니다.'])}</p>
+    </header>
+    <ol class="rule-list">
+      {ruleNames.map(rule => <li class:list={['rule-row', rule === first && 'is-crossed']} data-rule={rule}>
+        <div>
+          <p class="rule-says" id={`says-${rule}`}>{say(ruleWords[rule].says)}</p>
+          <pre class="rule-code" translate="no"><code>{linesOf(rule).map((line, n) => <span class="code-line">{line.text.trim()}<Strike n={n}/></span>)}</code></pre>
+          <p class="no-js">{say(ruleWords[rule].without)}</p>
+        </div>
+        <button type="button" class="js-only" aria-pressed={String(rule === first)} aria-describedby={`says-${rule}`}>{rule === first ? words.back : words.cross}</button>
+      </li>)}
+      <li class="rule-row rule-none">
+        <div>
+          <p class="rule-says">{say(['The phone is lost before it sends the sale.', '판매 기록을 보내기 전에 휴대폰을 잃어버린다.'])}</p>
+          <p>{say(['No rule helps here. The sale was only on that phone.', '막을 방법이 없습니다. 기록은 그 휴대폰에만 있습니다.'])}</p>
+        </div>
+        <button type="button" class="js-only" data-lost>{say(['Show it', '보기'])}</button>
+      </li>
+    </ol>
+    <div class="day-sheet">
+      <h3 data-day-name tabindex="-1">{say(ruleWords[first].without)}</h3>
+      <div data-day set:html={drawLanes(shorten(tell(run.world, run.steps, run.damage), lang), lang, key)} />
+    </div>
+    <footer class="board-search">
+      <p data-search-text aria-live="polite">{ko ? <><b>규칙이 모두 있으면 {total}가지 상황 가운데 잘못 끝나는 경우가 없습니다.</b> 휴대폰 두 대에서 한 번씩 팔고 셔츠는 한두 장, 사고는 최대 두 번일 때 결과가 달라질 수 있는 순서를 모두 따졌습니다.</> : <><b>With all {count.toLowerCase()} rules, none of {total} situations ends badly.</b> That covers every order of events that can matter with two phones that sell once each, one shirt or two, and up to two accidents.</>}</p>
+      <div><button type="button" class="js-only" data-search>{say(['Search them again here', '여기서 다시 확인하기'])}</button><a href={ko ? '/ko/rules/' : '/rules/'}>{say(['Read all the code', '전체 코드 보기'])}</a><a href={ko ? '/ko/rules/#questions' : '/rules/#questions'}>{say(['Why I take a lock', '잠금을 쓰는 이유'])}</a></div>
+    </footer>
+  </div>
+</section>
+<script>import './rule-board';</script>

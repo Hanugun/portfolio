@@ -1,0 +1,120 @@
+/* The model's code on sheets of paper: yellow marker for the rules, a red pen to cross them out. */
+.rules-page{--pen:#d01f2e;--marker:#ffe08a}
+.rules-page h1{font-size:clamp(2.25rem,4vw,4.25rem);font-weight:800;line-height:1.04;letter-spacing:-.04em}
+.rules-page.korean h1{line-height:1.2;letter-spacing:-.035em}
+.rules-page main h2:not([data-day-name]){font-size:clamp(1.5rem,2.3vw,2.125rem);font-weight:800;letter-spacing:-.03em}
+.rules-head{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:16px clamp(28px,3.4vw,64px);align-items:end;padding-block:clamp(28px,5vw,72px) clamp(28px,4vw,56px)}
+.rules-head p{font-size:1.125rem;line-height:1.55}
+
+/* Code on the left; the rules and the day stay in view on the right */
+.rules-grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:0 clamp(28px,3.4vw,64px);align-items:start;padding-bottom:clamp(48px,6vw,96px)}
+.rules-side{grid-column:2;grid-row:1;position:sticky;top:16px;display:grid;gap:14px}
+.rules-main{grid-column:1;grid-row:1;display:grid;gap:clamp(32px,3.6vw,52px);min-width:0}
+.rules-part>p{margin-top:6px;color:var(--soft);line-height:1.5}
+.rules-pen{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rules-pen p{grid-column:1/-1;font-weight:700}
+.rules-pen button{min-height:44px;padding:7px 12px;border:0;border-radius:3px;background:var(--marker);color:var(--ink);font:650 1rem/1.25 var(--sans);text-align:left;cursor:pointer}
+.rules-pen button:hover{background:#ffd561}
+.rules-pen button[aria-pressed=true]{background:#fffefa;box-shadow:inset 0 0 0 1.5px var(--rule);color:var(--soft);text-decoration:line-through;text-decoration-color:var(--pen);text-decoration-thickness:2.5px}
+.rules-page .day-sheet h2{font-size:1.1875rem;font-weight:750;line-height:1.3;letter-spacing:-.015em}
+.rules-page .day-sheet h2:focus{outline:none}
+.rules-page .lanes ol{font-size:1rem}
+
+/* One rule missing, one thing going wrong */
+.rule-table{width:100%;margin-top:18px;border-collapse:collapse;table-layout:fixed}
+.rule-table :is(thead td,tbody th){width:25%}
+.rule-table th{font-size:.875rem;font-weight:600;line-height:1.3;text-align:left}
+.rule-table thead th{padding:0 6px 8px 0;color:var(--soft);vertical-align:bottom}
+.rule-table tbody th{padding-right:12px;font-size:.9375rem;font-weight:650}
+.rule-table tbody tr{height:50px;border-top:1px solid var(--rule)}
+.rule-table tbody tr:last-child{border-bottom:1px solid var(--rule)}
+.rule-table tbody td{padding:5px 0}
+.rule-table :is(button,td>.no-js){display:flex;align-items:center;width:100%;min-height:40px;padding:2px 4px;border:0;background:none;color:var(--soft);font:550 .875rem/1.2 var(--sans);text-align:left;cursor:pointer}
+.rule-table .is-bad :is(button,span){background:var(--pen);color:#fff;font-weight:700;padding-inline:9px}
+.rule-table .is-usual :is(button,span){background:#f6cfc6;color:#7d1420}
+.rule-table button:hover{text-decoration:underline;text-underline-offset:.2em}
+.rule-table button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.rule-table .is-bad button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--ink),inset 0 0 0 4px #fff}
+.rules-note{max-width:62ch;font-size:.9375rem}
+.rules-part .rules-note{margin-top:14px}
+
+/* Parts below the code */
+.rules-band{background:var(--wall);padding-block:clamp(44px,5.4vw,88px)}
+.rules-questions dl{margin-top:clamp(18px,2.4vw,32px)}
+.rules-questions dl>div{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:8px clamp(28px,5vw,80px);padding-block:clamp(18px,2vw,28px);border-top:2px solid var(--ink)}
+.rules-questions dt{font-size:clamp(1.125rem,1.5vw,1.375rem);font-weight:750;line-height:1.35;letter-spacing:-.015em;text-wrap:balance}
+.rules-questions dd p{max-width:66ch;line-height:1.6}
+.rules-questions dd p+p{margin-top:10px}
+.rules-questions code{font:600 .9em var(--code);white-space:nowrap}
+.rules-search{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:28px clamp(28px,5vw,80px);align-items:center;padding-block:clamp(48px,6vw,96px)}
+.rules-search p{margin-top:12px;line-height:1.6}
+.rules-search .button-row{margin-top:20px}
+.rules-search .search-text{min-height:3.2em;margin-top:10px;color:var(--soft);font-size:.9375rem;font-variant-numeric:tabular-nums}
+.rules-search button[aria-disabled]{opacity:.6;cursor:default}
+.shape+.shape{margin-top:18px}
+.shape figcaption{display:flex;justify-content:space-between;font-weight:650;font-variant-numeric:tabular-nums}
+.shape svg{display:block;width:100%;height:auto;margin-top:4px;overflow:visible}
+.shape rect{fill:#d99a34}
+.shape circle{fill:#2f6b4f}
+.shape circle.is-bad{fill:var(--pen)}
+.rules-mistakes{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:24px clamp(28px,5vw,80px);align-items:start;padding-bottom:clamp(48px,6vw,96px)}
+.rules-mistakes p{margin-top:12px;line-height:1.6}
+.rules-mistakes table{width:100%;border-collapse:collapse;border-bottom:1px solid var(--rule)}
+.rules-mistakes th{padding:0 0 8px;color:var(--soft);font-size:.9375rem;font-weight:600;line-height:1.3;text-align:left}
+.rules-mistakes td{padding:9px 0;border-top:1px solid var(--rule);line-height:1.4}
+.rules-mistakes tr>:last-child{width:11.5em;padding-left:20px}
+.rules-mistakes b{color:#a3151f;font-weight:700}
+.rules-real .site-width{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:28px clamp(28px,5vw,80px);align-items:center}
+.rules-real p{margin-top:12px;line-height:1.6}
+.real-numbers{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:20px clamp(20px,3vw,48px)}
+.real-numbers>div{display:flex;flex-direction:column}
+.real-numbers dd{font-size:clamp(2.25rem,4.4vw,4rem);font-weight:800;line-height:1;letter-spacing:-.045em}
+.real-numbers dt{order:2;max-width:18ch;margin-top:8px;line-height:1.4}
+.rules-page.korean .real-numbers dd{font-size:clamp(1.875rem,3.4vw,3rem);line-height:1.2}
+.rules-limits{padding-block:clamp(48px,6vw,96px)}
+.rules-limits ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(26px,2.8vw,48px);margin:18px 0 28px;padding:0;list-style:none}
+.rules-limits li{padding-top:14px;border-top:2px solid var(--ink);line-height:1.55}
+.rules-limits>p{max-width:62ch;margin-bottom:20px;font-size:1.0625rem;font-weight:550}
+
+@media(max-width:1180px){.rules-limits ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* In a low window the rules get smaller, so that the end of the day is still on the screen */
+@media(min-width:1001px) and (max-height:820px){
+  .rules-side{gap:10px}
+  .rules-pen{grid-template-columns:repeat(3,1fr);gap:6px}
+  .rules-pen p{grid-column:auto;align-self:center;font-size:.9375rem;line-height:1.25}
+  .rules-pen button{min-height:36px;padding:5px 10px;font-size:.9375rem}
+}
+@media(min-width:1001px) and (max-height:700px){
+  .rules-side{gap:8px}
+  .rules-page .day-sheet h2{font-size:1.0625rem}
+  .rules-page .lanes ol{font-size:.9375rem}
+  .rules-page .arrow{height:20px}
+}
+@media(max-width:1000px){
+  .rules-head,.rules-grid,.rules-search,.rules-mistakes,.rules-real .site-width,.rules-questions dl>div{grid-template-columns:minmax(0,1fr)}
+  .rules-side,.rules-main{grid-column:1;grid-row:auto}
+  .rules-side{position:static}
+  .rules-grid{gap:36px}
+  .rules-page .day-sheet{margin-inline:calc(-1*var(--gutter));padding:22px var(--gutter)}
+  .rules-page .day-sheet h2{scroll-margin-top:16px}
+  .rules-part .day-sheet{margin-top:24px}
+  .rules-limits ul{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){
+  .rules-page h1{font-size:2.125rem}
+  /* the table becomes a list: each rule, and only what goes wrong without it */
+  .rule-table,.rule-table :is(tbody,tr,td,th){display:block;width:auto}
+  .rule-table thead{display:none}
+  .rule-table tbody tr{height:auto;padding-block:12px}
+  .rule-table tbody th{width:auto;font-size:1rem}
+  .rule-table tbody td{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:6px 0 0}
+  .rule-table tbody td::before{content:attr(data-accident);font-size:.9375rem;line-height:1.3}
+  .rule-table tbody td:is(.is-right,.is-usual){display:none}
+  .rule-table tbody tr:first-child td:first-of-type{display:block}
+  .rule-table tbody tr:first-child td:first-of-type::before{display:none}
+  .rule-table :is(button,td>.no-js){width:auto;min-width:88px;min-height:44px;justify-content:center;border-radius:3px}
+  .rule-table tbody tr:first-child td:first-of-type :is(button,span){justify-content:flex-start;padding-left:0}
+  .real-numbers{grid-template-columns:1fr;gap:16px}
+  .rules-mistakes tr>:last-child{width:8.5em;padding-left:14px}
+}
+@media(prefers-reduced-motion:reduce){.rules-page *,.rules-page *::before,.rules-page *::after{animation:none!important;transition:none!important}}

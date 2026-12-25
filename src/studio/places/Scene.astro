@@ -1,8 +1,8 @@
 ---
 // One project's place: the drawing, with the product's real screens standing in it.
 import { getImage } from 'astro:assets';
-import type { Lang } from '../../ink/content';
-import type { WorkKey } from '../work-data';
+import type { Lang } from '../lang';
+import { allWork, type WorkKey } from '../work-data';
 import { ortaCapture } from '../orta-captures';
 import OrtaShop from './OrtaShop.astro';
 import PatronRoom from './PatronRoom.astro';
@@ -12,12 +12,12 @@ import CodeDesk from './CodeDesk.astro';
 import FilmCinema from './FilmCinema.astro';
 import PatternWall from './PatternWall.astro';
 import NewsKiosk from './NewsKiosk.astro';
-import patronHome from '../../ink/assets/patron-tv-home.jpg';
-import patronPhone from '../../ink/assets/patron-mobile-control.jpg';
-import curizmPlayer from '../../ink/assets/curizm-player.png';
-import curizmPhoto from '../../ink/assets/curizm-photo.jpg';
-import mindsightWheel from '../../ink/assets/mindsight-mood-wheel.png';
-import codehelper from '../../ink/assets/codehelper/problem.jpg';
+import patronHome from '../../assets/patron-tv-home.jpg';
+import patronPhone from '../../assets/patron-mobile-control.jpg';
+import curizmPlayer from '../../assets/curizm-player.png';
+import curizmPhoto from '../../assets/curizm-photo.jpg';
+import mindsightWheel from '../../assets/mindsight-mood-wheel.png';
+import codehelper from '../../assets/codehelper/problem.jpg';
 import { films } from '../films';
 import './places.css';
 interface Props { id: WorkKey; lang: Lang; eager?: boolean; label?: string }
@@ -35,10 +35,11 @@ const screens: Screen[] =
   : id === 'codehelper' ? [{ src: await picture(codehelper, 1200), x: 762, y: 196, w: 690, ratio: 1600 / 1025, kind: 'monitor' }]
   : id === 'film' ? await Promise.all(films.map(async film => ({ src: typeof film.cover === 'string' ? film.cover : await picture(film.cover, 1120), x: 766, y: 142, w: 732, ratio: 800 / 458, kind: 'film', film: film.id })))
   : [];
+const { slug } = allWork.find(work => work.key === id)!;
 const pc = (value: number, whole: number) => `${(value / whole * 100).toFixed(3)}%`;
 ---
-<div class="place-scene" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+<div class="place-scene" data-slug={slug} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
   <div class="place-canvas">
-    <Place>{screens.map((screen, n) => <img class:list={['place-screen', ...screen.kind.split(' ')]} data-film={screen.film} hidden={screen.film ? n > 0 : undefined} src={screen.src} alt="" loading={eager && !(screen.film && n) ? 'eager' : 'lazy'} decoding="async" style={`left:${pc(screen.x, 1600)};top:${pc(screen.y, 900)};width:${pc(screen.w, 1600)};aspect-ratio:${screen.ratio.toFixed(4)}`} />)}</Place>
+    <Place lang={lang}>{screens.map((screen, n) => <img class:list={['place-screen', ...screen.kind.split(' ')]} data-film={screen.film} hidden={screen.film ? n > 0 : undefined} src={screen.src} alt="" loading={eager && !(screen.film && n) ? 'eager' : 'lazy'} decoding="async" style={`left:${pc(screen.x, 1600)};top:${pc(screen.y, 900)};width:${pc(screen.w, 1600)};aspect-ratio:${screen.ratio.toFixed(4)}`} />)}</Place>
   </div>
 </div>

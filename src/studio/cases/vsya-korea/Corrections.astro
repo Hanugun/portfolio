@@ -1,0 +1,68 @@
+---
+// The corrections column of a newspaper: four faults from real videos, each marked with a red pen on a proof.
+import type { Lang } from '../../lang';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const now = say('Now', '지금은');
+---
+<div class="paper-sheet site-width">
+  <header class="paper-head">
+    <h2 id="corrections-title">{say('Corrections', '바로잡습니다')}</h2>
+    <p>{say('Four faults that got as far as real videos, and what stops each of them now. The pictures are redrawn for this page.', '실제 영상에서 나온 문제 네 가지와, 지금 그 문제를 막는 방법입니다. 그림은 이 페이지에 맞춰 다시 그린 것입니다.')}</p>
+  </header>
+  <div class="paper-columns">
+    <article class="lead-story">
+      <svg viewBox="0 0 480 400" role="img" aria-label={say('A phone held by three hands. The third hand has a red ring around it.', '손 세 개가 쥐고 있는 휴대폰 그림. 세 번째 손에 빨간 동그라미가 쳐져 있습니다.')}>
+        <rect width="480" height="400" fill="#a9cfc7"/><path fill="#7fb3a9" d="M0 300q120-50 250-20t230-30v150H0z"/>
+        <g id="vk-hand-back"><path fill="#d8472b" d="M-10 400l28-112 74 26-22 86z"/><path fill="#e9a87e" d="M26 292q22-66 84-104l58 66q-26 66-84 74z"/></g>
+        <path fill="#24504c" d="M490 400l-28-112-74 26 22 86z"/><path fill="#e9a87e" d="M454 292q-22-66-84-104l-58 66q26 66 84 74z"/>
+        <g transform="translate(0 24)"><path fill="#f7e6c6" d="M400-60h70l24 74-90 86-58-46z"/><path fill="#e9a87e" d="M412 70q-34 52-96 54l-24-62q42-46 74-40z"/></g>
+        <rect x="160" y="42" width="160" height="296" rx="24" fill="#1c1110"/><rect x="170" y="52" width="140" height="276" rx="15" fill="#fff8ea"/>
+        <path fill="#f0824f" d="M170 67q0-15 15-15h110q15 0 15 15v95H170z"/><path stroke="#c9b48f" stroke-width="9" stroke-linecap="round" d="M188 190h104M188 214h104M188 238h70"/>
+        <g fill="#f3bd96" stroke="#c97f55" stroke-width="3">
+          <rect x="142" y="194" width="62" height="25" rx="12.5"/><rect x="138" y="223" width="68" height="25" rx="12.5"/><rect x="142" y="252" width="62" height="25" rx="12.5"/><rect x="150" y="281" width="50" height="22" rx="11"/>
+          <rect x="276" y="194" width="62" height="25" rx="12.5"/><rect x="274" y="223" width="68" height="25" rx="12.5"/><rect x="276" y="252" width="62" height="25" rx="12.5"/><rect x="280" y="281" width="50" height="22" rx="11"/>
+          <g transform="translate(0 24) rotate(-24 300 90)"><rect x="268" y="56" width="58" height="23" rx="11.5"/><rect x="262" y="82" width="64" height="23" rx="11.5"/><rect x="266" y="108" width="60" height="23" rx="11.5"/></g>
+        </g>
+        <path transform="translate(0 24)" d="M244 92c-8-52 44-94 112-96s108 40 100 86-54 78-114 74-94-26-98-64q-2-20 10-36" fill="none" stroke="#c22a1c" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+      <svg class="morph" viewBox="0 0 480 130" aria-hidden="true">
+        <path fill="#e6d3b4" d="M0 0h152v130H0zM164 0h152v130H164zM328 0h152v130H328z"/>
+        <path fill="#d99a57" d="M32 34h36l10 12h42v52H32z"/><path fill="#f0b877" d="M26 58h100l-8 42H34z"/>
+        <path fill="#d99a57" d="M198 32h38l9 9h36v58h-83z"/><path fill="#f0b877" d="M194 50h88l-3 50h-82z"/><path fill="#c47f3c" d="M282 50l8-9v50l-11 9z"/>
+        <path fill="#f0b877" d="M362 46h72v56h-72z"/><path fill="#c47f3c" d="M434 46l16-14v55l-16 15z"/><path fill="#ffd9a0" d="M362 46l16-14h72l-16 14z"/><path fill="#f7e6c6" d="M391 46h13v20h-13zM391 46l16-14h12l-15 14z"/>
+        <path d="M352 66c-2-34 30-50 62-48s52 22 48 52-32 46-64 44-46-18-44-52" fill="none" stroke="#c22a1c" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <h3>{say('Three hands on one phone', '휴대폰 하나에 손이 세 개')}</h3>
+      <p>{say('AI pictures came out with an extra hand. In one clip a folder slowly turned into a box.', 'AI가 그린 그림에 손이 하나 더 있었습니다. 어떤 클립에서는 서류철이 서서히 상자로 변했습니다.')}</p>
+      <p class="paper-now"><b>{now}</b> {say('the pictures and clips come from other models. A vision model looks at every shot before release, and a shot it rejects is drawn again. After two rounds a person decides, so it never loops.', '다른 이미지 모델과 영상 모델을 씁니다. 공개하기 전에 비전 모델이 모든 장면을 확인하고, 불합격한 장면은 다시 그립니다. 다시 그리는 것은 두 번까지이고 그다음은 사람이 정하므로, 끝없이 반복되지 않습니다.')}</p>
+    </article>
+
+    <div class="other-stories">
+      <article>
+        <p class="proof"><code translate="no">a <ins>{'Korean'}</ins> female doctor</code></p>
+        <div>
+          <h3>{say('European doctors in Korean news', '한국 뉴스에 나온 유럽인 의사')}</h3>
+          <p>{say('The stories were about Korea, but the doctors and the crowds were drawn as Europeans. The prompt only said “a female doctor”.', '한국에서 일어난 일인데 의사도 군중도 유럽 사람으로 그려졌습니다. 프롬프트에 ‘여성 의사’라고만 적혀 있었습니다.')}</p>
+          <p class="paper-now"><b>{now}</b> {say('the plan says who the people in the story are. If a prompt leaves it out, code adds it.', '제작 계획에 등장인물이 어느 나라 사람인지 적습니다. 프롬프트에 빠져 있으면 코드가 채워 넣습니다.')}</p>
+        </div>
+      </article>
+      <article>
+        <p class="proof covers" aria-hidden="true">{Array.from({ length: 11 }, () => <i></i>)}<i class="is-refused"></i></p>
+        <div>
+          <h3>{say('Eleven covers at once', '한꺼번에 바꾼 썸네일 11개')}</h3>
+          <p>{say('Eleven published videos got new covers in one go. YouTube then refused every new cover for the rest of the day.', '공개된 영상 11개의 썸네일을 한꺼번에 바꿨더니 YouTube 한도에 걸렸습니다. 그날은 새 영상의 썸네일도 등록할 수 없었습니다.')}</p>
+          <p class="paper-now"><b>{now}</b> {say('the command takes one video at a time. A cover that YouTube refuses is written down and tried again every hour.', '명령 한 번에 영상 하나만 바꿀 수 있습니다. YouTube가 거부한 썸네일은 기록해 두고 한 시간마다 등록을 다시 시도합니다.')}</p>
+        </div>
+      </article>
+      <article>
+        <p class="proof stress" lang="ru" translate="no"><s>шест<em>и</em>десяти</s><s>шестид<em>е</em>сяти</s><s>шестидес<em>я</em>ти</s><b>шестидесяти</b></p>
+        <div>
+          <h3>{say('One word, three stresses', '한 단어에 강세가 세 가지')}</h3>
+          <p>{say('The voice stressed Russian words and numbers on the wrong syllable. One form of “sixty” had been marked in three different places.', '러시아어 단어와 숫자의 강세를 엉뚱한 음절에 두고 읽었습니다. ‘60’의 한 변화형은 강세가 세 군데에 제각각 찍혀 있었습니다.')}</p>
+          <p class="paper-now"><b>{now}</b> {say('code cleans up the marks before the recording. Numbers get no mark. A word marked in one line gets the same mark in the others, and names have a list of their own.', '녹음하기 전에 코드가 강세를 정리합니다. 숫자에는 강세를 표시하지 않습니다. 한 문장에서 표시한 단어는 다른 문장에서도 똑같이 표시하고, 이름은 별도 사전을 따릅니다.')}</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>

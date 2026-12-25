@@ -1,0 +1,92 @@
+---
+// The price list as tags on strings, and the score sheet they write on.
+import type { Lang } from '../../lang';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const tags = [
+  { id: 'clarify', name: say('Ask what the question means', '문제의 뜻 묻기'), row: say('What it means', '문제의 뜻'), price: say('free', '무료') },
+  { id: 'syntax', name: say('Ask about Python syntax', 'Python 문법 묻기'), row: say('Syntax', '문법'), price: '−5' },
+  { id: 'wrong', name: say('Submit a wrong answer', '오답 제출하기'), row: say('Wrong answers', '오답'), price: '−5' },
+  { id: 'approach', name: say('Ask how to approach it', '접근법 묻기'), row: say('Approach', '접근법'), price: '−20' },
+  { id: 'solution', name: say('Look at the solution', '정답 풀이 보기'), row: say('Solution', '정답 풀이'), price: say('score 0', '0점') },
+];
+const words = {
+  start: say('You have 100 points. Pull a tag to ask for help.', '100점에서 시작합니다. 가격표를 당겨 도움을 받아 보세요.'),
+  free: say('Asking what the question means is free, as it is with an interviewer.', '문제의 뜻을 묻는 것은 무료입니다. 실제 면접에서도 물어볼 수 있습니다.'),
+  charged: say('That cost {cost} points. {score} left.', '{cost}점이 깎여 {score}점 남았습니다.'),
+  solution: say('You have seen the solution, so this one scores 0.', '정답 풀이를 봤으므로 이 문제는 0점입니다.'),
+  again: say('You have already seen the solution.', '정답 풀이는 이미 봤습니다.'),
+  'nothing-left': say('Nothing left to take. The score stops at 0.', '더 깎을 점수가 없습니다. 0점 아래로는 내려가지 않습니다.'),
+  'no-answer': say('The AI is off, so nobody answered. You only pay for an answer.', 'AI가 꺼져 있어 답을 받지 못했습니다. 점수는 답을 받았을 때만 깎입니다.'),
+  after: say('You have solved it already, so this is free.', '이미 푼 문제라서 무료입니다.'),
+  solve: say('Solved. The score is locked at {score}, and help is free from now on.', '풀었습니다. 점수는 {score}점으로 고정되고, 이제 모든 도움이 무료입니다.'),
+  off: say('The AI is off. The tests still run, so a wrong answer still costs 5.', 'AI를 껐습니다. 채점은 그대로 하므로 오답을 내면 여전히 5점이 깎입니다.'),
+  offSolved: say('The AI is off. Your score stays where it is.', 'AI를 껐습니다. 점수는 그대로입니다.'),
+  on: say('The AI is back on.', 'AI를 다시 켰습니다.'),
+  freeTag: say('free', '무료'), toZero: say('to 0', '0점 처리'),
+  turnOff: say('Switch the AI off', 'AI 끄기'), turnOn: say('Switch the AI on', 'AI 켜기'),
+  score: say('Score', '점수'), locked: say('Locked score', '고정된 점수'),
+};
+---
+<div class="prices" data-prices data-words={JSON.stringify(words)}>
+  <ul class="tags">
+    {tags.map(({ id, name, price }) => <li class={`tag-${id}`}><button type="button" data-help={id}><span class="tag-paper"><span>{name}</span> <b data-price>{price}</b></span></button></li>)}
+  </ul>
+  <div class="score js-only">
+    <table class="score-sheet">
+      <caption>{say('Score sheet for one question', '문제 하나의 점수표')}</caption>
+      <tbody>{tags.map(({ id, row }) => <tr data-row={id}><th scope="row">{row}</th><td><span class="tally" data-tally aria-hidden="true"></span><span class="sr-only" data-times>0</span></td><td data-points></td></tr>)}</tbody>
+      <tfoot><tr><th scope="row" data-label>{words.score}</th><td colspan="2" data-score>100</td></tr></tfoot>
+    </table>
+    <div class="score-side">
+      <p class="score-say" role="status" data-say>{words.start}</p>
+      <div class="button-row">
+        <button type="button" class="site-button" data-solve>{say('Solve it', '문제 풀기')}</button>
+        <button type="button" class="site-button quiet" data-ai>{words.turnOff}</button>
+        <button type="button" class="score-again" data-again>{say('Start over', '처음부터 다시')}</button>
+      </div>
+      <p class="model-note">{say('A simulation of the scoring rules, with the app’s real prices.', '앱의 점수 규칙과 감점을 그대로 옮긴 시뮬레이션입니다.')}</p>
+    </div>
+  </div>
+</div>
+<script>
+  import { Attempt, prices, type Help } from './score';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const root of document.querySelectorAll<HTMLElement>('[data-prices]')) {
+    const words: Record<string, string> = JSON.parse(root.dataset.words!);
+    const one = (name: string, from: Element = root) => from.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const tags = [...root.querySelectorAll<HTMLButtonElement>('[data-help]')];
+    const named = tags.map(tag => one('price', tag).textContent);
+    let attempt = new Attempt();
+    const tell = (text: string, cost = 0) => { one('say').textContent = text.replace('{cost}', String(cost)).replace('{score}', String(attempt.score)); };
+    const show = () => {
+      const solved = attempt.lockedAt !== null;
+      root.classList.toggle('is-solved', solved);
+      root.classList.toggle('is-off', !attempt.ai);
+      tags.forEach((tag, n) => { one('price', tag).textContent = solved ? words.freeTag : named[n]; });
+      for (const row of root.querySelectorAll<HTMLElement>('[data-row]')) {
+        const help = row.dataset.row as Help, { times, charged, points } = attempt.used[help];
+        const fives = Array.from({ length: Math.ceil(times / 5) }, () => document.createElement('span'));
+        for (let n = 0; n < times; n++) fives[Math.floor(n / 5)].append(Object.assign(document.createElement('i'), { className: n >= charged ? 'is-free' : '' }));
+        one('tally', row).replaceChildren(...fives);
+        one('times', row).textContent = String(times);
+        one('points', row).textContent = !times ? '' : !charged || !prices[help] ? words.freeTag : help === 'solution' ? words.toZero : points ? `−${points}` : '0';
+      }
+      one('label').textContent = solved ? words.locked : words.score;
+      one('score').textContent = String(attempt.score);
+      one('solve').hidden = solved;
+      one('ai').textContent = attempt.ai ? words.turnOff : words.turnOn;
+    };
+    for (const tag of tags) tag.addEventListener('click', () => {
+      const help = tag.dataset.help as Help;
+      if (!calm.matches) tag.animate([{ translate: '0 0' }, { translate: '0 16px', offset: .35 }, { translate: '0 -4px', offset: .75 }, { translate: '0 0' }], { duration: 360, easing: 'ease-out' });
+      if (help === 'solution' && attempt.used.solution.times) return tell(words.again);
+      const before = attempt.score, result = attempt.take(help);
+      show();
+      tell(help === 'solution' && result !== 'after' ? words.solution : words[result], before - attempt.score);
+    });
+    one('solve').addEventListener('click', () => { attempt.solve(); show(); tell(words.solve); one('again').focus({ preventScroll: true }); });
+    one('ai').addEventListener('click', () => { attempt.ai = !attempt.ai; show(); tell(attempt.ai ? words.on : attempt.lockedAt === null ? words.off : words.offSolved); });
+    one('again').addEventListener('click', () => { attempt = new Attempt(); show(); tell(words.start); });
+  }
+</script>

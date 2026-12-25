@@ -1,0 +1,27 @@
+---
+// One rule missing, one thing going wrong: what the search finds. Every cell opens the day behind it.
+import type { Lang } from '../lang';
+import { everyRow } from '../../lab/facts';
+import { accidentWords, damageWords, pick, ruleWords } from './words';
+const { lang } = Astro.props as { lang: Lang };
+const ko = lang === 'ko';
+const say = pick(lang);
+const rows = await everyRow();
+---
+<table class="rule-table">
+  <caption class="sr-only">{say(['What the search finds when one rule is missing and one thing goes wrong', '규칙 하나가 없고 사고가 한 번 났을 때 탐색으로 찾아낸 결과'])}</caption>
+  <thead><tr><td></td>{rows[0].cells.map(({ accident }) => <th scope="col">{say(accidentWords[accident].short)}</th>)}</tr></thead>
+  <tbody>{rows.map(({ missing, cells }) => {
+    const name = missing ? (ko ? `‘${ruleWords[missing].short[1]}’ 없이` : `Without “${ruleWords[missing].short[0].toLowerCase()}”`) : say(['With every rule', '규칙 모두 적용']);
+    return <tr>
+      <th scope="row">{name}</th>
+      {cells.map(cell => {
+        const word = cell.damage ? say(damageWords[cell.damage]) : say(['right', '이상 없음']);
+        const day = say(accidentWords[cell.accident].day);
+        return <td class:list={[cell.damage ? 'is-bad' : 'is-right', cell.usual && 'is-usual']} data-accident={say(accidentWords[cell.accident].short)}>
+          <button type="button" class="js-only" data-cell={JSON.stringify(cell)} data-missing={missing} data-name={!ko ? `${name}. ${day}.` : missing ? `‘${ruleWords[missing].short[1]}’ 규칙을 뺀 경우: ${day}` : `${name}: ${day}`}>{word}</button><span class="no-js">{word}</span>
+        </td>;
+      })}
+    </tr>;
+  })}</tbody>
+</table>

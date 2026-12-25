@@ -1,0 +1,65 @@
+---
+// What the server does with four records from one phone: one transaction, and a savepoint for each record.
+// Three versions of the same minute: nothing goes wrong, the server stops, or the answers get lost.
+import type { Lang } from '../../lang';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+
+const states = [
+  ['calm', say('Nothing goes wrong', '문제없을 때'), say('Everything is saved in one step, and only then do the answers go out.', '모든 기록을 한 번에 저장한 뒤에야 답을 보냅니다.')],
+  ['stop', say('The server stops halfway', '서버가 도중에 멈출 때'), say('Nothing from this request was saved. The phone hears nothing, keeps its records and sends them again.', '이 요청에서 저장된 것은 하나도 없습니다. 휴대폰은 답을 받지 못해 기록을 그대로 두었다가 다시 보냅니다.')],
+  ['lost', say('The answers get lost', '응답이 유실될 때'), say('The phone can’t know that everything was saved, so it sends all four again. It gets the same answers, and the book stays as it is.', '휴대폰은 이미 저장된 줄 모르고 네 건을 다시 보냅니다. 같은 답을 받고, 장부는 그대로입니다.')],
+] as const;
+
+type Row = { what: string; key: string; note: string; server: Record<'calm' | 'stop' | 'lost', string>; phone: Record<'calm' | 'lost', string>; kind: Record<'calm' | 'lost', string> };
+const known = say('The key is in the book already. Nothing is written.', '장부에 이미 있는 키입니다. 아무것도 새로 기록하지 않습니다.');
+const recorded = say('Recorded', '기록됨'), already = say('Already recorded', '이미 기록됨'), refused = say('Refused: out of stock', '거절: 재고 없음');
+const rows: Row[] = [
+  { what: say('A sale, 2 shirts', '셔츠 2장 판매'), key: '3b90', note: say('new', '새 기록'),
+    server: { calm: say('A new key. The sale, the stock, the debt and the key are written together.', '새 키입니다. 판매와 재고, 미수금, 키를 함께 기록합니다.'), stop: say('Written, not saved yet', '기록했지만 아직 커밋 전'), lost: known },
+    phone: { calm: recorded, lost: already }, kind: { calm: 'yes', lost: 'same' } },
+  { what: say('A sale, 1 coat', '코트 1벌 판매'), key: 'e41c', note: say('sent before, no answer came', '보낸 적 있지만 답을 받지 못함'),
+    server: { calm: known, stop: say('The key is in the book already', '장부에 이미 있는 키'), lost: known },
+    phone: { calm: already, lost: already }, kind: { calm: 'same', lost: 'same' } },
+  { what: say('A sale, the last dress', '마지막 원피스 판매'), key: '7d15', note: say('sold on another phone too', '다른 휴대폰에서도 판매'),
+    server: { calm: say('None left. This record is undone, back to its savepoint. The refusal is written down.', '재고가 없습니다. 이 기록만 세이브포인트로 되돌리고, 거절했다는 사실을 남깁니다.'), stop: say('Refused, not saved yet', '거절했지만 아직 커밋 전'), lost: say('The refusal is in the book already. The same answer is read back.', '거절 기록이 이미 있습니다. 저장된 답을 그대로 다시 보냅니다.') },
+    phone: { calm: refused, lost: refused }, kind: { calm: 'no', lost: 'no' } },
+  { what: say('A payment of 100', '100 수금'), key: 'a2f8', note: say('new', '새 기록'),
+    server: { calm: say('A new key. The payment goes to the oldest debt.', '새 키입니다. 가장 오래된 미수금부터 차감합니다.'), stop: say('The server stops here', '여기서 서버가 멈춤'), lost: known },
+    phone: { calm: recorded, lost: already }, kind: { calm: 'yes', lost: 'same' } },
+];
+const again = say('sent again', '다시 보냄');
+const noAnswer = say('No answer', '응답 없음');
+---
+<div class="arrival" data-arrival data-state="calm">
+  <div class="arrival-switch js-only" role="group" aria-label={say('What happens', '상황')}>
+    {states.map(([id, name, text]) => <button type="button" data-set={id} data-text={text} aria-pressed={String(id === 'calm')}>{name}</button>)}
+  </div>
+  <div class="arrival-sheet">
+    <div class="arrival-heads" aria-hidden="true">
+      <p>{say('The phone sends', '휴대폰이 보낸 기록')}</p><p>{say('The server, in one transaction', '서버: 트랜잭션 하나')}</p><p>{say('The phone gets', '휴대폰이 받는 답')}</p>
+    </div>
+    <p class="arrival-edge"><code translate="no">begin</code> <span>{say('and take the lock for this business', '사업체 단위 잠금을 잡습니다')}</span></p>
+    <ol>
+      {rows.map(({ what, key, note, server, phone, kind }, n) => <li class:list={[n === 3 && 'is-last']}>
+        <div class="arrival-slip"><b>{what}</b> <code translate="no">{key}</code><span><i data-when="calm">{note}</i><i data-when="stop">{note}</i><i data-when="lost">{again}</i></span></div>
+        <p class="arrival-server">{states.map(([id]) => <span data-when={id}><span class="sr-only">{say('Server: ', '서버: ')}</span>{server[id]}</span>)}</p>
+        <p class="arrival-answer"><span class="sr-only">{say('The phone gets: ', '휴대폰이 받는 답: ')}</span>
+          <b data-when="calm" class={`answer-${kind.calm}`}>{phone.calm}</b><b data-when="stop" class="answer-none">{noAnswer}</b><b data-when="lost" class={`answer-${kind.lost}`}>{phone.lost}</b>
+        </p>
+      </li>)}
+    </ol>
+    <p class="arrival-edge is-end"><code translate="no">commit</code> <span data-when="calm">{say('and now the answers go out', '그다음에 답을 보냅니다')}</span><span data-when="stop">{say('was never reached, so nothing was saved', '전에 멈춰서 저장된 것이 없습니다')}</span><span data-when="lost">{say('happened the first time. This is the second try.', '단계는 첫 번째 시도에서 끝났습니다. 지금은 두 번째 시도입니다.')}</span></p>
+  </div>
+  <p class="arrival-say" aria-live="polite">{states[0][2]}</p>
+</div>
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-arrival]')) {
+    const buttons = [...box.querySelectorAll<HTMLButtonElement>('[data-set]')];
+    for (const button of buttons) button.addEventListener('click', () => {
+      box.dataset.state = button.dataset.set;
+      box.querySelector('.arrival-say')!.textContent = button.dataset.text!;
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+    });
+  }
+</script>

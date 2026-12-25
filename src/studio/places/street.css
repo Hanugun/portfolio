@@ -1,0 +1,84 @@
+/* A street of places: every project is a house front of its own colour. */
+.street{--paper:#fffaf0;--ink:#2c170b;--soft:#6a4b32;display:grid;grid-template-rows:auto 1fr;background:var(--paper);color:var(--ink)}
+.street-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 40px;padding-block:clamp(18px,3svh,30px)}
+.street-head h2{font-size:clamp(1.75rem,min(2.9vw,5svh),2.875rem);font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.street-head p{display:flex;flex-wrap:wrap;gap:0 14px;color:var(--soft);font-size:1.0625rem;line-height:1.45}
+.street-head p a{color:var(--ink);font-weight:650;text-underline-offset:.25em}
+.site .houses{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0;padding:0;list-style:none}
+.house{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;overflow:clip;view-timeline:--place block}
+.house[data-place]{background:var(--place);color:var(--place-ink)}
+.house-text{position:relative;z-index:1;padding:clamp(18px,3.4svh,34px) clamp(18px,2vw,32px) 8px;font-size:1rem;line-height:1.45}
+.house-org{color:var(--place-soft);font-size:.9375rem;font-weight:600}
+.house h3{font-size:clamp(1.75rem,min(2.7vw,5.4svh),3rem);font-weight:800;line-height:1.05;letter-spacing:-.04em}
+.house h3 a{text-decoration:none}
+.house h3 a::after{content:'';position:absolute;inset:0;z-index:2}
+.house:hover h3 a{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.12em}
+.site .house h3 a:focus-visible{outline:none}
+.house:has(a:focus-visible){outline:4px solid var(--place-ink);outline-offset:-8px}
+.house-what{margin-top:10px;font-weight:600}
+.house-result{font-weight:600}
+.house-result+p{margin-top:8px}
+.house-more{margin-top:clamp(6px,1.2svh,12px);font-weight:700;text-decoration:underline;text-underline-offset:.25em}
+/* the drawing takes what the words leave, with its subject in the middle */
+.house .place-scene{position:relative;inset:auto;z-index:0;flex:1 1 200px;min-height:200px}
+.house .place-canvas{--w:max(100cqw,min(177.78cqh,100cqw/var(--subject)));mask-image:linear-gradient(#0000,#000 16%)}
+.house[data-place=patron]{--subject:.6;--focus:.686}
+.house[data-place=curizm]{--subject:.43;--focus:.636}
+.house[data-place=mindsight]{--subject:.39;--focus:.742}
+.house[data-place=film]{--subject:.52;--focus:.7075}
+.house[data-place=codehelper]{--subject:.57;--focus:.717}
+.house[data-place=pattern-table]{--subject:.55;--focus:.7188}
+.house[data-place=vsya-korea]{--subject:.52;--focus:.68}
+
+@media(min-width:1001px){
+  .street{min-height:100svh}
+  .houses{--edge:max(var(--gutter),calc((100vw - var(--page-width))/2))}
+  #own-projects .houses{grid-template-columns:1.36fr 1fr 1fr 1fr;grid-auto-flow:row}
+  .house:first-child .house-text{padding-left:var(--edge)}
+  #at-work .houses{grid-template-columns:1.62fr 1fr 1fr;grid-auto-flow:row}
+  #at-work .house:first-child .house-text{padding-right:clamp(18px,4vw,72px)}
+  #at-work .house:first-child h3{font-size:clamp(2.25rem,min(4.4vw,8svh),4.75rem)}
+}
+
+/* Tablets: the widest house gets a row of its own, the others stand in pairs. */
+@media(max-width:1000px){
+  .site .houses{grid-template-columns:1fr 1fr;grid-auto-flow:row}
+  .house{min-height:min(46svh,480px)}
+  /* wide and low: the words stand on the wall beside the drawing */
+  #at-work .house:first-child{grid-column:1/-1;min-height:min(42svh,430px)}
+  #at-work .house:first-child .house-text{width:41%;padding-right:0}
+  #at-work .house:first-child .place-scene{position:absolute;inset:0;height:auto}
+  #at-work .house:first-child .place-canvas{mask-image:none}
+  .street-head{padding-block:32px 22px}
+}
+/* the words begin where the heading begins */
+@media(min-width:681px) and (max-width:1000px){
+  #at-work .house:nth-child(-n+2) .house-text,#own-projects .house:nth-child(odd) .house-text{padding-left:var(--gutter)}
+  /* tall enough for the whole television, and the words end before the phone */
+  #at-work .house:first-child{min-height:max(min(42svh,430px),min(54vw,52svh))}
+  #at-work .house:first-child .house-text{width:40%;padding-right:16px}
+}
+@media(max-width:680px){
+  .site .houses{grid-template-columns:minmax(0,1fr)}
+  .house,#at-work .house:first-child{min-height:0}
+  .house-text{padding:24px var(--gutter) 0}
+  #at-work .house:first-child .house-text{width:auto;padding-right:var(--gutter)}
+  #at-work .house:first-child .place-scene{position:relative;inset:auto;height:min(72vw,320px)}
+  #at-work .house:first-child .place-canvas{mask-image:linear-gradient(#0000,#000 16%)}
+  .house h3{font-size:2.125rem}
+  .house .place-scene{flex:none;height:min(72vw,320px);min-height:0}
+  .house .place-canvas{--w:max(100cqw,177.78cqh)}
+}
+
+/* Big windows: my own projects stand two by two, each with its words on its wall. */
+@media(min-width:1400px) and (min-height:760px){
+  #own-projects .houses{grid-template:1fr 1fr/1.2fr 1fr}
+  #own-projects .house{justify-content:center}
+  #own-projects .house-text{width:40%;padding:18px 0 18px clamp(18px,2vw,32px)}
+  #own-projects .house:first-child .house-text{width:46%;padding-left:var(--edge)}
+  #own-projects .house:nth-child(3) .house-text{width:51%;padding-left:var(--edge)}
+  #own-projects .house:nth-child(4) .house-text{width:37%}
+  #own-projects .house .place-scene{position:absolute;inset:0;height:auto}
+  #own-projects .house .place-canvas{--w:177.78cqh;left:auto;right:0;mask-image:linear-gradient(90deg,#0000,#000 30%)}
+  #own-projects .house:is(:first-child,:nth-child(4)) .place-canvas{right:-16px}
+}

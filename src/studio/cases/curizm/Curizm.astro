@@ -1,0 +1,94 @@
+---
+// Curizm: museum audio guides made with AI. The page is one exhibition, and the visitor signs off the guide.
+import type { Lang } from '../../lang';
+import { workPath } from '../../work-data';
+import CasePage from '../CasePage.astro';
+import Guide from './Guide.astro';
+import Queue from './Queue.astro';
+import Works from './Works.astro';
+import './curizm.css';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const tour = `${workPath('curizm', lang)}walkthrough/`;
+const cuts: [file: string, title: string, words: string, alt: string][] = [
+  ['subtitles', say('Listen', '듣기'), say('The subtitles stay with the picture.', '자막이 작품 위에 표시됩니다.'), say('Curizm screen with Korean subtitles over a photo of a red railway car', '빨간 객차 사진 위에 한국어 자막이 표시된 Curizm 화면')],
+  ['transcript', say('Read', '읽기'), say('The same guide as text, with the current sentence in bold.', '같은 해설을 글로 읽습니다. 지금 나오는 문장은 굵게 표시됩니다.'), say('Curizm transcript in Korean with the current sentence in bold', '현재 문장이 굵게 표시된 Curizm 해설 전문')],
+  ['answer', say('Ask', '묻기'), say('Curi, the AI guide, answers a question about the work.', 'AI 가이드 Curi가 작품에 관한 질문에 답합니다.'), say('Curi answering a question in Korean about the red shoes in an artwork', '작품 속 빨간 구두에 관한 질문에 답하는 Curi')],
+];
+---
+<CasePage
+  lang={lang} slug="curizm" theme="#eba48d"
+  headline={say('One artwork. Listen, read and ask.', '작품 하나를 듣고, 읽고, 물어봅니다.')}
+  purpose={say('Audio guides for art, made with AI: a text, a voice and subtitles that a person checks.', '미술관 오디오 가이드입니다. AI가 해설, 음성, 자막을 만들고 사람이 검수합니다.')}
+  scene={say('A museum room. A visitor with headphones looks at a photo of a red railway car, and a phone on a plinth plays the audio guide for it.', '미술관 전시실. 헤드폰을 쓴 관람객이 빨간 객차 사진을 보고 있고, 받침대 위 휴대폰에서 오디오 가이드가 재생됩니다.')}
+  links={[{ href: '#guide', text: say('Check a guide', '가이드 검수해 보기') }, { href: tour, text: say('Click through the screens', '화면 넘겨 보기') }]}
+  mine={say('I built the backend, the AI steps and the cloud side.', '백엔드와 AI 파이프라인, AWS 인프라를 만들었습니다.')}
+  facts={[
+    [say('Role', '역할'), say('Full-stack engineer at Mesis, Seoul', 'Mesis 풀스택 엔지니어, 서울')],
+    [say('At Mesis', '재직 기간'), say('December 2024 to October 2025, 11 months', '2024년 12월~2025년 10월, 11개월')],
+    [say('Backend', '백엔드'), 'NestJS, Prisma, PostgreSQL'],
+    [say('Connected', '연동'), say('OpenAI, CLOVA, Toss Payments', 'OpenAI, CLOVA, 토스페이먼츠')],
+    [say('Cloud', '인프라'), 'AWS (RDS, S3, CloudFront), Terraform'],
+  ]}
+  parts={[['guide', say('The audio guide', '오디오 가이드')], ['works', say('What I built', '제가 만든 것')], ['limit', say('A plan I argued against', '제가 바꾸자고 한 계획')], ['screens', say('The screens', '제품 화면')]]}
+>
+  <Fragment slot="mine">
+    <p>{say('Curizm is a platform for art. An admin adds a work, and AI helps to make its audio guide.', 'Curizm은 미술 플랫폼입니다. 관리자가 작품을 등록하면 AI가 오디오 가이드 제작을 돕습니다.')}</p>
+    <p>{say('I owned the backend from the data model to the servers.', '데이터 모델부터 서버까지 백엔드를 책임지고 개발했습니다.')}</p>
+  </Fragment>
+  <div class="mine-numbers" slot="numbers">
+    <dl>
+      <div><dt>{say('artists on the platform', '플랫폼에 등록된 작가')}</dt><dd>{say('About 300', '약 300명')}</dd></div>
+      <div><dt>{say('artworks', '작품')}</dt><dd>{say('About 3,000', '약 3,000점')}</dd></div>
+    </dl>
+  </div>
+
+  <section class="part guide-part" id="guide" aria-labelledby="guide-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="guide-title">{say('Two words are wrong. Find them before the visitors do.', '단어 두\u00a0개가 틀렸습니다. 관람객보다 먼저 찾아보세요.')}</h2>
+        <p>{say('On Curizm, AI makes the audio guide in three steps. Then an admin reads and corrects it. Here the admin is you.', 'Curizm에서는 AI가 세 단계로 오디오 가이드를 만들고, 관리자가 확인하고 고칩니다. 여기서는 직접 관리자가 되어 보세요.')}</p>
+      </div>
+      <Guide lang={lang} />
+      <div class="part-notes">
+        <div>
+          <h3>{say('Why a person reads it', '왜 사람이 확인하나')}</h3>
+          <p>{say('Every step trusts the one before it. A wrong word gets a voice, then a time code, and by the end it looks like a fact.', '각 단계는 앞 단계의 결과를 그대로 믿습니다. 틀린 단어도 음성으로 나오고 자막에까지 실리면 사실처럼 보입니다.')}</p>
+        </div>
+        <div>
+          <h3>{say('Why the subtitles come from the voice', '왜 음성을 듣고 자막을 만드나')}</h3>
+          <p>{say('A subtitle needs the moment when each sentence is said, and only the recording knows it. The price is that the listener can mishear.', '자막을 만들려면 각 문장이 언제 나오는지 알아야 하는데, 그 정보는 녹음된 음성에만 있습니다. 대신 AI가 음성을 잘못 알아들을 수 있습니다.')}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part works-part" id="works" aria-labelledby="works-title">
+    <div class="site-width">
+      <h2 id="works-title">{say('What I built', '제가 만든 것')}</h2>
+      <Works lang={lang} />
+    </div>
+  </section>
+
+  <section class="part limit-part" id="limit" aria-labelledby="limit-title">
+    <div class="site-width part-head">
+      <h2 id="limit-title">{say('Without an account, you are new every time', '계정이 없으면 매번 처음 온 사람이 됩니다')}</h2>
+      <div>
+        <p>{say('The plan was a free AI chat for everyone, with a limit for each visitor. Every answer costs money, and a limit only holds if the app knows who is asking.', '원래 계획은 회원이 아니어도 AI 채팅을 무료로 쓰게 하고, 방문자마다 한도를 두는 것이었습니다. 하지만 답변마다 비용이 들고, 누가 묻는지 모르면 한도는 지켜지지 않습니다.')}</p>
+        <p>{say('I worked out what it could cost and argued against opening it to people without an account. The plan changed.', '예상 비용을 계산해 비회원에게는 열지 말자고 제안했고, 계획이 바뀌었습니다.')}</p>
+      </div>
+    </div>
+    <div class="site-width"><Queue lang={lang} /></div>
+  </section>
+
+  <section class="part" id="screens" aria-labelledby="screens-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="screens-title">{say('What a visitor gets', '관람객이 보는 화면')}</h2>
+        <p>{say('Cut from the product’s own design. The product is in Korean.', '제품 디자인에서 잘라 낸 화면입니다.')}</p>
+      </div>
+      <ul class="cuts">{cuts.map(([file, title, words, alt]) => <li><div class={`cut cut-${file}`}><img src={`/screens/curizm-${file}.webp`} width="393" height="852" alt={alt} loading="lazy" decoding="async" /></div><h3>{title}</h3><p>{words}</p></li>)}</ul>
+      <div class="button-row cuts-more"><a class="site-button" href={tour}>{say('Click through the screens', '화면 넘겨 보기')}</a></div>
+    </div>
+  </section>
+</CasePage>

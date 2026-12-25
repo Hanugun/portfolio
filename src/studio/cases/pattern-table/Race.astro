@@ -1,0 +1,68 @@
+---
+// The slow code and the pattern on the same text. Both really run, and every loop turn and call is counted.
+import type { Lang } from '../../lang';
+import { countSteps, firstUniqueIndex, longText, recountEveryPosition, rightPicks } from '../../demo-models';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+const MOST = 2400, SIZE = 700, LIMIT = 5_000_000;
+const number = (n: number) => n.toLocaleString('en-US');
+const text = longText(SIZE);
+const slow = countSteps(recountEveryPosition, text), fast = countSteps((t, step) => firstUniqueIndex(t, rightPicks, step), text);
+const words = {
+  steps: say('{n} steps', '{n}단계'),
+  stopped: say('Stopped', '중단'),
+  times: say('The pattern takes {n} times fewer steps.', '패턴을 쓰면 단계가 {n}분의 1로 줄어듭니다.'),
+  limit: say('The slow code passed 5,000,000 steps, so it was stopped. The course does the same to your code, with a message, and the page never freezes.', '느린 코드가 500만 단계를 넘어 중단됐습니다. 강좌에서도 똑같이 메시지를 띄우고 실행을 끝내므로 페이지가 멈추지 않습니다.'),
+};
+---
+<div class="race" data-race data-most={MOST} data-limit={LIMIT} data-words={JSON.stringify(words)} style={`--n:${SIZE / MOST}`}>
+  <div class="race-words">
+    <h2 id="race-title">{say('The same answer in 490,701 steps, or in 1,401', '같은 답을 490,701단계로, 또는 1,401단계로')}</h2>
+    <p>{say('That is for a text of 700 letters. For almost every pattern, the course runs the slow code and the better one and counts their steps, so you see what the pattern saves.', '700글자짜리 문자열을 넣었을 때의 결과입니다. 강좌는 거의 모든 패턴에서 느린 코드와 더 나은 코드를 모두 실행하고 단계를 세어, 얼마나 줄었는지 보여 줍니다.')}</p>
+    <div class="race-size js-only">
+      <label for="race-size">{say('Length of the text', '문자열 길이')} <output for="race-size" data-size>{number(SIZE)}</output></label>
+      <input id="race-size" type="range" min="200" max={MOST} step="100" value={SIZE} />
+    </div>
+    <dl class="race-counts">
+      <div class="race-slow"><dt>{say('Recount the whole text for every letter', '글자마다 문자열 전체를 다시 세기')}</dt><dd data-slow>{words.steps.replace('{n}', number(slow))}</dd></div>
+      <div class="race-fast"><dt>{say('Count once, then read once more', '한 번 세고, 한 번 더 읽기')}</dt><dd data-fast>{words.steps.replace('{n}', number(fast))}</dd></div>
+    </dl>
+    <p class="race-say" aria-live="polite" data-say>{words.times.replace('{n}', number(Math.round(slow / fast)))}</p>
+  </div>
+  <figure class="race-field">
+    <div aria-hidden="true">
+      <div class="race-lines"><i></i><i></i></div>
+      <div class="race-paper"><div class="race-square"></div></div>
+    </div>
+    <figcaption>{say('To scale: the slow code is the yellow square, the pattern is the two red lines above. The lines are drawn thicker than they are, or you couldn’t see them.', '실제 비율입니다. 느린 코드는 노란 사각형, 패턴은 그 위의 빨간 선 두 줄입니다. 선은 너무 가늘어서 실제보다 굵게 그렸습니다.')}</figcaption>
+  </figure>
+</div>
+<script>
+  import { firstUniqueIndex, longText, recountEveryPosition, rightPicks } from '../../demo-models';
+  for (const race of document.querySelectorAll<HTMLElement>('[data-race]')) {
+    const words = JSON.parse(race.dataset.words!), most = Number(race.dataset.most), limit = Number(race.dataset.limit);
+    const slider = race.querySelector('input')!, get = (name: string) => race.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const number = (n: number) => n.toLocaleString('en-US');
+    /** Counts until the run ends or passes the course's own limit. */
+    const count = (run: (step: () => void) => number) => {
+      let steps = 0;
+      try { run(() => { if (++steps > limit) throw new Error('too many steps'); }); } catch { return Infinity; }
+      return steps;
+    };
+    let waiting = 0;
+    const show = () => {
+      waiting = 0;
+      const size = Number(slider.value), text = longText(size);
+      const slow = count(step => recountEveryPosition(text, step)), fast = count(step => firstUniqueIndex(text, rightPicks, step));
+      const stopped = slow === Infinity;
+      race.style.setProperty('--n', String(size / most));
+      race.classList.toggle('is-stopped', stopped);
+      get('size').textContent = number(size);
+      get('slow').textContent = stopped ? words.stopped : words.steps.replace('{n}', number(slow));
+      get('fast').textContent = words.steps.replace('{n}', number(fast));
+      get('say').textContent = stopped ? words.limit : words.times.replace('{n}', number(Math.round(slow / fast)));
+    };
+    slider.addEventListener('input', () => { waiting ||= requestAnimationFrame(show); });
+    if (Number(slider.value) !== 700) show(); // a browser may keep the old value on a reload
+  }
+</script>

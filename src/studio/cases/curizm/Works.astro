@@ -1,0 +1,39 @@
+---
+// What I built, hung on one wall: four small pictures, each with its label.
+import type { Lang } from '../../lang';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+---
+<ul class="works">
+  <li>
+    <div class="work-frame"><svg viewBox="0 0 320 230" aria-hidden="true">
+      <path fill="#f3dfc0" d="M0 0h320v230H0z"/>
+      <g stroke="#35120b" stroke-width="7" stroke-linejoin="round"><path fill="#eba48d" d="M22 22h132v88H22z"/><path fill="#8fb9d9" d="M154 22h144v62H154z"/><path fill="#f7c844" d="M22 110h88v98H22z"/><path fill="#7fa88a" d="M154 84h144v124h-44v0H110v-98h44z"/></g>
+      <g stroke-width="9"><path stroke="#eba48d" d="M78 110h24"/><path stroke="#8fb9d9" d="M204 84h26"/><path stroke="#7fa88a" d="M110 150v26"/><path stroke="#f3dfc0" d="M186 208h30"/></g>
+      <g fill="#fffaf0"><path d="M40 28h26v7H40zM96 28h34v7H96zM176 28h30v7h-30zM240 28h36v7h-36zM28 138h7v34h-7zM285 112h7v40h-7z"/></g>
+      <g fill="#35120b"><circle cx="66" cy="76" r="7"/><circle cx="88" cy="70" r="7"/><circle cx="244" cy="58" r="7"/><circle cx="66" cy="164" r="7"/><circle cx="212" cy="156" r="7"/><circle cx="232" cy="166" r="7"/><circle cx="252" cy="140" r="7"/></g>
+    </svg></div>
+    <div class="work-label"><h3>{say('Multi-tenant data model', '멀티테넌트 데이터 모델')}</h3><p class="work-made">NestJS, Prisma, PostgreSQL</p><p>{say('One platform for many museums and galleries. I designed the data model, about 30 tables, and built the APIs on it.', '여러 미술관과 갤러리가 함께 쓰는 플랫폼입니다. 테이블 약 30개의 데이터 모델을 설계하고 그 위에 API를 개발했습니다.')}</p></div>
+  </li>
+  <li>
+    <div class="work-frame"><svg viewBox="0 0 190 250" aria-hidden="true">
+      <path fill="#2f6b68" d="M0 0h190v250H0z"/><circle cx="95" cy="66" r="34" fill="none" stroke="#fff4e4" stroke-width="9"/>
+      <g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><g stroke="#f7c844"><circle cx="52" cy="112" r="15"/><path d="M47 128 34 206M37 186l-14-3M35 204l-14-3"/></g><g stroke="#eba48d"><circle cx="95" cy="120" r="15"/><path d="M95 136v82M95 196h15M95 216h15"/></g><g stroke="#fff4e4"><circle cx="138" cy="112" r="15"/><path d="M143 128l13 70M151 170l14-3"/></g></g>
+    </svg></div>
+    <div class="work-label"><h3>{say('Sign-in and roles', '로그인과 역할별 권한')}</h3><p>{say('I built sign-in, and what you can open depends on your role.', '인증을 개발하고, 역할에 따라 쓸 수 있는 기능을 나눴습니다.')}</p></div>
+  </li>
+  <li>
+    <div class="work-frame"><svg viewBox="0 0 230 210" aria-hidden="true">
+      <path fill="#5b2117" d="M0 0h230v210H0z"/><g><path fill="#c98a1f" d="M40 166v-14h92v14a46 12 0 0 1-92 0Z"/><ellipse cx="86" cy="152" rx="46" ry="12" fill="#f7c844"/><path fill="#c98a1f" d="M48 142v-14h92v14a46 12 0 0 1-92 0Z"/><ellipse cx="94" cy="128" rx="46" ry="12" fill="#ffdc7a"/><path fill="#c98a1f" d="M38 118v-14h92v14a46 12 0 0 1-92 0Z"/><ellipse cx="84" cy="104" rx="46" ry="12" fill="#f7c844"/></g>
+      <circle cx="158" cy="78" r="40" fill="#f7c844"/><circle cx="158" cy="78" r="28" fill="none" stroke="#c98a1f" stroke-width="6"/><path d="M158 62v32M146 78h24" stroke="#c98a1f" stroke-width="7" stroke-linecap="round"/>
+    </svg></div>
+    <div class="work-label"><h3>{say('Payments and coin wallet', '결제와 코인 지갑')}</h3><p class="work-made">{say('Toss Payments', '토스페이먼츠')}</p><p>{say('I connected payments to a wallet of coins that follows the user’s role.', '결제를 연동하고, 사용자 역할에 맞게 동작하는 코인 지갑을 만들었습니다.')}</p></div>
+  </li>
+  <li>
+    <div class="work-frame"><svg viewBox="0 0 300 200" aria-hidden="true">
+      <path fill="#1f4f86" d="M0 0h300v200H0z"/><path stroke="#5b86b5" stroke-width="1.5" d="M0 40h300M0 80h300M0 120h300M0 160h300M50 0v200M100 0v200M150 0v200M200 0v200M250 0v200"/>
+      <g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M34 62v52c0 9 58 9 58 0V62"/><ellipse cx="63" cy="62" rx="29" ry="9"/><path d="M34 88c0 9 58 9 58 0"/><path d="M122 126h54l-7 48h-40ZM116 126h66"/><path d="M204 96c-20 0-22-28-2-30 2-24 36-26 42-6 22-6 32 34 6 36Z"/><path d="M92 92c30 0 44 8 56 30M184 146c30 0 42-16 42-46M96 78h96" stroke-dasharray="1 11"/></g>
+    </svg></div>
+    <div class="work-label"><h3>{say('AWS as code', '코드로 관리하는 AWS')}</h3><p class="work-made">Terraform, AWS (RDS, S3, CloudFront)</p><p>{say('The database, the storage and the CDN are written down in files, and a change goes through them.', '데이터베이스, 스토리지, CDN 설정을 파일로 작성하고, 변경도 그 파일로 합니다.')}</p></div>
+  </li>
+</ul>

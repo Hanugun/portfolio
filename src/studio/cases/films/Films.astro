@@ -1,0 +1,139 @@
+---
+// History of Esports: the cut on the desk, the films on the wall, the credits, and the cue sheet.
+import { getImage } from 'astro:assets';
+import type { Lang } from '../../lang';
+import { films } from '../../films';
+import FilmList from '../../places/FilmList.astro';
+import CasePage from '../CasePage.astro';
+import EditDesk from './EditDesk.astro';
+import './films.css';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+
+const posters = await Promise.all(films.map(async film => ({ ...film, src: typeof film.cover === 'string' ? film.cover : (await getImage({ src: film.cover, width: 1280, format: 'webp' })).src })));
+const credits: { who: string; jobs: string[] }[] = [
+  { who: say('Leonid Tsoy', '레오니드 최'), jobs: [say('Rules of the studio', '제작 규칙'), say('Choice of player, and one talk about the story', '선수 선정, 이야기 방향 논의 한 번'), say('First viewer, with one set of notes', '완성본 첫 시청, 수정 의견 한 번')] },
+  { who: 'Claude', jobs: [say('Research, story and script', '리서치, 이야기, 대본'), say('Editorial decisions and the last check', '편집 방향과 마지막 점검')] },
+  { who: 'Codex', jobs: [say('Tools, editing and renders, from written briefs', '작업 지시서에 따른 도구 개발, 편집, 렌더링'), say('Technical tests', '기술 검사')] },
+  { who: say('Local models on my GPU', '제 GPU에서 도는 로컬 모델'), jobs: [say('Transcripts and dated facts', '음성 전사, 날짜별 사실 추출'), say('Footage catalogue', '자료 영상 목록'), say('Most of the music and sound effects', '음악과 효과음 대부분')] },
+  { who: say('A licensed library voice', '사용이 허가된 라이브러리 음성'), jobs: [say('Narration, made with ElevenLabs', 'ElevenLabs로 만든 내레이션')] },
+];
+const steps: { name: string; tools: string; does: string; pass: string }[] = [
+  { name: say('Research', '리서치'), tools: 'Whisper, gpt-oss', does: say('Web pages, wikis and video transcripts are collected. A local model picks out dated events, each with the words it came from.', '웹 문서와 위키, 영상 음성을 옮긴 텍스트를 모읍니다. 로컬 모델이 날짜가 있는 사건을 근거 문장과 함께 뽑아냅니다.'), pass: say('An event whose words aren’t in the source is dropped.', '근거 문장이 원문에 없는 사건은 버립니다.') },
+  { name: say('Script', '대본'), tools: 'Claude', does: say('Claude writes the story as narration.', 'Claude가 이야기를 내레이션 대본으로 씁니다.'), pass: say('A fresh session that didn’t write it checks it against the research.', '대본을 쓰지 않은 새 세션이 리서치 자료와 대조합니다.') },
+  { name: say('Narration', '내레이션'), tools: 'ElevenLabs, Whisper', does: say('The narrator reads the film. After a change, only the changed paragraphs are read again.', '대본을 내레이션으로 만듭니다. 대본이 바뀌면 바뀐 문단만 다시 녹음합니다.'), pass: say('Names are checked before the recording. Whisper listens to it afterwards and marks possible misreads for me.', '이름은 녹음 전에 확인합니다. 녹음한 다음에는 Whisper가 듣고, 잘못 읽은 것 같은 부분을 저에게 알려 줍니다.') },
+  { name: say('Picture', '화면'), tools: 'Gemma, FFmpeg', does: say('Gemma, a vision model, looks at the footage and describes it shot by shot. FFmpeg renders the film from a plan written as text.', '비전 모델 Gemma가 자료 영상을 보고 샷마다 설명을 붙입니다. 영상은 텍스트로 쓴 편집 계획을 FFmpeg로 렌더링해 만듭니다.'), pass: say('A picture has to show the person, team and year that the words name.', '화면에는 내레이션이 말하는 사람, 팀, 연도가 나와야 합니다.') },
+  { name: say('Sound', '사운드'), tools: 'ACE-Step, Stable Audio', does: say('Most of the music is made on my GPU for that film. A licensed library track is used when it fits better.', '음악은 대부분 영상마다 제 GPU에서 새로 만듭니다. 더 잘 맞는 곡이 있으면 사용이 허가된 라이브러리 곡을 씁니다.'), pass: say('Music has to stay below the voice, and no clip may talk under it.', '음악은 목소리보다 작아야 하고, 내레이션 밑에 원본 말소리가 깔리면 안 됩니다.') },
+  { name: say('Review', '검토'), tools: 'Python, FFmpeg', does: say('The finished file is measured: picture, speech and sound. Then I watch it and send one set of notes.', '완성된 파일의 화면, 말소리, 사운드를 측정합니다. 그런 다음 제가 보고 수정 의견을 한 번에 모아 전달합니다.'), pass: say('21 of the 34 measurements can stop the film. The other 13 are notes for the last check.', '측정 항목 34가지 중 21가지는 공개를 막을 수 있습니다. 나머지 13가지는 마지막 점검 때 참고합니다.') },
+  { name: say('Upload', '업로드'), tools: 'YouTube Studio', does: say('The film goes up unlisted first.', '먼저 일부 공개로 올립니다.'), pass: say('It turns public only when YouTube’s copyright check and claims page are clear.', 'YouTube 저작권 검사를 통과하고 소유권 주장이 없을 때만 공개로 바꿉니다.') },
+];
+---
+<CasePage
+  lang={lang} slug="history-of-esports" theme="#3c0d15"
+  title={say('esports documentaries made by AI agents', 'AI 에이전트가 제작하는 e스포츠 다큐멘터리')}
+  headline={say('I direct, AI agents make the film, and 21 checks can stop it.', '연출은 제가, 제작은 AI 에이전트가 합니다. 21가지 검사를 통과해야 공개할 수 있습니다.')}
+  purpose={say('Five documentaries about esports players are on YouTube. When I find a fault while watching, it becomes a check for every film after it.', 'e스포츠 선수 다큐멘터리 다섯 편을 YouTube에 공개했습니다. 제가 보다가 찾은 문제는 검사로 만들어, 다음 영상부터 자동으로 잡아냅니다.')}
+  scene={say('A drawing of a small cinema: red curtains, rows of red seats, and the cover of one of the films on the screen.', '작은 영화관 그림: 빨간 커튼과 빨간 좌석, 스크린에 뜬 다큐멘터리 썸네일.')}
+  links={[{ href: '#films', text: say('Watch the films', '영상 보기') }, { href: '#review', text: say('Put a fault in one', '결함 넣어 보기') }]}
+  mine={say('I set the rules and watch the result.', '저는 규칙을 정하고 완성본을 확인합니다.')}
+  facts={[
+    [say('Role', '역할'), say('Creator and director', '제작자 겸 감독')],
+    [say('Since', '기간'), say('November 2026', '2026년 11월~현재')],
+    [say('Films', '영상'), say('In English, with Korean, Spanish and Portuguese subtitles. Shorts in English.', '영어 다큐멘터리에 한국어, 스페인어, 포르투갈어 자막. 쇼츠는 영어.')],
+    [say('Runs on', '실행 환경'), say('One PC with an RTX 4080, plus Claude Code and Codex', 'RTX 4080 PC 한 대, Claude Code와 Codex')],
+    [say('Built with', '사용 기술'), 'Python, FFmpeg, Ollama, Whisper, CLAP'],
+  ]}
+  parts={[['review', say('Put a fault in', '결함 넣어 보기')], ['films', say('The films', '다큐멘터리')], ['credits', say('Who does what', '누가 무엇을 하나')], ['steps', say('From a name to a film', '이름에서 영상까지')], ['studio', say('How it runs', '실행 환경과 공개 범위')]]}
+>
+  <FilmList slot="scene" lang={lang} />
+  <Fragment slot="mine">
+    <p>{say('I wanted long, well-researched films about the careers of pro players, told the way a fan tells a friend. Each one needs research, a script, narration, an edit, music and a cover. I wanted one person to be able to make it.', '프로 선수의 커리어를 깊이 조사해서, 팬이 친구에게 이야기하듯 들려주는 긴 영상을 만들고 싶었습니다. 한 편에 리서치, 대본, 내레이션, 편집, 음악, 썸네일이 필요합니다. 이 일을 혼자서도 할 수 있게 만드는 것이 목표였습니다.')}</p>
+    <p>{say('So I set up a team of AI agents with clear roles and written rules. I pick the player, talk the story through once and watch the finished film once. The agents, and the tools they built, do the rest.', '그래서 AI 에이전트마다 역할을 나누고 규칙을 글로 정했습니다. 저는 선수를 고르고, 이야기를 한 번 논의하고, 완성본을 한 번 봅니다. 나머지는 에이전트와 에이전트가 만든 도구가 합니다.')}</p>
+  </Fragment>
+  <div slot="numbers" class="mine-numbers">
+    <dl>
+      <div><dt>{say('documentaries on YouTube', 'YouTube에 공개한 다큐멘터리')}</dt><dd>{say('5', '5편')}</dd></div>
+      <div><dt>{say('measurements of each film', '완성본마다 측정하는 항목')}</dt><dd>{say('34', '34가지')}</dd></div>
+      <div><dt>{say('of them can stop it', '그중 공개를 막을 수 있는 항목')}</dt><dd>{say('21', '21가지')}</dd></div>
+    </dl>
+  </div>
+
+  <section class="part on-wall desk-part" id="review" aria-labelledby="review-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="review-title">{say('Put a fault in the film. The review has to find it.', '영상에 결함을 넣어 보세요. 검토에서 잡아냅니다.')}</h2>
+        <p>{say('I caught all four of these while watching my own films. Each one became an automatic check that every later film has to pass.', '네 가지 모두 제 영상을 보다가 직접 찾은 문제입니다. 하나하나 자동 검사로 만들었고, 이후 모든 영상은 이 검사를 통과해야 합니다.')}</p>
+      </div>
+      <EditDesk lang={lang} />
+      <div class="part-notes">
+        <div>
+          <h3>{say('When each check runs', '언제 검사하나')}</h3>
+          <p>{say('Names are checked before the recording, and pitch right after it. Flashes and stray voices are measured in the finished file. This page runs all four together.', '이름은 녹음 전에, 음높이는 녹음 직후에 확인합니다. 번쩍임과 겹친 말소리는 완성된 파일에서 측정합니다. 이 페이지에서는 네 가지를 한꺼번에 돌립니다.')}</p>
+        </div>
+        <div>
+          <h3>{say('What it can’t judge', '판단하지 못하는 것')}</h3>
+          <p>{say('A film can pass everything and still be dull. No measurement replaces watching it, so I watch every film before it goes out.', '모든 검사를 통과해도 지루한 영상일 수 있습니다. 수치만으로는 알 수 없어서, 공개 전에 모든 영상을 제가 직접 봅니다.')}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part screening" id="films" aria-labelledby="films-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="films-title">{say('Five films, ready to watch', '지금 볼 수 있는 다큐멘터리 다섯 편')}</h2>
+        <p>{say('Each one is 15 to 20 minutes long and opens on YouTube.', '한 편에 15분에서 20분입니다. 누르면 YouTube에서 열립니다.')} <a href="https://www.youtube.com/@TheHistoryOfEsports" target="_blank" rel="noopener noreferrer">{say('Open the channel', '채널 열기')}</a></p>
+      </div>
+      <ul class="screens">
+        {posters.map(film => <li><a href={film.href} target="_blank" rel="noopener noreferrer">
+          <img src={film.src} width="1280" height="720" alt="" loading="lazy" decoding="async" />
+          <strong lang="en">{film.title}</strong>
+          <span>{say(`${film.minutes} minutes`, `${film.minutes}분`)}</span>
+        </a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="part credits" id="credits" aria-labelledby="credits-title">
+    <div class="site-width">
+      <h2 id="credits-title">{say('Who made these films', '누가 무엇을 만들었나')}</h2>
+      <dl>
+        {credits.map(({ who, jobs }) => <div><dt>{who}</dt>{jobs.map(job => <dd>{job}</dd>)}</div>)}
+      </dl>
+      <p>{say('Every role has a set model, a set effort level and written hand-over rules. Codex works from Claude’s briefs, and Claude reads the changes before they go in.', '역할마다 쓰는 모델과 추론 강도, 인계 규칙이 정해져 있습니다. Codex는 Claude의 작업 지시서를 받아 일하고, Claude가 변경 사항을 검토한 뒤에 반영합니다.')}</p>
+    </div>
+  </section>
+
+  <section class="part cue-sheet" id="steps" aria-labelledby="steps-title">
+    <div class="site-width">
+      <div class="part-head">
+        <h2 id="steps-title">{say('From a player’s name to a film in seven steps', '선수 이름에서 영상까지, 일곱 단계')}</h2>
+        <p>{say('Every step has a check. A model’s word for its own work isn’t enough.', '단계마다 결과를 확인하는 절차가 있습니다. 작업한 모델의 말만 믿지 않습니다.')}</p>
+      </div>
+      <div class="cue-heads" aria-hidden="true"><p>{say('Step', '단계')}</p><p>{say('What happens', '하는 일')}</p><p>{say('What checks it', '확인하는 방법')}</p></div>
+      <ol>
+        {steps.map(({ name, tools, does, pass }) => <li>
+          <div><h3>{name}</h3><p class="cue-tools">{tools}</p></div>
+          <p>{does}</p>
+          <p class="cue-pass"><span class="cue-label">{say('What checks it: ', '확인하는 방법: ')}</span>{pass}</p>
+        </li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="part studio" id="studio" aria-labelledby="studio-title">
+    <div class="site-width">
+      <h2 id="studio-title">{say('One PC does the heavy work', '무거운 작업은 PC 한 대에서')}</h2>
+      <div class="part-notes">
+        <div>
+          <h3>{say('One queue for the GPU', 'GPU 대기열 하나')}</h3>
+          <p>{say('Whatever a local model can do well runs on my PC. Heavy jobs wait in one queue, and the whole studio pauses when I need the PC for something else.', '로컬 모델로 충분한 일은 제 PC에서 처리합니다. 무거운 작업은 대기열 하나에서 차례를 기다립니다. 제가 PC를 써야 할 때는 제작 전체를 잠시 멈춥니다.')}</p>
+        </div>
+        <div>
+          <h3>{say('Public films, private code', '영상은 공개, 코드는 비공개')}</h3>
+          <p>{say('You can watch every film. The studio’s code stays private, so the editing desk on this page is a simulation of four of its checks.', '영상은 모두 볼 수 있습니다. 제작 시스템의 코드는 비공개입니다. 그래서 검사 네 가지를 이 페이지에 시뮬레이션으로 옮겼습니다.')}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</CasePage>

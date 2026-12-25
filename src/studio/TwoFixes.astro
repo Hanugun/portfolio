@@ -1,0 +1,64 @@
+---
+// The credit bug of November 2026, with numbers that the real code in src/lab/credit.ts gives.
+// `full` is the version on Orta's page: the days one by one, and the code of the second fix.
+import type { Lang } from './lang';
+import { creditCode, screensAfter, type Screens } from '../lab/credit-day';
+import { creditSource, toJavaScript } from '../lab/source';
+import { withoutRules } from '../lab/rules';
+import CodeSheet from './rules/CodeSheet.astro';
+import './two-fixes.css';
+const { lang, full = false } = Astro.props as { lang: Lang; full?: boolean };
+const ko = lang === 'ko';
+const say = (en: string, kr: string) => ko ? kr : en;
+const old = creditCode(toJavaScript(withoutRules(creditSource, ['oldest-debt-first'])));
+const now = creditCode(toJavaScript(creditSource));
+const day: Parameters<typeof screensAfter>[1] = [['payAhead', 100], ['addOldDebt', 300]];
+const right = await screensAfter(now, day);
+const versions = [
+  { when: say('Before', '고치기 전'), clock: '', shown: await screensAfter(old, day, false), text: say('The payment never reached the debt. The next sale could spend money that the customer already owed.', '먼저 낸 돈이 미수금에서 빠지지 않았습니다. 이미 갚는 데 쓰였어야 할 돈을 다음 판매에 또 쓸 수 있었습니다.') },
+  { when: say('First fix', '첫 번째 수정'), clock: say('18 Nov, 19:36', '11월 18일 19:36'), shown: await screensAfter(old, day), text: say('I limited what a sale can spend. The checkout was right, and the list was still wrong.', '판매에 쓸 수 있는 금액을 제한했습니다. 결제 화면은 맞았지만 목록은 여전히 틀렸습니다.') },
+  { when: say('Second fix', '두 번째 수정'), clock: say('19 Nov, 00:55', '11월 19일 00:55'), shown: right, text: say('Every change to a customer’s debt now ends with the same step: the oldest credit pays the oldest debt.', '이제 미수금이 바뀔 때마다 마지막에 가장 오래된 선불금으로 가장 오래된 미수금부터 정리합니다.') },
+];
+const screens: [keyof Screens, string, string][] = [
+  ['card', say('Customer page', '고객 화면'), say('owes', '미수금')],
+  ['checkout', say('Checkout', '결제 화면'), say('can spend', '쓸 수 있는 선불금')],
+  ['list', say('Debt list', '미수금 목록'), say('unpaid', '남은 금액')],
+];
+const days: [when: string, what: string, text: string][] = [
+  [say('18 November', '11월 18일'), say('Found', '발견'), say('At checkout a seller was offered a customer’s credit, while the customer’s page showed a debt. Spending that credit would have let the debt grow by the same amount.', '결제 화면은 고객의 선불금을 쓰라고 안내하는데, 고객 화면에는 미수금이 표시됐습니다. 그대로 선불금을 쓰면 미수금이 같은 금액만큼 늘어나는 상황이었습니다.')],
+  [say('The same evening', '같은 날 저녁'), say('First fix', '첫 번째 수정'), say('A sale could spend only the credit left after every open debt. It shipped that evening, and checkout was right again. But the credit and the debt still stood side by side in the records.', '미수금을 모두 뺀 뒤 남는 선불금만 결제에 쓸 수 있게 하고 그날 저녁 바로 배포했습니다. 하지만 데이터에는 선불금과 미수금이 상계되지 않은 채 그대로 남아 있었습니다.')],
+  [say('19 November', '11월 19일'), say('Cause', '원인'), say('A debt typed in by hand never used up the credit that was already there. One screen subtracted one from the other, and the rest did not.', '직접 입력한 미수금에는 이미 있던 선불금이 쓰이지 않았습니다. 한 화면만 둘을 상계해 보여 줬고, 다른 화면은 그러지 않았습니다.')],
+  [say('The same night', '같은 날 새벽'), say('Second fix', '두 번째 수정'), say('Every change to what a customer owes now ends with the oldest credit paying the oldest debt, in the same transaction. The phone does the same while it is offline.', '이제 미수금이 바뀌는 명령을 처리할 때마다 마지막에 가장 오래된 선불금으로 가장 오래된 미수금부터 정리합니다. 전부 같은 트랜잭션에서 처리합니다. 휴대폰도 오프라인에서 똑같이 계산합니다.')],
+  [say('Old records', '기존 데이터'), '', say('A repair command finds customers who already had both. It only shows its plan until it is told to write.', '선불금과 미수금이 함께 남아 있는 고객은 복구 명령으로 찾습니다. 기본은 dry-run이라 변경 계획만 출력하고, 쓰기 옵션을 줘야 실제로 반영합니다.')],
+];
+const code = ['addOldDebt', 'settle'].map(name => creditSource.match(new RegExp(`^(?:export )?async function ${name}\\([\\s\\S]*?^}`, 'm'))![0]).join('\n\n');
+const ring = 'M34 9C82 3 142 2 176 7c22 4 25 35 4 42-34 8-118 9-160 4C0 49-1 18 19 11c12-4 36-7 62-7';
+---
+<section class:list={['site two-fixes', full && 'is-full']} id="two-fixes" data-place="orta" aria-labelledby="two-fixes-title">
+  <div class="site-width fixes-grid">
+    <div class="fixes-story">
+      <h2 id="two-fixes-title">{say('It took me two fixes.', '두 번 만에 고친 버그')}</h2>
+      {full ? <ol class="fixes-days">{days.map(([when, what, text]) => <li><h3><span>{when}</span>{what}</h3><p>{text}</p></li>)}</ol> : <>
+      <p>{say('November 2026. A customer had paid ahead. Later an old debt was typed in from the paper book, and three screens in Orta gave three different answers.', '2026년 11월의 일입니다. 고객이 돈을 먼저 냈고, 나중에 종이 장부에 있던 그 고객의 미수금(외상)이 입력됐습니다. 그러자 Orta의 세 화면이 서로 다른 금액을 보여 줬습니다.')}</p>
+      <p class="fixes-point">{say('My first fix only corrected the checkout. The second corrected the cause.', '첫 번째에는 결제 화면만 바로잡았고, 두 번째에 원인을 고쳤습니다.')}</p></>}
+    </div>
+    <figure class="fixes-page">
+      <table>
+        <caption>{say('100 paid ahead, then an old debt of 300 typed in. Made-up amounts.', '100을 먼저 내고, 그다음 예전 미수금 300을 입력한 경우. 금액은 예시입니다.')}</caption>
+        <thead><tr><td></td>{versions.map(({ when, clock }) => <th scope="col">{when}{clock && <span>{clock}</span>}</th>)}</tr></thead>
+        <tbody>
+          {screens.map(([key, name, what]) => <tr><th scope="row">{name}<span>{what}</span></th>{versions.map(({ shown }) => {
+            const wrong = shown[key] !== right[key];
+            return <td class:list={[wrong && 'is-wrong']}><b>{shown[key]}</b>{wrong && <><span class="sr-only">{say('wrong', '틀림')}</span><svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d={ring}/></svg></>}</td>;
+          })}</tr>)}
+        </tbody>
+        {!full && <tfoot><tr><td></td>{versions.map(({ text }) => <td>{text}</td>)}</tr></tfoot>}
+      </table>
+      {!full && <ol class="fixes-notes">{versions.map(({ when, text }) => <li><b>{when}</b> {text}</li>)}</ol>}
+      {full && <CodeSheet source={code} language="typescript" lang={lang} names={{ 'oldest-debt-first': say('Second fix', '두 번째 수정') }} />}
+      <figcaption>{full
+        ? <span>{say('The fix in my simulation, written for this site. The table above runs this code, with and without the marked line. It keeps only running totals. In Orta every payment is also a row of its own, which the app can’t edit.', '이 사이트를 위해 다시 쓴 재현 코드입니다. 위의 표는 표시한 줄이 있을 때와 없을 때 이 코드를 각각 실행한 결과입니다. 여기서는 합계만 저장하지만, Orta에서는 결제도 한 건씩 따로 기록하고 앱은 이를 고칠 수 없습니다.')}</span>
+        : <><code translate="no">await settle(sql, customer);</code> <span>{say('The second fix, as one line in my simulation of it.', '두 번째 수정을 재현 코드로 옮기면 이 한 줄입니다.')}</span></>}</figcaption>
+    </figure>
+  </div>
+</section>

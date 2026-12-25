@@ -1,0 +1,6 @@
+---
+// A pen stroke over one line of code. It is drawn when its rule is crossed out.
+const strokes = ['M0 5.4C12 3.6 25 6.6 41 5 57 3.4 73 6.4 88 4.6 93 4 97 4.4 100 5.2', 'M0 4.6C15 6.4 31 3.4 47 5.2 63 6.8 80 3.8 92 5.4 96 5.8 98 5.2 100 4.6'];
+const { n = 0 } = Astro.props as { n?: number };
+---
+<svg class="strike" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d={strokes[n % 2]}/></svg>

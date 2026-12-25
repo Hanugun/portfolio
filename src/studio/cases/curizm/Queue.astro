@@ -1,0 +1,46 @@
+---
+// The plan I argued against: a free limit for visitors without an account. The same person queues four times.
+import type { Lang } from '../../lang';
+const { lang } = Astro.props as { lang: Lang };
+const ko = lang === 'ko';
+const say = (en: string, kr: string) => ko ? kr : en;
+const line = say('First time|here!', '처음|왔어요!').split('|');
+// Where each one stands on a wide screen and on a phone. The last in the queue is drawn first.
+const people: [x: number, near: number, n: number][] = [[1062, 640, 3], [832, 527, 2], [602, 414, 1], [372, 301, 0]];
+const label = say(
+  'The same visitor queues four times at a ticket machine: once without a disguise, then in a straw hat, then with dark glasses and a false moustache, then with a paper bag over the head. Every time the words are “First time here!”, and the machine counts four new visitors.',
+  '같은 관람객이 발권기 앞에 네 번 줄을 섭니다. 처음에는 그대로, 다음에는 밀짚모자를 쓰고, 선글라스와 가짜 콧수염을 하고, 마지막에는 머리에 종이봉투를 썼습니다. 매번 “처음 왔어요!”라고 말하고, 발권기에는 새 방문자 4명으로 표시됩니다.');
+---
+<svg class="queue" viewBox="0 0 1160 470" preserveAspectRatio="xMinYMax slice" role="img" aria-label={label}>
+  <defs>
+    <g id="queue-visitor">
+      <ellipse cy="2" rx="58" ry="8" fill="#a87c45" opacity=".5"/>
+      <path d="M-29-126h23v112h-23ZM6-126h23v112H6Z" fill="#33254a"/><path d="M-6-16v16h-34q0-13 12-16ZM6-16V0h34q0-13-12-16Z" fill="#1f1530"/>
+      <path d="M-42-252q-20 14-22 60l-4 48" fill="none" stroke="#25565a" stroke-width="23" stroke-linecap="round"/><circle cx="-68" cy="-138" r="11" fill="#e2a67f"/>
+      <path d="M-42-262q42-18 84 0l17 146q-59 20-118 0Z" fill="#2f6b68"/><path d="M0-256v146" stroke="#25565a" stroke-width="4"/><path d="M-13-268h26v14L0-240l-13-14Z" fill="#d29570"/><circle cx="9" cy="-206" r="3.5" fill="#fff4e4"/><circle cx="9" cy="-176" r="3.5" fill="#fff4e4"/>
+      <circle cy="-344" r="16" fill="#3a1b14"/><circle cy="-300" r="37" fill="#e2a67f"/><path d="M-37-302a37 37 0 0 1 74 0q-16-18-40-20-22 0-34 20Z" fill="#3a1b14"/>
+      <circle cx="-12" cy="-297" r="3.6" fill="#35120b"/><circle cx="12" cy="-297" r="3.6" fill="#35120b"/><path d="M-9-282q9 8 18 0" fill="none" stroke="#35120b" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="queue-headphones"><path d="M-40-296a40 42 0 0 1 80 0" fill="none" stroke="#fff8ec" stroke-width="8"/><rect x="-49" y="-306" width="17" height="33" rx="8" fill="#ff5c35"/><rect x="32" y="-306" width="17" height="33" rx="8" fill="#ff5c35"/></g>
+    <g id="queue-ticket"><path d="M0 0h42v26H0Z" fill="#fff8ec"/><path d="M42 0v26" stroke="#c98a1f" stroke-width="2.4" stroke-dasharray="3 3"/><path d="M9 9h24M9 17h15" stroke="#c98a1f" stroke-width="3.4"/></g>
+  </defs>
+  <path d="M-2000 412H4000v400H-2000Z" fill="#d9b179"/><path d="M-2000 412H4000" stroke="#fff4e4" stroke-width="14"/><path d="M-2000 421H4000" stroke="#b88a51" stroke-width="3"/>
+
+  <ellipse cx="140" cy="440" rx="118" ry="10" fill="#a87c45" opacity=".5"/>
+  <path d="M46 96h188v344H46Z" fill="#7c2414"/><path d="M216 96h18v344h-18Z" fill="#5b2117"/><path d="M30 28h220v78H30Z" fill="#fff8ec"/><path d="M30 106h220v7H30Z" fill="#d9a04a"/>
+  <g class="queue-sign" text-anchor="middle" fill="#35120b"><text x="140" y="61">{say('Free questions', '첫 방문이면')}</text><text x="140" y="91">{say('for new visitors', '질문 무료')}</text></g>
+  <path d="M66 134h148v128H66Z" fill="#35120b"/>
+  <g class="queue-count" text-anchor="middle" fill="#ffd9a8"><text x="140" y="164">{say('New visitors', '새 방문자')}</text><text class="queue-four" x="140" y="244">4</text></g>
+  <path d="M78 290h124v26H78Z" fill="#35120b"/>
+  <g transform="translate(150 292)"><use href="#queue-ticket"/><use href="#queue-ticket" transform="translate(42 0) rotate(12)"/><use href="#queue-ticket" transform="translate(83 9) rotate(4)"/><use href="#queue-ticket" transform="translate(125 12) rotate(-14)"/></g>
+
+  {people.map(([x, near, n]) => <g class:list={['queue-person', n % 2 === 1 && 'is-high']} style={`--x:${x}px;--near:${near}px`}>
+    <use href="#queue-visitor" />
+    {n === 2 && <g><path d="M-32-310h28v7q0 13-14 13t-14-13ZM4-310h28v7q0 13-14 13T4-303Z" fill="#160b17"/><path d="M-37-308h74" stroke="#160b17" stroke-width="5"/><path d="M-9-282q9 8 18 0" stroke="#e2a67f" stroke-width="6" fill="none"/><path d="M0-279q-6-8-14-5-8 3-15-1 4 13 17 12 8-1 12-6 4 5 12 6 13 1 17-12-7 4-15 1-8-3-14 5Z" fill="#160b17"/></g>}
+    {n === 3 && <g><path d="M-45-356h90l6 98q-51 12-102 0Z" fill="#c9995c"/><path d="M-45-356l11 9 11-9 11 9 12-9 11 9 11-9 11 9 12-9" fill="none" stroke="#a5763c" stroke-width="4" stroke-linejoin="round"/><path d="M-22-306h16v12h-16ZM6-306h16v12H6Z" fill="#35120b"/><path d="M-14-279q14 10 28 0" fill="none" stroke="#7a5426" stroke-width="4" stroke-linecap="round"/></g>}
+    {n === 3 ? <g transform="translate(0 -8) scale(1.22 1.02)"><use href="#queue-headphones" /></g> : <use href="#queue-headphones" />}
+    {n === 1 && <g><path d="M-30-330q2-42 30-42t30 42Z" fill="#f7c844"/><path d="M-31-336q31 9 62 0v9q-31 9-62 0Z" fill="#c22f28"/><ellipse cy="-327" rx="68" ry="10" fill="#f7c844"/><path d="M-68-327a68 10 0 0 0 136 0" fill="#d9a52b"/></g>}
+    {n > 0 && <use href="#queue-ticket" transform="translate(-89 -162) rotate(-8)" />}
+    <g class="queue-says" text-anchor="middle"><path class="queue-tail" d="M-9 70 1 90 14 70Z" fill="#fff"/><path d="M-68-2h136q12 0 12 12v50q0 12-12 12H-68q-12 0-12-12V10q0-12 12-12Z" fill="#fff"/><text y="29">{line[0]}</text><text y="58">{line[1]}</text></g>
+  </g>)}
+</svg>

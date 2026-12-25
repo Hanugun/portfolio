@@ -1,6 +1,6 @@
 ---
-import WalkthroughPage from '../../../../studio/WalkthroughPage.astro';
-import { deskKeys } from '../../../../studio/desk-copy';
-export function getStaticPaths(){return deskKeys.map(key=>({params:{product:key==='film'?'history-of-esports':key}}));}
+import TourPage from '../../../../studio/tour/TourPage.astro';
+import { tours } from '../../../../studio/tour/tours';
+export function getStaticPaths() { return Object.keys(tours).map(product => ({ params: { product } })); }
 ---
-<WalkthroughPage lang="ko" slug={Astro.params.product!}/>
+<TourPage lang="ko" slug={Astro.params.product!} />

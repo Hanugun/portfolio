@@ -25,7 +25,7 @@ const xml=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
 let count=0;
 for(const [key,regions] of Object.entries(translations)) {
   const edits=[...regions,...(privacyLabels[key]??[])];
-  const input=`public/workflows/orta-${key}.webp`;
+  const input=`scripts/orta-screens/${key}.webp`;
   const {data:source,info}=await sharp(input).removeAlpha().raw().toBuffer({resolveWithObject:true});
   const {width,height,channels}=info;
   const pixel=(x,y)=>[...source.subarray((y*width+x)*channels,(y*width+x)*channels+3)];
@@ -78,7 +78,7 @@ for(const [key,regions] of Object.entries(translations)) {
         // The old mask also covered the top of the native calendar icon. Reuse
         // that same icon's pixels from the supplied, already-redacted sale
         // capture; its position and ink silhouette match the completion screen.
-        const icon=await sharp('public/workflows/orta-sale-0-empty.webp').extract({left:125,top:1348,width:42,height:11}).removeAlpha().raw().toBuffer();
+        const icon=await sharp('scripts/orta-screens/sale-0-empty.webp').extract({left:125,top:1348,width:42,height:11}).removeAlpha().raw().toBuffer();
         const rgba=Buffer.alloc(42*11*4);
         for(let i=0;i<42*11;i++) { rgba.set([23,32,51],i*4);rgba[i*4+3]=Math.min(255,Math.round((255-icon[i*3])*255/(255-23))); }
         overlays.push({input:await sharp(rgba,{raw:{width:42,height:11,channels:4}}).png().toBuffer(),left:125-x,top:1348-y});
@@ -86,8 +86,8 @@ for(const [key,regions] of Object.entries(translations)) {
       const patch=await base.composite([...overlays,{input:rendered.data,left,top}]).png().toBuffer();
       patches.push({input:patch,left:x,top:y});
     }
-    await mkdir(`public/workflows/${lang}`,{recursive:true});
-    const output=`public/workflows/${lang}/orta-${key}.webp`;
+    await mkdir(`public/screens/${lang}`,{recursive:true});
+    const output=`public/screens/${lang}/orta-${key}.webp`;
     await sharp(input).composite(patches).webp({lossless:true}).toFile(output);
     // Any changed pixel outside an explicit label or existing redaction fails.
     // In particular the phone, icons and numerical-only inputs

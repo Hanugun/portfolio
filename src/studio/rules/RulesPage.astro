@@ -1,0 +1,249 @@
+---
+// The whole model on one page: its code, what each rule is for, the search, and the checks against PostgreSQL.
+import type { Lang } from '../lang';
+import { badRun, goodRun, sales } from '../../lab/day';
+import { everyDay, situations } from '../../lab/facts';
+import { mistakes } from '../../lab/mistakes';
+import postgres from '../../lab/postgres-run.json';
+import { ruleNames, type Rule } from '../../lab/rules';
+import { shop, shopLines, shopSource, shopTables } from '../../lab/source';
+import { tell } from '../../lab/story';
+import CopyNote from '../CopyNote.astro';
+import PageHead from '../PageHead.astro';
+import SiteFooter from '../SiteFooter.astro';
+import SiteHeader from '../SiteHeader.astro';
+import CodeSheet from './CodeSheet.astro';
+import RuleTable from './RuleTable.astro';
+import { drawLanes } from './lanes';
+import { drawSearch } from './draw-search';
+import { shorten } from './scene';
+import { damageWords, pick, ruleWords } from './words';
+import '../site.css';
+import '../places/places.css';
+import './day-sheet.css';
+import './rules-page.css';
+
+interface Props { lang: Lang; crossedOut?: Rule }
+const { lang, crossedOut } = Astro.props;
+const ko = lang === 'ko';
+const say = pick(lang);
+const number = (n: number) => n.toLocaleString('en-US');
+
+const run = crossedOut ? (await badRun(shop([crossedOut]), [crossedOut]))! : await goodRun(shop(), 'one-key');
+const story = shorten(tell(run.world, run.steps, run.damage), lang);
+const key = sales[0].key.slice(0, 4);
+const total = number(await situations());
+const count = (ko ? ['네', '다섯', '여섯'] : ['four', 'five', 'six'])[ruleNames.length - 4];
+const howMany = (ko ? ['아홉', '열', '열한', '열두'] : ['nine', 'ten', 'eleven', 'twelve'])[mistakes.length - 9];
+const [, phone, server] = shopSource.split(/^\/\/ The (?:phone|server)\n+/m);
+
+const words = {
+  key,
+  without: Object.fromEntries(ruleNames.map(rule => [rule, say(ruleWords[rule].without)])),
+  withoutMany: say(['Without these {n} rules the book goes wrong like this.', '규칙 {n}개를 지우면 장부가 이렇게 어긋납니다.']),
+  withAll: say(['The rule is back, and the same day ends well.', '규칙을 되돌리니 같은 시나리오가 문제없이 끝납니다.']),
+  searching: say(['{n} situations so far', '지금까지 {n}가지 상황']),
+  clean: say(['{n} situations searched just now, in your browser. None of them ends badly.', '방금 이 브라우저에서 {n}가지 상황을 확인했습니다. 잘못 끝난 경우는 없습니다.']),
+  dirty: say(['{n} situations searched just now, in your browser. The red days end badly.', '방금 이 브라우저에서 {n}가지 상황을 확인했습니다. 빨간 점이 잘못 끝난 시나리오입니다.']),
+};
+const title = crossedOut
+  ? `${say(ruleWords[crossedOut].without).replace(/\.$/, '')} — ${say(['Leonid Tsoy', '레오니드 최'])}`
+  : say(['One sale, from the phone to the book — Leonid Tsoy', '판매 한 건이 장부에 적히기까지 — 레오니드 최']);
+const description = say([
+  `The ${count} rules that keep a shop’s book right. Cross one out, and the page runs the code that is left and shows a day when the book goes wrong.`,
+  `매장 장부를 지키는 규칙 ${count} 가지. 하나를 지우면 남은 코드를 실행해 장부가 어긋나는 시나리오를 보여 줍니다.`,
+]);
+const path = `/rules/${crossedOut ? `${crossedOut}/` : ''}`;
+const code = 'https://github.com/Hanugun/portfolio/tree/main/src/lab';
+---
+<!doctype html>
+<html lang={lang}>
+  <head><PageHead lang={lang} path={path} original="/rules/" title={title} description={description} theme="#fdf6e4" /></head>
+  <body class:list={['site-page', 'rules-page', ko && 'korean']} data-place="orta">
+    <a class="skip-link" href="#main">{say(['Skip to content', '본문으로 건너뛰기'])}</a>
+    <SiteHeader lang={lang} other={`${ko ? '' : '/ko'}${path}`} />
+    <main class="site" id="main" data-rules-page data-lang={lang} data-words={JSON.stringify(words)} data-lines={JSON.stringify(shopLines())} data-first={crossedOut}>
+      <header class="site-width rules-head">
+        <h1>{say(['One sale, from the phone to the book', '판매 한 건이 장부에 적히기까지'])}</h1>
+        <p>{say([
+          'Orta’s code is private, so I made a small simulation of its most important path with Claude Code: one sale, from a seller’s phone to the shop’s book. This page runs the phone’s and the server’s code you see here, and a small stand-in plays the database. Cross out a rule, and it shows a day when the book goes wrong.',
+          'Orta의 코드는 비공개입니다. 그래서 가장 중요한 부분만 골라 Claude Code와 함께 작은 공개용 코드로 다시 만들었습니다. 휴대폰에서 판매한 한 건이 매장 장부에 적히기까지의 과정입니다. 이 페이지는 아래의 휴대폰 코드와 서버 코드를 그대로 실행하고, 데이터베이스는 작게 흉내 낸 것을 씁니다. 규칙을 하나 지우면 장부가 어긋나는 시나리오를 보여 줍니다.',
+        ])}</p>
+      </header>
+
+      <div class="site-width rules-grid">
+        <div class="rules-side" data-side>
+          <div class="rules-pen js-only" role="group" aria-labelledby="pen-title">
+            <p id="pen-title">{say(['Cross out a rule', '규칙 지우기'])}</p>
+            {ruleNames.map(rule => <button type="button" data-toggle={rule} aria-pressed={String(rule === crossedOut)}>{say(ruleWords[rule].short)}</button>)}
+          </div>
+          <div class="day-sheet">
+            <h2 data-day-name tabindex="-1">{crossedOut ? say(ruleWords[crossedOut].without) : say(['With every rule: an answer is lost, and the book is still right.', '규칙이 모두 있으면 응답이 유실돼도 장부는 맞습니다.'])}</h2>
+            <div data-day set:html={drawLanes(story, lang, key)} />
+          </div>
+        </div>
+
+        <div class="rules-main">
+          <section class="rules-part">
+            <h2>{say(['On the phone', '휴대폰에서'])}</h2>
+            <p>{say(['Save the sale, say “Sold”, and keep sending it until an answer comes back.', '판매 기록을 저장하고 ‘판매 완료’를 띄운 뒤, 응답이 올 때까지 계속 보냅니다.'])}</p>
+            <CodeSheet source={phone} language="typescript" lang={lang} crossedOut={crossedOut} />
+          </section>
+          <section class="rules-part">
+            <h2>{say(['On the server', '서버에서'])}</h2>
+            <p>{say(['Write the sale in one transaction. If it is already in the book, give the same answer again.', '한 트랜잭션 안에서 판매를 적습니다. 이미 적힌 판매라면 같은 응답을 다시 보냅니다.'])}</p>
+            <CodeSheet source={server} language="typescript" lang={lang} crossedOut={crossedOut} />
+          </section>
+          <section class="rules-part">
+            <h2>{say(['In the database', '데이터베이스에서'])}</h2>
+            <p>{say(['The checks on a real PostgreSQL use these tables. In your browser the stand-in plays them.', '실제 PostgreSQL로 확인할 때 쓰는 테이블입니다. 브라우저에서는 흉내 낸 데이터베이스가 이 역할을 합니다.'])}</p>
+            <CodeSheet source={shopTables} language="pgsql" lang={lang} crossedOut={crossedOut} />
+          </section>
+
+          <section class="rules-part" id="table" data-table>
+            <h2>{say(['What each rule is for', '규칙마다 막는 사고가 다릅니다'])}</h2>
+            <p>{say(['One rule missing, one thing going wrong. Press a word to see that day.', '규칙 하나를 빼고 사고를 한 번 일으켰습니다. 칸을 누르면 어떤 일이 벌어지는지 볼 수 있습니다.'])}</p>
+            <RuleTable lang={lang} />
+            <p class="rules-note">{say([
+              'Without the transaction, the lock is no help either: PostgreSQL lets go of it as soon as the statement ends. That is why the last shirt is sold twice in that row too.',
+              '트랜잭션이 없으면 잠금도 소용이 없습니다. SQL 문장 하나가 끝나는 순간 PostgreSQL이 잠금을 풀기 때문입니다. 그래서 ‘전부 아니면 전무’를 뺀 행에서도 마지막 셔츠가 두 번 팔립니다.',
+            ])}</p>
+            <p class="rules-note">{say([
+              'Is a sixth rule missing? A test deletes the other lines too, one at a time, except a few that only serve a rule. Either the code already fails without an accident, or the book stays right.',
+              '빠진 규칙은 없을까요? 테스트에서 나머지 줄도 하나씩 지워 봤습니다. 규칙에만 쓰이는 몇 줄은 제외했습니다. 어떤 줄은 지우면 사고가 없어도 코드가 바로 실패하고, 어떤 줄은 지워도 장부가 맞습니다.',
+            ])}</p>
+          </section>
+        </div>
+      </div>
+
+      <section class="rules-band rules-questions" id="questions">
+        <div class="site-width">
+          <h2>{say(['Questions I would ask about this code', '이 코드를 보면 나올 만한 질문'])}</h2>
+          <dl>
+            <div>
+              <dt>{say(['Why a lock? A condition in the update protects the last shirt too.', '왜 잠금을 쓰나요? update 조건만으로도 마지막 셔츠는 지킬 수 있는데요.'])}</dt>
+              <dd>
+                {ko ? <p>맞습니다. <code>and pieces &gt; 0</code> 조건만 있어도 한 번만 팔리는 것을 PostgreSQL에서 확인했습니다. Orta에 잠금이 필요한 이유는 따로 있습니다. 휴대폰은 변경 내역을 번호순으로 내려받습니다. ‘100번까지 받았다’고 하면 서버가 그다음 번호부터 보냅니다.</p>
+                  : <p>It does. A test on PostgreSQL shows that <code>and pieces &gt; 0</code> sells it only once. Orta needs the lock for something else. Its phones download changes by number: a phone says “I have everything up to 100” and gets what comes after.</p>}
+                <p>{say([
+                  'PostgreSQL hands those numbers out before the commit. So 102 can appear while 101 is still being written, and a phone that has seen 102 never asks for 101 again. With the lock taken first, the numbers appear in order.',
+                  '그런데 PostgreSQL은 커밋하기 전에 번호부터 내줍니다. 101번이 아직 커밋되지 않았는데 102번이 먼저 보일 수 있고, 102번까지 받은 휴대폰은 101번을 다시 요청하지 않습니다. 번호를 받기 전에 잠금을 걸면 번호가 순서대로 나타납니다.',
+                ])}</p>
+                <p>{say([
+                  'The price is one writer at a time for each business. That is fine for shops with up to 1,000 sales a day. For one very busy customer it would be the wrong choice.',
+                  '대신 사업체마다 쓰기를 한 번에 하나씩만 처리합니다. 하루 최대 1,000건을 파는 매장에는 충분하지만, 쓰기가 아주 많은 고객사에는 맞지 않는 선택입니다.',
+                ])}</p>
+              </dd>
+            </div>
+            <div>
+              <dt>{say(['What if the same key comes back with different contents?', '같은 키로 내용이 다른 판매가 오면요?'])}</dt>
+              <dd><p>{say([
+                'The simulation would give the old answer and not notice. The phone never changes a sale after saving it, so it would take a bug on the phone. Orta looks for that bug: it keeps a hash of every command next to its key, and refuses a command whose hash is different.',
+                '이 코드는 알아차리지 못하고 예전 응답을 돌려줍니다. 휴대폰은 저장한 판매를 고치지 않으므로, 휴대폰 쪽에 버그가 있어야 생기는 일입니다. Orta는 이 경우도 확인합니다. 명령마다 키 옆에 해시를 함께 저장하고, 해시가 다르면 거절합니다.',
+              ])}</p></dd>
+            </div>
+            <div>
+              <dt>{say(['Why look the key up when it is unique anyway?', '키가 고유한데 왜 먼저 조회하나요?'])}</dt>
+              <dd><p>{say([
+                'The lookup makes the request idempotent: sent once or five times, a sale gets the same answer, so the phone also hears the one it missed. The unique key is there in case I’m wrong about the lock. Cross out only the lock, and the search still finds no sale written twice.',
+                '먼저 조회하기 때문에 요청이 멱등합니다. 한 번 보내든 다섯 번 보내든 같은 응답을 받으므로, 휴대폰이 놓친 응답도 다시 받을 수 있습니다. 고유 키는 잠금 설계가 틀렸을 때를 대비한 장치입니다. 잠금만 지우고 탐색해도 같은 판매가 두 번 적히는 경우는 나오지 않습니다.',
+              ])}</p></dd>
+            </div>
+            <div>
+              <dt>{say(['Why not a stricter isolation level?', '격리 수준을 더 높이면 안 되나요?'])}</dt>
+              <dd><p>{say([
+                'In READ COMMITTED, a sale that has waited for the lock reads the shelf as it is now. In REPEATABLE READ it still reads the shelf from before the wait, and PostgreSQL stops its update with error 40001. Nothing is oversold, but the sale has to run again. A short wait is simpler than a retry.',
+                'READ COMMITTED에서는 잠금을 기다린 트랜잭션이 최신 재고를 읽습니다. REPEATABLE READ에서는 기다리기 전의 재고를 읽고, PostgreSQL이 update를 40001 오류로 막습니다. 초과 판매는 없지만 그 판매를 처음부터 다시 실행해야 합니다. 다시 실행하는 것보다 잠깐 기다리는 쪽이 단순합니다.',
+              ])}</p></dd>
+            </div>
+            <div>
+              <dt>{say(['Why say “Sold” before the server has answered?', '서버가 답하기 전에 왜 ‘판매 완료’를 띄우나요?'])}</dt>
+              <dd><p>{say([
+                'Because the internet may be gone for an hour, and the customer is standing at the counter. It means that two phones that are offline can both sell the last shirt. The server then refuses one of the sales, that phone shows “Sold out”, and a person decides what to do about it.',
+                '인터넷이 한 시간 동안 끊겨도 손님은 계산대 앞에 서 있기 때문입니다. 그래서 오프라인인 휴대폰 두 대가 마지막 셔츠를 각각 팔 수 있습니다. 그러면 서버가 한 건을 거절하고, 그 휴대폰에 ‘재고 없음’이 뜹니다. 그다음은 사람이 정합니다.',
+              ])}</p></dd>
+            </div>
+            <div>
+              <dt>{say(['And if the phone restarts, and the seller types the same sale in again?', '휴대폰이 꺼졌다 켜진 뒤 직원이 같은 판매를 다시 입력하면요?'])}</dt>
+              <dd><p>{say([
+                'Then there are two sales with two keys, and the server can’t know that they are one. The simulation doesn’t play that. In Orta the phone looks for it: the same goods for the same customer, on the same day and for the same total, are refused, and the message says when the first sale was made. Without a customer’s name it only marks the two sales, because two people may well buy the same thing.',
+                '키가 다른 판매 두 건이 되고, 서버는 둘이 같은 판매인지 알 수 없습니다. 이 시뮬레이션에는 없는 상황입니다. Orta에서는 휴대폰이 확인합니다. 같은 날 같은 고객에게 같은 상품을 같은 금액으로 다시 팔면 거절하고, 첫 판매가 몇 시였는지 알려 줍니다. 고객을 지정하지 않은 판매는 다른 손님이 같은 상품을 샀을 수도 있으므로 표시만 합니다.',
+              ])}</p></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="site-width rules-search" aria-labelledby="search-title">
+        <div>
+          <h2 id="search-title">{ko ? <>규칙이 모두 있으면 {total}가지 상황에서 잘못 끝난 경우는 없습니다</> : `With every rule, none of ${total} situations ends badly`}</h2>
+          <p>{say([
+            'This is an exhaustive search: every interleaving that can matter, within the limits below. It begins with one situation. Each bar is one more event, and its height is how many new situations the search reaches with it. The dots are the ends: nothing is running or on its way any more, even if one of the phones hasn’t sold anything yet.',
+            '아래에 적은 범위 안에서 결과가 달라질 수 있는 실행 순서를 빠짐없이 따지는 전수 탐색입니다. 처음에는 상황이 하나뿐입니다. 막대 하나가 사건 하나에 해당하고, 높이는 그때 새로 나온 상황의 수입니다. 점은 진행 중인 일이 하나도 없는 상황입니다. 아직 판매하지 않은 휴대폰이 있는 상황도 포함됩니다.',
+          ])}</p>
+          <p>{say([
+            'A separate check looks at every end and compares what the sellers saw with what the book says. It never looks at the code. Its invariants: no sale is lost, written twice, half written or written wrong, nothing is oversold, and nobody is refused while a shirt is left.',
+            '이런 상황마다 별도의 검사 코드가 직원이 본 화면과 장부를 비교합니다. 판매를 처리하는 코드는 보지 않습니다. 항상 지켜져야 하는 조건은 이렇습니다. 판매가 유실되거나 두 번 적히거나 반만 적히거나 잘못 적히는 일이 없고, 재고보다 많이 팔리지 않으며, 재고가 남아 있는데 거절하지 않아야 합니다.',
+          ])}</p>
+          <p>{say([
+            'It skips orders that can’t change the result. A test runs those too, and the days end the same way.',
+            '순서가 바뀌어도 결과가 달라질 수 없는 경우는 건너뜁니다. 테스트에서는 그 순서까지 모두 실행해 결과가 정말 같은지 확인합니다.',
+          ])}</p>
+          <div class="button-row js-only"><button type="button" class="site-button" data-search>{say(['Search again in this browser', '이 브라우저에서 다시 탐색'])}</button></div>
+          <p class="search-text js-only" data-search-text aria-live="polite">{say(['If you crossed out a rule above, it stays out.', '위에서 지운 규칙은 지운 채로 탐색합니다.'])}</p>
+        </div>
+        <div class="shapes" data-shapes set:html={drawSearch(await everyDay(), lang)} />
+      </section>
+
+      <section class="site-width rules-mistakes" aria-labelledby="mistakes-title">
+        <div>
+          <h2 id="mistakes-title">{say(['Would it notice a mistake?', '실수가 있으면 알아차릴까요?'])}</h2>
+          <p>{say([
+            `A search that finds nothing proves little if it can’t find anything. So a test puts ${howMany} mistakes into this code, one at a time. For each of them the search has to find a day that ends badly.`,
+            `아무것도 찾지 못하는 탐색이라면 문제가 없다는 결과도 의미가 없습니다. 그래서 테스트에서 이 코드에 일부러 실수를 하나씩, 모두 ${howMany} 가지를 넣어 봅니다. 탐색은 실수마다 장부가 어긋나는 시나리오를 찾아내야 합니다.`,
+          ])}</p>
+        </div>
+        <table>
+          <thead><tr><th scope="col">{say(['The mistake', '일부러 넣은 실수'])}</th><th scope="col">{say(['What the search finds', '탐색 결과'])}</th></tr></thead>
+          <tbody>{mistakes.map(({ what, finds }) => <tr><td>{what[lang]}</td><td><b>{say(damageWords[finds])}</b></td></tr>)}</tbody>
+        </table>
+      </section>
+
+      <section class="rules-band rules-real" aria-labelledby="real-title">
+        <div class="site-width">
+          <div>
+            <h2 id="real-title">{say(['Is the stand-in right? Ask a real PostgreSQL.', '흉내 낸 데이터베이스가 맞는지, 실제 PostgreSQL로 확인합니다'])}</h2>
+            <p>{say([
+              'Random days are played twice, once on the stand-in and once on PostgreSQL 18, one statement at a time: 100 days with every rule, and 100 more without each of them. Every answer, every error and every table has to match. Where the stand-in makes a sale wait, PostgreSQL has to make it wait too.',
+              '무작위로 만든 시나리오를 흉내 낸 데이터베이스와 PostgreSQL 18에서 SQL 문장 하나씩 똑같이 실행합니다. 규칙이 모두 있는 상태로 100개, 규칙을 하나씩 뺀 상태로 각각 100개입니다. 모든 결과와 오류, 테이블 내용이 같아야 합니다. 한쪽에서 판매가 대기하면 다른 쪽에서도 대기해야 합니다.',
+            ])}</p>
+          </div>
+          <dl class="real-numbers">
+            <div><dt>{say(['random days', '무작위로 만든 시나리오'])}</dt><dd>{number(postgres.days)}{ko && '개'}</dd></div>
+            <div><dt>{say(['statements compared', '비교한 SQL 문장'])}</dt><dd>{number(postgres.statements)}{ko && '개'}</dd></div>
+            <div><dt>{say(['times one sale had to wait for another', '한 판매가 다른 판매를 기다린 횟수'])}</dt><dd>{number(postgres.waits)}{ko && '번'}</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="site-width rules-limits" aria-labelledby="limits-title">
+        <h2 id="limits-title">{say(['What it leaves out', '여기서 다루지 않는 것'])}</h2>
+        <ul>
+          <li>{say(['A phone that is lost before it sends takes its sales with it. No line here helps with that, and Orta has the same limit.', '판매 기록을 보내기 전에 휴대폰을 잃어버리면 그 기록도 사라집니다. 여기에는 이를 막는 코드가 없고, Orta도 마찬가지입니다.'])}</li>
+          <li>{say(['In the simulation a saved sale is really on the disk. On a real phone that took work of its own.', '이 시뮬레이션에서는 저장한 판매가 반드시 디스크에 남습니다. 실제 휴대폰에서는 그렇게 만드는 데 따로 작업이 필요했습니다.'])} <a href={`${ko ? '/ko' : ''}/work/orta/#power-cut`}>{say(['What a power cut did', '전원이 꺼졌을 때 생긴 문제'])}</a></li>
+          <li>{say(['There is no clock in it, so the phone asks again at once. Orta waits 5 seconds first, then longer every time, up to 5 minutes.', '이 시뮬레이션에는 시간 개념이 없어서 휴대폰이 곧바로 다시 보냅니다. Orta는 처음에 5초를 기다리고, 그다음부터는 최대 5분까지 간격을 늘립니다.'])}</li>
+          <li>{say(['The search covers two phones of one shop that sell one shirt each, and up to two accidents in a day. A second sale on the same phone, new stock, returns and payments are not in it.', '탐색 범위는 같은 매장의 휴대폰 두 대에서 셔츠를 한 장씩 파는 시나리오이고, 사고는 최대 두 번입니다. 같은 휴대폰의 두 번째 판매와 입고, 반품, 결제는 들어 있지 않습니다.'])}</li>
+          <li>{say(['The database never fails during the search. A test of its own makes each statement fail once, and checks that the transaction ends and the phone gets no answer.', '탐색 중에는 데이터베이스 오류가 나지 않습니다. 대신 별도의 테스트에서 SQL 문장을 하나씩 실패시켜, 트랜잭션이 끝나고 휴대폰에 응답이 가지 않는지 확인합니다.'])}</li>
+          <li>{say(['A sale that fails every time, because of a bug for example, is sent for ever here, and after a restart the sales saved behind it have to wait. In Orta one bad sale doesn’t stop the others, and a refused one is shown to a person.', '버그 같은 이유로 매번 실패하는 판매가 있으면, 여기서는 휴대폰이 그 판매를 끝없이 다시 보내고, 휴대폰을 껐다 켠 뒤에는 그 뒤에 저장된 판매도 기다려야 합니다. Orta에서는 잘못된 판매 하나가 다른 판매를 막지 않고, 거절된 판매는 사람이 확인하도록 화면에 표시합니다.'])}</li>
+        </ul>
+        <p>{say(['Orta itself was not searched this way. It has tests of its own: 5,861 in the release of 2 December 2026, 99 of them on a real PostgreSQL.', 'Orta 자체를 이렇게 탐색한 것은 아닙니다. Orta에는 별도의 테스트가 있습니다. 2026년 12월 2일 배포에서 5,861개를 실행했고, 그중 99개는 실제 PostgreSQL에서 돌렸습니다.'])}</p>
+        <div class="button-row">
+          <a class="site-button" href={ko ? '/ko/work/orta/' : '/work/orta/'}>{say(['How the real app works', '실제 앱의 작동 방식'])}</a>
+          <a class="site-button quiet" href={code} target="_blank" rel="noopener noreferrer">{say(['The code, the search and the checks on GitHub', 'GitHub에서 전체 코드와 테스트 보기'])}</a>
+        </div>
+      </section>
+    </main>
+    <SiteFooter lang={lang}><CopyNote lang={lang} open /></SiteFooter>
+    <script>import './rules-page';</script>
+  </body>
+</html>

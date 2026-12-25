@@ -1,0 +1,27 @@
+---
+// Projects next to each other, each in the place where people use it.
+import type { Lang } from '../lang';
+import { allWork, workPath, type WorkKey } from '../work-data';
+import Scene from './Scene.astro';
+import './street.css';
+interface Props { id: string; lang: Lang; houses: WorkKey[]; org?: Partial<Record<WorkKey, string>> }
+const { id, lang, houses, org = {} } = Astro.props;
+const i = lang === 'ko' ? 1 : 0;
+const items = houses.map(key => allWork.find(work => work.key === key)!);
+---
+<section class="site street" id={id} aria-labelledby={`${id}-title`}>
+  <header class="site-width street-head"><h2 id={`${id}-title`}><slot name="title" /></h2><p><slot name="lead" /></p></header>
+  <ul class="houses">
+    {items.map(item => <li class="house opens" data-place={item.key} id={`place-${item.slug}`}>
+      <div class="house-text">
+        {org[item.key] && <p class="house-org">{org[item.key]}</p>}
+        <h3><a href={workPath(item.slug, lang)}>{item.name}</a></h3>
+        <p class="house-what">{item.what[i]}</p>
+        <p class="house-result">{item.result[i]}</p>
+        <p>{item.mine[i]}</p>
+        <p class="house-more" aria-hidden="true">{lang === 'ko' ? '자세히 보기' : 'Read more'}</p>
+      </div>
+      <Scene id={item.key} lang={lang} />
+    </li>)}
+  </ul>
+</section>

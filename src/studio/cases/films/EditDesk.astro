@@ -1,0 +1,222 @@
+---
+// A ten-second cut on an editing desk. The visitor puts faults in it and sends it to review.
+// The model is in cut.ts: the review reads the finished cut and is never told what was changed.
+import type { Lang } from '../../lang';
+import { CLEAN, DICTIONARY, FPS, LENGTH, edit, median } from './cut';
+const { lang } = Astro.props as { lang: Lang };
+const say = (en: string, ko: string) => lang === 'ko' ? ko : en;
+
+const cut = edit(CLEAN);
+const place = ({ from, to }: { from: number; to: number }) => `--from:${from};--to:${to}`;
+const spot = (across: number, down: number, upright: boolean) => upright ? `${down.toFixed(1)} ${across.toFixed(1)}` : `${across.toFixed(1)} ${down.toFixed(1)}`;
+const contour = (hz: number[], upright: boolean) => {
+  const middle = median(hz);
+  return 'M' + hz.map((value, n) => spot(n / (hz.length - 1) * 100, 50 - (value / middle - 1) * 420, upright)).join('L');
+};
+const bars = (count: number, talking: boolean, upright: boolean) => Array.from({ length: count }, (_, n) => {
+  const size = talking ? (n % 9 > 6 ? 5 : 26 + 22 * Math.abs(Math.sin(n * 1.7))) : 12 + 7 * Math.abs(Math.sin(n * .7) * Math.sin(n * 2.3));
+  const x = (n + .5) / count * 100;
+  return `M${spot(x, 50 - size, upright)}L${spot(x, 50 + size, upright)}`;
+}).join('');
+
+const rows = [
+  { id: 'flash', note: say('A shot flashed on screen for a split second.', '샷 하나가 순간적으로 번쩍였다.'), check: say('A flash under four frames, or a stray cut in the first half second of a shot, is a fault.', '4프레임 미만으로 번쩍이거나, 샷이 시작되고 0.5초 안에 다른 컷이 섞여 있으면 불합격입니다.') },
+  { id: 'name', note: say('A name was read wrong.', '이름을 잘못 읽었다.'), check: say('Every name in the script has to be in a pronunciation dictionary before the recording.', '대본에 나오는 이름은 녹음 전에 모두 발음 사전에 등록돼 있어야 합니다.') },
+  { id: 'pitch', note: say('The narrator’s pitch jumped between paragraphs.', '문단이 바뀔 때 목소리 톤이 튀었다.'), check: say('Pitch is measured in every paragraph. More than 2.5 semitones from the one before is a fault.', '문단마다 음높이를 잽니다. 앞 문단과 2.5반음 넘게 차이 나면 불합격입니다.') },
+  { id: 'voice', note: say('A clip’s own voice played under the narrator.', '내레이션 밑에 원본 영상의 목소리가 깔렸다.'), check: say('Nobody in a clip may speak under the narration. Crowd noise is fine.', '내레이션 구간에 원본의 말소리가 있으면 안 됩니다. 관중 소리는 괜찮습니다.') },
+];
+const words = {
+  second: say('{t} s', '{t}초'),
+  frames: say('{n} frames', '{n}프레임'), frame: say('1 frame', '1프레임'), nothing: say('No stray frames', '자투리 프레임 없음'),
+  earlier: say('{t} s earlier', '{t}초 앞당김'), home: say('In the pause', '내레이션이 쉴 때'),
+  flash: say('{n}, at {t}', '{t} 지점에 {n}'), edge: say('A cut after {n}, at {t}', '{t} 지점, {n} 뒤에 컷'), flashPass: say('The shortest shot is {n}', '가장 짧은 샷이 {n}'),
+  edgeMark: say('Cut after {n}', '{n} 뒤에 컷'),
+  unknown: say('“{name}” is not in the dictionary', '‘{name}’, 사전에 없음'), namePass: say('“{name}” is in the dictionary', '‘{name}’, 사전에 있음'), nameNone: say('No name in this script', '대본에 이름이 없음'),
+  unknownMark: say('“{name}” is unknown', '‘{name}’, 사전에 없음'),
+  jump: say('{n} semitones higher', '{n}반음 높음'), pitchPass: say('{n} semitones apart', '차이 {n}반음'),
+  underMark: say('{t} of talking', '말소리 {t} 겹침'),
+  under: say('{t} of talking under the narrator', '내레이션 밑에 말소리 {t}'), voicePass: say('Nobody talks under the narrator', '내레이션 밑에 말소리 없음'),
+  idle: say('This cut hasn’t been reviewed yet', '아직 검토하지 않은 편집본'), idleLine: say('Press a fault, then send the film to review.', '결함을 넣은 다음 검토를 요청해 보세요.'),
+  changed: say('The cut has changed since the last review', '검토한 뒤에 편집본이 바뀌었습니다'), changedLine: say('An old result means nothing. Send it again.', '이전 결과는 더 이상 유효하지 않습니다. 다시 검토를 요청하세요.'),
+  running: say('Reviewing the cut', '검토하는 중'),
+  passed: say('Passed. Nothing stops this film.', '통과. 공개를 막을 문제가 없습니다.'),
+  stopped1: say('Stopped. The review found one fault.', '불합격. 문제 1개를 찾았습니다.'), stopped: say('Stopped. The review found {n} faults.', '불합격. 문제 {n}개를 찾았습니다.'),
+  passedLine: say('Now it’s my turn to watch it.', '이제 제가 볼 차례입니다.'), stoppedLine: say('The marks in the cut show where.', '문제가 있는 곳을 편집본에 표시했습니다.'),
+  unsent: say('Not sent yet', '아직 요청하지 않음'), clear: say('No faults', '문제없음'),
+  waiting: say('Not measured yet', '아직 측정 전'),
+  desk: say('A ten-second cut. Four shots. Narration: “This is the story of {name}. It starts long before the final.” Stray frames: {n}. Second paragraph at {hz} hertz. The clip’s voice starts at {t}.', '10초 길이의 편집본, 샷 네 개. 내레이션: “This is the story of {name}. It starts long before the final.” 자투리 프레임 {n}개. 두 번째 문단 {hz}헤르츠. 원본 목소리는 {t}에 시작.'),
+};
+---
+<div class="desk" data-desk data-words={JSON.stringify(words)}>
+  <div class="cut" role="img" aria-label={say('A ten-second cut on three tracks: four shots, two paragraphs of narration, and the sound of the clips.', '트랙 세 개로 된 10초짜리 편집본: 샷 네 개, 내레이션 두 문단, 원본 영상의 소리.')}>
+    <div class="track is-ruler"><span></span><div class="lane">{Array.from({ length: LENGTH / FPS / 2 }, (_, n) => <i style={`--from:${n * 2 * FPS}`}>{words.second.replace('{t}', String(n * 2))}</i>)}</div></div>
+    <div class="track is-picture"><span>{say('Picture', '화면')}</span><div class="lane">
+      {cut.shots.map(shot => <div class={`shot shot-${shot.id}`} style={place(shot)}></div>)}
+      <div class="shot shot-leftover" data-part="leftover" style="--from:44;--to:44"></div>
+    </div></div>
+    <div class="track is-narration"><span>{say('Narrator', '내레이션')}</span><div class="lane">
+      {cut.narration.map((paragraph, n) => <div class="spoken" data-part={n ? 'second' : 'first'} style={`${place(paragraph)};--lift:0`}>
+        <p lang="en">{n ? 'It starts long before the final.' : <>This is the story of <b data-part="name">TenZ</b>.</>}</p>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="is-flat" d={contour(paragraph.hz, false)}/><path class="is-upright" d={contour(paragraph.hz, true)}/></svg>
+      </div>)}
+      <span class="limit">{say('2.5 semitones, the limit', '허용 한계 2.5반음')}</span>
+    </div></div>
+    <div class="track is-sound"><span>{say('Clip sound', '원본 소리')}</span><div class="lane">
+      {cut.sounds.map(sound => <div class={`sound sound-${sound.id}`} data-part={sound.id} style={place(sound)}>
+        <b>{sound.speech ? say('The player talks', '선수의 말소리') : say('Crowd noise', '관중 소리')}</b>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="is-flat" d={bars(sound.speech ? 46 : 70, !!sound.speech, false)}/><path class="is-upright" d={bars(sound.speech ? 46 : 70, !!sound.speech, true)}/></svg>
+      </div>)}
+    </div></div>
+    <div class="track is-review js-only"><span>{say('Review', '검토')}</span><div class="lane"><em class="lane-says">{words.unsent}</em>{rows.map(({ id }) => <b class="cue" data-cue={id}></b>)}</div></div>
+    <div class="beam js-only"></div>
+  </div>
+
+  <div class="faults js-only" role="group" aria-label={say('Faults to put in the film', '영상에 넣을 결함')}>
+    <div class="fault"><button type="button" data-fault="leftover" aria-pressed="false">{say('Leave stray frames', '자투리 프레임 남기기')}</button>
+      <label><span class="sr-only">{say('Stray frames at the start of the second shot', '두 번째 샷 앞의 자투리 프레임')}</span><input type="range" data-set="leftover" min="0" max="24" step="1" value="0" /></label><output data-shows="leftover">{words.nothing}</output></div>
+    <div class="fault"><button type="button" data-fault="name" aria-pressed="false">{say('Say a new name', '사전에 없는 이름 넣기')}</button>
+      <label><span class="sr-only">{say('The name in the narration', '내레이션에 나오는 이름')}</span><input type="text" data-set="name" value={CLEAN.name} maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" /></label><output data-shows="name">{say('Or type your own', '직접 입력해도 됩니다')}</output></div>
+    <div class="fault"><button type="button" data-fault="lift" aria-pressed="false">{say('Raise his pitch', '목소리 톤 높이기')}</button>
+      <label><span class="sr-only">{say('Pitch of the second paragraph', '두 번째 문단의 음높이')}</span><input type="range" data-set="lift" min="0" max="7" step="0.5" value="0" /></label><output data-shows="lift">{Math.round(median(cut.narration[1].hz))} Hz</output></div>
+    <div class="fault"><button type="button" data-fault="slide" aria-pressed="false">{say('Talk over him', '말소리 겹치기')}</button>
+      <label><span class="sr-only">{say('How much earlier the clip’s voice starts', '원본 목소리를 앞당긴 시간')}</span><input type="range" data-set="slide" min="0" max="72" step="1" value="0" /></label><output data-shows="slide">{words.home}</output></div>
+  </div>
+  <div class="send js-only">
+    <button type="button" class="site-button" data-review>{say('Send it to review', '검토 요청하기')}</button>
+    <button type="button" class="site-button quiet" data-repair>{say('Repair everything', '모두 되돌리기')}</button>
+    <p aria-live="polite" data-line>{words.idleLine}</p>
+  </div>
+
+  <section class="sheet" aria-labelledby="sheet-title" data-state="idle">
+    <h3 id="sheet-title"><span class="js-only" data-verdict>{words.idle}</span><span class="no-js">{say('Four notes, and the checks they became', '메모 네 개와 거기서 나온 검사')}</span></h3>
+    <div class="sheet-heads" aria-hidden="true"><p>{say('My note, while watching', '영상을 보다가 남긴 메모')}</p><p>{say('The check it became', '그 메모로 만든 검사')}</p><p class="js-only">{say('In this cut', '이번 편집본')}</p></div>
+    <ul>
+      {rows.map(({ id, note, check }) => <li data-row={id}>
+        <p class="sheet-note"><span class="sr-only">{say('My note: ', '제 메모: ')}</span>{note}</p>
+        <p><span class="sr-only">{say('The check: ', '검사: ')}</span>{check}</p>
+        <p class="sheet-found js-only"><span class="sr-only">{say('In this cut: ', '이번 편집본: ')}</span><b data-found>{words.waiting}</b></p>
+      </li>)}
+    </ul>
+  </section>
+  <p class="model-note">{say('A simulation on a ten-second film, made up for this page. The limits are the ones the studio uses.', '이 페이지용으로 만든 10초짜리 가상 영상을 쓰는 시뮬레이션입니다. 합격 기준은 실제 제작에서 쓰는 값입니다.')} <span class="js-only">{say(`This dictionary knows ${DICTIONARY.length} names, the players in my films.`, `여기 쓰인 사전에는 제 영상의 주인공 ${DICTIONARY.length}명만 있습니다.`)}</span></p>
+</div>
+
+<script>
+  import { BROKEN, CLEAN, DICTIONARY, FPS, LENGTH, edit, median, review, type Faults, type Finding } from './cut';
+
+  for (const desk of document.querySelectorAll<HTMLElement>('[data-desk]')) {
+    const words: Record<string, string> = JSON.parse(desk.dataset.words!);
+    const one = <T extends HTMLElement>(selector: string) => desk.querySelector<T>(selector)!;
+    const fill = (key: string, values: Record<string, string | number> = {}) => words[key].replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ''));
+    const seconds = (frames: number) => fill('second', { t: (frames / FPS).toFixed(1) });
+    const count = (frames: number) => frames === 1 ? words.frame : fill('frames', { n: frames });
+    const part = (name: string) => one(`[data-part=${name}]`);
+    const put = (element: HTMLElement, { from, to }: { from: number; to: number }) => { element.style.setProperty('--from', String(from)); element.style.setProperty('--to', String(to)); };
+    const strip = one('.cut'), sheet = one('.sheet'), line = one('[data-line]'), verdict = one('[data-verdict]');
+    let faults: Faults = { ...CLEAN }, run = 0, reviewed = false;
+
+    const text = (finding: Finding, short: boolean) => {
+      const { id, kind, value, from } = finding, at = seconds(from), n = value.toFixed(1);
+      if (kind === 'flash') return short ? count(value) : fill('flash', { n: count(value), t: at });
+      if (kind === 'edge') return fill(short ? 'edgeMark' : 'edge', { n: count(value), t: at });
+      if (kind === 'unknown') return fill(short ? 'unknownMark' : 'unknown', { name: finding.name! });
+      if (kind === 'none') return words.nameNone;
+      if (kind === 'jump') return fill('jump', { n });
+      if (kind === 'under') return fill(short ? 'underMark' : 'under', { t: value * FPS < 6 ? count(Math.round(value * FPS)) : fill('second', { t: n }) });
+      return id === 'flash' ? fill('flashPass', { n: count(value) }) : id === 'name' ? fill('namePass', { name: finding.name! }) : id === 'pitch' ? fill('pitchPass', { n }) : words.voicePass;
+    };
+
+    function wipe() {
+      run++;
+      strip.classList.remove('is-running');
+      strip.style.removeProperty('--beam');
+      for (const cue of desk.querySelectorAll('[data-cue],[data-row]')) cue.classList.remove('is-fault', 'is-fine');
+      for (const found of desk.querySelectorAll('[data-found]')) found.textContent = words.waiting;
+      for (const cue of desk.querySelectorAll('[data-cue]')) cue.textContent = '';
+      strip.removeAttribute('data-faults');
+      one('.lane-says').textContent = words.unsent;
+    }
+
+    /** A key is down while its fault is in the cut. Another name from the dictionary is not a fault. */
+    const isOn = (key: keyof Faults) => key === 'name' ? !!faults.name.trim() && !DICTIONARY.includes(faults.name.trim()) : faults[key] !== CLEAN[key];
+
+    /** Draws the cut again from what the visitor set. */
+    function change(next: Partial<Faults>) {
+      faults = { ...faults, ...next };
+      const cut = edit(faults), second = cut.narration[1], player = cut.shots[1], hz = Math.round(median(second.hz));
+      put(part('leftover'), { from: player.from, to: player.from + player.leftover });
+      put(part('voice'), cut.sounds[1]);
+      part('second').style.setProperty('--lift', String(12 * Math.log2(median(second.hz) / median(cut.narration[0].hz))));
+      part('name').textContent = faults.name.trim() || '…';
+      one('[data-shows=leftover]').textContent = faults.leftover ? count(faults.leftover) : words.nothing;
+      one('[data-shows=lift]').textContent = `${hz} Hz`;
+      one('[data-shows=slide]').textContent = faults.slide ? fill('earlier', { t: (faults.slide / FPS).toFixed(1) }) : words.home;
+      for (const button of desk.querySelectorAll<HTMLElement>('[data-fault]')) {
+        const key = button.dataset.fault as keyof Faults;
+        button.setAttribute('aria-pressed', String(isOn(key)));
+        const input = one<HTMLInputElement>(`[data-set=${key}]`);
+        if (input.value !== String(faults[key])) input.value = String(faults[key]);
+      }
+      strip.setAttribute('aria-label', fill('desk', { name: faults.name.trim() || '…', n: faults.leftover, hz, t: seconds(cut.sounds[1].speech!.from) }));
+      wipe();
+      sheet.dataset.state = reviewed ? 'changed' : 'idle';
+      verdict.textContent = words[reviewed ? 'changed' : 'idle'];
+      line.textContent = words[reviewed ? 'changedLine' : 'idleLine'];
+    }
+
+    function send() {
+      wipe();
+      const mine = run, findings = review(edit(faults)), bad = findings.filter(({ passed }) => !passed).length;
+      const mark = (finding: Finding) => {
+        const cue = one(`[data-cue=${finding.id}]`), row = one(`[data-row=${finding.id}]`);
+        row.classList.add(finding.passed ? 'is-fine' : 'is-fault');
+        row.querySelector('[data-found]')!.textContent = text(finding, false);
+        if (finding.passed) return;
+        put(cue, finding); cue.textContent = text(finding, true); cue.classList.add('is-fault');
+        strip.setAttribute('data-faults', findings.filter(({ id, passed }) => !passed && one(`[data-cue=${id}]`).classList.contains('is-fault')).map(({ id }) => id).join(' '));
+      };
+      const finish = () => {
+        findings.forEach(mark);
+        reviewed = true;
+        one('.lane-says').textContent = words.clear;
+        strip.classList.remove('is-running');
+        sheet.dataset.state = bad ? 'stopped' : 'passed';
+        verdict.textContent = bad === 1 ? words.stopped1 : bad ? fill('stopped', { n: bad }) : words.passed;
+        // The sheet below says the verdict. People who only hear the page get it here.
+        const heard = document.createElement('span');
+        heard.className = 'sr-only';
+        heard.textContent = `${verdict.textContent} `;
+        line.replaceChildren(heard, words[bad ? 'stoppedLine' : 'passedLine']);
+      };
+      if (matchMedia('(prefers-reduced-motion:reduce)').matches) return finish();
+      // A beam of light reads the cut from the first frame to the last.
+      strip.classList.add('is-running');
+      sheet.dataset.state = 'running';
+      verdict.textContent = line.textContent = words.running;
+      const start = performance.now();
+      const step = (now: number) => {
+        if (mine !== run) return;
+        const done = Math.min(1, Math.max(0, now - start) / 1500);
+        strip.style.setProperty('--beam', String(done));
+        for (const finding of findings) if (!finding.passed && finding.from <= done * LENGTH) mark(finding);
+        if (done < 1) requestAnimationFrame(step); else finish();
+      };
+      requestAnimationFrame(step);
+    }
+
+    desk.addEventListener('click', event => {
+      const button = (event.target as Element).closest<HTMLElement>('button');
+      if (!button) return;
+      const key = button.dataset.fault as keyof Faults | undefined;
+      if (key) change({ [key]: isOn(key) ? CLEAN[key] : BROKEN[key] });
+      else if ('review' in button.dataset) send();
+      else change({ ...CLEAN });
+    });
+    desk.addEventListener('input', event => {
+      const input = event.target as HTMLInputElement, key = input.dataset.set as keyof Faults;
+      change({ [key]: key === 'name' ? input.value : Number(input.value) });
+    });
+    one('[data-set=name]').addEventListener('keydown', event => { if (event.key === 'Enter' && !event.isComposing) send(); });
+    change({ name: one<HTMLInputElement>('[data-set=name]').value });
+  }
+</script>

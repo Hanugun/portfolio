@@ -1,0 +1,75 @@
+---
+// A project page. It opens in the place where the product is used, says what I did,
+// and then the project's own parts follow in the same place.
+import type { Lang } from '../lang';
+import CopyNote from '../CopyNote.astro';
+import PageHead from '../PageHead.astro';
+import SiteFooter from '../SiteFooter.astro';
+import SiteHeader from '../SiteHeader.astro';
+import PlaceBand from '../places/PlaceBand.astro';
+import Scene from '../places/Scene.astro';
+import { allWork, workPath } from '../work-data';
+import '../site.css';
+import './case.css';
+
+interface Props {
+  lang: Lang;
+  slug: string;
+  /** One sentence under the name. It is also the page's title, unless `title` says it shorter. */
+  headline: string;
+  title?: string;
+  purpose: string;
+  /** What the drawing at the top shows, for people who can't see it. */
+  scene: string;
+  links: { href: string; text: string }[];
+  mine: string;
+  facts: [label: string, value: string][];
+  /** The parts of the page: their ids and short names. */
+  parts: [id: string, name: string][];
+  theme: string;
+}
+const { lang, slug, headline, title = headline, purpose, scene, links, mine, facts, parts, theme } = Astro.props;
+const ko = lang === 'ko';
+const say = (en: string, kr: string) => ko ? kr : en;
+const index = allWork.findIndex(item => item.slug === slug);
+const { key, name } = allWork[index], next = allWork[(index + 1) % allWork.length];
+const path = `/work/${slug}/`;
+const outside = (href: string) => /^https?:/.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+<!doctype html>
+<html lang={lang}>
+  <head><PageHead lang={lang} path={path} title={`${name}: ${title.replace(/[.。]$/, '')} — ${say('Leonid Tsoy', '레오니드 최')}`} description={purpose} theme={theme} picture={{ src: `/og/${slug}-${lang}.jpg`, width: 1200, height: 630, alt: scene }} /></head>
+  <body class:list={['site-page', 'case-page', ko && 'korean']} data-place={key}>
+    <a class="skip-link" href="#mine">{say('Skip to content', '본문으로 건너뛰기')}</a>
+    <SiteHeader lang={lang} other={workPath(slug, ko ? 'en' : 'ko')} />
+    <main class="site">
+      <section class="place case-place arrives">
+        <Scene id={key} lang={lang} eager label={scene} />
+        <div class="place-text site-width">
+          <h1 class:list={['place-name', name.length > 9 && 'long']}>{name}</h1>
+          <p class="case-headline">{headline}</p>
+          <p>{purpose}</p>
+          <slot name="scene" />
+          <div class="button-row">{links.map(({ href, text }, n) => <a class:list={['site-button', n && 'quiet']} href={href} {...outside(href)}>{text}</a>)}</div>
+        </div>
+      </section>
+
+      <section class="site-width mine" id="mine" aria-labelledby="mine-title">
+        <div class="mine-words">
+          <h2 id="mine-title">{mine}</h2>
+          <slot name="mine" />
+        </div>
+        <dl class="mine-facts">{facts.map(([label, value]) => <div><dt>{label}</dt><dd set:html={value} /></div>)}</dl>
+        <slot name="numbers" />
+        <nav class="mine-parts" aria-label={say('On this page', '이 페이지의 내용')}>
+          <ul>{parts.map(([id, text]) => <li><a href={`#${id}`}>{text}</a></li>)}</ul>
+        </nav>
+      </section>
+
+      <slot />
+
+      <nav aria-label={say('Next project', '다음 프로젝트')}><PlaceBand item={next} lang={lang} kicker={say('Next project', '다음 프로젝트')} /></nav>
+    </main>
+    <SiteFooter lang={lang}><CopyNote lang={lang} open /></SiteFooter>
+  </body>
+</html>

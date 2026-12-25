@@ -1,0 +1,110 @@
+---
+// A product's real screens, one after another. The visitor presses the same controls as in the product.
+// Without JavaScript all screens are on the page, in order.
+import type { Lang } from '../lang';
+import PageHead from '../PageHead.astro';
+import SiteHeader from '../SiteHeader.astro';
+import { allWork, workPath } from '../work-data';
+import { tours, type Picture } from './tours';
+import '../site.css';
+import '../places/places.css';
+import './tour.css';
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const ko = lang === 'ko', n = ko ? 1 : 0;
+const say = (en: string, kr: string) => ko ? kr : en;
+const { key, name } = allWork.find(work => work.slug === slug)!;
+const { theme, note, jobs } = tours[slug];
+const path = `/work/${slug}/walkthrough/`, home = workPath(slug, lang);
+const title = say(`${name}, screen by screen`, `${name} 화면 넘겨 보기`);
+const steps = jobs.flatMap((job, j) => job.steps.map((step, i) => ({ ...step, job, j, i, id: `${job.id}-${i + 1}`, next: jobs[j + 1], last: i === job.steps.length - 1 })));
+const image = (picture: Picture) => ({ src: picture.src(lang), width: picture.width, height: picture.height, alt: picture.alt[n] });
+---
+<!doctype html>
+<html lang={lang}>
+  <head><PageHead lang={lang} path={path} original={`/work/${slug}/`} index={false} title={`${title} — ${say('Leonid Tsoy', '레오니드 최')}`} description={jobs[0].goal[n]} theme={theme} /></head>
+  <body class:list={['site-page', 'tour-page', ko && 'korean']} data-place={key}>
+    <a class="skip-link" href="#tour">{say('Skip to the screens', '화면으로 건너뛰기')}</a>
+    <SiteHeader lang={lang} other={`${workPath(slug, ko ? 'en' : 'ko')}walkthrough/`} footer={false} />
+    <main class="site tour" id="tour" data-tour>
+      <div class="site-width tour-room">
+        <div class="tour-head">
+          <p><a href={home}>{say(`Back to ${name}`, `${name} 페이지로 돌아가기`)}</a></p>
+          <h1>{title}</h1>
+          <div class="tour-jobs js-only" role="group" aria-label={say('What to do', '할 일')}>
+            {jobs.map((job, j) => <button type="button" data-job={j} aria-pressed={j === 0 ? 'true' : 'false'}>{job.name[n]}</button>)}
+          </div>
+        </div>
+        <ol class="tour-steps">
+          {steps.map(step => (
+            <li class:list={['tour-step', step.id === steps[0].id && 'is-now', `shows-${step.shows.kind}`]} id={step.id} data-step={step.j}>
+              <div class="tour-screen">
+                <div class:list={['frame', step.shows.kind]}><div class="glass">
+                  <img {...image(step.shows)} loading={step.id === steps[0].id ? 'eager' : 'lazy'} decoding="async" />
+                  {step.at && <button type="button" class="spot js-only" data-next style={`left:${step.at[0]}%;top:${step.at[1]}%;width:${step.at[2]}%;height:${step.at[3]}%`}><span class="sr-only">{step.press![n]}</span></button>}
+                </div></div>
+                {step.beside && <div class="frame phone beside"><img {...image(step.beside)} loading={step.id === steps[0].id ? 'eager' : 'lazy'} decoding="async" /></div>}
+              </div>
+              <div class="tour-words">
+                {step.i === 0 && <p class="tour-goal">{step.job.goal[n]}</p>}
+                <p class="tour-text" data-text>{step.text[n]}</p>
+                <div class="tour-go js-only">
+                  {!step.last
+                    ? <button type="button" class="site-button" data-next>{step.press?.[n] ?? say('Next', '다음')}</button>
+                    : step.next
+                      ? <button type="button" class="site-button" data-next>{step.next.name[n]}</button>
+                      : <a class="site-button" href={home}>{say(`Read about ${name}`, `${name} 자세히 보기`)}</a>}
+                  {step.id !== steps[0].id && <button type="button" class="tour-back" data-back>{say('Back', '이전')}</button>}
+                  <p class="tour-count"><span aria-hidden="true">{step.i + 1} / {step.job.steps.length}</span><span class="sr-only">{say(`Step ${step.i + 1} of ${step.job.steps.length}`, `${step.job.steps.length}단계 중 ${step.i + 1}단계`)}</span></p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="tour-note">{note[n]}</p>
+        <p class="sr-only" role="status" data-status></p>
+      </div>
+    </main>
+    <script>
+      for (const root of document.querySelectorAll<HTMLElement>('[data-tour]')) {
+        const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')], jobs = [...root.querySelectorAll<HTMLButtonElement>('[data-job]')];
+        const status = root.querySelector<HTMLElement>('[data-status]')!, other = document.querySelector<HTMLAnchorElement>('.site-header [hreflang]');
+        let now = 0;
+        function show(to: number, focus?: '.spot' | '.site-button' | '[data-back]') {
+          if (!steps[to]) return;
+          now = to;
+          steps.forEach((step, i) => step.classList.toggle('is-now', i === to));
+          const step = steps[to];
+          jobs.forEach(job => job.setAttribute('aria-pressed', String(job.dataset.job === step.dataset.step)));
+          // The next picture is fetched before it is asked for.
+          for (const near of [step, steps[to + 1]]) near?.querySelectorAll('img').forEach(image => { image.loading = 'eager'; });
+          history.replaceState(null, '', to ? `#${step.id}` : location.pathname);
+          if (other) other.hash = to ? step.id : '';
+          if (!focus) return;
+          status.textContent = step.querySelector('[data-text]')!.textContent;
+          (step.querySelector<HTMLElement>(focus) ?? step.querySelector<HTMLElement>('.site-button'))?.focus({ preventScroll: true });
+        }
+        root.addEventListener('click', event => {
+          const target = event.target as HTMLElement, button = target.closest('button');
+          if (button?.matches('.spot')) show(now + 1, '.spot');
+          else if (button?.matches('[data-next]')) show(now + 1, '.site-button');
+          else if (button?.matches('[data-back]')) show(now - 1, '[data-back]');
+          else if (button?.dataset.job) { show(steps.findIndex(step => step.dataset.step === button.dataset.job)); button.focus(); }
+          else if (target.closest('.frame')) {
+            // Not a control on this screen: point at the one that is.
+            const spot = steps[now].querySelector<HTMLElement>('.spot');
+            spot?.classList.remove('is-hint'); void spot?.offsetWidth; spot?.classList.add('is-hint');
+          }
+        });
+        addEventListener('keydown', event => {
+          if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+          if (event.key === 'ArrowRight' && now < steps.length - 1) show(now + 1, '.site-button');
+          if (event.key === 'ArrowLeft' && now > 0) show(now - 1, '.site-button');
+        });
+        const asked = () => steps.findIndex(step => `#${step.id}` === location.hash);
+        addEventListener('hashchange', () => { if (asked() >= 0) show(asked()); });
+        show(Math.max(0, asked()));
+      }
+    </script>
+  </body>
+</html>

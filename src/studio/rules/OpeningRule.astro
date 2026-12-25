@@ -1,0 +1,74 @@
+---
+// The shop on the first screen: one sale, one rule, and a red pen to cross the rule out.
+import type { Lang } from '../lang';
+import { badRun, goodRun } from '../../lab/day';
+import { readLines } from '../../lab/rules';
+import { shop, shopSource } from '../../lab/source';
+import { tell } from '../../lab/story';
+import OrtaRail from '../places/OrtaRail.astro';
+import { shorten } from './scene';
+import Strike from './Strike.astro';
+import { pick, ruleWords } from './words';
+import './opening-rule.css';
+
+const { lang } = Astro.props as { lang: Lang };
+const say = pick(lang);
+const [good, bad] = await Promise.all([goodRun(shop(), 'one-key'), badRun(shop(['one-key']), ['one-key'])]);
+const runs = { good: shorten(tell(good.world, good.steps), lang), bad: shorten(tell(bad!.world, bad!.steps, bad!.damage), lang) };
+// The two lines that do the checking. The rest of the rule is in the next section.
+const code = readLines(shopSource).filter(line => line.rule === 'one-key').slice(0, 2).map(line => line.text.trim());
+const key = good.world.sales[0].key.slice(0, 4);
+const sale = say(['sale ', '판매 ']), number = say(['no. ', '번호 ']);
+const words = {
+  sold: say(['Sold', '판매 완료']), sending: say(['Sending', '보내는 중']), waiting: say(['No answer', '응답 없음']), recorded: say(['Recorded', '기록됨']), ready: say(['Ready', '대기']),
+  cross: say(['Cross this rule out', '이 규칙 지워 보기']), back: say(['Put it back', '되돌리기']), stop: say(['Stop', '멈추기']), again: say(['Play again', '다시 보기']),
+  answer: say(['Recorded', '기록됨']), key,
+};
+---
+<div class="rule-shop is-sold" data-opening-rule data-words={JSON.stringify(words)} data-runs={JSON.stringify(runs)} data-state="good">
+  <svg class="shop-rail" viewBox="650 0 930 560" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <g stroke="#6d4015" stroke-width="7"><path d="M700-900V214M1130-900V214M1560-900V214"/></g>
+    <rect x="650" y="208" width="4000" height="13" rx="6" fill="#6d4015"/>
+    <OrtaRail />
+  </svg>
+
+  <div class="shop-things" aria-hidden="true">
+    <div class="shop-phone">
+      <p class="thing-name">{say(['Phone', '휴대폰'])}</p>
+      <svg class="phone-shirt" viewBox="-86 26 172 218" data-shirt><path d="M-22 36-64 58-80 116-54 124-48 98V238H48V98L54 124 80 116 64 58 22 36Q0 58-22 36Z" fill="#f8ecd2" stroke="#d9b877" stroke-width="3"/><path d="M-48 150H48M-48 172H48M-48 194H48" stroke="#c4472b" stroke-width="9"/></svg>
+      <p class="phone-sale" data-sale><b>{say(['1 shirt', '셔츠 1장'])}</b><span><i>{sale}</i><i>{number}</i>{key}</span></p>
+      <p class="phone-state" data-phone-state>{words.recorded}</p>
+    </div>
+    <div class="shop-cable"><i></i><span class="slip" data-slip hidden></span></div>
+    <div class="shop-book">
+      <p class="thing-name">{say(['The shop’s book', '매장 장부'])} <span>{say(['on the server', '서버'])}</span></p>
+      <ol class="book-rows" data-rows><li><b>{say(['1 shirt', '셔츠 1장'])}</b><span><i>{sale}</i><i>{number}</i>{key}</span></li></ol>
+      <svg class="book-ring" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M34 9C82 3 142 2 176 7c22 4 25 35 4 42-34 8-118 9-160 4C0 49-1 18 19 11c12-4 36-7 62-7"/></svg>
+      <dl class="book-sums"><div><dt>{lang === 'ko' ? '손님 외상' : <><span>Customer </span>owes</>}</dt><dd data-owes>100</dd></div></dl>
+    </div>
+    <p class="count count-sold"><b data-sold>1</b> {say(['sold', '장 판매'])}</p>
+    <p class="count count-book"><b data-booked>1</b> {say(['in the book', '장 기록'])}</p>
+  </div>
+
+  <div class="shop-front">
+    <div class="rule-note">
+      <p class="rule-from">{say(['A rule from Orta, my app for clothing shops:', '제가 만든 의류 매장용 판매 앱 Orta의 규칙 하나:'])}</p>
+      <p class="rule-says" id="opening-rule-says">{say(ruleWords['one-key'].says)}</p>
+      <pre class="rule-code" translate="no"><code>{code.map((line, n) => <span class="code-line">{line}<Strike n={n}/></span>)}</code></pre>
+      <button type="button" class="pen-button js-only" data-pen aria-pressed="false" aria-describedby="opening-rule-says" data-pen-text>{words.cross}</button>
+      <span class="pen js-only" aria-hidden="true" data-pen-drawing><svg viewBox="0 0 96 18"><path d="M0 9 20 2V16Z" fill="#f2d3a4"/><path d="M0 9 8 6.200V11.800Z" fill="#d01f2e"/><path d="M20 2H84V16H20Z" fill="#d01f2e"/><path d="M20 6.600H84V11.400H20Z" fill="#e2505b"/><path d="M84 2h6a6 6 0 0 1 6 6v2a6 6 0 0 1-6 6H84Z" fill="#2c170b"/></svg></span>
+    </div>
+    <div class="shop-said">
+      <p class="said-step" data-step aria-hidden="true"></p>
+      <div class="said-end" data-end aria-live="polite">
+        <p class="end-title" data-end-title>{runs.good.title}</p>
+        <p data-end-text>{runs.good.text}</p>
+        <p class="no-js">{say(['Without these lines: ', '이 줄이 없으면: '])}{runs.bad.title} {runs.bad.text}</p>
+      </div>
+      <p class="end-more" data-end-more hidden>{say(['The database’s unique key is part of this rule.', '데이터베이스의 고유 키도 이 규칙에 포함됩니다.'])}</p>
+    </div>
+    <p class="shop-label"><span>{say(['A small simulation, not the app itself. The sale is made up.', '실제 앱이 아니라 작은 시뮬레이션입니다. 판매 데이터는 가상입니다.'])}</span> <a href="#rules">{say(['See all five rules', '규칙 다섯 가지 모두 보기'])}</a> <button type="button" class="js-only" data-replay>{words.again}</button></p>
+  </div>
+  <div class="shop-shutter" aria-hidden="true"></div>
+</div>
+<script>import './opening-rule';</script>

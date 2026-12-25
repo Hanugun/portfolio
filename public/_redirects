@@ -1,0 +1,14 @@
+# The list of projects moved to the first page. Résumés that are already out link to the old address.
+/work /#work 302
+/work/ /#work 302
+/ko/work /ko/#work 302
+/ko/work/ /ko/#work 302
+# Two click-through pages became something else.
+/work/codehelper/walkthrough/* /work/codehelper/practice/ 301
+/ko/work/codehelper/walkthrough/* /ko/work/codehelper/practice/ 301
+/work/history-of-esports/walkthrough/* /work/history-of-esports/ 301
+/ko/work/history-of-esports/walkthrough/* /ko/work/history-of-esports/ 301
+
+# Short addresses for the résumé, to say or to type
+/resume /resume/Leonid_Tsoy_Resume.pdf 302
+/ko/resume /resume/Leonid_Tsoy_Resume_KR.pdf 302
